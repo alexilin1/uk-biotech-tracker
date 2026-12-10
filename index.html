@@ -46,7 +46,7 @@ a{color:var(--accink);text-underline-offset:3px}
 .brand{font:600 18px/1 Sora,sans-serif;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;margin-right:auto}
 .brand i{width:16px;height:16px;border-radius:50%;border:3px solid var(--acc);display:inline-block}
 .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:9px;white-space:nowrap;font-weight:600;font-size:15px}
+.links a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:9px;white-space:nowrap;font-weight:600;font-size:15px}
 .links a[aria-current=page]{background:var(--ink);color:var(--bg)}
 @media(max-width:700px){.nav .wrap{padding:8px 12px}.links{width:100%}}
 </style>
@@ -113,6 +113,7 @@ a{color:var(--accink);text-underline-offset:3px}
       <option value="city">Sort: location A to Z</option>
       <option value="area">Sort: field</option>
       <option value="intern">Sort: internship chance</option>
+      <option value="conf">Sort: estimate confidence</option>
       <option value="potential">Sort: potential score</option>
       <option value="team">Sort: team size</option>
       <option value="name">Sort: name A to Z</option>
@@ -131,6 +132,9 @@ a{color:var(--accink);text-underline-offset:3px}
 .est div{font-size:13px;color:var(--soft)}
 .est b{display:block;font:600 18px/1.1 Sora,sans-serif;color:var(--ink);white-space:nowrap}
 .est b.hi{color:var(--accink)}
+.why{font-size:14px;color:var(--soft);margin:0}.why b{color:var(--ink);font-weight:600}
+.conf{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--rule)}
+.conf.high{background:color-mix(in srgb,#2f9e44 18%,var(--card))}.conf.medium{background:color-mix(in srgb,#f59f00 20%,var(--card))}.conf.low{background:color-mix(in srgb,var(--soft) 16%,var(--card))}
 .star{border:0;background:none;font-size:22px;line-height:1;min-width:44px;min-height:44px;color:var(--soft);margin:-10px -10px 0 0}
 .star[aria-pressed=true]{color:var(--acc)}
 .acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
@@ -178,7 +182,7 @@ tr.row{cursor:pointer}
 tr.row:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
 .co{font-weight:600}
 .pill{display:inline-block;min-width:3.2em;text-align:center;padding:2px 8px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--acc) calc(var(--v) * 1%),var(--card))}
-@media(min-width:701px){#invTable table{min-width:1180px}#invTable td:nth-child(9){min-width:14em}}
+@media(min-width:701px){#estTable table{min-width:1300px}#invTable table{min-width:1180px}#invTable td:nth-child(9){min-width:14em}}
 @media(max-width:700px){thead{display:none}tr.row{display:grid;padding:10px 4px;border-bottom:1px solid var(--rule)}tr.row td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 10px;text-align:right}tr.row td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none;text-align:left}td.n{white-space:normal}}
 </style>
 <section data-page="investors" class="band" hidden><div class="wrap">
@@ -233,6 +237,9 @@ form.sug input{width:100%;border:1px solid var(--rule);border-radius:10px;backgr
     <p>Early-stage biotechs spend roughly <b>$20,000 per employee per month</b> in total, covering salaries, lab space and consumables, according to Pillar VC. We assume a round is spent over about two years, so estimated team = money raised ÷ ($20k × 24 months). The range uses 30 months (smaller team) and 18 months (larger team). We never go below two people, and cap at 12 for pre-seed, 25 for seed and 35 for Series A. Where the amount isn't public, we use the typical round size for that stage in this list.</p>
     <h3>Internship chance</h3>
     <p>Larger teams take interns more often: in Sutton Trust polling, 59% of employers offer internships, and small businesses are about half as likely as large ones. We start from a base set by team size (10% for 2–4 people, 18% for 5–9, 28% for 10–19, 38% for 20 or more), add 15 points for a public hiring or team-growth signal, 10 for funding in the last 12 months and 5 for a university spinout, and take off 5 if the last funding is over two years old. The result is capped between 5% and 65%.</p>
+    <h3>How reliable each internship estimate is</h3>
+    <p>Every internship chance comes with a <b>confidence score</b> from 0 to 100, based on how much real information the estimate rests on: 10 to start, plus 25 if the funding amount is public, 20 for a funding date (10 if only the year), 25 for a published team size, 15 for hiring or growth news and 5 for a founding year. It is capped at 75 because no startup here publishes intern numbers, so the model itself can't be fully checked. High is 60 or more, medium 40–59, low under 40.</p>
+    <p>Rather than multiplying the chance by the confidence, which would just make an uncertain estimate look like a low chance, we widen the range: the lower the confidence, the wider the likely range shown beside each percentage.</p>
     <h3>Potential score (0–100)</h3>
     <ul>
       <li><b>Round size, up to 30:</b> the latest round compared with the median biotech round for its stage in 2026 ($2.8M seed, $16.0M Series A).</li>
@@ -336,6 +343,18 @@ function estimate(d) {
   if (UNI.test(d.origin)) f.push(['University spinout', 5]);
   if (ago != null && ago > 24) f.push(['Last funding over two years ago', -5]);
   const intern = Math.max(5, Math.min(65, f.reduce((s, x) => s + x[1], 0)));
+  const why = [known != null ? `a published team of ${d.team}` : `an estimated team of about ${mid}`];
+  if (d.people) why.push(d.people.charAt(0).toLowerCase() + d.people.slice(1));
+  if (ago != null && ago <= 12) why.push(d.date.includes('-') ? `funding ${ago <= 1 ? 'in the last month' : ago + ' months ago'}` : `funding in ${d.date}`);
+  else if (ago != null && ago > 24) why.push('no funding news for over two years');
+  else if (ago == null) why.push('no published funding date');
+  if (UNI.test(d.origin)) why.push('a university spinout, close to students');
+  const whyTxt = why.length > 1 ? why.slice(0, -1).join(', ') + ' and ' + why[why.length - 1] : why[0];
+  const cf = [['Starting point (benchmark-based model)', 10, 10], ['Funding amount published', raised != null ? 25 : 0, 25], ['Funding date published', d.date.includes('-') ? 20 : d.date ? 10 : 0, 20], ['Team size published', known != null ? 25 : 0, 25], ['Hiring or growth news published', d.people ? 15 : 0, 15], ['Founding year published', d.founded ? 5 : 0, 5]];
+  const conf = Math.min(75, cf.reduce((s, x) => s + x[1], 0));
+  const hw = Math.round((100 - conf) / 100 * 30);
+  const iLo = Math.max(2, intern - hw), iHi = Math.min(80, intern + hw);
+  const confLabel = conf >= 60 ? 'high' : conf >= 40 ? 'medium' : 'low';
   const p = [];
   const m = MEDIAN_ROUND[d.stage] ?? ROUND_BY_STAGE['Pre-seed'];
   const latest = money(d.round) ?? raised;
@@ -348,7 +367,7 @@ function estimate(d) {
   p.push(['Hiring or team growth', d.people ? 10 : 0, 10]);
   const ni = d.inv ? d.inv.split(',').length : 0;
   p.push(['Named investors', ni >= 3 ? 15 : ni === 2 ? 10 : ni === 1 ? 6 : 2, 15]);
-  return {cap, raised, assumed, amt, mid, lo, hi, known, intern, f, potential: p.reduce((s, x) => s + x[1], 0), p};
+  return {cap, raised, assumed, amt, mid, lo, hi, known, intern, f, whyTxt, cf, conf, confLabel, iLo, iHi, potential: p.reduce((s, x) => s + x[1], 0), p};
 }
 D.forEach(d => d.e = estimate(d));
 
@@ -369,6 +388,7 @@ function list() {
     city: (a, b) => cityKey(a.city).localeCompare(cityKey(b.city)) || byName(a, b),
     area: (a, b) => AREAS[a.area][0].localeCompare(AREAS[b.area][0]) || byName(a, b),
     intern: (a, b) => b.e.intern - a.e.intern || byName(a, b),
+    conf: (a, b) => b.e.conf - a.e.conf || b.e.intern - a.e.intern || byName(a, b),
     potential: (a, b) => b.e.potential - a.e.potential || byName(a, b),
     team: (a, b) => (b.e.known ?? b.e.mid) - (a.e.known ?? a.e.mid) || byName(a, b),
     name: byName
@@ -405,7 +425,8 @@ function students(r) {
     <span class="tag"><b style="background:${AREAS[d.area][1]}"></b>${AREAS[d.area][0]} · ${sn(d.stage)} · ${esc(d.city)}</span>
     <p>${esc(d.what)}</p>
     ${d.lead ? `<p class="meta">Contact: ${esc(d.lead)}</p>` : ''}${d.people ? `<p class="meta" style="color:var(--accink)">${esc(d.people)}</p>` : ''}
-    <div class="est"><div><b class="hi">${d.e.intern}%</b>internship chance</div><div><b>${d.e.known != null ? esc(d.team) : rng(d.e)}</b>team${d.e.known != null ? ' (known)' : ' (est.)'}</div><div><b>${d.e.potential}</b>potential /100</div></div>
+    <div class="est"><div><b class="hi">${d.e.intern}%</b>internship chance<br>${d.e.iLo}–${d.e.iHi}%, ${d.e.confLabel} confidence</div><div><b>${d.e.known != null ? esc(d.team) : rng(d.e)}</b>team${d.e.known != null ? ' (known)' : ' (est.)'}</div><div><b>${d.e.potential}</b>potential /100</div></div>
+    <p class="why"><b>Why ${d.e.intern}%:</b> ${esc(d.e.whyTxt)}.</p>
     <div class="acts"><button class="btn p" data-open="${d.id}">Details &amp; email</button><button class="btn" data-open="${d.id}" data-tab="est">Estimates</button></div></article>`).join('') + `</div>` : `<div class="empty">No startups match. Try clearing the search or choosing another field or location.</div>`;
   const sl = D.filter(d => stars.has(d.id));
   $('shortList').innerHTML = sl.length ? sl.map(d => `<p style="margin:0 0 8px"><a href="#students" data-open="${d.id}">${esc(d.name)}</a> <span class="meta">· ${d.e.intern}% · ${esc(d.city)}</span></p>`).join('') : '<p class="note">Nothing starred yet.</p>';
@@ -438,10 +459,10 @@ function estimates(r) {
   $('estCards').innerHTML = `
   <div class="card"><h3>Team size vs the known teams</h3><p>Only ${kn.length} companies publish a team size. Our range (shaded) contains the known figure (black line) for ${inRange} of ${kn.length}.</p><div class="cmp">${teamRows}</div><div class="key"><span><b style="background:color-mix(in srgb,var(--acc) 40%,transparent)"></b>Our estimate range</span><span><b style="background:var(--ink);width:3px"></b>Known team</span></div></div>
   <div class="card"><h3>Average team vs Carta benchmarks</h3><p>Carta's averages count staff on the day of fundraising, across all sectors. Ours assume the money has been spent on hiring, and biotech labs need more people, so ours should sit somewhat higher.</p><div class="cmp">${stageRows}</div><div class="key"><span><b style="background:var(--acc)"></b>Our average estimate</span><span><b style="background:var(--ink);width:3px"></b>Carta average at fundraise</span></div></div>
-  <div class="card"><h3>Internship chance across the list</h3><p>Average ${avgI}%. For comparison, 59% of UK employers polled by the Sutton Trust offer internships, and small firms are about half as likely as large ones, so tiny startups should land well below that.</p><div class="cmp">${internRows}</div><p class="note" style="margin:10px 0 0">No startup here publishes intern numbers, so this can't yet be checked company by company.</p></div>
+  <div class="card"><h3>Internship chance across the list</h3><p>Average ${avgI}%. For comparison, 59% of UK employers polled by the Sutton Trust offer internships, and small firms are about half as likely as large ones, so tiny startups should land well below that.</p><div class="cmp">${internRows}</div><p class="note" style="margin:10px 0 0">Confidence: ${D.filter(d => d.e.confLabel === 'high').length} high, ${D.filter(d => d.e.confLabel === 'medium').length} medium, ${D.filter(d => d.e.confLabel === 'low').length} low. No startup here publishes intern numbers, so this can't yet be checked company by company.</p></div>
   <div class="card"><h3>Potential scores</h3><p>Scores range from ${Math.min(...ps)} to ${Math.max(...ps)}. Highest: ${top.map(d => esc(d.name) + ' (' + d.e.potential + ')').join(', ')}. For context, about 1 in 4 seed-funded startups in Carta's 2022 cohort raised a Series A within roughly four years.</p><div class="hist">${hb.map(v => `<i style="height:${v / hmax * 100}%" title="${v} startups"></i>`).join('')}</div><div class="hx">${hb.map((_, i) => `<span>${i * 10}</span>`).join('')}</div></div>`;
-  $('estTable').innerHTML = r.length ? `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Company</th><th>Field</th><th>Location</th><th>Money used</th><th>Team estimate</th><th>Known team</th><th>Internship chance</th><th>Potential</th></tr></thead><tbody>` +
-    r.map(d => `<tr class="row" data-open="${d.id}" data-tab="est" tabindex="0"><td data-l="Company" class="co">${esc(d.name)}</td><td data-l="Field">${AREAS[d.area][0]}</td><td data-l="Location">${esc(d.city)}</td><td data-l="Money used" class="n">${usdLabel(d.e.amt)}${d.e.assumed ? ' (stage typical)' : ''}</td><td data-l="Team estimate" class="n">${rng(d.e)}</td><td data-l="Known team" class="n">${esc(d.team || 'Not stated')}</td><td data-l="Internship chance" class="n">${pill(d.e.intern, .7, '%')}</td><td data-l="Potential" class="n">${pill(d.e.potential, .45)}</td></tr>`).join('') + `</tbody></table></div>` : `<div class="empty">No startups match.</div>`;
+  $('estTable').innerHTML = r.length ? `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Company</th><th>Field</th><th>Location</th><th>Money used</th><th>Team estimate</th><th>Known team</th><th>Internship chance</th><th>Confidence</th><th>Why</th><th>Potential</th></tr></thead><tbody>` +
+    r.map(d => `<tr class="row" data-open="${d.id}" data-tab="est" tabindex="0"><td data-l="Company" class="co">${esc(d.name)}</td><td data-l="Field">${AREAS[d.area][0]}</td><td data-l="Location">${esc(d.city)}</td><td data-l="Money used" class="n">${usdLabel(d.e.amt)}${d.e.assumed ? ' (stage typical)' : ''}</td><td data-l="Team estimate" class="n">${rng(d.e)}</td><td data-l="Known team" class="n">${esc(d.team || 'Not stated')}</td><td data-l="Internship chance" class="n">${pill(d.e.intern, .7, '%')}<br><span class="meta">${d.e.iLo}–${d.e.iHi}%</span></td><td data-l="Confidence" class="n"><span class="conf ${d.e.confLabel}">${d.e.confLabel} · ${d.e.conf}</span></td><td data-l="Why" style="min-width:16em;font-size:14px">${esc(d.e.whyTxt)}</td><td data-l="Potential" class="n">${pill(d.e.potential, .45)}</td></tr>`).join('') + `</tbody></table></div>` : `<div class="empty">No startups match.</div>`;
 }
 
 function render() {
@@ -484,7 +505,8 @@ function openD(id, tab) {
     <div class="acts"><button class="btn p" id="copy">Copy email</button><button class="btn" data-star="${d.id}" aria-pressed="${stars.has(d.id)}">${stars.has(d.id) ? '★ Shortlisted' : '☆ Shortlist'}</button></div>
     <p class="note" id="cMsg" style="margin:0">Find the founders on the company site or LinkedIn, then fill in the bracket with what you can actually offer.</p>`;
   const estHtml = `<div class="brk"><div class="t"><span>Team size</span><span>${e.known != null ? `${esc(d.team)} known · model ${e.lo}–${e.hi}` : (e.lo === e.hi ? `about ${rng(e)} (at the cap)` : `about ${e.mid} (${e.lo}–${e.hi})`)}</span></div><span>Money used for the estimate</span><b>${usdLabel(e.amt)}${e.assumed ? ' (typical for stage)' : ''}</b><span>Spend per employee per month</span><b>$20k</b><span>Assumed runway</span><b>18–30 months</b><span>Cap for ${sn(d.stage).toLowerCase()}</span><b>${CAP[d.stage]}</b></div>
-    <div class="brk"><div class="t"><span>Internship chance</span><span>${e.intern}%</span></div>${e.f.map(([n, v]) => `<span>${esc(n)}</span><b>${v > 0 ? '+' : ''}${v}</b>`).join('')}<span class="note" style="grid-column:1/-1">Capped between 5% and 65%. A rough guide to how likely a well-written request is to succeed.</span></div>
+    <div class="brk"><div class="t"><span>Internship chance</span><span>${e.intern}% (likely range ${e.iLo}–${e.iHi}%)</span></div><span style="grid-column:1/-1;margin-bottom:6px">Why: ${esc(e.whyTxt)}.</span>${e.f.map(([n, v]) => `<span>${esc(n)}</span><b>${v > 0 ? '+' : ''}${v}</b>`).join('')}<span class="note" style="grid-column:1/-1">Capped between 5% and 65%. A rough guide to how likely a well-written request is to succeed.</span></div>
+    <div class="brk"><div class="t"><span>How reliable this estimate is</span><span class="conf ${e.confLabel}">${e.confLabel} · ${e.conf}/100</span></div>${e.cf.map(([n, v, mx]) => `<span>${esc(n)}</span><b>${v} / ${mx}</b>`).join('')}<span class="note" style="grid-column:1/-1">Capped at 75, because no startup here publishes intern numbers, so the model itself can't be fully checked. Lower confidence means a wider likely range.</span></div>
     <div class="brk"><div class="t"><span>Potential score</span><span>${e.potential}/100</span></div>${e.p.map(([n, v, mx]) => `<span>${esc(n)}</span><b>${v} / ${mx}</b>`).join('')}<span class="note" style="grid-column:1/-1">Based only on public signals. Not a forecast or investment advice.</span></div>`;
   $('dBody').innerHTML = `<div class="tabs" role="tablist"><button role="tab" id="tO" aria-selected="${tab !== 'est'}">Overview</button><button role="tab" id="tE" aria-selected="${tab === 'est'}">Estimates</button></div><div id="tabBody"></div>`;
   const show = t => {
