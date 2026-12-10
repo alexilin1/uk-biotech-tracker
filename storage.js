@@ -4,6 +4,7 @@
 const SHORTLIST_KEY = 'bt-stars';
 const SENDER_KEY = 'bt-me';
 const THEME_KEY = 'bt-theme';
+const DENSITY_KEY = 'bt-density';
 
 // Until December 2026 the shortlist stored each company's position in the
 // list. These are the companies in that original order, so old shortlists
@@ -68,4 +69,13 @@ export function loadTheme() {
 
 export function saveTheme(theme) {
   write(THEME_KEY, theme);
+}
+
+// List rows: 'comfortable' (default) or 'compact'.
+export function loadDensity() {
+  return read(DENSITY_KEY, '') === 'compact' ? 'compact' : 'comfortable';
+}
+
+export function saveDensity(density) {
+  write(DENSITY_KEY, density);
 }

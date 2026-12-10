@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UK Biotech Tracker</title>
 <meta name="description" content="Early-stage UK biotech startups, with an estimated internship chance for each.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#08735f">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
 <script type="module" src="app.js"></script>
@@ -16,60 +21,92 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker">UK Biotech<span class="wordmark-end"> Tracker</span></a>
+    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="logo-tile" width="32" height="32" rx="9"/><circle class="logo-ring" cx="16" cy="16" r="10.5"/><circle class="logo-cell highlight" cx="12.5" cy="14" r="3.2"/><circle class="logo-cell" cx="19.5" cy="18.5" r="2.4"/><circle class="logo-cell" cx="18" cy="11" r="1.5"/><circle class="logo-cell" cx="13" cy="20.5" r="1.2"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
       <a href="#/fields" data-nav="fields">By field</a>
       <a href="#/method" data-nav="method">Method</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="view" data-view="list" aria-labelledby="list-title">
+  <section class="view view-home" data-view="list" aria-labelledby="list-title">
+    <div class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-kicker"><span class="hero-count" id="hero-count" data-company-count></span> UK biotech startups tracked</p>
+          <h1 class="display hero-title" id="list-title" tabindex="-1">Find the UK biotech startups worth writing to.</h1>
+          <p class="hero-pitch">Early-stage companies, each with an estimated internship chance, so you know where to start. Updated December 2026.</p>
+          <form class="hero-search" id="hero-search" role="search" aria-label="Companies">
+            <label class="visually-hidden" for="search">Search companies</label>
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+            <input class="search-input" id="search" type="search" placeholder="e.g. cancer, Oxford, seed" autocomplete="off" enterkeyhint="search">
+            <button class="button primary" type="submit">Search</button>
+          </form>
+        </div>
+        <div class="hero-visual">
+          <div class="dot-field-frame" id="dot-field"></div>
+          <ul class="field-legend" id="field-legend" aria-label="Show one field"></ul>
+        </div>
+      </div>
+    </div>
+
     <div class="container">
-      <div class="page-head">
-        <h1 id="list-title" tabindex="-1">Early-stage UK biotech startups</h1>
-        <p class="page-intro"><span data-company-count></span> companies, each with an estimated internship chance. Updated December 2026.</p>
-      </div>
+      <section class="home-section" aria-labelledby="recent-title">
+        <div class="section-head">
+          <h2 class="section-title" id="recent-title">Recently funded</h2>
+          <a class="text-link" href="#/?sort=date" data-show-newest>Newest first<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+        </div>
+        <ol class="recent-cards" id="recent-cards"></ol>
+      </section>
 
-      <div class="toolbar" role="search" aria-label="Filter companies">
-        <input class="input search-input" id="search" type="search" placeholder="Search by name, disease, city or investor" aria-label="Search companies" autocomplete="off">
-        <select class="input" id="filter-field" aria-label="Field"><option value="">All fields</option></select>
-        <select class="input" id="filter-location" aria-label="Location"><option value="">All locations</option></select>
-        <select class="input" id="filter-stage" aria-label="Stage"><option value="">All stages</option></select>
-        <select class="input" id="sort" aria-label="Sort by">
-          <option value="date">Newest funding</option>
-          <option value="intern">Internship chance</option>
-          <option value="potential">Potential</option>
-          <option value="conf">Confidence</option>
-          <option value="team">Team size</option>
-          <option value="name">Name, A–Z</option>
-          <option value="city">Location, A–Z</option>
-          <option value="area">Field</option>
-        </select>
-        <button class="toggle" id="shortlist-only" type="button" aria-pressed="false">Shortlist <span class="toggle-count" id="shortlist-count">0</span></button>
-      </div>
+      <section class="home-section" id="companies" aria-labelledby="companies-title">
+        <div class="section-head">
+          <h2 class="section-title" id="companies-title">All companies</h2>
+          <p class="estimate-note">Internship chance is our estimate from public data. <a href="#/method/internship">How we estimate this</a></p>
+        </div>
 
-      <div class="list-meta">
+        <div class="toolbar" aria-label="Filter and sort companies" role="group">
+          <select class="input" id="filter-field" aria-label="Field"><option value="">All fields</option></select>
+          <select class="input" id="filter-location" aria-label="Location"><option value="">All locations</option></select>
+          <select class="input" id="filter-stage" aria-label="Stage"><option value="">All stages</option></select>
+          <select class="input" id="sort" aria-label="Sort by">
+            <option value="date">Newest funding</option>
+            <option value="intern">Internship chance</option>
+            <option value="potential">Potential</option>
+            <option value="conf">Confidence</option>
+            <option value="team">Team size</option>
+            <option value="name">Name, A–Z</option>
+            <option value="city">Location, by region</option>
+            <option value="area">Field</option>
+          </select>
+          <button class="toggle" id="shortlist-only" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>Shortlist <span class="toggle-count" id="shortlist-count">0</span></button>
+          <div class="segmented" role="group" aria-label="Row density">
+            <button type="button" data-density="comfortable" aria-pressed="true" title="Comfortable rows"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 12h18" /></svg><span>Comfortable</span></button>
+            <button type="button" data-density="compact" aria-pressed="false" title="Compact rows"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M21 9H3" /><path d="M21 15H3" /></svg><span>Compact</span></button>
+          </div>
+        </div>
+
         <p class="result-count" id="result-count" aria-live="polite"></p>
-        <p class="estimate-note">Internship chance is our estimate from public data. <a href="#/method/internship">How we estimate this</a></p>
-      </div>
 
-      <div class="company-list" id="company-list"></div>
+        <div class="company-list" id="company-list">
+          <ol class="skeleton-rows" aria-hidden="true"><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li></ol>
+        </div>
+      </section>
     </div>
   </section>
 
-  <section class="view" data-view="company" aria-labelledby="company-title" hidden>
-    <div class="container" id="company-content"></div>
+  <section class="view view-company" data-view="company" aria-labelledby="company-title" hidden>
+    <div id="company-content"></div>
   </section>
 
   <section class="view" data-view="fields" aria-labelledby="fields-title" hidden>
     <div class="container">
       <div class="page-head">
-        <h1 id="fields-title" tabindex="-1">By field</h1>
+        <h1 class="display" id="fields-title" tabindex="-1">By field</h1>
         <p class="page-intro">Every company, grouped by field.</p>
       </div>
       <div id="fields-content"></div>
@@ -79,7 +116,7 @@
   <section class="view" data-view="method" aria-labelledby="method-title" hidden>
     <div class="container">
       <div class="page-head">
-        <h1 id="method-title" tabindex="-1">Method</h1>
+        <h1 class="display" id="method-title" tabindex="-1">Method</h1>
         <p class="page-intro">Where the data comes from and how each estimate is calculated.</p>
       </div>
 

@@ -1,14 +1,19 @@
 // UK Biotech Tracker: state, routing and events.
-// Data comes from data.js, estimates from model.js, HTML from views.js.
+// Data comes from data.js, estimates from model.js, filtering from filters.js and
+// HTML from the views-*.js modules.
 
 import { COMPANIES } from './data.js';
 import { FIELDS, estimate, stageLabel, typicalRaisedByStage } from './model.js';
-import { loadShortlist, saveShortlist, loadSender, saveSender, loadTheme, saveTheme } from './storage.js';
-import { escapeHtml, cityKey } from './format.js';
 import {
-  fieldLabel, STAGE_ORDER, renderCompanyList, renderTooltip, renderFieldsView, renderMethodChecks,
-  renderCompanyPage, renderCompanyNotFound, starTitle, draftEmail,
-} from './views.js';
+  loadShortlist, saveShortlist, loadSender, saveSender, loadTheme, saveTheme, loadDensity, saveDensity,
+} from './storage.js';
+import { escapeHtml, cityKey } from './format.js';
+import { DEFAULT_SORT, GROUP_LABELS, filterAndSort } from './filters.js';
+import { STAGE_ORDER, REGION_ORDER, renderTooltip, starTitle } from './ui.js';
+import { renderDotField, renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
+import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
+import { renderFieldsView, renderMethodChecks } from './views-reference.js';
+import { draftEmail } from './email.js';
 
 /* ---------- Data ---------- */
 
@@ -23,7 +28,6 @@ const byId = id => document.getElementById(id);
 /* ---------- Filtering and sorting ---------- */
 
 const FILTER_INPUTS = { q: 'search', field: 'filter-field', location: 'filter-location', stage: 'filter-stage', sort: 'sort' };
-const DEFAULT_SORT = 'date';
 
 function readFilters() {
   return {
@@ -36,45 +40,7 @@ function readFilters() {
   };
 }
 
-// Location values: a city ("Oxford"), a whole region ("region:Scotland") or "none".
-function matchesLocation(company, location) {
-  if (location.startsWith('region:')) return company.region === location.slice('region:'.length);
-  if (location === 'none') return !company.region;
-  return cityKey(company.city) === location;
-}
-
-function matches(company, filters) {
-  if (filters.field && company.field !== filters.field) return false;
-  if (filters.stage && company.stage !== filters.stage) return false;
-  if (filters.location && !matchesLocation(company, filters.location)) return false;
-  if (filters.shortlistOnly && !shortlist.has(company.slug)) return false;
-  if (!filters.query) return true;
-  const searchable = [
-    company.name, company.description, company.city, company.origin,
-    company.investors, company.leaders, fieldLabel(company),
-  ].join(' ').toLowerCase();
-  return searchable.includes(filters.query);
-}
-
-const byName = (a, b) => a.name.localeCompare(b.name);
-const teamSize = company => company.estimate.team.known ?? company.estimate.team.mid;
-
-const SORTS = {
-  date: (a, b) => (b.roundDate || '0').localeCompare(a.roundDate || '0') || byName(a, b),
-  city: (a, b) => (a.region ? cityKey(a.city) : '~').localeCompare(b.region ? cityKey(b.city) : '~') || byName(a, b),
-  area: (a, b) => fieldLabel(a).localeCompare(fieldLabel(b)) || byName(a, b),
-  intern: (a, b) => b.estimate.internChance - a.estimate.internChance || byName(a, b),
-  conf: (a, b) => b.estimate.confidence - a.estimate.confidence
-    || b.estimate.internChance - a.estimate.internChance || byName(a, b),
-  potential: (a, b) => b.estimate.potential - a.estimate.potential || byName(a, b),
-  team: (a, b) => teamSize(b) - teamSize(a) || byName(a, b),
-  name: byName,
-};
-
-function visibleCompanies() {
-  const filters = readFilters();
-  return companies.filter(company => matches(company, filters)).sort(SORTS[filters.sort] || SORTS[DEFAULT_SORT]);
-}
+const visibleCompanies = () => filterAndSort(companies, readFilters(), shortlist);
 
 // Filters live in the URL too (#/?field=ai&sort=intern), so a filtered list can be shared.
 function filtersToHash() {
@@ -110,7 +76,15 @@ function renderList() {
   byId('result-count').textContent = list.length === companies.length
     ? `${companies.length} companies`
     : `${list.length} of ${companies.length} companies`;
-  byId('company-list').innerHTML = renderCompanyList(list, shortlist);
+  const { sort } = readFilters();
+  byId('company-list').innerHTML = renderCompanyList(list, shortlist, { groupLabel: GROUP_LABELS[sort], total: companies.length });
+}
+
+// The hero, its dot field and "Recently funded" don't change with filters: drawn once.
+function renderHome() {
+  byId('dot-field').innerHTML = renderDotField(companies);
+  byId('field-legend').innerHTML = renderFieldLegend(companies);
+  byId('recent-cards').innerHTML = renderRecentCards(companies);
 }
 
 // "Companies" in the header, and "All companies" on a company page, return to
@@ -196,6 +170,13 @@ function parseHash() {
   return { view: 'list', query };
 }
 
+// A short fade and lift as a page comes in (none with reduced motion: see styles.css).
+function playEntrance(element) {
+  element.classList.remove('is-entering');
+  void element.offsetWidth; // Restart the animation.
+  element.classList.add('is-entering');
+}
+
 function focusHeading(view) {
   document.querySelector(`[data-view="${view}"] h1`)?.focus({ preventScroll: true });
 }
@@ -226,6 +207,7 @@ function route() {
   });
   const title = VIEWS[page.view](page);
   document.title = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+  if (changedPage && !isFirstRoute) playEntrance(document.querySelector(`[data-view="${page.view}"]`));
 
   const target = page.section && byId(`method-${page.section}`);
   if (target) {
@@ -285,7 +267,12 @@ document.addEventListener('focusin', event => {
   if (owner) showTooltip(owner);
   else if (tooltipOwner) hideTooltip();
 });
-addEventListener('scroll', hideTooltip, { passive: true });
+// Scrolling closes a hover tooltip; one opened by keyboard focus follows its button.
+addEventListener('scroll', () => {
+  if (!tooltipOwner) return;
+  if (document.activeElement === tooltipOwner) showTooltip(tooltipOwner);
+  else hideTooltip();
+}, { passive: true });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') hideTooltip();
 });
@@ -341,6 +328,70 @@ byId('shortlist-only').addEventListener('click', () => {
   renderList();
 });
 
+const scrollToCompanies = () => byId('companies').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// The hero search filters as you type; Search (or Enter) jumps to the results.
+byId('hero-search').addEventListener('submit', event => {
+  event.preventDefault();
+  clearTimeout(searchTimer);
+  onFilterChange();
+  scrollToCompanies();
+});
+
+function clearFilters() {
+  Object.values(FILTER_INPUTS).forEach(id => {
+    byId(id).value = id === 'sort' ? byId('sort').value : '';
+  });
+  byId('shortlist-only').setAttribute('aria-pressed', 'false');
+  onFilterChange();
+}
+
+// Shortcuts that set one filter or sort, then show the list.
+document.addEventListener('click', event => {
+  const legendChip = event.target.closest('[data-field-filter]');
+  const newest = event.target.closest('[data-show-newest]');
+  if (event.target.closest('[data-clear-filters]')) {
+    clearFilters();
+    byId('search').focus();
+    return;
+  }
+  if (!legendChip && !newest) return;
+  event.preventDefault();
+  if (legendChip) byId('filter-field').value = legendChip.dataset.fieldFilter;
+  else byId('sort').value = 'date';
+  onFilterChange();
+  scrollToCompanies();
+});
+
+/* ---------- Row density ---------- */
+
+function showDensity(density) {
+  byId('company-list').classList.toggle('compact', density === 'compact');
+  document.querySelectorAll('[data-density]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.density === density);
+  });
+}
+
+document.querySelectorAll('[data-density]').forEach(button => button.addEventListener('click', () => {
+  saveDensity(button.dataset.density);
+  showDensity(button.dataset.density);
+}));
+
+/* ---------- Hero count ---------- */
+
+// Counts up to the number of companies in about 250 ms; shows it at once with reduced motion.
+function countUp(element, target) {
+  if (reducedMotion()) return;
+  const start = performance.now();
+  const step = now => {
+    const progress = Math.min(1, (now - start) / 250);
+    element.textContent = Math.round(target * (1 - (1 - progress) ** 3));
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 byId('suggest-form').addEventListener('submit', async event => {
   event.preventDefault();
   const text = `Startup suggestion for the UK biotech tracker
@@ -356,9 +407,6 @@ Link: ${byId('suggest-link').value}`;
 });
 
 /* ---------- Start ---------- */
-
-const REGION_ORDER = ['London', 'East of England', 'South East', 'South West', 'East Midlands', 'West Midlands',
-  'North West', 'North East', 'Yorkshire and the Humber', 'Scotland', 'Wales', 'Northern Ireland'];
 
 const option = (value, label) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
 
@@ -413,5 +461,8 @@ systemDark.addEventListener('change', showTheme);
 showTheme();
 
 fillFilterOptions();
+renderHome();
+showDensity(loadDensity());
+countUp(byId('hero-count'), companies.length);
 window.addEventListener('hashchange', route);
 route();
