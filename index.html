@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Biotech Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* VOICE everyday tool: a student hunting internships and an investor scanning deals, both trusting the numbers
+   IDEA a 96-well plate: every startup is a well, coloured by field, filled by stage; estimates read like an assay result
+   PICTURE the plate map on the overview; on Estimates, model-versus-benchmark bars
+   COLOUR white plate on cool white, near-black ink, six field colours, magenta for actions and estimates
+   TYPE Sora for titles and figures, Source Sans 3 for text
+   LAYOUT sticky top nav with five pages; each page: title, filters where useful, then its content */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f6,#0f1416);--card:light-dark(#ffffff,#172024);--ink:light-dark(#0f1b1d,#e8eeee);--soft:light-dark(#53616a,#9aa8ae);--rule:light-dark(#d9e0e2,#26333a);--acc:#d6246e;--accink:light-dark(#b0185a,#ff6aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lede{margin:10px 0 0;color:var(--soft);max-width:66ch}
+.meta,.note{font-size:14px;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--card);padding:0 14px;font-weight:600}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.tag b{width:10px;height:10px;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font:600 18px/1 Sora,sans-serif;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{width:16px;height:16px;border-radius:50%;border:3px solid var(--acc);display:inline-block}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:9px;white-space:nowrap;font-weight:600;font-size:15px}
+.links a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.nav .wrap{padding:8px 12px}.links{width:100%}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="#overview"><i></i>UK Biotech Tracker</a>
+  <div class="links" id="links">
+    <a href="#overview">Overview</a><a href="#students">For students</a><a href="#investors">For investors</a><a href="#estimates">Estimates</a><a href="#method">Method &amp; sources</a>
+  </div>
+</div></nav>
+
+<main>
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi b{display:block;font:600 clamp(26px,3vw,34px)/1 Sora,sans-serif;letter-spacing:-.02em}
+.kpi span{font-size:14px;color:var(--soft)}
+.plate{background:var(--card);border:1px solid var(--rule);border-radius:28px;padding:clamp(14px,2vw,26px)}
+.pgrid{max-width:780px;margin:0 auto;display:grid;grid-template-columns:22px repeat(8,minmax(0,1fr));gap:clamp(6px,1.1vw,12px);align-items:center}
+.pgrid .lab{font-size:13px;color:var(--soft);text-align:center}
+.well{aspect-ratio:1;border-radius:50%;border:2px solid var(--c,var(--rule));background:var(--fill,transparent);padding:0;display:grid;place-items:center;transition:transform .15s,opacity .2s;text-decoration:none}
+.well:hover{transform:scale(1.06)}
+.well span{font:600 clamp(10px,1.1vw,13px)/1 Sora,sans-serif;color:var(--wt,var(--ink));overflow:hidden;max-width:90%;white-space:nowrap;text-overflow:ellipsis}
+.well.dim{opacity:.18}
+.well.empty{border-style:dashed;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--soft)}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--soft)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.paths a{text-decoration:none;color:var(--ink);display:block}
+.paths a h3{font-size:19px;margin-bottom:6px}
+.paths a p{margin:0;color:var(--soft)}
+.paths a span{display:inline-block;margin-top:10px;color:var(--accink);font-weight:600}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.paths{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.well span{display:none}.pgrid{grid-template-columns:16px repeat(8,minmax(0,1fr));gap:5px}}
+</style>
+<section data-page="overview" class="band"><div class="wrap">
+  <h1>Early-stage UK biotech, all in one place</h1>
+  <p class="lede">Young biotech startups rarely have a careers page. This site maps <span class="nAll">47</span> of them from public funding news, with estimates of team size, internship chances and potential, so students can find early internships and investors can spot companies sooner.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="plate" style="margin-top:22px" aria-label="Plate map of startups"><div class="pgrid" id="pgrid"></div><div class="legend" id="legend"></div></div>
+  <div class="paths">
+    <a class="card" href="#students"><h3>For students</h3><p>Plain-English profiles, who to contact, an estimated chance of an internship, and an email you can send.</p><span>Find a startup</span></a>
+    <a class="card" href="#investors"><h3>For investors</h3><p>Stage, rounds, investors, total raised and a potential score you can sort and filter.</p><span>Open the table</span></a>
+    <a class="card" href="#estimates"><h3>Estimates</h3><p>How our team-size, internship and potential estimates compare with known data.</p><span>See the comparison</span></a>
+  </div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters input,.filters select{min-height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+.filters input{flex:1 1 240px}
+.chip{border:1px solid var(--rule);background:var(--card);border-radius:999px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.count{margin:12px 0 0;color:var(--soft)}
+@media(max-width:600px){.filters select{flex:1 1 45%}}
+</style>
+<div id="filterBox" style="margin:18px 0 6px">
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search a company, disease, city or investor" aria-label="Search">
+    <select id="fArea" aria-label="Field"><option value="">All fields</option></select>
+    <select id="fCity" aria-label="Location"><option value="">All locations</option></select>
+    <select id="fStage" aria-label="Stage"><option value="">Any stage</option></select>
+    <select id="fSort" aria-label="Sort by">
+      <option value="date">Sort: newest funding</option>
+      <option value="city">Sort: location A to Z</option>
+      <option value="area">Sort: field</option>
+      <option value="intern">Sort: internship chance</option>
+      <option value="potential">Sort: potential score</option>
+      <option value="team">Sort: team size</option>
+      <option value="name">Sort: name A to Z</option>
+    </select>
+    <button class="chip" id="fStar" aria-pressed="false">★ Shortlist <span id="starN">0</span></button>
+  </div>
+  <p class="count" id="count"></p>
+</div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:14px}
+.sc{display:flex;flex-direction:column;gap:8px}
+.sc h3{font-size:19px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.sc p{margin:0}
+.est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid var(--rule);padding-top:10px;margin-top:2px}
+.est div{font-size:13px;color:var(--soft)}
+.est b{display:block;font:600 18px/1.1 Sora,sans-serif;color:var(--ink);white-space:nowrap}
+.est b.hi{color:var(--accink)}
+.star{border:0;background:none;font-size:22px;line-height:1;min-width:44px;min-height:44px;color:var(--soft);margin:-10px -10px 0 0}
+.star[aria-pressed=true]{color:var(--acc)}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px;border-top:1px solid var(--rule);padding-top:28px}
+.guide ol{padding-left:20px;margin:12px 0 0}.guide li{margin-bottom:8px;max-width:62ch}
+.empty{padding:28px;text-align:center;color:var(--soft)}
+@media(max-width:820px){.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-page="students" class="band" hidden><div class="wrap">
+  <h1>Find a startup to learn from</h1>
+  <p class="lede">Each card shows what the company does, who leads it, and our estimates. "Internship chance" is a rough estimate of how likely the startup is to say yes if you ask well. It is not a job listing.</p>
+  <div class="slot"></div>
+  <div id="studentList"></div>
+  <div class="guide">
+    <div>
+      <h2>How to approach a startup this small</h2>
+      <ol>
+        <li>Most of these teams have fewer than fifteen people and no intern scheme. A short, specific email to a founder often works better than any application form.</li>
+        <li>Say what you could do in their first months: lab support, literature reviews, data analysis, market research. Mention their latest funding news.</li>
+        <li>Suggest something small to start, such as a 4–8 week summer project or part-time work during term.</li>
+        <li>In the UK, interns doing real work usually have to be paid at least the minimum wage, unless the placement is a required part of your course. Don't offer to work for free.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Your shortlist</h2>
+      <p class="note">Star companies to keep them here. Your shortlist and details stay in this browser only.</p>
+      <div id="shortList" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:14px 0 16px}
+.stat h3{font-size:15px;color:var(--soft);font-weight:500;font-family:inherit;margin-bottom:10px}
+.big{font:600 34px/1 Sora,sans-serif;letter-spacing:-.02em}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.bar i{display:block;height:10px;border-radius:5px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px;white-space:nowrap}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.co{font-weight:600}
+.pill{display:inline-block;min-width:3.2em;text-align:center;padding:2px 8px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--acc) calc(var(--v) * 1%),var(--card))}
+@media(min-width:701px){#invTable table{min-width:1180px}#invTable td:nth-child(9){min-width:14em}}
+@media(max-width:700px){thead{display:none}tr.row{display:grid;padding:10px 4px;border-bottom:1px solid var(--rule)}tr.row td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 10px;text-align:right}tr.row td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none;text-align:left}td.n{white-space:normal}}
+</style>
+<section data-page="investors" class="band" hidden><div class="wrap">
+  <h1>Deal flow: early-stage UK biotech</h1>
+  <p class="lede">Rounds as announced, plus our estimates. No company here has a publicly disclosed valuation. The potential score reads public signals only; it is not a forecast or investment advice.</p>
+  <div class="slot"></div>
+  <div id="invStats"></div>
+  <div id="invTable"></div>
+</div></section>
+
+<style>
+.eg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.eg .card h3{font-size:19px;margin-bottom:6px}
+.eg .card>p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.cmp{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.4em;gap:8px 10px;align-items:center;font-size:14px}
+.cmp .tr{position:relative;height:12px;border-radius:6px;background:color-mix(in srgb,var(--rule) 70%,transparent)}
+.cmp .tr i{position:absolute;top:0;bottom:0;left:0;border-radius:6px}
+.cmp .tr u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);text-decoration:none}
+.cmp .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:10px}
+.key b{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.hist{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:140px;margin-top:8px}
+.hist i{display:block;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+.hx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;font-size:12px;color:var(--soft);text-align:center;margin-top:4px}
+@media(max-width:860px){.eg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-page="estimates" class="band" hidden><div class="wrap">
+  <h1>Estimates, checked against known data</h1>
+  <p class="lede">We estimate three things for every startup: team size, internship chance and potential. Each comes from a simple published rule built on benchmark data, and below we compare the results with the real numbers we could find. Treat them as starting points for your own research.</p>
+  <div class="eg" id="estCards"></div>
+  <h2 style="margin-top:34px">Every startup, estimated</h2>
+  <p class="note" style="margin:6px 0 0">Filter or sort by location, field, internship chance or potential. Click a row for the full breakdown.</p>
+  <div class="slot"></div>
+  <div id="estTable"></div>
+</div></section>
+
+<style>
+.mg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.mg p,.mg li{max-width:66ch}
+.mg h3{font-size:19px;margin:22px 0 6px}
+.mg ul{padding-left:20px;margin:6px 0}
+form.sug{display:grid;gap:10px}
+form.sug label{font-size:14px;font-weight:600}
+form.sug input{width:100%;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px}
+@media(max-width:860px){.mg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-page="method" class="band" hidden><div class="wrap mg">
+  <div>
+    <h1>Method &amp; sources</h1>
+    <p class="lede">Company facts come from public funding announcements up to December 2026; each profile links to its source. Amounts in other currencies are converted at about £1 = $1.35 = €1.17.</p>
+    <h3>Team size</h3>
+    <p>Early-stage biotechs spend roughly <b>$20,000 per employee per month</b> in total, covering salaries, lab space and consumables, according to Pillar VC. We assume a round is spent over about two years, so estimated team = money raised ÷ ($20k × 24 months). The range uses 30 months (smaller team) and 18 months (larger team). We never go below two people, and cap at 12 for pre-seed, 25 for seed and 35 for Series A. Where the amount isn't public, we use the typical round size for that stage in this list.</p>
+    <h3>Internship chance</h3>
+    <p>Larger teams take interns more often: in Sutton Trust polling, 59% of employers offer internships, and small businesses are about half as likely as large ones. We start from a base set by team size (10% for 2–4 people, 18% for 5–9, 28% for 10–19, 38% for 20 or more), add 15 points for a public hiring or team-growth signal, 10 for funding in the last 12 months and 5 for a university spinout, and take off 5 if the last funding is over two years old. The result is capped between 5% and 65%.</p>
+    <h3>Potential score (0–100)</h3>
+    <ul>
+      <li><b>Round size, up to 30:</b> the latest round compared with the median biotech round for its stage in 2026 ($2.8M seed, $16.0M Series A).</li>
+      <li><b>Recency, up to 25:</b> funding in the last 6 months scores highest.</li>
+      <li><b>Momentum, up to 30:</b> 10 each for more than one round, a product launch or clinical trial, and a hiring or growth signal.</li>
+      <li><b>Backing, up to 15:</b> more named investors scores higher.</li>
+    </ul>
+    <p>For context, of companies that raised a seed round in 2022, 26.7% had raised a Series A after 15 quarters, according to Carta. A low score often just means little has been published, not that the company is weak.</p>
+    <h3>Benchmark sources</h3>
+    <ul>
+      <li><a href="https://pillar.vc/playlist/?p=3461" target="_blank" rel="noopener">Pillar VC: data-driven budgeting in biotech</a> (spend per employee)</li>
+      <li><a href="https://carta.com/data/linkedin-startup-smaller-teams-faster-2024/" target="_blank" rel="noopener">Carta: headcount at fundraise by stage</a></li>
+      <li><a href="https://carta.com/sg/en/data/startup-compensation-h2-2025-full-report/" target="_blank" rel="noopener">Carta: State of Startup Compensation H2 2025</a></li>
+      <li><a href="https://www.alpha-sense.com/api/html-embed/file-486a71b4649a176ded96247a83936b9faa3ade9a-html/" target="_blank" rel="noopener">AlphaSense: biotech seed vs Series A, 2026</a></li>
+      <li><a href="https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/" target="_blank" rel="noopener">SaaStr on Carta Q3 2026 data</a> (seed to Series A)</li>
+      <li><a href="https://dera.ioe.ac.uk/id/eprint/41102/1/Unpaid-and-Underpaid-Internships.pdf" target="_blank" rel="noopener">Sutton Trust: Unpaid and Underpaid Internships</a></li>
+      <li><a href="https://suttontrust.com/?p=14265" target="_blank" rel="noopener">Sutton Trust: internships report overview</a></li>
+      <li><a href="https://uk.finance.yahoo.com/markets/currencies/" target="_blank" rel="noopener">Yahoo Finance: currency rates</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="card" style="position:sticky;top:90px">
+      <h2 style="margin-bottom:10px">Know a startup that's missing?</h2>
+      <form class="sug" id="sug">
+        <label for="sName">Company name</label><input id="sName" required maxlength="80">
+        <label for="sWhat">What they do, and where</label><input id="sWhat" maxlength="160" placeholder="e.g. RNA drugs for rare diseases, Bristol">
+        <label for="sLink">Link to their site or funding news</label><input id="sLink" maxlength="200" inputmode="url">
+        <button class="btn p" type="submit">Copy my suggestion</button>
+        <p class="note" id="sugMsg" style="margin:0">This copies your suggestion as text so you can send it to whoever runs the tracker.</p>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(660px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,24,.45)}
+.dh{padding:22px 22px 0;display:flex;justify-content:space-between;gap:12px}
+.dh h2{font-size:26px}
+.db{padding:12px 22px 22px;display:grid;gap:12px}
+.kv{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0}
+.kv dt{color:var(--soft)}.kv dd{margin:0}
+.x{border:0;background:none;font-size:26px;min-width:44px;min-height:44px;line-height:1;color:var(--soft)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--rule)}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.brk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.brk b{font-variant-numeric:tabular-nums;text-align:right}
+.brk .t{grid-column:1/-1;font:600 16px/1.2 Sora,sans-serif;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.me input{min-height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+textarea#mail{width:100%;min-height:180px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:12px;font-size:15px;line-height:1.5}
+@media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}.me{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band"><div class="wrap">Compiled from public funding announcements up to December 2026. Estimates are our own rough model, explained on the Method page; they are not facts about any company and not investment advice. Startups rarely publish whether they take interns, so always ask.</div></footer>
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dh"><div><h2 id="dTitle"></h2><div class="tag" id="dTag"></div></div><button class="x" id="dX" aria-label="Close">×</button></div><div class="db" id="dBody"></div></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const AREAS = {ther: ['Therapeutics', '#3b5bdb'], gene: ['Gene & cell therapy', '#d6246e'], ai: ['AI & software', '#0c8599'], dx: ['Diagnostics', '#e8590c'], micro: ['Microbiome', '#5c940d'], ind: ['Industrial & agri bio', '#9c6b00']};
+const STAGES = ['Early', 'Pre-seed', 'Seed', 'Series A'];
+const STAGE_NAME = {'Early': 'Stage not stated'};
+const sn = s => STAGE_NAME[s] || s;
+const FX = {'£': 1.35, '$': 1, '€': 1.35 / 1.17};
+const NOW = {y: 2026, m: 12};
+const BURN = 20000, CAP = {'Early': 12, 'Pre-seed': 12, 'Seed': 25, 'Series A': 35};
+const MEDIAN_ROUND = {'Seed': 2.8e6, 'Series A': 16e6};
+const CARTA = {'Seed': 5.3, 'Series A': 15.6};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
+const money = s => { const m = String(s).match(/([£$€])\s?([\d.]+)\s*(M|m|k|K)?/); if (!m) return null; const mult = /k/i.test(m[3] || '') ? 1e3 : 1e6; return +m[2] * mult * FX[m[1]]; };
+const monthsAgo = d => { if (!d) return null; const [y, m] = d.split('-').map(Number); return (NOW.y - y) * 12 + (NOW.m - (m || 6)); };
+const dateLabel = d => { if (!d) return 'Not stated'; const [y, m] = d.split('-'); return m ? new Date(+y, +m - 1, 1).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) : y; };
+const cityKey = c => c.split(/ and | \(|,/)[0].trim();
+const usdLabel = v => v == null ? 'n/a' : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v / 1e3)}k`;
+const UNI = /UCL|Cambridge|Oxford|Imperial|King|Manchester|Edinburgh|Glasgow|Bristol|Dundee|Birmingham|Sheffield|Nottingham|Institute/;
+const TRACTION = /trial|launched|first product|commercial|patients/i;
+
+const D = window.TRACKER_DATA.map((r, i) => ({id: i, name: r[0], what: r[1], area: r[2], city: r[3], origin: r[4], stage: r[5], round: r[6], date: r[7], inv: r[8], people: r[9], src: r[10], lead: r[11] || '', total: r[12] || '', founded: r[13] || '', team: r[14] || ''}));
+
+const med = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+const ROUND_BY_STAGE = {};
+for (const st of STAGES) ROUND_BY_STAGE[st] = med(D.filter(d => d.stage === st).map(d => money(d.total) ?? money(d.round)).filter(v => v != null));
+ROUND_BY_STAGE['Early'] = ROUND_BY_STAGE['Pre-seed'];
+
+function estimate(d) {
+  const raised = money(d.total) ?? money(d.round), assumed = raised == null, amt = raised ?? ROUND_BY_STAGE[d.stage];
+  const cap = CAP[d.stage], clamp = v => Math.max(2, Math.min(cap, v));
+  const mid = clamp(Math.round(amt / (BURN * 24))), lo = clamp(Math.round(amt / (BURN * 30))), hi = clamp(Math.round(amt / (BURN * 18)));
+  const known = d.team ? parseInt(d.team, 10) : null;
+  const size = known ?? mid, ago = monthsAgo(d.date);
+  const f = [];
+  f.push([`Team of about ${size}`, size >= 20 ? 38 : size >= 10 ? 28 : size >= 5 ? 18 : 10]);
+  if (d.people) f.push(['Public hiring or growth signal', 15]);
+  if (ago != null && ago <= 12) f.push(['Funded in the last 12 months', 10]);
+  if (UNI.test(d.origin)) f.push(['University spinout', 5]);
+  if (ago != null && ago > 24) f.push(['Last funding over two years ago', -5]);
+  const intern = Math.max(5, Math.min(65, f.reduce((s, x) => s + x[1], 0)));
+  const p = [];
+  const m = MEDIAN_ROUND[d.stage] ?? ROUND_BY_STAGE['Pre-seed'];
+  const latest = money(d.round) ?? raised;
+  const r = latest != null ? latest / m : null;
+  p.push(['Round size vs stage median', r == null ? 10 : r >= 2 ? 30 : r >= 1 ? 22 : r >= .5 ? 14 : 8, 30]);
+  p.push(['How recent the funding is', ago == null ? 8 : ago <= 6 ? 25 : ago <= 12 ? 20 : ago <= 24 ? 12 : 5, 25]);
+  const multi = money(d.total) != null && money(d.round) != null && money(d.total) > money(d.round) * 1.05;
+  p.push(['More than one round', multi ? 10 : 0, 10]);
+  p.push(['Product launch or clinical trial', TRACTION.test(d.what + ' ' + d.round + ' ' + d.people) ? 10 : 0, 10]);
+  p.push(['Hiring or team growth', d.people ? 10 : 0, 10]);
+  const ni = d.inv ? d.inv.split(',').length : 0;
+  p.push(['Named investors', ni >= 3 ? 15 : ni === 2 ? 10 : ni === 1 ? 6 : 2, 15]);
+  return {cap, raised, assumed, amt, mid, lo, hi, known, intern, f, potential: p.reduce((s, x) => s + x[1], 0), p};
+}
+D.forEach(d => d.e = estimate(d));
+
+let stars = new Set(store.get('bt-stars', [])), page = 'overview';
+const filterBox = $('filterBox');
+$('fArea').insertAdjacentHTML('beforeend', Object.entries(AREAS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''));
+[...new Set(D.map(d => cityKey(d.city)))].sort().forEach(c => $('fCity').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
+$('fStage').insertAdjacentHTML('beforeend', STAGES.map(s => `<option value="${s}">${sn(s)}</option>`).join(''));
+document.querySelectorAll('.nAll').forEach(e => e.textContent = D.length);
+
+function list() {
+  const q = $('q').value.trim().toLowerCase(), ar = $('fArea').value, st = $('fStage').value, ct = $('fCity').value, only = $('fStar').getAttribute('aria-pressed') === 'true';
+  const r = D.filter(d => (!ar || d.area === ar) && (!st || d.stage === st) && (!ct || cityKey(d.city) === ct) && (!only || stars.has(d.id)) &&
+    (!q || [d.name, d.what, d.city, d.origin, d.inv, d.lead, AREAS[d.area][0]].join(' ').toLowerCase().includes(q)));
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  const cmp = {
+    date: (a, b) => (b.date || '0').localeCompare(a.date || '0') || byName(a, b),
+    city: (a, b) => cityKey(a.city).localeCompare(cityKey(b.city)) || byName(a, b),
+    area: (a, b) => AREAS[a.area][0].localeCompare(AREAS[b.area][0]) || byName(a, b),
+    intern: (a, b) => b.e.intern - a.e.intern || byName(a, b),
+    potential: (a, b) => b.e.potential - a.e.potential || byName(a, b),
+    team: (a, b) => (b.e.known ?? b.e.mid) - (a.e.known ?? a.e.mid) || byName(a, b),
+    name: byName
+  }[$('fSort').value];
+  return r.sort(cmp);
+}
+const CAP_OF = e => e.cap;
+const rng = e => e.lo === e.hi ? `${e.lo}${e.lo === CAP_OF(e) ? '+' : ''}` : `${e.lo}–${e.hi}`;
+const teamTxt = (d) => d.e.known != null ? `${d.team} (known)` : `${rng(d.e)} (est.)`;
+const pill = (v, k, suffix = '') => `<span class="pill" style="--v:${Math.round(v * k)}">${v}${suffix}</span>`;
+
+function overview() {
+  const y26 = D.filter(d => d.date.startsWith('2026')).length, cities = new Set(D.map(d => cityKey(d.city))).size;
+  const avgI = Math.round(D.reduce((s, d) => s + d.e.intern, 0) / D.length);
+  $('kpis').innerHTML = [[D.length, 'startups tracked'], [cities, 'UK locations'], [y26, 'announced funding in 2026'], [avgI + '%', 'average estimated internship chance']].map(([b, s]) => `<div class="kpi card"><b>${b}</b><span>${s}</span></div>`).join('');
+  const rows = 'ABCDEF', FILL = {'Early': 0, 'Pre-seed': 0, 'Seed': .7, 'Series A': 1};
+  let h = '<span></span>' + Array.from({length: 8}, (_, i) => `<span class="lab">${i + 1}</span>`).join('');
+  for (let r = 0; r < 6; r++) {
+    h += `<span class="lab">${rows[r]}</span>`;
+    for (let c = 0; c < 8; c++) {
+      const d = D[r * 8 + c];
+      if (!d) { h += `<a class="well empty" href="#method" aria-label="Empty well: suggest a startup"><span>+</span></a>`; continue; }
+      const col = AREAS[d.area][1], f = FILL[d.stage];
+      h += `<button class="well" data-open="${d.id}" style="--c:${col};--fill:${f >= 1 ? col : f ? `color-mix(in srgb, ${col} 55%, transparent)` : 'transparent'};--wt:${f >= 1 ? '#fff' : 'var(--ink)'}" aria-label="${esc(d.name)}" title="${esc(d.name)}"><span>${esc(d.name.split(' ')[0])}</span></button>`;
+    }
+  }
+  $('pgrid').innerHTML = h;
+  $('legend').innerHTML = Object.values(AREAS).map(([n, c]) => `<span><b style="background:${c}"></b>${n}</span>`).join('') + `<span><i></i>Ring: pre-seed or stage not stated · half: seed · solid: Series A</span>`;
+}
+
+function students(r) {
+  $('studentList').innerHTML = r.length ? `<div class="cards">` + r.map(d => `<article class="card sc">
+    <h3>${esc(d.name)}<button class="star" data-star="${d.id}" aria-pressed="${stars.has(d.id)}" aria-label="Shortlist ${esc(d.name)}">★</button></h3>
+    <span class="tag"><b style="background:${AREAS[d.area][1]}"></b>${AREAS[d.area][0]} · ${sn(d.stage)} · ${esc(d.city)}</span>
+    <p>${esc(d.what)}</p>
+    ${d.lead ? `<p class="meta">Contact: ${esc(d.lead)}</p>` : ''}${d.people ? `<p class="meta" style="color:var(--accink)">${esc(d.people)}</p>` : ''}
+    <div class="est"><div><b class="hi">${d.e.intern}%</b>internship chance</div><div><b>${d.e.known != null ? esc(d.team) : rng(d.e)}</b>team${d.e.known != null ? ' (known)' : ' (est.)'}</div><div><b>${d.e.potential}</b>potential /100</div></div>
+    <div class="acts"><button class="btn p" data-open="${d.id}">Details &amp; email</button><button class="btn" data-open="${d.id}" data-tab="est">Estimates</button></div></article>`).join('') + `</div>` : `<div class="empty">No startups match. Try clearing the search or choosing another field or location.</div>`;
+  const sl = D.filter(d => stars.has(d.id));
+  $('shortList').innerHTML = sl.length ? sl.map(d => `<p style="margin:0 0 8px"><a href="#students" data-open="${d.id}">${esc(d.name)}</a> <span class="meta">· ${d.e.intern}% · ${esc(d.city)}</span></p>`).join('') : '<p class="note">Nothing starred yet.</p>';
+}
+
+function investors(r) {
+  const cnt = (k, v) => r.filter(d => d[k] === v).length;
+  const mx = Math.max(1, ...Object.keys(AREAS).map(a => cnt('area', a)), ...STAGES.map(st => cnt('stage', st)));
+  const bars = (items, k) => items.map(([v, n, c]) => `<div class="bar"><span>${n}</span><i style="width:${cnt(k, v) / mx * 100}%;background:${c}"></i><span>${cnt(k, v)}</span></div>`).join('');
+  const known = r.filter(d => d.e.raised != null), sum = known.reduce((s, d) => s + d.e.raised, 0);
+  const avgP = r.length ? Math.round(r.reduce((s, d) => s + d.e.potential, 0) / r.length) : 0;
+  $('invStats').innerHTML = `<div class="stats"><div class="card stat"><h3>In this view</h3><div class="big">${r.length}</div><p class="meta" style="margin:6px 0 0">${r.filter(d => d.date.startsWith('2026')).length} funded in 2026 · about ${usdLabel(sum)} disclosed across ${known.length} companies · average potential ${avgP}/100 · valuations: none disclosed</p></div><div class="card stat"><h3>By field</h3>${bars(Object.entries(AREAS).map(([k, [n, c]]) => [k, n, c]), 'area')}</div><div class="card stat"><h3>By stage</h3>${bars(STAGES.map(st => [st, sn(st), 'var(--ink)']), 'stage')}</div></div>`;
+  $('invTable').innerHTML = r.length ? `<div class="tablewrap"><table><thead><tr><th>Company</th><th>Field</th><th>Location</th><th>Stage</th><th>Latest round</th><th>Date</th><th>Total raised</th><th>Team</th><th>Investors</th><th>Valuation</th><th>Potential</th></tr></thead><tbody>` +
+    r.map(d => `<tr class="row" data-open="${d.id}" tabindex="0"><td data-l="Company" class="co">${esc(d.name)}</td><td data-l="Field">${AREAS[d.area][0]}</td><td data-l="Location">${esc(d.city)}</td><td data-l="Stage" class="n">${sn(d.stage)}</td><td data-l="Latest round">${esc(d.round)}</td><td data-l="Date" class="n">${dateLabel(d.date)}</td><td data-l="Total raised">${esc(d.total || 'Not stated')}</td><td data-l="Team" class="n">${esc(teamTxt(d))}</td><td data-l="Investors">${esc(d.inv || 'Not stated')}</td><td data-l="Valuation" class="n">Not disclosed</td><td data-l="Potential" class="n">${pill(d.e.potential, .45)}</td></tr>`).join('') + `</tbody></table></div>` : `<div class="empty">No startups match.</div>`;
+}
+
+function estimates(r) {
+  const kn = D.filter(d => d.e.known != null), tmax = 16;
+  const teamRows = kn.map(d => `<span>${esc(d.name)}</span><span class="tr"><i style="left:${d.e.lo / tmax * 100}%;width:${Math.max(2, (d.e.hi - d.e.lo) / tmax * 100)}%;background:color-mix(in srgb,var(--acc) 40%,transparent)"></i><u style="left:${Math.min(98, d.e.known / tmax * 100)}%"></u></span><span class="v">${d.e.lo}–${d.e.hi} vs ${esc(d.team)}</span>`).join('');
+  const inRange = kn.filter(d => d.e.known >= d.e.lo && d.e.known <= d.e.hi).length;
+  const avgBy = st => { const a = D.filter(d => d.stage === st); return a.length ? a.reduce((s, d) => s + d.e.mid, 0) / a.length : 0; };
+  const smax = Math.max(...['Seed', 'Series A'].map(st => Math.max(avgBy(st), CARTA[st]))) * 1.15;
+  const stageRows = ['Seed', 'Series A'].map(st => `<span>${st}</span><span class="tr"><i style="width:${avgBy(st) / smax * 100}%;background:var(--acc)"></i><u style="left:${CARTA[st] / smax * 100}%"></u></span><span class="v">${avgBy(st).toFixed(1)} vs ${CARTA[st]}</span>`).join('');
+  const ib = [0, 0, 0, 0]; D.forEach(d => ib[d.e.intern < 15 ? 0 : d.e.intern < 30 ? 1 : d.e.intern < 45 ? 2 : 3]++);
+  const imax = Math.max(...ib), avgI = Math.round(D.reduce((s, d) => s + d.e.intern, 0) / D.length);
+  const internRows = ['Under 15%', '15–29%', '30–44%', '45% or more'].map((n, i) => `<span>${n}</span><span class="tr"><i style="width:${ib[i] / imax * 100}%;background:var(--acc)"></i></span><span class="v">${ib[i]} startups</span>`).join('');
+  const hb = Array(10).fill(0); D.forEach(d => hb[Math.min(9, Math.floor(d.e.potential / 10))]++);
+  const hmax = Math.max(...hb), top = [...D].sort((a, b) => b.e.potential - a.e.potential).slice(0, 3);
+  const ps = D.map(d => d.e.potential);
+  $('estCards').innerHTML = `
+  <div class="card"><h3>Team size vs the known teams</h3><p>Only ${kn.length} companies publish a team size. Our range (shaded) contains the known figure (black line) for ${inRange} of ${kn.length}.</p><div class="cmp">${teamRows}</div><div class="key"><span><b style="background:color-mix(in srgb,var(--acc) 40%,transparent)"></b>Our estimate range</span><span><b style="background:var(--ink);width:3px"></b>Known team</span></div></div>
+  <div class="card"><h3>Average team vs Carta benchmarks</h3><p>Carta's averages count staff on the day of fundraising, across all sectors. Ours assume the money has been spent on hiring, and biotech labs need more people, so ours should sit somewhat higher.</p><div class="cmp">${stageRows}</div><div class="key"><span><b style="background:var(--acc)"></b>Our average estimate</span><span><b style="background:var(--ink);width:3px"></b>Carta average at fundraise</span></div></div>
+  <div class="card"><h3>Internship chance across the list</h3><p>Average ${avgI}%. For comparison, 59% of UK employers polled by the Sutton Trust offer internships, and small firms are about half as likely as large ones, so tiny startups should land well below that.</p><div class="cmp">${internRows}</div><p class="note" style="margin:10px 0 0">No startup here publishes intern numbers, so this can't yet be checked company by company.</p></div>
+  <div class="card"><h3>Potential scores</h3><p>Scores range from ${Math.min(...ps)} to ${Math.max(...ps)}. Highest: ${top.map(d => esc(d.name) + ' (' + d.e.potential + ')').join(', ')}. For context, about 1 in 4 seed-funded startups in Carta's 2022 cohort raised a Series A within roughly four years.</p><div class="hist">${hb.map(v => `<i style="height:${v / hmax * 100}%" title="${v} startups"></i>`).join('')}</div><div class="hx">${hb.map((_, i) => `<span>${i * 10}</span>`).join('')}</div></div>`;
+  $('estTable').innerHTML = r.length ? `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Company</th><th>Field</th><th>Location</th><th>Money used</th><th>Team estimate</th><th>Known team</th><th>Internship chance</th><th>Potential</th></tr></thead><tbody>` +
+    r.map(d => `<tr class="row" data-open="${d.id}" data-tab="est" tabindex="0"><td data-l="Company" class="co">${esc(d.name)}</td><td data-l="Field">${AREAS[d.area][0]}</td><td data-l="Location">${esc(d.city)}</td><td data-l="Money used" class="n">${usdLabel(d.e.amt)}${d.e.assumed ? ' (stage typical)' : ''}</td><td data-l="Team estimate" class="n">${rng(d.e)}</td><td data-l="Known team" class="n">${esc(d.team || 'Not stated')}</td><td data-l="Internship chance" class="n">${pill(d.e.intern, .7, '%')}</td><td data-l="Potential" class="n">${pill(d.e.potential, .45)}</td></tr>`).join('') + `</tbody></table></div>` : `<div class="empty">No startups match.</div>`;
+}
+
+function render() {
+  const r = list();
+  $('starN').textContent = stars.size;
+  $('count').textContent = `${r.length} of ${D.length} startups`;
+  if (page === 'overview') overview();
+  if (page === 'students') students(r);
+  if (page === 'investors') investors(r);
+  if (page === 'estimates') estimates(r);
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  page = ['overview', 'students', 'investors', 'estimates', 'method'].includes(h) ? h : 'overview';
+  document.querySelectorAll('[data-page]').forEach(s => s.hidden = s.dataset.page !== page);
+  document.querySelectorAll('#links a').forEach(a => { if (a.getAttribute('href') === '#' + page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const slot = document.querySelector(`[data-page="${page}"] .slot`);
+  if (slot) { slot.appendChild(filterBox); filterBox.hidden = false; } else filterBox.hidden = true;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function draft(d) {
+  const me = store.get('bt-me', {});
+  const nm = me.name || '[your name]', course = me.course || '[your course]', uni = me.uni || '[your university]';
+  return `Subject: Student keen to help ${d.name}\n\nHi ${d.name} team,\n\nI'm ${nm}, a ${course} student at ${uni}. I came across ${d.name} through your recent funding news and was excited by what you're building: ${d.what}.\n\nI'd love to help in an internship or a short project, for example over the summer or part-time during term. I could support with [lab work / research / data analysis / market research].\n\nWould you be open to a quick 15-minute call? I've attached my CV.\n\nBest wishes,\n${nm}`;
+}
+
+function openD(id, tab) {
+  const d = D[id], e = d.e;
+  $('dTitle').textContent = d.name;
+  $('dTag').innerHTML = `<b style="background:${AREAS[d.area][1]}"></b>${AREAS[d.area][0]} · ${sn(d.stage)} · ${esc(d.city)}`;
+  const me = store.get('bt-me', {});
+  let host = 'source'; try { host = new URL(d.src).hostname.replace(/^www\./, ''); } catch {}
+  const overviewHtml = `<p style="margin:0">${esc(d.what)}</p><dl class="kv">${d.lead ? `<dt>Founders & leaders</dt><dd>${esc(d.lead)}</dd>` : ''}${d.origin ? `<dt>Origin</dt><dd>${esc(d.origin)}</dd>` : ''}<dt>Founded</dt><dd>${esc(d.founded || 'Not stated')}</dd><dt>Latest round</dt><dd>${esc(d.round)}</dd><dt>Date</dt><dd>${dateLabel(d.date)}</dd><dt>Total raised</dt><dd>${esc(d.total || 'Not stated')}</dd><dt>Investors</dt><dd>${esc(d.inv || 'Not stated')}</dd><dt>Valuation</dt><dd>Not publicly disclosed</dd><dt>Team & hiring</dt><dd>${esc([d.team ? d.team + ' people' : '', d.people].filter(Boolean).join('. ') || 'Not published')}</dd><dt>Source</dt><dd><a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(host)}</a></dd></dl>
+    <h3 style="font-size:18px;margin-top:6px">Write my email</h3>
+    <div class="me"><input id="mN" placeholder="Your name" value="${esc(me.name || '')}" aria-label="Your name"><input id="mC" placeholder="Your course" value="${esc(me.course || '')}" aria-label="Your course"><input id="mU" placeholder="Your university" value="${esc(me.uni || '')}" aria-label="Your university"></div>
+    <textarea id="mail" aria-label="Email draft"></textarea>
+    <div class="acts"><button class="btn p" id="copy">Copy email</button><button class="btn" data-star="${d.id}" aria-pressed="${stars.has(d.id)}">${stars.has(d.id) ? '★ Shortlisted' : '☆ Shortlist'}</button></div>
+    <p class="note" id="cMsg" style="margin:0">Find the founders on the company site or LinkedIn, then fill in the bracket with what you can actually offer.</p>`;
+  const estHtml = `<div class="brk"><div class="t"><span>Team size</span><span>${e.known != null ? `${esc(d.team)} known · model ${e.lo}–${e.hi}` : (e.lo === e.hi ? `about ${rng(e)} (at the cap)` : `about ${e.mid} (${e.lo}–${e.hi})`)}</span></div><span>Money used for the estimate</span><b>${usdLabel(e.amt)}${e.assumed ? ' (typical for stage)' : ''}</b><span>Spend per employee per month</span><b>$20k</b><span>Assumed runway</span><b>18–30 months</b><span>Cap for ${sn(d.stage).toLowerCase()}</span><b>${CAP[d.stage]}</b></div>
+    <div class="brk"><div class="t"><span>Internship chance</span><span>${e.intern}%</span></div>${e.f.map(([n, v]) => `<span>${esc(n)}</span><b>${v > 0 ? '+' : ''}${v}</b>`).join('')}<span class="note" style="grid-column:1/-1">Capped between 5% and 65%. A rough guide to how likely a well-written request is to succeed.</span></div>
+    <div class="brk"><div class="t"><span>Potential score</span><span>${e.potential}/100</span></div>${e.p.map(([n, v, mx]) => `<span>${esc(n)}</span><b>${v} / ${mx}</b>`).join('')}<span class="note" style="grid-column:1/-1">Based only on public signals. Not a forecast or investment advice.</span></div>`;
+  $('dBody').innerHTML = `<div class="tabs" role="tablist"><button role="tab" id="tO" aria-selected="${tab !== 'est'}">Overview</button><button role="tab" id="tE" aria-selected="${tab === 'est'}">Estimates</button></div><div id="tabBody"></div>`;
+  const show = t => {
+    $('tO').setAttribute('aria-selected', t !== 'est'); $('tE').setAttribute('aria-selected', t === 'est');
+    $('tabBody').innerHTML = `<div style="display:grid;gap:12px">${t === 'est' ? estHtml : overviewHtml}</div>`;
+    if (t !== 'est') {
+      $('mail').value = draft(d);
+      for (const [i, k] of [['mN', 'name'], ['mC', 'course'], ['mU', 'uni']]) $(i).addEventListener('input', ev => { const mm = store.get('bt-me', {}); mm[k] = ev.target.value; store.set('bt-me', mm); $('mail').value = draft(d); });
+      $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('mail').value); $('cMsg').textContent = 'Copied. Paste it into your email.'; } catch { $('mail').select(); $('cMsg').textContent = 'Select the text above and copy it.'; } });
+    }
+  };
+  show(tab);
+  $('tO').addEventListener('click', () => show('ov')); $('tE').addEventListener('click', () => show('est'));
+  if (!$('dlg').open) $('dlg').showModal();
+}
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-star],[data-open]');
+  if (!t) return;
+  if (t.dataset.star !== undefined) { const id = +t.dataset.star; stars.has(id) ? stars.delete(id) : stars.add(id); store.set('bt-stars', [...stars]); if ($('dlg').open) openD(id); render(); }
+  else { ev.preventDefault(); openD(+t.dataset.open, t.dataset.tab); }
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('tr.row')) openD(+ev.target.dataset.open, ev.target.dataset.tab); });
+$('dX').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('click', ev => { if (ev.target === $('dlg')) $('dlg').close(); });
+['q', 'fArea', 'fCity', 'fStage', 'fSort'].forEach(i => $(i).addEventListener('input', render));
+$('fStar').addEventListener('click', () => { $('fStar').setAttribute('aria-pressed', $('fStar').getAttribute('aria-pressed') !== 'true'); render(); });
+$('sug').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const txt = `Startup suggestion for the UK biotech tracker\nName: ${$('sName').value}\nWhat and where: ${$('sWhat').value}\nLink: ${$('sLink').value}`;
+  try { await navigator.clipboard.writeText(txt); $('sugMsg').textContent = 'Copied. Send it to whoever runs the tracker.'; } catch { $('sugMsg').textContent = txt; }
+});
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
