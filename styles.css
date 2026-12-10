@@ -1788,7 +1788,7 @@ button.field-chip:hover {
   color: var(--colour-ink-2);
 }
 
-.company-tags span:not(.field-chip, .dot) + span::before {
+.company-tags span:not(.field-chip, .dot, .new-badge) + span::before {
   content: "·";
   margin-right: var(--space-2);
   color: var(--colour-ink-3);
@@ -2343,6 +2343,27 @@ button.field-chip:hover {
   background-color: color-mix(in srgb, var(--status) 8%, var(--colour-surface));
   color: var(--status-ink);
   font-weight: var(--weight-semibold);
+}
+
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--space-2);
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--colour-highlight);
+  color: #1f3300;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  vertical-align: 0.15em;
+}
+
+.company-tags .new-badge {
+  margin-left: 0;
 }
 
 .row-status:empty {

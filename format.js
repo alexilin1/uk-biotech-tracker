@@ -50,3 +50,14 @@ export function initials(name) {
     ? (parts[0][0] + parts[1][0]).toUpperCase()
     : word[0].toUpperCase();
 }
+
+export const isIsoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && !Number.isNaN(Date.parse(value));
+
+// Whole days from a YYYY-MM-DD date to today (in the browser's time zone); null if not a date.
+export function daysSince(isoDate, now = new Date()) {
+  if (!isIsoDate(isoDate)) return null;
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const then = new Date(year, month - 1, day);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((today - then) / 86400000);
+}

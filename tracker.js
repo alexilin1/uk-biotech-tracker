@@ -3,6 +3,9 @@
 // Pure functions only; storage.js keeps it in localStorage (bt-tracker).
 
 import { parseCsvRecords } from './csv.js';
+import { daysSince, isIsoDate } from './format.js';
+
+export { daysSince };
 
 export const STATUSES = [
   { key: 'none', label: 'Not contacted' },
@@ -27,15 +30,6 @@ export function todayIso(now = new Date()) {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
-const isIsoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
-
-export function daysSince(isoDate, now = new Date()) {
-  if (!isIsoDate(isoDate)) return null;
-  const [year, month, day] = isoDate.split('-').map(Number);
-  const then = new Date(year, month - 1, day);
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((today - then) / 86400000);
-}
 
 export function needsFollowUp(entry, now = new Date()) {
   const days = entry && entry.status === 'emailed' ? daysSince(entry.changed, now) : null;

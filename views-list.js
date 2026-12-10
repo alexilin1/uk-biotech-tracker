@@ -4,7 +4,7 @@ import { FIELDS, stageLabel } from './model.js';
 import { escapeHtml, formatDate } from './format.js';
 import { icon } from './icons.js';
 import {
-  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges,
+  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge,
 } from './ui.js';
 
 /* ---------- Hero: every company as a dot ---------- */
@@ -82,7 +82,7 @@ function renderRecentCard(company) {
   return `<li class="recent-card">
     <div class="recent-head">
       ${renderMonogram(company)}
-      <h3 class="recent-name"><a class="card-link" href="${companyHref(company)}">${escapeHtml(company.name)}</a></h3>
+      <h3 class="recent-name"><a class="card-link" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}</h3>
     </div>
     ${renderFieldChip(company.field)}
     <p class="recent-round">${escapeHtml(company.latestRound)}</p>
@@ -107,7 +107,7 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
     <div class="company-cell">
       ${renderMonogram(company)}
       <div class="company-text">
-        <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a></h${headingLevel}>
+        <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}</h${headingLevel}>
         <span class="row-status" data-row-status="${company.slug}">${starred ? renderStatusBadges(entry) : ''}</span>
         <p class="company-description">${escapeHtml(company.description)}</p>
       </div>

@@ -6,8 +6,9 @@ import { escapeHtml, formatDate, formatUsd, sourceHost } from './format.js';
 import { icon } from './icons.js';
 import {
   placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderConfidenceMarker,
-  renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge,
+  renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge, renderNewBadge,
 } from './ui.js';
+import { updatedLabel } from './freshness.js';
 import { blankEntry, formatDay } from './tracker.js';
 import { OFFERS, DEFAULT_OFFER, HOOK_MAX_LENGTH } from './email.js';
 
@@ -30,6 +31,10 @@ const DIRECTORS_PREFIX = 'Directors (Companies House): ';
 const COMPANIES_HOUSE = 'https://find-and-update.company-information.service.gov.uk/company/';
 
 const note = text => (text ? `<span class="fact-note">${escapeHtml(text)}</span>` : '');
+
+// "(source: startuphub.ai)" under a link whose source is another page.
+const sourceNote = (url, source) => (source && source !== url
+  ? `<span class="fact-note">${externalLink(source, `Source: ${sourceHost(source)}`)}</span>` : '');
 export const externalLink = (url, text) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
 
 function renderPlace(company) {
@@ -74,6 +79,8 @@ function renderAbout(company) {
         company.companyNumber && ['Companies House', externalLink(COMPANIES_HOUSE + company.companyNumber, company.companyNumber)],
         ['Team size', escapeHtml(teamSizeLabel(company)) + note(teamSizeNote(company))],
         company.hiringSignal && ['Hiring', escapeHtml(company.hiringSignal)],
+        company.careersUrl && ['Careers', externalLink(company.careersUrl, sourceHost(company.careersUrl)) + sourceNote(company.careersUrl, company.careersSource)],
+        company.website && ['Website', externalLink(company.website, sourceHost(company.website)) + sourceNote(company.website, company.websiteSource)],
         [sources.length > 1 ? 'Sources' : 'Source', renderSources(sources)],
       ])}`, 'about');
 }
@@ -177,6 +184,7 @@ function renderWhoToEmail(company) {
   const links = [
     renderContactLink(company.website, 'Company website', company.websiteSource),
     renderContactLink(company.linkedin, 'LinkedIn company page', company.linkedinSource),
+    company.careersUrl ? renderContactLink(company.careersUrl, 'Careers page', company.careersSource) : '',
     company.companyNumber
       ? renderContactLink(`${COMPANIES_HOUSE}${company.companyNumber}/officers`, 'Directors on Companies House')
       : '',
@@ -264,7 +272,7 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
           ${renderMonogram(company, 'large')}
           <div class="company-title">
             <h1 class="display" id="company-title" tabindex="-1">${escapeHtml(company.name)}</h1>
-            <p class="company-tags">${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span></p>
+            <p class="company-tags">${renderNewBadge(company)}${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span><span class="updated">${updatedLabel(company)}</span></p>
           </div>
           <div class="company-actions">
             ${renderStarButton(company, starred, true)}

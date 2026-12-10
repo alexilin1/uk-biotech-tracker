@@ -5,6 +5,10 @@ import { FIELDS } from './model.js';
 import { escapeHtml, capitalise, initials } from './format.js';
 import { icon } from './icons.js';
 import { STATUSES, STATUS_LABELS, needsFollowUp } from './tracker.js';
+import { isNew } from './freshness.js';
+
+// For companies added in the last 30 days (see freshness.js).
+export const renderNewBadge = company => (isNew(company) ? '<span class="new-badge">New</span>' : '');
 
 export const fieldLabel = company => FIELDS[company.field].label;
 

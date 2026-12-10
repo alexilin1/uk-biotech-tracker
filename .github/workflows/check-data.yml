@@ -1,0 +1,59 @@
+# Every Monday, check that the company data is still sound: required fields,
+# duplicates, links that no longer load and (with the secret set) Companies
+# House status. If anything needs fixing, open an issue with the report, or
+# add the report to the issue that's already open.
+#
+# The Companies House key is read from the repository secret
+# COMPANIES_HOUSE_API_KEY (Settings > Secrets and variables > Actions).
+# Without it, that part of the check is skipped.
+
+name: Weekly data check
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'   # Mondays, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the data
+        id: check
+        continue-on-error: true
+        env:
+          COMPANIES_HOUSE_API_KEY: ${{ secrets.COMPANIES_HOUSE_API_KEY }}
+        run: node scripts/check-data.mjs --report data-check-report.md
+
+      - name: Open or update an issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ ! -s data-check-report.md ]; then
+            echo "The check script failed before writing its report. See $RUN_URL" > data-check-report.md
+          fi
+          printf '\n[Workflow run](%s)\n' "$RUN_URL" >> data-check-report.md
+          gh label create data-check --color d93f0b --description "Found by the weekly data check" --force
+          number=$(gh issue list --state open --label data-check --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file data-check-report.md
+          else
+            gh issue create --title "Weekly data check found problems" --label data-check --body-file data-check-report.md
+          fi
+
+      - name: Mark the run as failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1
