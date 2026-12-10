@@ -1092,14 +1092,76 @@ button.field-chip:hover {
 /* ---------- Toolbar ---------- */
 
 .toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
-.toolbar .segmented {
-  margin-left: auto;
+.toolbar .input {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.toolbar-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.toolbar-end {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Quick filters: on/off chips under the menus. */
+.quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--colour-surface);
+  color: var(--colour-ink-2);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.quick-chip:hover {
+  border-color: var(--colour-ink-3);
+  color: var(--colour-ink);
+}
+
+.quick-chip:active {
+  transform: scale(0.97);
+}
+
+.quick-chip[aria-pressed="true"] {
+  border-color: var(--colour-brand);
+  background: var(--colour-brand);
+  color: var(--colour-on-brand);
+}
+
+.quick-chip[aria-pressed="true"]::before {
+  content: "";
+  width: 6px;
+  height: 10px;
+  margin: -3px 2px 0 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .estimate-note {
@@ -1115,14 +1177,17 @@ button.field-chip:hover {
   color: var(--colour-ink-2);
 }
 
-@media (max-width: 640px) {
-  .toolbar .input {
-    flex: 1 1 calc(50% - var(--space-2));
+@media (max-width: 899px) {
+  .toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .toolbar .segmented {
-    margin-left: 0;
+  .toolbar #sort {
+    grid-column: 1 / -1;
   }
+}
+
+@media (max-width: 640px) {
 
   .segmented span {
     display: none;

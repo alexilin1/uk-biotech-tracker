@@ -9,7 +9,7 @@ import {
   loadTracker, saveTracker,
 } from './storage.js';
 import { escapeHtml, cityKey } from './format.js';
-import { DEFAULT_SORT, GROUP_LABELS, filterAndSort } from './filters.js';
+import { DEFAULT_SORT, GROUP_LABELS, ORIGINS, QUICK_FILTERS, filterAndSort, matchesOrigin } from './filters.js';
 import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
 import { renderDotField, renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
@@ -35,14 +35,21 @@ const byId = id => document.getElementById(id);
 
 /* ---------- Filtering and sorting ---------- */
 
-const FILTER_INPUTS = { q: 'search', field: 'filter-field', location: 'filter-location', stage: 'filter-stage', sort: 'sort' };
+const FILTER_INPUTS = {
+  q: 'search', field: 'filter-field', location: 'filter-location', origin: 'filter-origin', stage: 'filter-stage', sort: 'sort',
+};
+
+const quickButtons = () => [...document.querySelectorAll('[data-quick]')];
+const activeQuickFilters = () => quickButtons().filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.dataset.quick);
 
 function readFilters() {
   return {
     query: byId('search').value.trim().toLowerCase(),
     field: byId('filter-field').value,
     location: byId('filter-location').value,
+    origin: byId('filter-origin').value,
     stage: byId('filter-stage').value,
+    quick: activeQuickFilters(),
     sort: byId('sort').value,
     shortlistOnly: byId('shortlist-only').getAttribute('aria-pressed') === 'true',
   };
@@ -57,6 +64,7 @@ function filtersToHash() {
     const value = byId(id).value.trim();
     if (value && !(param === 'sort' && value === DEFAULT_SORT)) params.set(param, value);
   }
+  for (const key of activeQuickFilters()) params.set(key, '1');
   const query = params.toString();
   return query ? `#/?${query}` : '#/';
 }
@@ -69,6 +77,7 @@ function applyFiltersFromHash(query) {
     const allowed = input.tagName !== 'SELECT' || [...input.options].some(option => option.value === value);
     input.value = allowed ? value : '';
   }
+  for (const button of quickButtons()) button.setAttribute('aria-pressed', params.get(button.dataset.quick) === '1');
 }
 
 /* ---------- Views ---------- */
@@ -442,6 +451,13 @@ Object.values(FILTER_INPUTS).forEach(id => byId(id).addEventListener('input', ()
   else onFilterChange();
 }));
 
+byId('quick-filters').addEventListener('click', event => {
+  const button = event.target.closest('[data-quick]');
+  if (!button) return;
+  button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+  onFilterChange();
+});
+
 byId('shortlist-only').addEventListener('click', () => {
   const button = byId('shortlist-only');
   button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
@@ -463,6 +479,7 @@ function clearFilters() {
   Object.values(FILTER_INPUTS).forEach(id => {
     byId(id).value = id === 'sort' ? byId('sort').value : '';
   });
+  quickButtons().forEach(button => button.setAttribute('aria-pressed', 'false'));
   byId('shortlist-only').setAttribute('aria-pressed', 'false');
   onFilterChange();
 }
@@ -546,9 +563,28 @@ function locationOptions() {
   return groups.join('') + (unplaced ? option('none', `City not stated (${unplaced})`) : '');
 }
 
+// Universities with at least one company, most companies first.
+function originOptions() {
+  return Object.entries(ORIGINS)
+    .map(([key, { label }]) => [key, label, companies.filter(company => matchesOrigin(company, key)).length])
+    .filter(([, , count]) => count > 0)
+    .sort(([, labelA, countA], [, labelB, countB]) => countB - countA || labelA.localeCompare(labelB))
+    .map(([key, label, count]) => option(key, `${label} (${count})`)).join('');
+}
+
+function quickFilterButtons() {
+  const now = new Date();
+  return Object.entries(QUICK_FILTERS).map(([key, { label, test }]) => {
+    const count = companies.filter(company => test(company, now)).length;
+    return `<button class="quick-chip" type="button" data-quick="${key}" aria-pressed="false">${escapeHtml(label)}<span class="chip-count">${count}</span></button>`;
+  }).join('');
+}
+
 function fillFilterOptions() {
   byId('filter-field').insertAdjacentHTML('beforeend', Object.entries(FIELDS).map(([key, { label }]) => option(key, label)).join(''));
   byId('filter-location').insertAdjacentHTML('beforeend', locationOptions());
+  byId('filter-origin').insertAdjacentHTML('beforeend', originOptions());
+  byId('quick-filters').innerHTML = quickFilterButtons();
   byId('filter-stage').insertAdjacentHTML('beforeend', STAGE_ORDER.map(stage => option(stage, stageLabel(stage))).join(''));
   document.querySelectorAll('[data-company-count]').forEach(element => {
     element.textContent = companies.length;
