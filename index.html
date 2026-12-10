@@ -4,165 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UK Biotech Tracker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<meta name="description" content="Early-stage UK biotech startups, with an estimated internship chance for each.">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#overview"><i></i>UK Biotech Tracker</a>
-    <div class="links" id="nav-links">
-      <a href="#overview">Overview</a>
-      <a href="#students">For students</a>
-      <a href="#investors">For investors</a>
-      <a href="#estimates">Estimates</a>
-      <a href="#method">Method &amp; sources</a>
-    </div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="#/">UK Biotech Tracker</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#/" data-nav="list">Companies</a>
+      <a href="#/fields" data-nav="fields">By field</a>
+      <a href="#/method" data-nav="method">Method</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main>
-  <section data-page="overview" class="band">
-    <div class="wrap">
-      <h1>Early-stage UK biotech, all in one place</h1>
-      <p class="lede">Young biotech startups rarely have a careers page. This site maps <span data-company-count></span> of them from public funding news, with estimates of team size, internship chances and potential, so students can find early internships and investors can spot companies sooner.</p>
-      <div class="kpis" id="kpis"></div>
-      <div class="plate" aria-label="Plate map of startups">
-        <div class="plate-grid" id="plate-grid"></div>
-        <div class="legend" id="plate-legend"></div>
+<main id="main">
+
+  <section class="view" data-view="list" aria-labelledby="list-title">
+    <div class="container">
+      <div class="page-head">
+        <h1 id="list-title" tabindex="-1">Early-stage UK biotech startups</h1>
+        <p class="page-intro"><span data-company-count></span> companies from public funding news, each with an estimated internship chance. Updated December 2026.</p>
       </div>
-      <div class="paths">
-        <a class="card" href="#students"><h3>For students</h3><p>Plain-English profiles, who to contact, an estimated chance of an internship, and an email you can send.</p><span>Find a startup</span></a>
-        <a class="card" href="#investors"><h3>For investors</h3><p>Stage, rounds, investors, total raised and a potential score you can sort and filter.</p><span>Open the table</span></a>
-        <a class="card" href="#estimates"><h3>Estimates</h3><p>How our team-size, internship and potential estimates compare with known data.</p><span>See the comparison</span></a>
+
+      <div class="toolbar" role="search" aria-label="Filter companies">
+        <input class="input search-input" id="search" type="search" placeholder="Search by name, disease, city or investor" aria-label="Search companies" autocomplete="off">
+        <select class="input" id="filter-field" aria-label="Field"><option value="">All fields</option></select>
+        <select class="input" id="filter-location" aria-label="Location"><option value="">All locations</option></select>
+        <select class="input" id="filter-stage" aria-label="Stage"><option value="">All stages</option></select>
+        <select class="input" id="sort" aria-label="Sort by">
+          <option value="date">Newest funding</option>
+          <option value="intern">Internship chance</option>
+          <option value="potential">Potential</option>
+          <option value="conf">Confidence</option>
+          <option value="team">Team size</option>
+          <option value="name">Name, A–Z</option>
+          <option value="city">Location, A–Z</option>
+          <option value="area">Field</option>
+        </select>
+        <button class="toggle" id="shortlist-only" type="button" aria-pressed="false">Shortlist <span class="toggle-count" id="shortlist-count">0</span></button>
       </div>
-    </div>
-  </section>
 
-  <div class="filter-box" id="filter-box">
-    <div class="filters">
-      <input id="search" type="search" placeholder="Search a company, disease, city or investor" aria-label="Search">
-      <select id="filter-field" aria-label="Field"><option value="">All fields</option></select>
-      <select id="filter-location" aria-label="Location"><option value="">All locations</option></select>
-      <select id="filter-stage" aria-label="Stage"><option value="">Any stage</option></select>
-      <select id="sort" aria-label="Sort by">
-        <option value="date">Sort: newest funding</option>
-        <option value="city">Sort: location A to Z</option>
-        <option value="area">Sort: field</option>
-        <option value="intern">Sort: internship chance</option>
-        <option value="conf">Sort: estimate confidence</option>
-        <option value="potential">Sort: potential score</option>
-        <option value="team">Sort: team size</option>
-        <option value="name">Sort: name A to Z</option>
-      </select>
-      <button class="chip" id="shortlist-only" aria-pressed="false">★ Shortlist <span id="shortlist-count">0</span></button>
-    </div>
-    <p class="count" id="result-count"></p>
-  </div>
-
-  <section data-page="students" class="band" hidden>
-    <div class="wrap">
-      <h1>Find a startup to learn from</h1>
-      <p class="lede">Each card shows what the company does, who leads it, and our estimates. "Internship chance" is a rough estimate of how likely the startup is to say yes if you ask well. It is not a job listing.</p>
-      <div class="slot"></div>
-      <div id="student-list"></div>
-      <div class="guide">
-        <div>
-          <h2>How to approach a startup this small</h2>
-          <ol>
-            <li>Most of these teams have fewer than fifteen people and no intern scheme. A short, specific email to a founder often works better than any application form.</li>
-            <li>Say what you could do in their first months: lab support, literature reviews, data analysis, market research. Mention their latest funding news.</li>
-            <li>Suggest something small to start, such as a 4–8 week summer project or part-time work during term.</li>
-            <li>In the UK, interns doing real work usually have to be paid at least the minimum wage, unless the placement is a required part of your course. Don't offer to work for free.</li>
-          </ol>
-        </div>
-        <div>
-          <h2>Your shortlist</h2>
-          <p class="note">Star companies to keep them here. Your shortlist and details stay in this browser only.</p>
-          <div class="shortlist" id="shortlist"></div>
-        </div>
+      <div class="list-meta">
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <p class="estimate-note">Internship chance is our estimate from public data. <a href="#/method/internship">How we estimate this</a></p>
       </div>
+
+      <div class="company-list" id="company-list"></div>
     </div>
   </section>
 
-  <section data-page="investors" class="band" hidden>
-    <div class="wrap">
-      <h1>Deal flow: early-stage UK biotech</h1>
-      <p class="lede">Rounds as announced, plus our estimates. No company here has a publicly disclosed valuation. The potential score reads public signals only; it is not a forecast or investment advice.</p>
-      <div class="slot"></div>
-      <div id="investor-stats"></div>
-      <div id="investor-table"></div>
+  <section class="view" data-view="fields" aria-labelledby="fields-title" hidden>
+    <div class="container">
+      <div class="page-head">
+        <h1 id="fields-title" tabindex="-1">By field</h1>
+        <p class="page-intro">Every company, grouped by field.</p>
+      </div>
+      <div id="fields-content"></div>
     </div>
   </section>
 
-  <section data-page="estimates" class="band" hidden>
-    <div class="wrap">
-      <h1>Estimates, checked against known data</h1>
-      <p class="lede">We estimate three things for every startup: team size, internship chance and potential. Each comes from a simple published rule built on benchmark data, and below we compare the results with the real numbers we could find. Treat them as starting points for your own research.</p>
-      <div class="estimate-grid" id="estimate-charts"></div>
-      <h2 class="section-title">Every startup, estimated</h2>
-      <p class="note section-note">Filter or sort by location, field, internship chance or potential. Click a row for the full breakdown.</p>
-      <div class="slot"></div>
-      <div id="estimate-table"></div>
-    </div>
-  </section>
+  <section class="view" data-view="method" aria-labelledby="method-title" hidden>
+    <div class="container">
+      <div class="page-head">
+        <h1 id="method-title" tabindex="-1">Method</h1>
+        <p class="page-intro">Where the data comes from and how each estimate is calculated.</p>
+      </div>
 
-  <section data-page="method" class="band" hidden>
-    <div class="wrap method-grid">
-      <div>
-        <h1>Method &amp; sources</h1>
-        <p class="lede">Company facts come from public funding announcements up to December 2026, gathered from university commercialisation offices (UCL Business, Imperial, King's, Cambridge Enterprise, Oxford University Innovation, Newcastle, Sheffield, Liverpool and others), Dealroom and trade press. Each profile links to its source. Amounts in other currencies are converted at about £1 = $1.35 = €1.17.</p>
-        <h3>Team size</h3>
-        <p>Early-stage biotechs spend roughly <b>$20,000 per employee per month</b> in total, covering salaries, lab space and consumables, according to Pillar VC. We assume a round is spent over about two years, so estimated team = money raised ÷ ($20k × 24 months). The range uses 30 months (smaller team) and 18 months (larger team). We never go below two people, and cap at 12 for pre-seed, 25 for seed and 35 for Series A. Where the amount isn't public, we use the typical round size for that stage in this list.</p>
-        <h3>Internship chance</h3>
-        <p>Larger teams take interns more often: in Sutton Trust polling, 59% of employers offer internships, and small businesses are about half as likely as large ones. We start from a base set by team size (10% for 2–4 people, 18% for 5–9, 28% for 10–19, 38% for 20 or more), add 15 points for a public hiring or team-growth signal, 10 for funding in the last 12 months and 5 for a university spinout, and take off 5 if the last funding is over two years old. The result is capped between 5% and 65%.</p>
-        <h3>How reliable each internship estimate is</h3>
-        <p>Every internship chance comes with a <b>confidence score</b> from 0 to 100, based on how much real information the estimate rests on: 10 to start, plus 25 if the funding amount is public, 20 for a funding date (10 if only the year), 25 for a published team size, 15 for hiring or growth news and 5 for a founding year. It is capped at 75 because no startup here publishes intern numbers, so the model itself can't be fully checked. High is 60 or more, medium 40–59, low under 40.</p>
-        <p>Rather than multiplying the chance by the confidence, which would just make an uncertain estimate look like a low chance, we widen the range: the lower the confidence, the wider the likely range shown beside each percentage.</p>
-        <h3>Potential score (0–100)</h3>
+      <div class="prose">
+        <h2 id="method-data">Data</h2>
+        <p>Company facts come from public funding announcements up to December 2026, university commercialisation offices (UCL Business, Imperial, King's, Cambridge Enterprise, Oxford University Innovation and others), Dealroom and trade press. Every company links to its source. Amounts in other currencies are converted at £1 = $1.35 = €1.17. No company here has a publicly disclosed valuation.</p>
+        <p>We estimate three numbers for each company. They come from a simple model built on public benchmarks: they are not facts about any company, and not investment advice.</p>
+
+        <h2 id="method-team">Team size</h2>
+        <p>Early-stage biotechs spend about $20,000 per person per month, including lab space and consumables (Pillar VC). We assume a round lasts 24 months, so team ≈ money raised ÷ ($20k × 24). The range uses 30 and 18 months. Teams are at least 2, and at most 12 at pre-seed, 25 at seed and 35 at Series A. If the amount isn't public, we use the median round for that stage in this list.</p>
+
+        <h2 id="method-internship">Internship chance</h2>
+        <p>A base set by team size: 10% for 2–4 people, 18% for 5–9, 28% for 10–19 and 38% for 20 or more. Then +15 for public hiring or team-growth news, +10 for funding in the last 12 months, +5 for a university spinout and −5 if the last funding is over two years old. The result stays between 5% and 65%.</p>
+        <p>It's a guide to how likely a well-written request is to succeed, not a job listing. Startups rarely say whether they take interns, so always ask. For scale, 59% of UK employers polled by the Sutton Trust offer internships, and small firms are about half as likely to as large ones.</p>
+
+        <h2 id="method-confidence">Confidence</h2>
+        <p>How much published information the internship estimate rests on, from 0 to 100: 10 to start, +25 for a published funding amount, +20 for a funding date (+10 if only the year), +25 for a published team size, +15 for hiring news and +5 for a founding year. It's capped at 75, because no company here publishes intern numbers, so the model can't be fully checked. High is 60 or more, medium 40–59, low under 40.</p>
+        <p>Low confidence doesn't lower the chance. It widens the likely range shown next to it.</p>
+
+        <h2 id="method-potential">Potential</h2>
+        <p>Public signals of momentum, out of 100:</p>
         <ul>
-          <li><b>Round size, up to 30:</b> the latest round compared with the median biotech round for its stage in 2026 ($2.8M seed, $16.0M Series A).</li>
-          <li><b>Recency, up to 25:</b> funding in the last 6 months scores highest.</li>
-          <li><b>Momentum, up to 30:</b> 10 each for more than one round, a product launch or clinical trial, and a hiring or growth signal.</li>
-          <li><b>Backing, up to 15:</b> more named investors scores higher.</li>
+          <li>Round size, up to 30: the latest round against the 2026 median for its stage ($2.8M seed, $16M Series A).</li>
+          <li>Recency, up to 25: highest for funding in the last 6 months.</li>
+          <li>Momentum, up to 30: 10 each for more than one round, a product launch or clinical trial, and hiring news.</li>
+          <li>Backing, up to 15: more named investors score higher.</li>
         </ul>
-        <p>For context, of companies that raised a seed round in 2022, 26.7% had raised a Series A after 15 quarters, according to Carta. A low score often just means little has been published, not that the company is weak.</p>
-        <h3>Benchmark sources</h3>
-        <ul>
-          <li><a href="https://pillar.vc/playlist/?p=3461" target="_blank" rel="noopener">Pillar VC: data-driven budgeting in biotech</a> (spend per employee)</li>
-          <li><a href="https://carta.com/data/linkedin-startup-smaller-teams-faster-2024/" target="_blank" rel="noopener">Carta: headcount at fundraise by stage</a></li>
-          <li><a href="https://carta.com/sg/en/data/startup-compensation-h2-2025-full-report/" target="_blank" rel="noopener">Carta: State of Startup Compensation H2 2025</a></li>
-          <li><a href="https://www.alpha-sense.com/api/html-embed/file-486a71b4649a176ded96247a83936b9faa3ade9a-html/" target="_blank" rel="noopener">AlphaSense: biotech seed vs Series A, 2026</a></li>
-          <li><a href="https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/" target="_blank" rel="noopener">SaaStr on Carta Q3 2026 data</a> (seed to Series A)</li>
-          <li><a href="https://dera.ioe.ac.uk/id/eprint/41102/1/Unpaid-and-Underpaid-Internships.pdf" target="_blank" rel="noopener">Sutton Trust: Unpaid and Underpaid Internships</a></li>
-          <li><a href="https://suttontrust.com/?p=14265" target="_blank" rel="noopener">Sutton Trust: internships report overview</a></li>
-          <li><a href="https://uk.finance.yahoo.com/markets/currencies/" target="_blank" rel="noopener">Yahoo Finance: currency rates</a></li>
+        <p>A low score often just means little has been published. For context, 26.7% of companies that raised a seed round in 2022 had raised a Series A 15 quarters later (Carta).</p>
+
+        <h2 id="method-checks">Checks against known data</h2>
+        <div id="method-checks-content"></div>
+
+        <h2 id="method-sources">Sources for the benchmarks</h2>
+        <ul class="source-list">
+          <li><a href="https://pillar.vc/playlist/?p=3461" rel="noopener" target="_blank">Pillar VC: data-driven budgeting in biotech</a></li>
+          <li><a href="https://carta.com/data/linkedin-startup-smaller-teams-faster-2024/" rel="noopener" target="_blank">Carta: headcount at fundraise by stage</a></li>
+          <li><a href="https://carta.com/sg/en/data/startup-compensation-h2-2025-full-report/" rel="noopener" target="_blank">Carta: State of Startup Compensation, H2 2025</a></li>
+          <li><a href="https://www.alpha-sense.com/api/html-embed/file-486a71b4649a176ded96247a83936b9faa3ade9a-html/" rel="noopener" target="_blank">AlphaSense: biotech seed vs Series A, 2026</a></li>
+          <li><a href="https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/" rel="noopener" target="_blank">SaaStr on Carta's Q3 2026 data</a></li>
+          <li><a href="https://dera.ioe.ac.uk/id/eprint/41102/1/Unpaid-and-Underpaid-Internships.pdf" rel="noopener" target="_blank">Sutton Trust: Unpaid and Underpaid Internships</a></li>
+          <li><a href="https://suttontrust.com/?p=14265" rel="noopener" target="_blank">Sutton Trust: internships report overview</a></li>
+          <li><a href="https://uk.finance.yahoo.com/markets/currencies/" rel="noopener" target="_blank">Yahoo Finance: currency rates</a></li>
         </ul>
-      </div>
-      <div>
-        <div class="card suggest-card">
-          <h2>Know a startup that's missing?</h2>
-          <form class="suggest-form" id="suggest-form">
-            <label for="suggest-name">Company name</label>
-            <input id="suggest-name" required maxlength="80">
-            <label for="suggest-what">What they do, and where</label>
-            <input id="suggest-what" maxlength="160" placeholder="e.g. RNA drugs for rare diseases, Bristol">
-            <label for="suggest-link">Link to their site or funding news</label>
-            <input id="suggest-link" maxlength="200" inputmode="url">
-            <button class="btn primary" type="submit">Copy my suggestion</button>
-            <p class="note form-note" id="suggest-message">This copies your suggestion as text so you can send it to whoever runs the tracker.</p>
-          </form>
-        </div>
+
+        <h2 id="method-suggest">Suggest a company</h2>
+        <form class="suggest-form" id="suggest-form">
+          <label for="suggest-name">Company name</label>
+          <input class="input" id="suggest-name" required maxlength="80">
+          <label for="suggest-what">What they do, and where</label>
+          <input class="input" id="suggest-what" maxlength="160" placeholder="e.g. RNA drugs for rare diseases, Bristol">
+          <label for="suggest-link">Link to their site or funding news</label>
+          <input class="input" id="suggest-link" maxlength="200" inputmode="url">
+          <div class="form-actions">
+            <button class="button primary" type="submit">Copy suggestion</button>
+            <p class="form-message" id="suggest-message" aria-live="polite">Copies your suggestion as text, ready to send.</p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
+
 </main>
 
-<footer class="band">
-  <div class="wrap">Compiled from public funding announcements up to December 2026. Estimates are our own rough model, explained on the Method page; they are not facts about any company and not investment advice. Startups rarely publish whether they take interns, so always ask.</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a></p>
+  </div>
 </footer>
 
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
