@@ -237,7 +237,7 @@ form.sug input{width:100%;border:1px solid var(--rule);border-radius:10px;backgr
 <section data-page="method" class="band" hidden><div class="wrap mg">
   <div>
     <h1>Method &amp; sources</h1>
-    <p class="lede">Company facts come from public funding announcements up to December 2026; each profile links to its source. Amounts in other currencies are converted at about £1 = $1.35 = €1.17.</p>
+    <p class="lede">Company facts come from public funding announcements up to December 2026, gathered from university commercialisation offices (UCL Business, Imperial, King's, Cambridge Enterprise, Oxford University Innovation, Newcastle, Sheffield, Liverpool and others), Dealroom and trade press. Each profile links to its source. Amounts in other currencies are converted at about £1 = $1.35 = €1.17.</p>
     <h3>Team size</h3>
     <p>Early-stage biotechs spend roughly <b>$20,000 per employee per month</b> in total, covering salaries, lab space and consumables, according to Pillar VC. We assume a round is spent over about two years, so estimated team = money raised ÷ ($20k × 24 months). The range uses 30 months (smaller team) and 18 months (larger team). We never go below two people, and cap at 12 for pre-seed, 25 for seed and 35 for Series A. Where the amount isn't public, we use the typical round size for that stage in this list.</p>
     <h3>Internship chance</h3>
@@ -308,7 +308,7 @@ textarea#mail{width:100%;min-height:180px;border:1px solid var(--rule);border-ra
 <script src="data.js"></script>
 <script>
 {
-const AREAS = {ther: ['Therapeutics', '#3b5bdb'], gene: ['Gene & cell therapy', '#d6246e'], ai: ['AI & software', '#0c8599'], dx: ['Diagnostics', '#e8590c'], micro: ['Microbiome', '#5c940d'], ind: ['Industrial & agri bio', '#9c6b00']};
+const AREAS = {ther: ['Therapeutics', '#3b5bdb'], gene: ['Gene & cell therapy', '#d6246e'], ai: ['AI & software', '#0c8599'], dx: ['Diagnostics', '#e8590c'], micro: ['Microbiome', '#5c940d'], ind: ['Industrial & agri bio', '#9c6b00'], tools: ['Research tools', '#7048e8']};
 const STAGES = ['Early', 'Pre-seed', 'Seed', 'Series A'];
 const STAGE_NAME = {'Early': 'Stage not stated'};
 const sn = s => STAGE_NAME[s] || s;
@@ -326,7 +326,7 @@ const monthsAgo = d => { if (!d) return null; const [y, m] = d.split('-').map(Nu
 const dateLabel = d => { if (!d) return 'Not stated'; const [y, m] = d.split('-'); return m ? new Date(+y, +m - 1, 1).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) : y; };
 const cityKey = c => c.split(/ and | \(|,/)[0].trim();
 const usdLabel = v => v == null ? 'n/a' : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v / 1e3)}k`;
-const UNI = /UCL|Cambridge|Oxford|Imperial|King|Manchester|Edinburgh|Glasgow|Bristol|Dundee|Birmingham|Sheffield|Nottingham|Institute/;
+const UNI = /UCL|Cambridge|Oxford|Imperial|King|Manchester|Edinburgh|Glasgow|Bristol|Dundee|Birmingham|Sheffield|Nottingham|Newcastle|Liverpool|Leeds|Bangor|Cardiff|Institute/;
 const TRACTION = /trial|launched|first product|commercial|patients/i;
 
 const D = window.TRACKER_DATA.map((r, i) => ({id: i, name: r[0], what: r[1], area: r[2], city: r[3], origin: r[4], stage: r[5], round: r[6], date: r[7], inv: r[8], people: r[9], src: r[10], lead: r[11] || '', total: r[12] || '', founded: r[13] || '', team: r[14] || ''}));
@@ -410,9 +410,9 @@ function overview() {
   const y26 = D.filter(d => d.date.startsWith('2026')).length, cities = new Set(D.map(d => cityKey(d.city))).size;
   const avgI = Math.round(D.reduce((s, d) => s + d.e.intern, 0) / D.length);
   $('kpis').innerHTML = [[D.length, 'startups tracked'], [cities, 'UK locations'], [y26, 'announced funding in 2026'], [avgI + '%', 'average estimated internship chance']].map(([b, s]) => `<div class="kpi card"><b>${b}</b><span>${s}</span></div>`).join('');
-  const rows = 'ABCDEF', FILL = {'Early': 0, 'Pre-seed': 0, 'Seed': .7, 'Series A': 1};
+  const rows = 'ABCDEFGHIJKL', nRows = Math.ceil((D.length + 1) / 8), FILL = {'Early': 0, 'Pre-seed': 0, 'Seed': .7, 'Series A': 1};
   let h = '<span></span>' + Array.from({length: 8}, (_, i) => `<span class="lab">${i + 1}</span>`).join('');
-  for (let r = 0; r < 6; r++) {
+  for (let r = 0; r < nRows; r++) {
     h += `<span class="lab">${rows[r]}</span>`;
     for (let c = 0; c < 8; c++) {
       const d = D[r * 8 + c];
