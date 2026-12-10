@@ -36,3 +36,17 @@ export function sourceHost(url) {
     return 'source';
   }
 }
+
+// Initials for a company's monogram badge: "Big Picture Bio" -> "BP",
+// "CellVoyant" -> "CV", "52North" -> "52", "Helical" -> "H".
+export function initials(name) {
+  const words = name.replace(/[^\p{L}\p{N}\s-]/gu, ' ').split(/[\s-]+/).filter(Boolean);
+  if (!words.length) return '?';
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  const [word] = words;
+  if (/^\d/.test(word)) return word.slice(0, 2).toUpperCase();
+  const parts = word.match(/\p{Lu}\p{Ll}+|\p{Lu}+(?!\p{Ll})|\p{N}+/gu) || [];
+  return parts.length >= 2 && word !== word.toUpperCase()
+    ? (parts[0][0] + parts[1][0]).toUpperCase()
+    : word[0].toUpperCase();
+}

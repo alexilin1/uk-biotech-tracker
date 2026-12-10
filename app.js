@@ -98,7 +98,7 @@ function renderList() {
   byId('result-count').textContent = list.length === companies.length
     ? `${companies.length} companies`
     : `${list.length} of ${companies.length} companies`;
-  byId('company-list').innerHTML = renderCompanyList(list);
+  byId('company-list').innerHTML = renderCompanyList(list, shortlist);
 }
 
 const VIEWS = {

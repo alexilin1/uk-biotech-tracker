@@ -1,7 +1,7 @@
 // Render functions: each takes data and returns an HTML string. No state, no events.
 
 import { FIELDS, CARTA_TEAM, MONTHLY_SPEND_PER_PERSON, TEAM_CAP, stageLabel } from './model.js';
-import { escapeHtml, formatDate, formatUsd, plural, percent, capitalise, sourceHost } from './format.js';
+import { escapeHtml, formatDate, formatUsd, plural, percent, capitalise, sourceHost, initials } from './format.js';
 
 export const fieldLabel = company => FIELDS[company.field].label;
 
@@ -17,31 +17,59 @@ export function teamRange(team) {
 
 /* ---------- Company list ---------- */
 
+const STAR_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="star-fill" d="M10 2.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+
+export function renderStarButton(company, starred) {
+  const action = starred ? 'Remove from shortlist' : 'Add to shortlist';
+  return `<button class="star-button" type="button" data-star="${company.slug}" aria-pressed="${starred}" aria-label="${action}: ${escapeHtml(company.name)}" title="${action}">${STAR_ICON}</button>`;
+}
+
+export function renderMonogram(company) {
+  return `<span class="monogram field-${company.field}" aria-hidden="true">${escapeHtml(initials(company.name))}</span>`;
+}
+
 function renderInternFigure(company) {
+  return `<button class="why-button figure-value main" type="button" data-why="${company.slug}" aria-describedby="tooltip">`
+    + `${company.estimate.internChance}%</button>`;
+}
+
+export function renderCompanyRow(company, starred) {
   const { estimate } = company;
-  return `<button class="why-button" type="button" data-why="${company.slug}" aria-describedby="tooltip">`
-    + `${estimate.internChance}%</button>`;
+  return `<li class="company-row">
+    <div class="company-cell">
+      ${renderMonogram(company)}
+      <div class="company-text">
+        <h2 class="company-name"><button class="company-open" type="button" data-open="${company.slug}">${escapeHtml(company.name)}</button></h2>
+        <p class="company-description">${escapeHtml(company.description)}</p>
+      </div>
+    </div>
+    <div class="cell-stack place-cell">
+      <span class="field-label">${fieldDot(company.field)}${fieldLabel(company)}</span>
+      <span class="secondary">${escapeHtml(company.city)} · ${stageLabel(company.stage)}</span>
+    </div>
+    <div class="cell-stack round-cell">
+      <span>${escapeHtml(company.latestRound || 'Not stated')}</span>
+      <span class="secondary">${formatDate(company.roundDate, 'Date not stated')}</span>
+    </div>
+    <div class="figures">
+      <div class="figure-cell intern-cell"><span class="mobile-label">Internship chance</span>${renderInternFigure(company)}</div>
+      <div class="figure-cell potential-cell"><span class="mobile-label">Potential</span><span class="figure-value">${estimate.potential}</span></div>
+      <div class="figure-cell confidence-cell"><span class="mobile-label">Confidence</span><span class="figure-value">${estimate.confidence}</span></div>
+    </div>
+    <div class="star-cell">${renderStarButton(company, starred)}</div>
+  </li>`;
 }
 
-export function renderCompanyRow(company) {
-  const meta = [
-    `<span class="field-label">${fieldDot(company.field)}${fieldLabel(company)}</span>`,
-    `<span>${escapeHtml(company.city)}</span>`,
-    `<span>${stageLabel(company.stage)}</span>`,
-  ];
-  return `<article class="company-row">
-    <h2><button type="button" data-open="${company.slug}">${escapeHtml(company.name)}</button></h2>
-    <p class="company-description">${escapeHtml(company.description)}</p>
-    <p class="company-meta">${meta.join('')}</p>
-    <div class="row-figure">${renderInternFigure(company)}<span>internship chance</span></div>
-  </article>`;
-}
+const LIST_HEAD = `<div class="list-head" aria-hidden="true">
+  <span>Company</span><span>Field and place</span><span class="round-head">Latest round</span>
+  <span class="figure-head">Internship chance</span><span class="figure-head">Potential</span><span class="figure-head">Confidence</span><span></span>
+</div>`;
 
-export function renderCompanyList(list) {
+export function renderCompanyList(list, shortlist) {
   if (!list.length) {
     return '<p class="empty-state">No companies match. Try a shorter search or clear a filter.</p>';
   }
-  return list.map(renderCompanyRow).join('');
+  return `${LIST_HEAD}<ol class="company-rows">${list.map(company => renderCompanyRow(company, shortlist.has(company.slug))).join('')}</ol>`;
 }
 
 export function renderTooltip(company) {
