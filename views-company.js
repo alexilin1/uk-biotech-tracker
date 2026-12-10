@@ -6,8 +6,9 @@ import { escapeHtml, formatDate, formatUsd, sourceHost } from './format.js';
 import { icon } from './icons.js';
 import {
   placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderConfidenceMarker,
-  renderInternPoints, signed, teamRange,
+  renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge,
 } from './ui.js';
+import { blankEntry, formatDay } from './tracker.js';
 
 // "12 (published)" or "~5–10 (est.)".
 export function teamSizeLabel(company) {
@@ -187,7 +188,16 @@ function renderStats(company) {
 
 const renderBackLink = href => `<a class="back-link" href="${escapeHtml(href)}">${icon('arrow-left')}All companies</a>`;
 
-export function renderCompanyPage(company, { sender, starred, backHref }) {
+// Shortlisted: the outreach status menu and when it last changed. Otherwise a hint.
+export function renderCompanyOutreach(company, starred, entry) {
+  if (!starred) return '<p class="outreach-hint">Shortlist it to track your outreach.</p>';
+  const current = entry || blankEntry();
+  const changed = current.changed ? `Set ${formatDay(current.changed)}` : 'Not changed yet';
+  return `<div class="outreach-line">${renderStatusSelect(company, current)}${renderFollowUpBadge(current)}</div>
+    <p class="outreach-hint">${changed} · <a href="#/tracker">Notes in My list</a></p>`;
+}
+
+export function renderCompanyPage(company, { sender, starred, entry, backHref }) {
   return `<div class="company-band field-${company.field}">
       <div class="container">
         ${renderBackLink(backHref)}
@@ -197,7 +207,10 @@ export function renderCompanyPage(company, { sender, starred, backHref }) {
             <h1 class="display" id="company-title" tabindex="-1">${escapeHtml(company.name)}</h1>
             <p class="company-tags">${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span></p>
           </div>
-          ${renderStarButton(company, starred, true)}
+          <div class="company-actions">
+            ${renderStarButton(company, starred, true)}
+            <div class="company-outreach" id="company-outreach">${renderCompanyOutreach(company, starred, entry)}</div>
+          </div>
         </header>
         ${renderStats(company)}
       </div>

@@ -1,10 +1,14 @@
-// What the site remembers in this browser: the shortlist (bt-stars) and the
-// student's details for the email draft (bt-me). Nothing leaves the browser.
+// What the site remembers in this browser: the shortlist (bt-stars), the
+// outreach tracker (bt-tracker), the student's details for the email draft
+// (bt-me) and display choices. Nothing leaves the browser.
+
+import { blankEntry, cleanEntry } from './tracker.js';
 
 const SHORTLIST_KEY = 'bt-stars';
 const SENDER_KEY = 'bt-me';
 const THEME_KEY = 'bt-theme';
 const DENSITY_KEY = 'bt-density';
+const TRACKER_KEY = 'bt-tracker';
 
 // Until December 2026 the shortlist stored each company's position in the
 // list. These are the companies in that original order, so old shortlists
@@ -78,4 +82,29 @@ export function loadDensity() {
 
 export function saveDensity(density) {
   write(DENSITY_KEY, density);
+}
+
+// The tracker: { slug: { status, changed: 'YYYY-MM-DD' or '', note } }.
+// bt-stars stays the list of shortlisted companies; every one of them gets an
+// entry here ('Not contacted', no date) the first time this runs, so nothing
+// shortlisted before the tracker existed is lost. Unstarring keeps the entry.
+export function loadTracker(shortlist) {
+  const stored = read(TRACKER_KEY, {});
+  const tracker = {};
+  for (const [slug, entry] of Object.entries(stored && typeof stored === 'object' ? stored : {})) {
+    tracker[slug] = cleanEntry(entry);
+  }
+  let added = false;
+  for (const slug of shortlist) {
+    if (!tracker[slug]) {
+      tracker[slug] = blankEntry();
+      added = true;
+    }
+  }
+  if (added) write(TRACKER_KEY, tracker);
+  return tracker;
+}
+
+export function saveTracker(tracker) {
+  write(TRACKER_KEY, tracker);
 }

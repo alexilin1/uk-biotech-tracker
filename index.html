@@ -26,6 +26,7 @@
       <a href="#/" data-nav="list">Companies</a>
       <a href="#/fields" data-nav="fields">By field</a>
       <a href="#/method" data-nav="method">Method</a>
+      <a href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
   </div>
@@ -83,7 +84,7 @@
             <option value="city">Location, by region</option>
             <option value="area">Field</option>
           </select>
-          <button class="toggle" id="shortlist-only" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>Shortlist <span class="toggle-count" id="shortlist-count">0</span></button>
+          <button class="toggle" id="shortlist-only" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>Shortlist <span class="toggle-count" id="shortlist-count" data-shortlist-count>0</span></button>
           <div class="segmented" role="group" aria-label="Row density">
             <button type="button" data-density="comfortable" aria-pressed="true" title="Comfortable rows"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 12h18" /></svg><span>Comfortable</span></button>
             <button type="button" data-density="compact" aria-pressed="false" title="Compact rows"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M21 9H3" /><path d="M21 15H3" /></svg><span>Compact</span></button>
@@ -101,6 +102,24 @@
 
   <section class="view view-company" data-view="company" aria-labelledby="company-title" hidden>
     <div id="company-content"></div>
+  </section>
+
+  <section class="view view-tracker" data-view="tracker" aria-labelledby="tracker-title" hidden>
+    <div class="container">
+      <div class="page-head tracker-head">
+        <div>
+          <h1 class="display" id="tracker-title" tabindex="-1">My list</h1>
+          <p class="page-intro">Every company you’ve starred, from first email to offer. A “Follow up” badge appears when an email has had no reply for a week. Saved in this browser only, so export a copy to keep it safe or move it to another device.</p>
+        </div>
+        <div class="tracker-actions">
+          <button class="button" id="export-tracker" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Export my list</button>
+          <button class="button" id="import-tracker-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Import</button>
+          <input class="visually-hidden" id="import-tracker" type="file" accept=".csv,text/csv" tabindex="-1" aria-hidden="true">
+        </div>
+      </div>
+      <p class="tracker-message" id="tracker-message" role="status"></p>
+      <div id="tracker-content"></div>
+    </div>
   </section>
 
   <section class="view" data-view="fields" aria-labelledby="fields-title" hidden>

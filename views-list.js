@@ -4,7 +4,7 @@ import { FIELDS, stageLabel } from './model.js';
 import { escapeHtml, formatDate } from './format.js';
 import { icon } from './icons.js';
 import {
-  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure,
+  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges,
 } from './ui.js';
 
 /* ---------- Hero: every company as a dot ---------- */
@@ -100,13 +100,15 @@ export function renderRecentCards(companies) {
 
 /* ---------- Company list ---------- */
 
-export function renderCompanyRow(company, starred, headingLevel = 3) {
+// entry: the company's outreach tracker entry, shown as a badge when it is shortlisted.
+export function renderCompanyRow(company, starred, headingLevel = 3, entry = null) {
   const { estimate } = company;
   return `<li class="company-row">
     <div class="company-cell">
       ${renderMonogram(company)}
       <div class="company-text">
         <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a></h${headingLevel}>
+        <span class="row-status" data-row-status="${company.slug}">${starred ? renderStatusBadges(entry) : ''}</span>
         <p class="company-description">${escapeHtml(company.description)}</p>
       </div>
     </div>
@@ -132,7 +134,8 @@ const LIST_HEAD = `<div class="list-head" aria-hidden="true">
   <span class="figure-head">Internship chance</span><span class="figure-head">Potential</span><span class="figure-head">Confidence</span><span></span>
 </div>`;
 
-const renderRows = (list, shortlist, headingLevel) => `<ol class="company-rows">${list.map(company => renderCompanyRow(company, shortlist.has(company.slug), headingLevel)).join('')}</ol>`;
+const renderRows = (list, shortlist, headingLevel, tracker = {}) => `<ol class="company-rows">${list
+  .map(company => renderCompanyRow(company, shortlist.has(company.slug), headingLevel, tracker[company.slug])).join('')}</ol>`;
 
 // Consecutive companies with the same label, e.g. a region when sorted by location.
 function groupRuns(list, groupLabel) {
@@ -155,11 +158,11 @@ export function renderEmptyState(total) {
 }
 
 // With groupLabel, the list is split under headings (it must already be sorted by that label).
-export function renderCompanyList(list, shortlist, { groupLabel, total } = {}) {
+export function renderCompanyList(list, shortlist, { groupLabel, total, tracker } = {}) {
   if (!list.length) return renderEmptyState(total);
-  if (!groupLabel) return LIST_HEAD + renderRows(list, shortlist, 3);
+  if (!groupLabel) return LIST_HEAD + renderRows(list, shortlist, 3, tracker);
   return LIST_HEAD + groupRuns(list, groupLabel).map(group => `<section class="list-group">
       <h3 class="group-head">${escapeHtml(group.label)}<span class="count">${group.members.length}</span></h3>
-      ${renderRows(group.members, shortlist, 4)}
+      ${renderRows(group.members, shortlist, 4, tracker)}
     </section>`).join('');
 }

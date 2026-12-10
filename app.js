@@ -6,14 +6,19 @@ import { COMPANIES } from './data.js';
 import { FIELDS, estimate, stageLabel, typicalRaisedByStage } from './model.js';
 import {
   loadShortlist, saveShortlist, loadSender, saveSender, loadTheme, saveTheme, loadDensity, saveDensity,
+  loadTracker, saveTracker,
 } from './storage.js';
 import { escapeHtml, cityKey } from './format.js';
 import { DEFAULT_SORT, GROUP_LABELS, filterAndSort } from './filters.js';
-import { STAGE_ORDER, REGION_ORDER, renderTooltip, starTitle } from './ui.js';
+import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
 import { renderDotField, renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
 import { draftEmail } from './email.js';
+import { blankEntry, todayIso, trackerFromCsv, trackerRows } from './tracker.js';
+import { renderTrackerView } from './views-tracker.js';
+import { renderCompanyOutreach } from './views-company.js';
+import { downloadCsv } from './csv.js';
 
 /* ---------- Data ---------- */
 
@@ -22,6 +27,9 @@ const companies = COMPANIES.map(company => ({ ...company, estimate: estimate(com
 const companiesBySlug = new Map(companies.map(company => [company.slug, company]));
 
 let shortlist = loadShortlist();
+const tracker = loadTracker(shortlist);
+// Bumped on every tracker change, so the list redraws its status badges when shown again.
+let trackerVersion = 0;
 
 const byId = id => document.getElementById(id);
 
@@ -69,15 +77,17 @@ function applyFiltersFromHash(query) {
 // (redrawing would lose the scroll position). Stars update in place.
 let renderedListKey = null;
 
+const listKey = () => `${filtersToHash()} ${readFilters().shortlistOnly} ${trackerVersion}`;
+
 function renderList() {
-  renderedListKey = `${filtersToHash()} ${readFilters().shortlistOnly}`;
+  renderedListKey = listKey();
   const list = visibleCompanies();
-  byId('shortlist-count').textContent = shortlist.size;
+  showShortlistCount();
   byId('result-count').textContent = list.length === companies.length
     ? `${companies.length} companies`
     : `${list.length} of ${companies.length} companies`;
   const { sort } = readFilters();
-  byId('company-list').innerHTML = renderCompanyList(list, shortlist, { groupLabel: GROUP_LABELS[sort], total: companies.length });
+  byId('company-list').innerHTML = renderCompanyList(list, shortlist, { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker });
 }
 
 // The hero, its dot field and "Recently funded" don't change with filters: drawn once.
@@ -122,7 +132,9 @@ function renderCompanyView(slug) {
     content.innerHTML = renderCompanyNotFound(listHref());
     return 'Company not found';
   }
-  content.innerHTML = renderCompanyPage(company, { sender: loadSender(), starred: shortlist.has(slug), backHref: listHref() });
+  content.innerHTML = renderCompanyPage(company, {
+    sender: loadSender(), starred: shortlist.has(slug), entry: tracker[slug], backHref: listHref(),
+  });
   wireEmailForm(company);
   return company.name;
 }
@@ -130,8 +142,12 @@ function renderCompanyView(slug) {
 // Each view renders itself and returns its page title.
 const VIEWS = {
   list: () => {
-    if (renderedListKey !== `${filtersToHash()} ${readFilters().shortlistOnly}`) renderList();
+    if (renderedListKey !== listKey()) renderList();
     return '';
+  },
+  tracker: () => {
+    renderTracker();
+    return 'My list';
   },
   fields: () => {
     byId('fields-content').innerHTML = renderFieldsView(companies);
@@ -166,6 +182,7 @@ function parseHash() {
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'company') return { view: 'company', slug: decodeURIComponent(parts[1] || '') };
   if (parts[0] === 'fields') return { view: 'fields' };
+  if (parts[0] === 'tracker') return { view: 'tracker' };
   if (parts[0] === 'method') return { view: 'method', section: parts[1] };
   return { view: 'list', query };
 }
@@ -280,18 +297,113 @@ document.addEventListener('keydown', event => {
 /* ---------- Events ---------- */
 
 // Star buttons are updated in place, so keyboard focus stays where it was.
+function showShortlistCount() {
+  document.querySelectorAll('[data-shortlist-count]').forEach(element => {
+    element.textContent = shortlist.size;
+  });
+}
+
 function toggleStar(slug) {
   if (shortlist.has(slug)) shortlist.delete(slug);
   else shortlist.add(slug);
   saveShortlist(shortlist);
   const starred = shortlist.has(slug);
+  // Unstarring keeps the tracker entry, so starring again brings it back.
+  if (starred && !tracker[slug]) {
+    tracker[slug] = blankEntry();
+    saveTracker(tracker);
+  }
+  trackerVersion += 1;
   document.querySelectorAll(`[data-star="${CSS.escape(slug)}"]`).forEach(button => {
     button.setAttribute('aria-pressed', starred);
     button.title = starTitle(starred);
   });
-  byId('shortlist-count').textContent = shortlist.size;
+  showShortlistCount();
+  document.querySelectorAll(`[data-row-status="${CSS.escape(slug)}"]`).forEach(slot => {
+    slot.innerHTML = starred ? renderStatusBadges(tracker[slug]) : '';
+  });
   if (currentPage.view === 'list' && readFilters().shortlistOnly) renderList();
+  if (currentPage.view === 'company') showCompanyOutreach(slug);
+  if (currentPage.view === 'tracker') {
+    renderTracker();
+    byId('tracker-title').focus();
+  }
 }
+
+/* ---------- Outreach tracker ---------- */
+
+const shortlistedCompanies = () => companies.filter(company => shortlist.has(company.slug));
+
+function renderTracker() {
+  byId('tracker-content').innerHTML = renderTrackerView(shortlistedCompanies(), tracker);
+}
+
+function showCompanyOutreach(slug) {
+  const slot = byId('company-outreach');
+  if (slot) slot.innerHTML = renderCompanyOutreach(companiesBySlug.get(slug), shortlist.has(slug), tracker[slug]);
+}
+
+function setStatus(slug, status) {
+  tracker[slug] = { ...(tracker[slug] || blankEntry()), status, changed: todayIso() };
+  saveTracker(tracker);
+  trackerVersion += 1;
+  if (currentPage.view === 'company') showCompanyOutreach(slug);
+  if (currentPage.view === 'tracker') renderTracker();
+  // The menu was redrawn: put focus back on it.
+  document.querySelector(`[data-status="${CSS.escape(slug)}"]`)?.focus();
+}
+
+document.addEventListener('change', event => {
+  const select = event.target.closest('[data-status]');
+  if (select) setStatus(select.dataset.status, select.value);
+});
+
+// Notes save as you type (after a short pause), without redrawing anything.
+const noteTimers = {};
+document.addEventListener('input', event => {
+  const note = event.target.closest('[data-note]');
+  if (!note) return;
+  const slug = note.dataset.note;
+  clearTimeout(noteTimers[slug]);
+  noteTimers[slug] = setTimeout(() => {
+    tracker[slug] = { ...(tracker[slug] || blankEntry()), note: note.value };
+    saveTracker(tracker);
+    trackerVersion += 1;
+  }, 250);
+});
+
+const trackerMessage = text => {
+  byId('tracker-message').textContent = text;
+};
+
+byId('export-tracker').addEventListener('click', () => {
+  downloadCsv(`uk-biotech-my-list-${todayIso()}.csv`, trackerRows(shortlistedCompanies(), tracker));
+  trackerMessage(`Exported ${shortlist.size} ${shortlist.size === 1 ? 'company' : 'companies'}.`);
+});
+
+byId('import-tracker-button').addEventListener('click', () => byId('import-tracker').click());
+
+// Importing adds the file's companies to the list; their status, date and note replace what was here.
+byId('import-tracker').addEventListener('change', async event => {
+  const [file] = event.target.files;
+  event.target.value = '';
+  if (!file) return;
+  const { entries, skipped } = trackerFromCsv(await file.text(), companiesBySlug);
+  for (const [slug, entry] of entries) {
+    shortlist.add(slug);
+    tracker[slug] = entry;
+  }
+  saveShortlist(shortlist);
+  saveTracker(tracker);
+  trackerVersion += 1;
+  showShortlistCount();
+  renderTracker();
+  const imported = `Imported ${entries.length} ${entries.length === 1 ? 'company' : 'companies'}.`;
+  const skippedText = skipped.length
+    ? ` Skipped ${skipped.length} not in the tracker: ${skipped.slice(0, 3).join(', ')}${skipped.length > 3 ? '…' : ''}.`
+    : '';
+  trackerMessage(imported + skippedText);
+});
 
 document.addEventListener('click', event => {
   const whyButton = event.target.closest('[data-why]');
@@ -461,6 +573,7 @@ systemDark.addEventListener('change', showTheme);
 showTheme();
 
 fillFilterOptions();
+showShortlistCount();
 renderHome();
 showDensity(loadDensity());
 countUp(byId('hero-count'), companies.length);

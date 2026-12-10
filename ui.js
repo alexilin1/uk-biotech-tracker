@@ -4,6 +4,7 @@
 import { FIELDS } from './model.js';
 import { escapeHtml, capitalise, initials } from './format.js';
 import { icon } from './icons.js';
+import { STATUSES, STATUS_LABELS, needsFollowUp } from './tracker.js';
 
 export const fieldLabel = company => FIELDS[company.field].label;
 
@@ -98,4 +99,25 @@ export function renderInternFigure(company) {
       ${renderConfidenceMarker(estimate.confidenceLabel)}
     </div>
     ${renderBar(estimate.internChance, 'brand')}`;
+}
+
+/* ---------- Outreach status (see tracker.js) ---------- */
+
+// The status as a small pill, plus "Follow up" when an email has gone unanswered for a week.
+export function renderStatusBadges(entry, now = new Date()) {
+  if (!entry) return '';
+  const status = entry.status === 'none' ? '' : `<span class="status-pill status-${entry.status}">${STATUS_LABELS[entry.status]}</span>`;
+  const followUp = renderFollowUpBadge(entry, now);
+  return status || followUp ? `<span class="status-badges">${status}${followUp}</span>` : '';
+}
+
+export function renderFollowUpBadge(entry, now = new Date()) {
+  return needsFollowUp(entry, now) ? `<span class="follow-up-badge">${icon('bell-ring')}Follow up</span>` : '';
+}
+
+export function renderStatusSelect(company, entry) {
+  const current = entry?.status || 'none';
+  const options = STATUSES.map(status =>
+    `<option value="${status.key}"${status.key === current ? ' selected' : ''}>${status.label}</option>`).join('');
+  return `<select class="input status-select status-${current}" data-status="${company.slug}" aria-label="Outreach status for ${escapeHtml(company.name)}">${options}</select>`;
 }
