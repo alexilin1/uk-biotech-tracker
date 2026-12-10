@@ -7,7 +7,7 @@ import { loadShortlist, saveShortlist, loadSender, saveSender } from './storage.
 import { escapeHtml, cityKey } from './format.js';
 import {
   fieldLabel, STAGE_ORDER, renderCompanyList, renderTooltip, renderFieldsView, renderMethodChecks,
-  renderCompanyTags, renderDetailOverview, renderDetailEstimates, draftEmail,
+  renderCompanyPage, renderCompanyNotFound, starTitle, draftEmail,
 } from './views.js';
 
 /* ---------- Data ---------- */
@@ -108,56 +108,9 @@ function renderList() {
   byId('company-list').innerHTML = renderCompanyList(list, shortlist);
 }
 
-const VIEWS = {
-  list: () => renderList(),
-  fields: () => { byId('fields-content').innerHTML = renderFieldsView(companies); },
-  method: () => { byId('method-checks-content').innerHTML = renderMethodChecks(companies); },
-};
-
-/* ---------- Routing ---------- */
-
-// Old page addresses, from before the redesign.
-const LEGACY_HASHES = {
-  '#overview': '#/', '#students': '#/', '#investors': '#/',
-  '#estimates': '#/method/checks', '#method': '#/method',
-};
-
-let currentView = null;
-
-function parseHash() {
-  const hash = location.hash || '#/';
-  const [path, query = ''] = hash.slice(1).split('?');
-  const parts = path.split('/').filter(Boolean);
-  if (parts[0] === 'fields') return { view: 'fields' };
-  if (parts[0] === 'method') return { view: 'method', section: parts[1] };
-  return { view: 'list', query };
-}
-
-function route() {
-  if (LEGACY_HASHES[location.hash]) {
-    location.replace(LEGACY_HASHES[location.hash]);
-    return;
-  }
-  const { view, query, section } = parseHash();
-  const changedView = view !== currentView;
-  currentView = view;
-  if (view === 'list') applyFiltersFromHash(query);
-
-  document.querySelectorAll('[data-view]').forEach(element => {
-    element.hidden = element.dataset.view !== view;
-  });
-  document.querySelectorAll('[data-nav]').forEach(link => {
-    if (link.dataset.nav === view) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
-  VIEWS[view]();
-
-  const target = section && byId(`method-${section}`);
-  if (target) target.scrollIntoView();
-  else if (changedView) window.scrollTo(0, 0);
-}
-
-/* ---------- Company dialog ---------- */
+// "Companies" in the header, and "All companies" on a company page, return to
+// the list as it was left (onFilterChange keeps this link's href up to date).
+const listHref = () => document.querySelector('[data-nav="list"]').getAttribute('href');
 
 function wireEmailForm(company) {
   const draft = byId('email-draft');
@@ -183,28 +136,108 @@ function wireEmailForm(company) {
   });
 }
 
-function showDialogTab(company, tab) {
-  byId('tab-overview').setAttribute('aria-selected', tab !== 'estimates');
-  byId('tab-estimates').setAttribute('aria-selected', tab === 'estimates');
-  byId('tab-panel').innerHTML = `<div class="stack">${tab === 'estimates'
-    ? renderDetailEstimates(company)
-    : renderDetailOverview(company, loadSender(), shortlist.has(company.slug))}</div>`;
-  if (tab !== 'estimates') wireEmailForm(company);
+function renderCompanyView(slug) {
+  const company = companiesBySlug.get(slug);
+  const content = byId('company-content');
+  if (!company) {
+    content.innerHTML = renderCompanyNotFound(listHref());
+    return 'Company not found';
+  }
+  content.innerHTML = renderCompanyPage(company, { sender: loadSender(), starred: shortlist.has(slug), backHref: listHref() });
+  wireEmailForm(company);
+  return company.name;
 }
 
-function openCompany(slug, tab) {
-  const company = companiesBySlug.get(slug);
-  if (!company) return;
-  byId('dialog-title').textContent = company.name;
-  byId('dialog-tags').innerHTML = renderCompanyTags(company);
-  byId('dialog-body').innerHTML = '<div class="tabs" role="tablist">'
-    + `<button role="tab" id="tab-overview" aria-selected="${tab !== 'estimates'}">Overview</button>`
-    + `<button role="tab" id="tab-estimates" aria-selected="${tab === 'estimates'}">Estimates</button></div><div id="tab-panel"></div>`;
-  showDialogTab(company, tab);
-  byId('tab-overview').addEventListener('click', () => showDialogTab(company, 'overview'));
-  byId('tab-estimates').addEventListener('click', () => showDialogTab(company, 'estimates'));
-  const dialog = byId('company-dialog');
-  if (!dialog.open) dialog.showModal();
+// Each view renders itself and returns its page title.
+const VIEWS = {
+  list: () => {
+    renderList();
+    return '';
+  },
+  fields: () => {
+    byId('fields-content').innerHTML = renderFieldsView(companies);
+    return 'By field';
+  },
+  method: () => {
+    byId('method-checks-content').innerHTML = renderMethodChecks(companies);
+    return 'Method';
+  },
+  company: ({ slug }) => renderCompanyView(slug),
+};
+
+/* ---------- Routing ---------- */
+
+// Old page addresses, from before the redesign.
+const LEGACY_HASHES = {
+  '#overview': '#/', '#students': '#/', '#investors': '#/',
+  '#estimates': '#/method/checks', '#method': '#/method',
+};
+
+const SITE_NAME = 'UK Biotech Tracker';
+
+// Scrolling is handled here, so going back to the list returns to the same place.
+history.scrollRestoration = 'manual';
+
+let currentPage = { view: null };
+let listScrollY = 0;
+
+function parseHash() {
+  const hash = location.hash || '#/';
+  const [path, query = ''] = hash.slice(1).split('?');
+  const parts = path.split('/').filter(Boolean);
+  if (parts[0] === 'company') return { view: 'company', slug: decodeURIComponent(parts[1] || '') };
+  if (parts[0] === 'fields') return { view: 'fields' };
+  if (parts[0] === 'method') return { view: 'method', section: parts[1] };
+  return { view: 'list', query };
+}
+
+function focusHeading(view) {
+  document.querySelector(`[data-view="${view}"] h1`)?.focus({ preventScroll: true });
+}
+
+function route() {
+  if (LEGACY_HASHES[location.hash]) {
+    location.replace(LEGACY_HASHES[location.hash]);
+    return;
+  }
+  const page = parseHash();
+  const previous = currentPage;
+  const isFirstRoute = previous.view === null;
+  const changedPage = page.view !== previous.view || page.slug !== previous.slug;
+  if (previous.view === 'list' && changedPage) listScrollY = scrollY;
+  currentPage = page;
+  if (page.view === 'list') {
+    applyFiltersFromHash(page.query);
+    document.querySelector('[data-nav="list"]').setAttribute('href', filtersToHash());
+  }
+
+  document.querySelectorAll('[data-view]').forEach(element => {
+    element.hidden = element.dataset.view !== page.view;
+  });
+  const navView = page.view === 'company' ? 'list' : page.view;
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    if (link.dataset.nav === navView) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  const title = VIEWS[page.view](page);
+  document.title = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+
+  const target = page.section && byId(`method-${page.section}`);
+  if (target) {
+    target.scrollIntoView();
+    return;
+  }
+  if (!changedPage) return;
+  if (page.view === 'list' && previous.view === 'company') {
+    // Back from a company page: same scroll position, focus on the company just left.
+    scrollTo(0, listScrollY);
+    const link = byId('company-list').querySelector(`a[href="#/company/${CSS.escape(previous.slug)}"]`);
+    if (link) link.focus({ preventScroll: true });
+    else focusHeading('list');
+    return;
+  }
+  scrollTo(0, 0);
+  if (!isFirstRoute || page.view === 'company') focusHeading(page.view);
 }
 
 /* ---------- "Why this %" tooltip ---------- */
@@ -254,12 +287,18 @@ document.addEventListener('keydown', event => {
 
 /* ---------- Events ---------- */
 
+// Star buttons are updated in place, so keyboard focus stays where it was.
 function toggleStar(slug) {
   if (shortlist.has(slug)) shortlist.delete(slug);
   else shortlist.add(slug);
   saveShortlist(shortlist);
-  if (byId('company-dialog').open) openCompany(slug);
-  if (currentView === 'list') renderList();
+  const starred = shortlist.has(slug);
+  document.querySelectorAll(`[data-star="${CSS.escape(slug)}"]`).forEach(button => {
+    button.setAttribute('aria-pressed', starred);
+    button.title = starTitle(starred);
+  });
+  byId('shortlist-count').textContent = shortlist.size;
+  if (currentPage.view === 'list' && readFilters().shortlistOnly) renderList();
 }
 
 document.addEventListener('click', event => {
@@ -272,21 +311,13 @@ document.addEventListener('click', event => {
     return;
   }
   if (tooltipOwner) hideTooltip();
-  const target = event.target.closest('[data-star],[data-open]');
-  if (!target) return;
-  if (target.dataset.star !== undefined) toggleStar(target.dataset.star);
-  else openCompany(target.dataset.open, target.dataset.tab);
-});
-
-byId('dialog-close').addEventListener('click', () => byId('company-dialog').close());
-byId('company-dialog').addEventListener('click', event => {
-  if (event.target === byId('company-dialog')) byId('company-dialog').close();
+  const starButton = event.target.closest('[data-star]');
+  if (starButton) toggleStar(starButton.dataset.star);
 });
 
 function onFilterChange() {
   const hash = filtersToHash();
   history.replaceState(null, '', hash);
-  // "Companies" in the header returns to the list as it was left.
   document.querySelector('[data-nav="list"]').setAttribute('href', hash);
   renderList();
 }

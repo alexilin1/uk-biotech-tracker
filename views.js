@@ -22,9 +22,16 @@ export function teamRange(team) {
 
 const STAR_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="star-fill" d="M10 2.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 
-export function renderStarButton(company, starred) {
-  const action = starred ? 'Remove from shortlist' : 'Add to shortlist';
-  return `<button class="star-button" type="button" data-star="${company.slug}" aria-pressed="${starred}" aria-label="${action}: ${escapeHtml(company.name)}" title="${action}">${STAR_ICON}</button>`;
+export const companyHref = company => `#/company/${company.slug}`;
+
+export const starTitle = starred => (starred ? 'Remove from shortlist' : 'Add to shortlist');
+
+// A toggle: its name stays the same and aria-pressed carries the state.
+// The labelled version, with visible text, is used on the company page.
+export function renderStarButton(company, starred, labelled = false) {
+  const name = labelled ? '' : ` aria-label="Shortlist ${escapeHtml(company.name)}"`;
+  const text = labelled ? '<span>Shortlist</span>' : '';
+  return `<button class="star-button${labelled ? ' labelled' : ''}" type="button" data-star="${company.slug}" aria-pressed="${starred}"${name} title="${starTitle(starred)}">${STAR_ICON}${text}</button>`;
 }
 
 export function renderMonogram(company) {
@@ -42,7 +49,7 @@ export function renderCompanyRow(company, starred) {
     <div class="company-cell">
       ${renderMonogram(company)}
       <div class="company-text">
-        <h2 class="company-name"><button class="company-open" type="button" data-open="${company.slug}">${escapeHtml(company.name)}</button></h2>
+        <h2 class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a></h2>
         <p class="company-description">${escapeHtml(company.description)}</p>
       </div>
     </div>
@@ -111,7 +118,7 @@ export function renderFieldsView(companies) {
   const groups = Object.entries(FIELDS).map(([field, { label }]) => {
     const group = companies.filter(company => company.field === field).sort((a, b) => a.name.localeCompare(b.name));
     if (!group.length) return '';
-    const names = group.map(company => `<li><button class="name-link" type="button" data-open="${company.slug}">${escapeHtml(company.name)}</button></li>`).join('');
+    const names = group.map(company => `<li><a class="name-link" href="${companyHref(company)}">${escapeHtml(company.name)}</a></li>`).join('');
     return `<section class="field-group" aria-labelledby="field-${field}">
       <div class="field-group-head">
         <h2 id="field-${field}"><span class="field-label">${fieldDot(field)}${label}</span></h2>
@@ -258,28 +265,54 @@ Best wishes,
 ${name}`;
 }
 
-/* ---------- Company dialog ---------- */
+/* ---------- Company page ---------- */
 
 export function renderCompanyTags(company) {
   return `<span class="field-label">${fieldDot(company.field)}${fieldLabel(company)}</span> · ${escapeHtml(placeLabel(company))} · ${stageLabel(company.stage)}`;
 }
 
-function renderFacts(company) {
+// "12 (published)" or "~5–10 (est.)".
+export function teamSizeLabel(company) {
   const { team } = company.estimate;
+  return team.known != null ? `${company.teamSize} (published)` : `~${teamRange(team)} (est.)`;
+}
+
+const DIRECTORS_PREFIX = 'Directors (Companies House): ';
+const COMPANIES_HOUSE = 'https://find-and-update.company-information.service.gov.uk/company/';
+
+const note = text => (text ? `<span class="fact-note">${escapeHtml(text)}</span>` : '');
+const externalLink = (url, text) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
+
+function renderPlace(company) {
+  const city = company.city && company.city !== 'UK' ? company.city : '';
+  const parts = city === company.region ? [city] : [city, company.region].filter(Boolean);
+  return escapeHtml(parts.join(', ') || 'Not stated') + note(company.locationNote);
+}
+
+function renderPeople(company) {
+  if (company.leaders.startsWith(DIRECTORS_PREFIX)) {
+    return ['Directors', escapeHtml(company.leaders.slice(DIRECTORS_PREFIX.length)) + note('From Companies House')];
+  }
+  return ['Founders and leaders', escapeHtml(company.leaders)];
+}
+
+function renderFacts(company) {
+  const sources = [company.sourceUrl, ...(company.moreSources || [])];
   const facts = [
-    company.leaders && ['Founders and leaders', escapeHtml(company.leaders)],
+    company.leaders && renderPeople(company),
     company.origin && ['Origin', escapeHtml(company.origin)],
     ['Founded', escapeHtml(company.founded || 'Not stated')],
-    ['Latest round', escapeHtml(company.latestRound)],
-    ['Date', formatDate(company.roundDate)],
+    ['Location', renderPlace(company)],
+    company.companyNumber && ['Companies House', externalLink(COMPANIES_HOUSE + company.companyNumber, company.companyNumber)],
+    ['Latest round', escapeHtml(company.latestRound || 'Not stated') + note(formatDate(company.roundDate, 'Date not stated'))],
     ['Total raised', escapeHtml(company.totalRaised || 'Not stated')],
     ['Investors', escapeHtml(company.investors || 'Not stated')],
-    ['Valuation', 'Not publicly disclosed'],
-    ['Team size', team.known != null ? `${escapeHtml(company.teamSize)} (known)` : `${teamRange(team)} (est.)`],
+    company.grants && ['Grants', escapeHtml(company.grants)],
+    ['Team size', escapeHtml(teamSizeLabel(company))],
     company.hiringSignal && ['Hiring', escapeHtml(company.hiringSignal)],
-    ['Source', `<a href="${escapeHtml(company.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(sourceHost(company.sourceUrl))}</a>`],
+    [sources.length > 1 ? 'Sources' : 'Source', `<ul class="source-links">${sources.map(url => `<li>${externalLink(url, sourceHost(url))}</li>`).join('')}</ul>`],
   ].filter(Boolean);
-  return `<dl class="facts">${facts.map(([term, detail]) => `<dt>${term}</dt><dd>${detail}</dd>`).join('')}</dl>`;
+  return `<dl class="facts">${facts.map(([term, detail]) => `<div><dt>${term}</dt><dd>${detail}</dd></div>`).join('')}</dl>`;
 }
 
 const TIPS = `<ul class="tips">
@@ -289,29 +322,39 @@ const TIPS = `<ul class="tips">
   <li>In the UK, interns doing real work must usually be paid at least the minimum wage. Don't offer to work for free.</li>
 </ul>`;
 
-export function renderDetailOverview(company, sender, starred) {
-  return `<p>${escapeHtml(company.description)}</p>
-    ${renderFacts(company)}
-    <h3>Write to them</h3>
-    ${TIPS}
+function renderSenderField(id, label, value) {
+  return `<div class="sender-field"><label for="${id}">${label}</label><input class="input" id="${id}" value="${escapeHtml(value || '')}" autocomplete="off"></div>`;
+}
+
+function renderEmailSection(sender) {
+  return `${TIPS}
     <div class="sender-fields">
-      <input class="input" id="sender-name" placeholder="Your name" value="${escapeHtml(sender.name || '')}" aria-label="Your name">
-      <input class="input" id="sender-course" placeholder="Your course" value="${escapeHtml(sender.course || '')}" aria-label="Your course">
-      <input class="input" id="sender-university" placeholder="Your university" value="${escapeHtml(sender.uni || '')}" aria-label="Your university">
+      ${renderSenderField('sender-name', 'Your name', sender.name)}
+      ${renderSenderField('sender-course', 'Your course', sender.course)}
+      ${renderSenderField('sender-university', 'Your university', sender.uni)}
     </div>
-    <textarea class="email-draft" id="email-draft" aria-label="Email draft"></textarea>
+    <label class="visually-hidden" for="email-draft">Email draft</label>
+    <textarea class="email-draft" id="email-draft"></textarea>
     <div class="actions">
       <button class="button primary" id="copy-email" type="button">Copy email</button>
-      <button class="button" type="button" data-star="${company.slug}" aria-pressed="${starred}">${starred ? '★ Shortlisted' : '☆ Shortlist'}</button>
-    </div>
-    <p class="form-message" id="copy-message" aria-live="polite">Fill in the brackets with what you can offer.</p>`;
+      <p class="form-message" id="copy-message" aria-live="polite">Fill in the brackets with what you can offer.</p>
+    </div>`;
+}
+
+function renderDetailFigures(company) {
+  const { estimate } = company;
+  return `<dl class="detail-figures">
+    <div><dt>Internship chance</dt><dd class="figure-value main">${estimate.internChance}%</dd></div>
+    <div><dt>Potential</dt><dd class="figure-value">${estimate.potential}</dd></div>
+    <div><dt>Confidence</dt><dd class="figure-value">${estimate.confidence}</dd></div>
+  </dl>`;
 }
 
 function renderBreakdownRows(parts, withMax) {
   return parts.map(part => `<span>${escapeHtml(part.label)}</span><b>${withMax ? `${part.points} / ${part.max}` : `${part.points > 0 ? '+' : ''}${part.points}`}</b>`).join('');
 }
 
-export function renderDetailEstimates(company) {
+function renderDetailEstimates(company) {
   const { estimate } = company;
   const { team } = estimate;
   const teamSummary = team.known != null
@@ -329,4 +372,46 @@ export function renderDetailEstimates(company) {
       ${renderBreakdownRows(estimate.confidenceParts, true)}</div>
     <div class="breakdown"><div class="breakdown-title"><span>Potential</span><span>${estimate.potential}/100</span></div>
       ${renderBreakdownRows(estimate.potentialParts, true)}</div>`;
+}
+
+const renderBackLink = href => `<a class="back-link" href="${escapeHtml(href)}">← All companies</a>`;
+
+export function renderCompanyPage(company, { sender, starred, backHref }) {
+  return `${renderBackLink(backHref)}
+    <header class="detail-head">
+      <span class="monogram large field-${company.field}" aria-hidden="true">${escapeHtml(initials(company.name))}</span>
+      <div class="detail-title">
+        <h1 id="company-title" tabindex="-1">${escapeHtml(company.name)}</h1>
+        <p class="detail-tags">${renderCompanyTags(company)}</p>
+      </div>
+      ${renderStarButton(company, starred, true)}
+    </header>
+    ${company.statusNote ? `<p class="notice">${escapeHtml(company.statusNote)}</p>` : ''}
+    <p class="detail-description">${escapeHtml(company.description)}</p>
+    ${renderDetailFigures(company)}
+    <div class="detail-grid">
+      <div class="detail-main">
+        <section class="detail-section" aria-labelledby="facts-title">
+          <h2 class="section-title" id="facts-title">Company</h2>
+          ${renderFacts(company)}
+        </section>
+        <section class="detail-section" aria-labelledby="write-title">
+          <h2 class="section-title" id="write-title">Write to them</h2>
+          ${renderEmailSection(sender)}
+        </section>
+      </div>
+      <section class="detail-section detail-aside" aria-labelledby="estimates-title">
+        <h2 class="section-title" id="estimates-title">How the estimates are built</h2>
+        ${renderDetailEstimates(company)}
+        <p class="aside-link"><a href="#/method">How we estimate this</a></p>
+      </section>
+    </div>`;
+}
+
+export function renderCompanyNotFound(backHref) {
+  return `${renderBackLink(backHref)}
+    <div class="page-head">
+      <h1 id="company-title" tabindex="-1">Company not found</h1>
+      <p class="page-intro">No company has this address. It may have been renamed or taken off the list.</p>
+    </div>`;
 }

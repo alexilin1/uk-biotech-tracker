@@ -60,6 +60,10 @@
     </div>
   </section>
 
+  <section class="view" data-view="company" aria-labelledby="company-title" hidden>
+    <div class="container" id="company-content"></div>
+  </section>
+
   <section class="view" data-view="fields" aria-labelledby="fields-title" hidden>
     <div class="container">
       <div class="page-head">
@@ -145,17 +149,6 @@
 </footer>
 
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-
-<dialog id="company-dialog" aria-labelledby="dialog-title">
-  <div class="dialog-head">
-    <div>
-      <h2 id="dialog-title"></h2>
-      <div class="tag" id="dialog-tags"></div>
-    </div>
-    <button class="close-button" id="dialog-close" aria-label="Close">×</button>
-  </div>
-  <div class="dialog-body" id="dialog-body"></div>
-</dialog>
 
 </body>
 </html>
