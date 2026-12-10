@@ -3026,3 +3026,7 @@ button.field-chip:hover {
 .footer-inner p {
   max-width: 80ch;
 }
+
+.footer-inner p + p {
+  margin-top: var(--space-2);
+}

@@ -205,6 +205,8 @@ const LEGACY_HASHES = {
 };
 
 const SITE_NAME = 'UK Biotech Tracker';
+// The home page keeps the fuller title in index.html, which search engines show.
+const HOME_TITLE = document.title;
 
 // Scrolling is handled here, so going back to the list returns to the same place.
 history.scrollRestoration = 'manual';
@@ -260,7 +262,7 @@ function route() {
     else link.removeAttribute('aria-current');
   });
   const title = VIEWS[page.view](page);
-  document.title = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+  document.title = title ? `${title} · ${SITE_NAME}` : HOME_TITLE;
   if (changedPage && !isFirstRoute) playEntrance(document.querySelector(`[data-view="${page.view}"]`));
 
   const target = page.section && byId(`method-${page.section}`);
