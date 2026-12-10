@@ -52,6 +52,7 @@
   --field-micro: light-dark(#667d3a, #b0c788);
   --field-ind: light-dark(#4f7f5c, #95c6a2);
   --field-tools: light-dark(#5f62a1, #aeb0e2);
+  --field-other: light-dark(#6e7378, #a7acb1);
 
   /* Spacing scale */
   --space-1: 4px;
@@ -457,6 +458,7 @@ select.input {
 .field-micro { --field: var(--field-micro); }
 .field-ind { --field: var(--field-ind); }
 .field-tools { --field: var(--field-tools); }
+.field-other { --field: var(--field-other); }
 
 .dot {
   display: inline-block;

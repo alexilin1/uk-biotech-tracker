@@ -38,3 +38,10 @@ To add web finds, use `scripts/add.py` (one pipe-separated line per company, wit
 - `founders` lists current Companies House directors unless the tracker already had named leaders. Directors are not always founders.
 - `city_region` comes from the registered office, which is sometimes an accountant's or lawyer's address rather than the lab.
 - Subsector labels come from keyword rules over notes, directory tags and UKRI project titles. Spot-check them before relying on them.
+
+## Publishing on the site
+
+`scripts/add-research-companies.mjs` (at the repository root) adds this table to the site's `data.js`. Before publishing, every new row was checked by hand:
+
+- 24 rows were left out, each with its reason and evidence in the script's `LEAVE_OUT` list: raised past Series A, a subsidiary of another company (Companies House register of people with significant control), headquartered abroad, not biotech, or grant records matched to the wrong organisation.
+- The field shown on the site was corrected for about 80 rows where the keyword-based subsector was wrong or missing (`FIELD_CHECKED`), and a few thin descriptions were rewritten (`DESCRIPTION_CHECKED`).

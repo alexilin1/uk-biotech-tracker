@@ -36,10 +36,17 @@ function readFilters() {
   };
 }
 
+// Location values: a city ("Oxford"), a whole region ("region:Scotland") or "none".
+function matchesLocation(company, location) {
+  if (location.startsWith('region:')) return company.region === location.slice('region:'.length);
+  if (location === 'none') return !company.region;
+  return cityKey(company.city) === location;
+}
+
 function matches(company, filters) {
   if (filters.field && company.field !== filters.field) return false;
   if (filters.stage && company.stage !== filters.stage) return false;
-  if (filters.location && cityKey(company.city) !== filters.location) return false;
+  if (filters.location && !matchesLocation(company, filters.location)) return false;
   if (filters.shortlistOnly && !shortlist.has(company.slug)) return false;
   if (!filters.query) return true;
   const searchable = [
@@ -54,7 +61,7 @@ const teamSize = company => company.estimate.team.known ?? company.estimate.team
 
 const SORTS = {
   date: (a, b) => (b.roundDate || '0').localeCompare(a.roundDate || '0') || byName(a, b),
-  city: (a, b) => cityKey(a.city).localeCompare(cityKey(b.city)) || byName(a, b),
+  city: (a, b) => (a.region ? cityKey(a.city) : '~').localeCompare(b.region ? cityKey(b.city) : '~') || byName(a, b),
   area: (a, b) => fieldLabel(a).localeCompare(fieldLabel(b)) || byName(a, b),
   intern: (a, b) => b.estimate.internChance - a.estimate.internChance || byName(a, b),
   conf: (a, b) => b.estimate.confidence - a.estimate.confidence
@@ -308,11 +315,30 @@ Link: ${byId('suggest-link').value}`;
 
 /* ---------- Start ---------- */
 
+const REGION_ORDER = ['London', 'East of England', 'South East', 'South West', 'East Midlands', 'West Midlands',
+  'North West', 'North East', 'Yorkshire and the Humber', 'Scotland', 'Wales', 'Northern Ireland'];
+
+const option = (value, label) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
+
+// Grouped by region: the whole region first, then each city with two or more companies.
+function locationOptions() {
+  const groups = REGION_ORDER.map(region => {
+    const inRegion = companies.filter(company => company.region === region);
+    if (!inRegion.length) return '';
+    const counts = new Map();
+    for (const company of inRegion) counts.set(cityKey(company.city), (counts.get(cityKey(company.city)) || 0) + 1);
+    const cities = [...counts].filter(([city, count]) => city !== region && count > 1)
+      .sort(([cityA, countA], [cityB, countB]) => countB - countA || cityA.localeCompare(cityB));
+    return `<optgroup label="${escapeHtml(region)}">${option(`region:${region}`, `All of ${region} (${inRegion.length})`)}`
+      + `${cities.map(([city, count]) => option(city, `${city} (${count})`)).join('')}</optgroup>`;
+  });
+  const unplaced = companies.filter(company => !company.region).length;
+  return groups.join('') + (unplaced ? option('none', `City not stated (${unplaced})`) : '');
+}
+
 function fillFilterOptions() {
-  const option = (value, label) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
   byId('filter-field').insertAdjacentHTML('beforeend', Object.entries(FIELDS).map(([key, { label }]) => option(key, label)).join(''));
-  const locations = [...new Set(companies.map(company => cityKey(company.city)))].sort();
-  byId('filter-location').insertAdjacentHTML('beforeend', locations.map(location => option(location, location)).join(''));
+  byId('filter-location').insertAdjacentHTML('beforeend', locationOptions());
   byId('filter-stage').insertAdjacentHTML('beforeend', STAGE_ORDER.map(stage => option(stage, stageLabel(stage))).join(''));
   document.querySelectorAll('[data-company-count]').forEach(element => {
     element.textContent = companies.length;

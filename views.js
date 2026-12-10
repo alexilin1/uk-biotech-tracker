@@ -6,7 +6,10 @@ import { escapeHtml, formatDate, formatUsd, plural, percent, capitalise, sourceH
 export const fieldLabel = company => FIELDS[company.field].label;
 
 // Stages in reading order, with "not stated" last.
-export const STAGE_ORDER = ['Pre-seed', 'Seed', 'Series A', 'Early'];
+export const STAGE_ORDER = ['Pre-seed', 'Seed', 'Series A', 'Grant', 'Early'];
+
+// "UK" in the data means the source names no city.
+export const placeLabel = company => (company.city && company.city !== 'UK' ? company.city : 'City not stated');
 
 const fieldDot = field => `<span class="dot field-${field}" aria-hidden="true"></span>`;
 
@@ -45,7 +48,7 @@ export function renderCompanyRow(company, starred) {
     </div>
     <div class="cell-stack place-cell">
       <span class="field-label">${fieldDot(company.field)}${fieldLabel(company)}</span>
-      <span class="secondary">${escapeHtml(company.city)} · ${stageLabel(company.stage)}</span>
+      <span class="secondary">${escapeHtml(placeLabel(company))} · ${stageLabel(company.stage)}</span>
     </div>
     <div class="cell-stack round-cell">
       <span>${escapeHtml(company.latestRound || 'Not stated')}</span>
@@ -220,6 +223,23 @@ export function renderMethodChecks(companies) {
 
 /* ---------- Email draft ---------- */
 
+// Descriptions built from records rather than the company's own words
+// (see scripts/add-research-companies.mjs). They don't read as a pitch.
+const PROJECT_DESCRIPTION = /^UKRI-funded project: (“[^”]*”)/;
+const FOCUS_DESCRIPTION = /^Focus: (.*?) \(BIA directory\)/;
+export const hasOwnDescription = company => !/^(UKRI-funded project:|Focus:|Registered for )/.test(company.description);
+
+function introduction(company) {
+  if (hasOwnDescription(company)) {
+    return `I came across ${company.name} through your recent funding news and was excited by what you're building: ${company.description}.`;
+  }
+  const project = company.description.match(PROJECT_DESCRIPTION);
+  const focus = company.description.match(FOCUS_DESCRIPTION);
+  const interest = project ? ` and was interested in your UKRI-funded project, ${project[1]}`
+    : focus ? ` and was interested in your work in ${focus[1]}` : '';
+  return `I came across ${company.name} while looking into early-stage UK biotech companies${interest}.`;
+}
+
 export function draftEmail(company, sender) {
   const name = sender.name || '[your name]';
   const course = sender.course || '[your course]';
@@ -228,7 +248,7 @@ export function draftEmail(company, sender) {
 
 Hi ${company.name} team,
 
-I'm ${name}, a ${course} student at ${university}. I came across ${company.name} through your recent funding news and was excited by what you're building: ${company.description}.
+I'm ${name}, a ${course} student at ${university}. ${introduction(company)}
 
 I'd love to help in an internship or a short project, for example over the summer or part-time during term. I could support with [lab work / research / data analysis / market research].
 
@@ -241,7 +261,7 @@ ${name}`;
 /* ---------- Company dialog ---------- */
 
 export function renderCompanyTags(company) {
-  return `<span class="field-label">${fieldDot(company.field)}${fieldLabel(company)}</span> · ${escapeHtml(company.city)} · ${stageLabel(company.stage)}`;
+  return `<span class="field-label">${fieldDot(company.field)}${fieldLabel(company)}</span> · ${escapeHtml(placeLabel(company))} · ${stageLabel(company.stage)}`;
 }
 
 function renderFacts(company) {

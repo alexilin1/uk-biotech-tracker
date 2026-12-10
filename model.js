@@ -10,10 +10,11 @@ export const FIELDS = {
   micro: { label: 'Microbiome', colour: '#5c940d' },
   ind: { label: 'Industrial & agri bio', colour: '#9c6b00' },
   tools: { label: 'Research tools', colour: '#7048e8' },
+  other: { label: 'Other', colour: '#868e96' },
 };
 
-export const STAGES = ['Early', 'Pre-seed', 'Seed', 'Series A'];
-const STAGE_LABELS = { Early: 'Stage not stated' };
+export const STAGES = ['Early', 'Grant', 'Pre-seed', 'Seed', 'Series A'];
+const STAGE_LABELS = { Early: 'Stage not stated', Grant: 'Grant-funded' };
 export const stageLabel = stage => STAGE_LABELS[stage] || stage;
 
 // Rates used to turn announced amounts into US dollars: £1 = $1.35 = €1.17.
@@ -23,7 +24,7 @@ export const DATA_MONTH = { year: 2026, month: 12 };
 // Spend per employee per month (Pillar VC).
 export const MONTHLY_SPEND_PER_PERSON = 20000;
 export const RUNWAY_MONTHS = { typical: 24, long: 30, short: 18 };
-export const TEAM_CAP = { 'Early': 12, 'Pre-seed': 12, 'Seed': 25, 'Series A': 35 };
+export const TEAM_CAP = { 'Early': 12, 'Grant': 12, 'Pre-seed': 12, 'Seed': 25, 'Series A': 35 };
 // Median biotech round by stage in 2026 (AlphaSense), used for the potential score.
 export const MEDIAN_ROUND_USD = { 'Seed': 2.8e6, 'Series A': 16e6 };
 // Average headcount at fundraise (Carta), shown on the Method page.
@@ -33,8 +34,10 @@ export const INTERN_MIN = 5;
 export const INTERN_MAX = 65;
 export const CONFIDENCE_MAX = 75;
 
-const UNIVERSITY = /UCL|Cambridge|Oxford|Imperial|King|Manchester|Edinburgh|Glasgow|Bristol|Dundee|Birmingham|Sheffield|Nottingham|Newcastle|Liverpool|Leeds|Bangor|Cardiff|Institute/;
+const UNIVERSITY = /UCL|Cambridge|Oxford|Imperial|King|Manchester|Edinburgh|Glasgow|Bristol|Dundee|Birmingham|Sheffield|Nottingham|Newcastle|Liverpool|Leeds|Bangor|Cardiff|Institute|University|College|MRC/;
 const TRACTION = /trial|launched|first product|commercial|patients/i;
+// Grant project titles are quoted in descriptions; their wording isn't traction.
+const withoutQuotes = text => text.replace(/“[^”]*”/g, '');
 
 // "£1.5M seed" -> 2025000 (US dollars). Returns null when there is no amount.
 export function parseAmountUsd(text) {
@@ -68,7 +71,9 @@ export function typicalRaisedByStage(companies) {
       .map(amountRaised)
       .filter(amount => amount != null));
   }
+  // Companies with no stated stage, or only grants, are treated like pre-seed.
   typical['Early'] = typical['Pre-seed'];
+  typical['Grant'] = typical['Pre-seed'];
   return typical;
 }
 
@@ -165,7 +170,7 @@ export function estimate(company, typicalRaised) {
     { key: 'rounds', label: 'More than one round', max: 10, points: severalRounds ? 10 : 0 },
     {
       key: 'traction', label: 'Product launch or clinical trial', max: 10,
-      points: TRACTION.test(`${company.description} ${company.latestRound} ${company.hiringSignal}`) ? 10 : 0,
+      points: TRACTION.test(withoutQuotes(`${company.description} ${company.latestRound} ${company.hiringSignal}`)) ? 10 : 0,
     },
     { key: 'hiring', label: 'Hiring or team growth', max: 10, points: company.hiringSignal ? 10 : 0 },
     {
