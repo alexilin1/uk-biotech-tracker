@@ -19,6 +19,7 @@ import { blankEntry, todayIso, trackerFromCsv, trackerRows } from './tracker.js'
 import { renderTrackerView } from './views-tracker.js';
 import { renderCompanyOutreach } from './views-company.js';
 import { downloadCsv } from './csv.js';
+import { suggestionIssueUrl } from './suggest.js';
 
 /* ---------- Data ---------- */
 
@@ -529,19 +530,21 @@ function countUp(element, target) {
   requestAnimationFrame(step);
 }
 
-byId('suggest-form').addEventListener('submit', async event => {
-  event.preventDefault();
-  const text = `Startup suggestion for the UK biotech tracker
-Name: ${byId('suggest-name').value}
-What and where: ${byId('suggest-what').value}
-Link: ${byId('suggest-link').value}`;
-  try {
-    await navigator.clipboard.writeText(text);
-    byId('suggest-message').textContent = 'Copied. Send it to whoever runs the tracker.';
-  } catch {
-    byId('suggest-message').textContent = text;
-  }
-});
+/* ---------- Suggest a startup ---------- */
+
+// The button is a link to a new GitHub issue; typing updates what it pre-fills.
+function updateSuggestionLink() {
+  byId('suggest-issue').href = suggestionIssueUrl({
+    name: byId('suggest-name').value,
+    what: byId('suggest-what').value,
+    where: byId('suggest-where').value,
+    link: byId('suggest-link').value,
+  });
+}
+
+byId('suggest-form').addEventListener('input', updateSuggestionLink);
+// No submit button: the link does the sending, so Enter in a field does nothing.
+byId('suggest-form').addEventListener('submit', event => event.preventDefault());
 
 /* ---------- Start ---------- */
 
@@ -618,6 +621,7 @@ showTheme();
 
 fillFilterOptions();
 showShortlistCount();
+updateSuggestionLink();
 renderHome();
 showDensity(loadDensity());
 countUp(byId('hero-count'), companies.length);

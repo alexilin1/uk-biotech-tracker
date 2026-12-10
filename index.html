@@ -188,17 +188,20 @@
           <li><a href="https://uk.finance.yahoo.com/markets/currencies/" rel="noopener" target="_blank">Yahoo Finance: currency rates</a></li>
         </ul>
 
-        <h2 id="method-suggest">Suggest a company</h2>
+        <h2 id="method-suggest">Suggest a startup</h2>
+        <p>Know an early-stage UK biotech company that's missing? Suggestions are GitHub issues, so anyone can see them and how they were checked. Fill in what you know and the button opens a new issue with it filled in (you'll need a free GitHub account). Every company needs a public source before it's added.</p>
         <form class="suggest-form" id="suggest-form">
           <label for="suggest-name">Company name</label>
-          <input class="input" id="suggest-name" required maxlength="80">
-          <label for="suggest-what">What they do, and where</label>
-          <input class="input" id="suggest-what" maxlength="160" placeholder="e.g. RNA drugs for rare diseases, Bristol">
-          <label for="suggest-link">Link to their site or funding news</label>
-          <input class="input" id="suggest-link" maxlength="200" inputmode="url">
+          <input class="input" id="suggest-name" maxlength="80" autocomplete="off">
+          <label for="suggest-what">What they do</label>
+          <input class="input" id="suggest-what" maxlength="160" placeholder="e.g. RNA drugs for rare diseases" autocomplete="off">
+          <label for="suggest-where">Where they're based</label>
+          <input class="input" id="suggest-where" maxlength="80" placeholder="e.g. Bristol" autocomplete="off">
+          <label for="suggest-link">Public source: funding news, university page or Companies House</label>
+          <input class="input" id="suggest-link" maxlength="300" inputmode="url" autocomplete="off">
           <div class="form-actions">
-            <button class="button primary" type="submit">Copy suggestion</button>
-            <p class="form-message" id="suggest-message" aria-live="polite">Copies your suggestion as text, ready to send.</p>
+            <a class="button primary" id="suggest-issue" href="https://github.com/alexilin1/uk-biotech-tracker/issues/new?template=suggest-a-startup.md" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M8 12h8" /><path d="M12 8v8" /></svg>Suggest on GitHub</a>
+            <p class="form-message">Opens github.com in a new tab. Nothing is sent until you submit the issue there.</p>
           </div>
         </form>
       </div>
@@ -209,7 +212,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a></p>
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a></p>
   </div>
 </footer>
 
