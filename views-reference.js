@@ -24,7 +24,7 @@ function renderFieldSummary(companies) {
     return `<tr>${row(renderFieldChip(field), group)}</tr>`;
   }).join('');
   const stageHeads = STAGE_ORDER.map(stage => `<th scope="col">${stageLabel(stage)}</th>`).join('');
-  return `<div class="table-scroll"><table class="data-table">
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Fields summary, scrolls sideways"><table class="data-table">
     <thead><tr><th scope="col">Field</th><th scope="col">Companies</th>${stageHeads}<th scope="col">Median internship chance</th></tr></thead>
     <tbody>${body}</tbody>
     <tfoot><tr>${row('All fields', companies)}</tr></tfoot>

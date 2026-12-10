@@ -272,7 +272,8 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
           ${renderMonogram(company, 'large')}
           <div class="company-title">
             <h1 class="display" id="company-title" tabindex="-1">${escapeHtml(company.name)}</h1>
-            <p class="company-tags">${renderNewBadge(company)}${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span><span class="updated">${updatedLabel(company)}</span></p>
+            <p class="company-tags">${renderNewBadge(company)}${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span></p>
+            <p class="company-updated updated">${icon('clock')}${updatedLabel(company)}</p>
           </div>
           <div class="company-actions">
             ${renderStarButton(company, starred, true)}

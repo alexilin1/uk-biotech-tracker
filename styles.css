@@ -31,6 +31,26 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Local fonts sized to match Inter and Space Grotesk, so text doesn't reflow
+   (and shift the page) when the web fonts arrive. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 104.33%;
+  ascent-override: 92.85%;
+  descent-override: 23.12%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 101.02%;
+  ascent-override: 97.4%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+
 /* ---------- Tokens ---------- */
 
 :root {
@@ -98,8 +118,8 @@
   --radius-pill: 999px;
 
   /* Type: Inter for reading and numbers in tables, Space Grotesk for headings and big figures. */
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", "Inter", system-ui, sans-serif;
   --text-xs: 12px;
   --text-s: 13px;
   --text-m: 15px;
@@ -761,7 +781,6 @@ button.field-chip:hover {
 .chip-count {
   font-weight: var(--weight-regular);
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
 }
 
 .monogram {
@@ -802,7 +821,8 @@ button.field-chip:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: var(--space-7);
-  align-items: center;
+  /* Top-aligned, so the text doesn't move when the field legend is drawn. */
+  align-items: start;
 }
 
 .hero-kicker {
@@ -817,7 +837,12 @@ button.field-chip:hover {
   font-weight: var(--weight-semibold);
 }
 
+.hero-count:empty::before {
+  content: "\00a0";
+}
+
 .hero-count {
+  min-width: 3ch;
   font-family: var(--font-display);
   font-size: var(--text-l);
   font-weight: var(--weight-bold);
@@ -1813,6 +1838,20 @@ button.field-chip:hover {
   margin-top: var(--space-2);
   font-size: var(--text-s);
   color: var(--colour-ink-2);
+}
+
+.company-updated {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--colour-ink-3);
+}
+
+.company-updated .icon {
+  width: 13px;
+  height: 13px;
 }
 
 .company-tags span:not(.field-chip, .dot, .new-badge) + span::before {
