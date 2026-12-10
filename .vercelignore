@@ -1,3 +1,6 @@
 # Working files from building the research database: not needed on the site.
 research/raw
 research/work
+
+# Browser tests: not part of the site.
+tests
