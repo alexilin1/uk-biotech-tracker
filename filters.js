@@ -2,6 +2,7 @@
 
 import { cityKey } from './format.js';
 import { isUniversitySpinout } from './model.js';
+import { investorKeys } from './investors.js';
 import { fieldLabel, REGION_ORDER } from './ui.js';
 
 // Whole calendar months from a "YYYY-MM" round date to now; null for a year-only or missing date.
@@ -71,10 +72,11 @@ export function searchText(company) {
   ].join(' ').toLowerCase();
 }
 
-// filters: { query, field, location, origin, stage, quick: [keys], shortlistOnly }; shortlist: a Set of slugs.
+// filters: { query, field, location, origin, investor, stage, quick: [keys], shortlistOnly }; shortlist: a Set of slugs.
 export function matches(company, filters, shortlist, now = new Date()) {
   if (filters.field && company.field !== filters.field) return false;
   if (filters.origin && !matchesOrigin(company, filters.origin)) return false;
+  if (filters.investor && !investorKeys(company).has(filters.investor)) return false;
   if ((filters.quick || []).some(key => QUICK_FILTERS[key] && !QUICK_FILTERS[key].test(company, now))) return false;
   if (filters.stage && company.stage !== filters.stage) return false;
   if (filters.location && !matchesLocation(company, filters.location)) return false;

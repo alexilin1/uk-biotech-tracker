@@ -9,6 +9,7 @@ import {
   loadTracker, saveTracker,
 } from './storage.js';
 import { escapeHtml, cityKey } from './format.js';
+import { icon } from './icons.js';
 import { DEFAULT_SORT, GROUP_LABELS, ORIGINS, QUICK_FILTERS, filterAndSort, matchesOrigin } from './filters.js';
 import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
 import { renderDotField, renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
@@ -20,12 +21,17 @@ import { renderTrackerView } from './views-tracker.js';
 import { renderCompanyOutreach } from './views-company.js';
 import { downloadCsv } from './csv.js';
 import { suggestionIssueUrl } from './suggest.js';
+import { investorIndex } from './investors.js';
+import { renderInvestorsView } from './views-investors.js';
+import { companyCsvRows } from './export.js';
 
 /* ---------- Data ---------- */
 
 const typicalRaised = typicalRaisedByStage(COMPANIES);
 const companies = COMPANIES.map(company => ({ ...company, estimate: estimate(company, typicalRaised) }));
 const companiesBySlug = new Map(companies.map(company => [company.slug, company]));
+const investors = investorIndex(companies);
+const investorsByKey = new Map(investors.map(investor => [investor.key, investor]));
 
 let shortlist = loadShortlist();
 const tracker = loadTracker(shortlist);
@@ -37,7 +43,8 @@ const byId = id => document.getElementById(id);
 /* ---------- Filtering and sorting ---------- */
 
 const FILTER_INPUTS = {
-  q: 'search', field: 'filter-field', location: 'filter-location', origin: 'filter-origin', stage: 'filter-stage', sort: 'sort',
+  q: 'search', field: 'filter-field', location: 'filter-location', origin: 'filter-origin', stage: 'filter-stage',
+  investor: 'filter-investor', sort: 'sort',
 };
 
 const quickButtons = () => [...document.querySelectorAll('[data-quick]')];
@@ -49,6 +56,7 @@ function readFilters() {
     field: byId('filter-field').value,
     location: byId('filter-location').value,
     origin: byId('filter-origin').value,
+    investor: byId('filter-investor').value,
     stage: byId('filter-stage').value,
     quick: activeQuickFilters(),
     sort: byId('sort').value,
@@ -96,7 +104,11 @@ function renderList() {
   byId('result-count').textContent = list.length === companies.length
     ? `${companies.length} companies`
     : `${list.length} of ${companies.length} companies`;
-  const { sort } = readFilters();
+  const { sort, investor } = readFilters();
+  // Set from the Investors page; shown as a chip that removes it.
+  byId('investor-chip').innerHTML = investor
+    ? `<button class="quick-chip" type="button" aria-pressed="true" data-clear-investor title="Remove this filter">Backed by ${escapeHtml(investorsByKey.get(investor)?.name || investor)}${icon('x')}</button>`
+    : '';
   byId('company-list').innerHTML = renderCompanyList(list, shortlist, { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker });
 }
 
@@ -167,6 +179,12 @@ const VIEWS = {
     renderTracker();
     return 'My list';
   },
+  investors: () => {
+    const content = byId('investors-content');
+    if (!content.firstChild) content.innerHTML = renderInvestorsView(investors, companies);
+    showInvestorCount();
+    return 'Investors';
+  },
   fields: () => {
     byId('fields-content').innerHTML = renderFieldsView(companies);
     return 'By field';
@@ -201,6 +219,7 @@ function parseHash() {
   if (parts[0] === 'company') return { view: 'company', slug: decodeURIComponent(parts[1] || '') };
   if (parts[0] === 'fields') return { view: 'fields' };
   if (parts[0] === 'tracker') return { view: 'tracker' };
+  if (parts[0] === 'investors') return { view: 'investors' };
   if (parts[0] === 'method') return { view: 'method', section: parts[1] };
   return { view: 'list', query };
 }
@@ -451,6 +470,37 @@ Object.values(FILTER_INPUTS).forEach(id => byId(id).addEventListener('input', ()
   if (id === 'search') searchTimer = setTimeout(onFilterChange, 120);
   else onFilterChange();
 }));
+
+byId('investor-chip').addEventListener('click', event => {
+  if (!event.target.closest('[data-clear-investor]')) return;
+  byId('filter-investor').value = '';
+  onFilterChange();
+  byId('search').focus();
+});
+
+/* ---------- Investors page ---------- */
+
+function showInvestorCount() {
+  const visible = [...document.querySelectorAll('.investor-card')].filter(card => !card.hidden).length;
+  byId('investor-shown').textContent = visible === investors.length ? '' : `${visible} of ${investors.length} investors`;
+}
+
+// Typing narrows the investor cards by name.
+document.addEventListener('input', event => {
+  if (event.target.id !== 'investor-search') return;
+  const query = event.target.value.trim().toLowerCase();
+  document.querySelectorAll('.investor-card').forEach(card => {
+    card.hidden = Boolean(query) && !card.dataset.investorName.includes(query);
+  });
+  showInvestorCount();
+});
+
+/* ---------- Export the current view ---------- */
+
+byId('export-view').addEventListener('click', () => {
+  const list = visibleCompanies();
+  downloadCsv(`uk-biotech-companies-${todayIso()}.csv`, companyCsvRows(list, location.origin + location.pathname));
+});
 
 byId('quick-filters').addEventListener('click', event => {
   const button = event.target.closest('[data-quick]');

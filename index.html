@@ -24,8 +24,9 @@
     <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="logo-tile" width="32" height="32" rx="9"/><circle class="logo-ring" cx="16" cy="16" r="10.5"/><circle class="logo-cell highlight" cx="12.5" cy="14" r="3.2"/><circle class="logo-cell" cx="19.5" cy="18.5" r="2.4"/><circle class="logo-cell" cx="18" cy="11" r="1.5"/><circle class="logo-cell" cx="13" cy="20.5" r="1.2"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
-      <a href="#/fields" data-nav="fields">By field</a>
-      <a href="#/method" data-nav="method">Method</a>
+      <a href="#/fields" data-nav="fields">Fields</a>
+      <a href="#/investors" data-nav="investors">Investors</a>
+      <a class="nav-method" href="#/method" data-nav="method">Method</a>
       <a href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
@@ -75,6 +76,7 @@
           <select class="input" id="filter-location" aria-label="Location"><option value="">All locations</option></select>
           <select class="input" id="filter-origin" aria-label="University or institute"><option value="">All universities</option></select>
           <select class="input" id="filter-stage" aria-label="Stage"><option value="">All stages</option></select>
+          <input type="hidden" id="filter-investor">
           <select class="input" id="sort" aria-label="Sort by">
             <option value="date">Newest funding</option>
             <option value="intern">Internship chance</option>
@@ -88,8 +90,9 @@
         </div>
 
         <div class="toolbar-secondary">
-          <div class="quick-filters" role="group" aria-label="Quick filters" id="quick-filters"></div>
+          <div class="quick-filters" role="group" aria-label="Quick filters"><span class="quick-filters-chips" id="quick-filters"></span><span id="investor-chip"></span></div>
           <div class="toolbar-end">
+            <button class="toggle" id="export-view" type="button" title="Download the companies shown as a CSV file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><span>Export view</span></button>
             <button class="toggle" id="shortlist-only" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>Shortlist <span class="toggle-count" id="shortlist-count" data-shortlist-count>0</span></button>
             <div class="segmented" role="group" aria-label="Row density">
               <button type="button" data-density="comfortable" aria-pressed="true" title="Comfortable rows"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 12h18" /></svg><span>Comfortable</span></button>
@@ -126,6 +129,15 @@
       </div>
       <p class="tracker-message" id="tracker-message" role="status"></p>
       <div id="tracker-content"></div>
+    </div>
+  </section>
+
+  <section class="view" data-view="investors" aria-labelledby="investors-title" hidden>
+    <div class="container">
+      <div class="page-head">
+        <h1 class="display" id="investors-title" tabindex="-1">Investors</h1>
+      </div>
+      <div id="investors-content"></div>
     </div>
   </section>
 

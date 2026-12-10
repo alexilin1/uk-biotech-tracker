@@ -518,6 +518,11 @@ button {
   .wordmark-text {
     display: none;
   }
+
+  /* Method is also linked from the footer and from every estimate. */
+  .site-nav .nav-method {
+    display: none;
+  }
 }
 
 @media (max-width: 419px) {
@@ -538,14 +543,26 @@ button {
   }
 }
 
-@media (max-width: 359px) {
-  .wordmark-text,
+@media (max-width: 389px) {
   .site-nav a {
+    padding-inline: 6px;
     font-size: var(--text-xs);
   }
 
+  .logo {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* The smallest phones: the count stays in the list toolbar. */
+@media (max-width: 339px) {
+  .site-nav .nav-count {
+    display: none;
+  }
+
   .site-nav a {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
 }
 
@@ -1137,6 +1154,16 @@ button.field-chip:hover {
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
   transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.quick-filters-chips,
+#investor-chip {
+  display: contents;
+}
+
+.quick-chip .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .quick-chip:hover {
@@ -2593,6 +2620,121 @@ button.field-chip:hover {
 
   .tracker-actions .button {
     flex: 1;
+  }
+}
+
+/* ---------- Investors ---------- */
+
+.investors-summary {
+  margin: calc(-1 * var(--space-3)) 0 var(--space-5);
+}
+
+.investor-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.investor-tools .input {
+  width: min(100%, 320px);
+}
+
+.investor-shown {
+  font-size: var(--text-s);
+  color: var(--colour-ink-2);
+}
+
+.investor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.investor-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--colour-rule);
+  border-radius: var(--radius-card);
+  background: var(--colour-surface);
+}
+
+.investor-card[hidden] {
+  display: none;
+}
+
+.investor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.investor-name {
+  font-size: var(--text-m);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+}
+
+.investor-count {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  color: var(--colour-brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.investor-meta {
+  margin-top: calc(-1 * var(--space-1));
+  font-size: var(--text-xs);
+  color: var(--colour-ink-3);
+}
+
+.investor-companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.investor-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--field) 10%, var(--colour-surface));
+  color: var(--colour-ink);
+  font-size: var(--text-s);
+  text-decoration: none;
+}
+
+.investor-company:hover {
+  background: color-mix(in srgb, var(--field) 20%, var(--colour-surface));
+}
+
+.investor-card .text-link {
+  margin-top: auto;
+  padding-top: var(--space-1);
+  align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+  .investor-list {
+    grid-template-columns: 1fr;
+  }
+
+  #export-view span {
+    display: none;
   }
 }
 
