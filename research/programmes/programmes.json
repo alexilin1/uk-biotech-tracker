@@ -1,0 +1,2299 @@
+{
+  "generated": "2026-12-10",
+  "count": 55,
+  "programmes": [
+    {
+      "id": "gsk-global-health-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Global Health (Multiple Roles) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "London"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-12-09",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Varies by role"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "£28,900 plus bonus",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/us/en/job/445782/Global-Health-Multiple-Roles-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/us/en/job/445782/Global-Health-Multiple-Roles-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "The advert gives 9 December 2026 as the expected closing date."
+    },
+    {
+      "id": "gsk-data-science-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Programming, Statistics & Data Science (Multiple Roles) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "Data & computational",
+      "duration": "About 12 months",
+      "startDate": "September 2027",
+      "locations": [
+        "London"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-22",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Mathematics, statistics or data science for the biostatistics roles; computer science, maths, statistics or a science/technology subject for clinical programming"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "£28,900 (London) plus bonus",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/gb/en/job/446656/Programming-Statistics-Data-Science-Multiple-Roles-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/gb/en/job/446656/Programming-Statistics-Data-Science-Multiple-Roles-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "gsk-analytical-synthetic-chemistry-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Analytical and Synthetic Chemistry (Multiple Roles) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "Stevenage"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-06",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Chemistry or a related subject"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/gb/en/job/446640/Analytical-and-Synthetic-Chemistry-Multiple-Roles-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/gb/en/job/446640/Analytical-and-Synthetic-Chemistry-Multiple-Roles-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "GSK plans to move its Stevenage R&D teams to a new Cambridge site in phases by 2029."
+    },
+    {
+      "id": "gsk-chemistry-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Chemistry (Multiple Roles) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "Stevenage"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-13",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Chemistry"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/gb/en/job/445770/Chemistry-Multiple-Roles-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/gb/en/job/445770/Chemistry-Multiple-Roles-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "gsk-engineering-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Engineering (Multiple Roles and Locations) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "Manufacturing & quality",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "Ware",
+        "Stevenage",
+        "Other GSK UK sites"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-22",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Engineering"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "£26,400 plus bonus",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/pk/en/job/447551/Engineering-Multiple-Roles-and-Locations-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/pk/en/job/447551/Engineering-Multiple-Roles-and-Locations-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Two copies of this advert gave different closing dates (22 October and 6 October 2026). The later one is shown."
+    },
+    {
+      "id": "gsk-biological-biomedical-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Biological & Biomedical Sciences (Multiple Roles) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "Stevenage"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Biological or biomedical sciences"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/gb/en/job/445711/Biological-Biomedical-Sciences-Multiple-Roles-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/gb/en/job/445711/Biological-Biomedical-Sciences-Multiple-Roles-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "We could not read this advert's closing date. GSK's other 2027 science placements closed in October 2026, so check the advert before you spend time on an application."
+    },
+    {
+      "id": "gsk-clinical-operations-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Global Clinical Operations (Multiple Roles and Locations) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "Clinical",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "Stevenage",
+        "Other GSK UK sites"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Varies by role"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/gb/en/job/445780/Global-Clinical-Operations-Multiple-Roles-and-Locations-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/gb/en/job/445780/Global-Clinical-Operations-Multiple-Roles-and-Locations-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "gsk-pharmaceutical-science-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Pharmaceutical Science (Multiple Roles and Locations) Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "London",
+        "Other GSK UK sites"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Varies by role"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/us/en/job/445803/Pharmaceutical-Science-Multiple-Roles-and-Locations-Industrial-Placement-2027",
+      "sourceUrl": "https://jobs.gsk.com/us/en/job/445803/Pharmaceutical-Science-Multiple-Roles-and-Locations-Industrial-Placement-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "gsk-data-generation-scicomms-placement-2027",
+      "company": "GSK",
+      "companySlug": "gsk",
+      "companySector": "Pharma",
+      "programmeName": "Data Generation and Scientific Communication (Multiple Roles) Industrial Placement, UK 2027",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "About 12 months",
+      "startDate": "June to September 2027",
+      "locations": [
+        "London"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor's and are on a master's.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "not stated",
+        "subjects": "Varies by role"
+      },
+      "rightToWork": "Not stated in the advert. You must be enrolled at a UK or Republic of Ireland university.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Connectr activity to get a personal code",
+        "Eligibility form",
+        "GSK digital assessment",
+        "Technical assessment or virtual interview (some roles)"
+      ],
+      "applyUrl": "https://jobs.gsk.com/be/en/job/447045/Data-Generation-and-Scientific-Communication-Multiple-Roles-Industrial-Placement-UK-2027",
+      "sourceUrl": "https://jobs.gsk.com/be/en/job/447045/Data-Generation-and-Scientific-Communication-Multiple-Roles-Industrial-Placement-UK-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "A science communication route inside a pharma company."
+    },
+    {
+      "id": "astrazeneca-biosciences-uips-2027",
+      "company": "AstraZeneca",
+      "companySlug": "astrazeneca",
+      "companySector": "Pharma",
+      "programmeName": "12 Month University Industrial Placement Student: Biosciences",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "6 September 2027",
+      "locations": [
+        "Cambridge"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-09-04",
+      "closesDate": "2026-10-02",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying an undergraduate or integrated master's degree in a biological discipline, with the chance to spend a year in industry from September 2027.",
+        "yearGroups": [],
+        "subjects": "Biological sciences",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated in the advert",
+      "internationalEligible": "not stated",
+      "pay": "£28,000",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.astrazeneca.com/job/cambridge/12-month-university-industrial-placement-student-biosciences/7684/100146604272",
+      "sourceUrl": "https://careers.astrazeneca.com/job/cambridge/12-month-university-industrial-placement-student-biosciences/7684/100146604272",
+      "moreSources": [
+        "https://careers.astrazeneca.com/r-d-uips"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "astrazeneca-rd-uips-2027",
+      "company": "AstraZeneca",
+      "companySlug": "astrazeneca",
+      "companySector": "Pharma",
+      "programmeName": "R&D University Industrial Placement Students (UIPS)",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "September 2027",
+      "locations": [
+        "Macclesfield",
+        "Cambridge",
+        "Luton",
+        "Liverpool"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Some roles need you to be on a degree that includes a year in industry starting in September 2027.",
+        "yearGroups": [],
+        "subjects": "Varies by role",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated on the programme page",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.astrazeneca.com/r-d-uips",
+      "sourceUrl": "https://careers.astrazeneca.com/r-d-uips",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "The programme page marks the Oncology R&D placements as closed."
+    },
+    {
+      "id": "astrazeneca-ptd-placement-2027",
+      "company": "AstraZeneca",
+      "companySlug": "astrazeneca",
+      "companySector": "Pharma",
+      "programmeName": "Pharmaceutical Technology & Development 12-month Industrial Placement",
+      "type": "Year in industry",
+      "function": "Manufacturing & quality",
+      "duration": "12 months",
+      "startDate": "",
+      "locations": [
+        "Macclesfield"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2027-02-18",
+      "closesDate": "",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.astrazeneca.com/pharmaceutical-development-12-month-industrial-placement",
+      "sourceUrl": "https://careers.astrazeneca.com/early-talent",
+      "moreSources": [
+        "https://careers.astrazeneca.com/pharmaceutical-development-12-month-industrial-placement"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "AstraZeneca's early talent page says the 2027 application links for this programme open on 18 February 2027. No closing date yet."
+    },
+    {
+      "id": "astrazeneca-uk-summer-internships-2027",
+      "company": "AstraZeneca",
+      "companySlug": "astrazeneca",
+      "companySector": "Pharma",
+      "programmeName": "UK Summer Internships",
+      "type": "Summer internship",
+      "function": "Other",
+      "duration": "10–12 weeks",
+      "startDate": "Between May and September (dates in each advert)",
+      "locations": [
+        "UK sites (varies by advert)"
+      ],
+      "cycle": "Summer 2027",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2027-01",
+        "closes": "",
+        "basis": "The internships page says adverts \"will be launched throughout the month of January\". It doesn't name the year."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "At least 18, with UK right-to-work status, and returning to study after the internship. Open to undergraduate, master's and doctoral students; anyone graduating before or during the programme is not eligible.",
+        "yearGroups": [
+          "first",
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Varies by advert",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Must have UK right-to-work status.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.astrazeneca.com/early-careers-internships",
+      "sourceUrl": "https://careers.astrazeneca.com/early-careers-internships",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "pfizer-undergraduate-placements-2027",
+      "company": "Pfizer",
+      "companySlug": "pfizer",
+      "companySector": "Pharma",
+      "programmeName": "Undergraduate Placements (September 2027 intake)",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "12 months",
+      "startDate": "1 September 2027 (fixed, for a two-week induction)",
+      "locations": [
+        "Walton Oaks, Tadworth",
+        "Sandwich, Kent",
+        "Marlow",
+        "Cambridge (Devices Centre of Excellence)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "Each vacancy has its own closing date.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Doing a placement as part of a degree at a UK university (a year in industry), or taking a gap year.",
+        "yearGroups": [],
+        "subjects": "Varies by role",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated on the vacancies page",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Download the Pfizer 2027/28 Placement Application Form (Word)",
+        "Upload it in the CV section of the Workday application (CVs and cover letters are not considered)"
+      ],
+      "applyUrl": "https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies",
+      "sourceUrl": "https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies",
+      "moreSources": [
+        "https://www.pfizer.co.uk/careers/undergraduate-placements"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "Finance placements start on 12 July 2027 instead, to overlap with the outgoing students."
+    },
+    {
+      "id": "pfizer-clinical-development-scientist-2027",
+      "company": "Pfizer",
+      "companySlug": "pfizer",
+      "companySector": "Pharma",
+      "programmeName": "Undergraduate Clinical Development Scientist",
+      "type": "Year in industry",
+      "function": "Clinical",
+      "duration": "12 months",
+      "startDate": "1 September 2027",
+      "locations": [
+        "Marlow"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-11-01",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Doing a placement as part of a UK degree, or taking a gap year. No lab work in this role.",
+        "yearGroups": [],
+        "subjects": "Life sciences",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated in the advert",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Pfizer Placement Application Form uploaded in Workday"
+      ],
+      "applyUrl": "https://www.pfizer.com/about/careers/job/4965618",
+      "sourceUrl": "https://www.pfizer.com/about/careers/job/4965618",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "pfizer-public-private-partnerships-2027",
+      "company": "Pfizer",
+      "companySlug": "pfizer",
+      "companySector": "Pharma",
+      "programmeName": "Undergraduate, Global Public-Private Partnerships",
+      "type": "Year in industry",
+      "function": "Commercial & business",
+      "duration": "12 months",
+      "startDate": "1 September 2027",
+      "locations": [
+        "Walton Oaks, Tadworth"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-25",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Doing a placement as part of a UK degree, or taking a gap year.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated in the advert",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Pfizer Placement Application Form uploaded in Workday"
+      ],
+      "applyUrl": "https://www.pfizer.com/about/careers/job/4964743",
+      "sourceUrl": "https://www.pfizer.com/about/careers/job/4964743",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "pfizer-summer-student-2027",
+      "company": "Pfizer",
+      "companySlug": "pfizer",
+      "companySector": "Pharma",
+      "programmeName": "Summer Student Programme 2027",
+      "type": "Summer internship",
+      "function": "Other",
+      "duration": "Summer",
+      "startDate": "",
+      "locations": [
+        "Pfizer UK sites (in person)"
+      ],
+      "cycle": "Summer 2027",
+      "opensDate": "2027-03",
+      "closesDate": "",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Legally authorised to work in the UK, at least 18 by the start date and currently enrolled on a UK university degree. Graduate students are not eligible.",
+        "yearGroups": [
+          "first",
+          "second",
+          "penultimate",
+          "final"
+        ],
+        "subjects": "",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Must be legally authorised to work in the UK.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.pfizer.co.uk/careers/summer-student-programme",
+      "sourceUrl": "https://www.pfizer.co.uk/careers/summer-student-programme",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "The page says applications open in mid-March 2027. Summer students are employed through Guidant Global as contractors."
+    },
+    {
+      "id": "roche-bioanalysis-placement-2027",
+      "company": "Roche",
+      "companySlug": "roche",
+      "companySector": "Pharma",
+      "programmeName": "Regulated Bioanalysis & Biosample Operations Placement Student",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "",
+      "locations": [
+        "Welwyn Garden City"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-30",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Second-year undergraduates on a life sciences degree.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Life sciences",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "The advert says no visa sponsorship is offered.",
+      "internationalEligible": "no",
+      "pay": "",
+      "places": "2 places",
+      "applicationSteps": [
+        "Application",
+        "Final assessment centre (expected around 7 December 2026)"
+      ],
+      "applyUrl": "https://careers.roche.com/global/en/job/202609-123916/Regulated-Bioanalysis-Biosample-Operations-Placement-Student",
+      "sourceUrl": "https://careers.roche.com/global/en/job/202609-123916/Regulated-Bioanalysis-Biosample-Operations-Placement-Student",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Part of Roche Pharma Research and Early Development (pRED)."
+    },
+    {
+      "id": "roche-data-science-placement-2027",
+      "company": "Roche",
+      "companySlug": "roche",
+      "companySector": "Pharma",
+      "programmeName": "Data Science Industrial Placement (biostatistics, data management, real-world data and more)",
+      "type": "Year in industry",
+      "function": "Data & computational",
+      "duration": "",
+      "startDate": "",
+      "locations": [
+        "Welwyn Garden City"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.roche.com/global/en/job/202609-122536/Data-Science-Industrial-Placement-Multiple-roles-within-Biostats-Data-Management-Real-World-Data-and-more",
+      "sourceUrl": "https://careers.roche.com/global/en/job/202609-122536/Data-Science-Industrial-Placement-Multiple-roles-within-Biostats-Data-Management-Real-World-Data-and-more",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Advert posted in September 2026. We could not read its dates or requirements."
+    },
+    {
+      "id": "sanofi-regulatory-affairs-placement-2027",
+      "company": "Sanofi",
+      "companySlug": "sanofi",
+      "companySector": "Pharma",
+      "programmeName": "Regulatory Affairs - Industrial Placement",
+      "type": "Year in industry",
+      "function": "Regulatory",
+      "duration": "13 months",
+      "startDate": "1 July 2027 (until 31 July 2028)",
+      "locations": [
+        "Reading (hybrid: 3 days in the office)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Undergraduates on a life science degree.",
+        "yearGroups": [],
+        "subjects": "Life sciences",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Application",
+        "Face-to-face assessment day (December 2026)"
+      ],
+      "applyUrl": "https://jobs.sanofi.com/en/job/reading/regulatory-affairs-industrial-placement/2649/45583967936",
+      "sourceUrl": "https://jobs.sanofi.com/en/job/reading/regulatory-affairs-industrial-placement/2649/45583967936",
+      "moreSources": [
+        "https://jobs.sanofi.com/en/early-careers-uk"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "Assessment days are in December 2026, so applications have probably closed."
+    },
+    {
+      "id": "sanofi-pharmacovigilance-placement-2027",
+      "company": "Sanofi",
+      "companySlug": "sanofi",
+      "companySector": "Pharma",
+      "programmeName": "Pharmacovigilance Industrial Placement",
+      "type": "Year in industry",
+      "function": "Clinical",
+      "duration": "13 months",
+      "startDate": "15 July 2027",
+      "locations": [
+        "Reading (hybrid)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "On a scientific or medical degree and returning to university after the placement.",
+        "yearGroups": [],
+        "subjects": "Science or medicine",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://jobs.sanofi.com/en/job/reading/pharmacovigilance-industrial-placement/2649/45583968448",
+      "sourceUrl": "https://jobs.sanofi.com/en/job/reading/pharmacovigilance-industrial-placement/2649/45583968448",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "sanofi-clinical-project-assistant-2027",
+      "company": "Sanofi",
+      "companySlug": "sanofi",
+      "companySector": "Pharma",
+      "programmeName": "Industrial Placement Clinical Project Assistant (CPA)",
+      "type": "Year in industry",
+      "function": "Clinical",
+      "duration": "13 months",
+      "startDate": "15 July 2027",
+      "locations": [
+        "Reading (hybrid: 3 days a week)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "In the second or third year of a biomedical sciences or related degree.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Biomedical sciences or related",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://jobs.sanofi.com/en/job/reading/industrial-placement-clinical-project-assistant-cpa/2649/45574877888",
+      "sourceUrl": "https://jobs.sanofi.com/en/job/reading/industrial-placement-clinical-project-assistant-cpa/2649/45574877888",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "sanofi-supply-chain-placement-2027",
+      "company": "Sanofi",
+      "companySlug": "sanofi",
+      "companySector": "Pharma",
+      "programmeName": "Supply Chain Industrial Placement (Customer Fulfillment & Demand Planning)",
+      "type": "Year in industry",
+      "function": "Commercial & business",
+      "duration": "12 months",
+      "startDate": "July 2027",
+      "locations": [
+        "Reading (hybrid: 3 days on site)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Students on logistics, supply chain, business, industrial engineering or related degrees.",
+        "yearGroups": [],
+        "subjects": "Logistics, supply chain, business, industrial engineering",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://jobs.sanofi.com/en/job/reading/supply-chain-industrial-placement-customer-fulfillment-and-demand-planning/2649/45567517376",
+      "sourceUrl": "https://jobs.sanofi.com/en/job/reading/supply-chain-industrial-placement-customer-fulfillment-and-demand-planning/2649/45567517376",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "msd-clinical-research-placement-2027",
+      "company": "MSD",
+      "companySlug": "msd",
+      "companySector": "Pharma",
+      "programmeName": "Student Placement - Clinical Research",
+      "type": "Year in industry",
+      "function": "Clinical",
+      "duration": "12 months",
+      "startDate": "June 2027",
+      "locations": [
+        "London (Moorgate)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-13",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying at a UK university and staying a student for the year. Aimed at life sciences degrees such as biomedical or pharmaceutical sciences.",
+        "yearGroups": [],
+        "subjects": "Life sciences",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Online application",
+        "Virtual conversation",
+        "Final assessment"
+      ],
+      "applyUrl": "https://jobs.msd.com/gb/en/job/R418402/Student-Placement-Clinical-Research",
+      "sourceUrl": "https://jobs.msd.com/gb/en/job/R418402/Student-Placement-Clinical-Research",
+      "moreSources": [
+        "https://jobs.msd.com/gb/en/student-opportunities-uk-english-"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "A trainee clinical trial coordinator role. MSD says its student roles usually open in October."
+    },
+    {
+      "id": "msd-corporate-affairs-placement-2027",
+      "company": "MSD",
+      "companySlug": "msd",
+      "companySector": "Pharma",
+      "programmeName": "Student Placement - Corporate Affairs",
+      "type": "Year in industry",
+      "function": "Commercial & business",
+      "duration": "12 months",
+      "startDate": "June 2027",
+      "locations": [
+        "London (Moorgate)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-13",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying at a UK university and staying a student for the year.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Online application",
+        "Virtual conversation",
+        "Final assessment"
+      ],
+      "applyUrl": "https://jobs.msd.com/gb/en/job/R418598/Student-Placement-Corporate-Affairs",
+      "sourceUrl": "https://jobs.msd.com/gb/en/job/R418598/Student-Placement-Corporate-Affairs",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Healthcare policy, communications and stakeholder work."
+    },
+    {
+      "id": "lilly-uk-student-placements",
+      "company": "Eli Lilly",
+      "companySlug": "eli-lilly",
+      "companySector": "Pharma",
+      "programmeName": "UK Student Placements (science, business, technology and data)",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "12 months",
+      "startDate": "July (undergraduate roles)",
+      "locations": [
+        "Basingstoke",
+        "Bracknell"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2026-09",
+        "closes": "2026-11",
+        "basis": "Lilly's Technology & Data page says applications are reviewed \"from 1 September to the end of November\". No year given."
+      },
+      "closesEarly": "Later applicants are asked to contact the team about current availability.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "",
+        "yearGroups": [],
+        "subjects": "Roles in marketing, regulatory affairs, finance, statistics, medical affairs, technology and data",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.lilly.com/uk/about/careers/mba-student-opportunities",
+      "sourceUrl": "https://www.lilly.com/uk/careers/mba-student-opportunities/business",
+      "moreSources": [
+        "https://www.lilly.com/uk/careers/mba-student-opportunities/ITs"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "jnj-clinical-trial-assistant-placement-2027",
+      "company": "Johnson & Johnson",
+      "companySlug": "johnson-johnson",
+      "companySector": "Pharma",
+      "programmeName": "Clinical Trial Assistant - Student Placement",
+      "type": "Year in industry",
+      "function": "Clinical",
+      "duration": "12 months",
+      "startDate": "June 2027",
+      "locations": [
+        "Maidenhead",
+        "High Wycombe"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "At least two years completed of a life sciences undergraduate degree, with a 2:1 in your first year.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Life sciences",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.careers.jnj.com/en/jobs/r-103793/clinical-trial-assistant-student-placement/",
+      "sourceUrl": "https://www.careers.jnj.com/en/jobs/r-103793/clinical-trial-assistant-student-placement/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Posted October 2026. Hybrid working. J&J is moving its High Wycombe and Wokingham offices to Maidenhead."
+    },
+    {
+      "id": "bayer-year-in-industry-2027",
+      "company": "Bayer",
+      "companySlug": "bayer",
+      "companySector": "Pharma",
+      "programmeName": "Year in Industry (2027/28 intake)",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "",
+      "startDate": "",
+      "locations": [],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Aimed at second-year university students in life sciences and business.",
+        "yearGroups": [
+          "second"
+        ],
+        "subjects": "Life sciences, business",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Register your interest to hear when roles open"
+      ],
+      "applyUrl": "https://www.bayer.co.uk/en-gb/careers/year-in-industry",
+      "sourceUrl": "https://www.bayer.co.uk/en-gb/careers/year-in-industry",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "For the 2027/28 intake, Bayer asks students to register their interest. It says programmes may change from year to year."
+    },
+    {
+      "id": "boehringer-supply-chain-intern-2027",
+      "company": "Boehringer Ingelheim",
+      "companySlug": "boehringer-ingelheim",
+      "companySector": "Pharma",
+      "programmeName": "University Intern - Supply Chain",
+      "type": "Year in industry",
+      "function": "Commercial & business",
+      "duration": "12 months",
+      "startDate": "September 2027",
+      "locations": [
+        "Winnersh (at least 2 days a week in the office)",
+        "Bracknell"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-10-26",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying a relevant degree that includes a placement year. At least ABB at A level or equivalent.",
+        "yearGroups": [],
+        "placementDegree": "required",
+        "subjects": "A relevant degree"
+      },
+      "rightToWork": "Must have the right to work in the UK for the full duration of the internship.",
+      "internationalEligible": "not stated",
+      "pay": "£26,000",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Supply-Chain-Unit/1444603933/",
+      "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Supply-Chain-Unit/1444603933/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Another copy of this advert gives 17 November 2026 as the closing date."
+    },
+    {
+      "id": "boehringer-regulatory-affairs-intern-2027",
+      "company": "Boehringer Ingelheim",
+      "companySlug": "boehringer-ingelheim",
+      "companySector": "Pharma",
+      "programmeName": "University Intern - Regulatory Affairs (UK, Ireland and Malta)",
+      "type": "Year in industry",
+      "function": "Regulatory",
+      "duration": "12 months",
+      "startDate": "September 2027",
+      "locations": [
+        "Winnersh",
+        "Bracknell"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying a relevant degree that includes a placement year. At least ABB at A level or equivalent.",
+        "yearGroups": [],
+        "placementDegree": "required",
+        "subjects": "A relevant degree"
+      },
+      "rightToWork": "Must have the right to work in the UK for the full duration of the internship.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Regulatory-Affairs-UK,-Ireland-and-Malta-Unit/1444608133/",
+      "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Regulatory-Affairs-UK,-Ireland-and-Malta-Unit/1444608133/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Boehringer's other 2027 university internships closed on 26 October 2026."
+    },
+    {
+      "id": "boehringer-real-world-evidence-intern-2027",
+      "company": "Boehringer Ingelheim",
+      "companySlug": "boehringer-ingelheim",
+      "companySector": "Pharma",
+      "programmeName": "University Intern - Real World Evidence (RWE)",
+      "type": "Year in industry",
+      "function": "Data & computational",
+      "duration": "12 months",
+      "startDate": "September 2027",
+      "locations": [
+        "Winnersh",
+        "Bracknell"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying a relevant degree that includes a placement year. At least ABB at A level or equivalent.",
+        "yearGroups": [],
+        "placementDegree": "required",
+        "subjects": "A relevant degree"
+      },
+      "rightToWork": "Must have the right to work in the UK for the full duration of the internship.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Real-World-Evidence-%28RWE%29-Unit/1444599833/",
+      "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Real-World-Evidence-%28RWE%29-Unit/1444599833/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "boehringer-trial-engagement-intern-2027",
+      "company": "Boehringer Ingelheim",
+      "companySlug": "boehringer-ingelheim",
+      "companySector": "Pharma",
+      "programmeName": "University Intern - Trial Patient and Site Engagement / Feasibility",
+      "type": "Year in industry",
+      "function": "Clinical",
+      "duration": "12 months",
+      "startDate": "September 2027",
+      "locations": [
+        "Winnersh",
+        "Bracknell"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying a relevant degree that includes a placement year. At least ABB at A level or equivalent.",
+        "yearGroups": [],
+        "placementDegree": "required",
+        "subjects": "A relevant degree"
+      },
+      "rightToWork": "Must have the right to work in the UK for the full duration of the internship.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Trial-Patient-and-Site-Engagement-Feasibility-Unit/1444604733/",
+      "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Trial-Patient-and-Site-Engagement-Feasibility-Unit/1444604733/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "takeda-uk-sandwich-placement",
+      "company": "Takeda",
+      "companySlug": "takeda",
+      "companySector": "Pharma",
+      "programmeName": "Undergraduate one-year sandwich placement",
+      "type": "Year in industry",
+      "function": "Commercial & business",
+      "duration": "One year",
+      "startDate": "",
+      "locations": [
+        "London"
+      ],
+      "cycle": "Placement year (cycle not stated on the page)",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Studying a life science or business-related degree. A sandwich year placement.",
+        "yearGroups": [],
+        "subjects": "Life sciences or business",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Apply on Takeda Jobs with a CV and cover letter",
+        "Video interview"
+      ],
+      "applyUrl": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
+      "sourceUrl": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Placements in marketing, regulatory affairs and corporate affairs. The page gives no dates, so check Takeda Jobs for a current advert."
+    },
+    {
+      "id": "haleon-product-development-placement-2027",
+      "company": "Haleon",
+      "companySlug": "haleon",
+      "companySector": "Pharma",
+      "programmeName": "Product Development Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "June 2027",
+      "locations": [
+        "Weybridge"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "The advert says to apply as soon as possible because the role may close due to the volume of applications.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "In your 2nd year of study (England) or 3rd year (Scotland), or on an integrated master's, and doing a year in industry with your university.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "required",
+        "subjects": "All STEM subjects; chemistry, pharmaceutical science, or food and cosmetic science are an advantage"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "£28,860",
+      "places": "",
+      "applicationSteps": [
+        "Application",
+        "Online assessment with a one-way video interview",
+        "Virtual interview",
+        "Offer"
+      ],
+      "applyUrl": "https://careers.haleon.com/careers/job/563705892697099",
+      "sourceUrl": "https://careers.haleon.com/careers/job/563705892697099",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Oral health category. A job board listed a 22 October 2026 deadline; Haleon's own page doesn't show one."
+    },
+    {
+      "id": "haleon-medical-scientific-affairs-placement-2027",
+      "company": "Haleon",
+      "companySlug": "haleon",
+      "companySector": "Pharma",
+      "programmeName": "Medical & Scientific Affairs Industrial Placement, 2027",
+      "type": "Year in industry",
+      "function": "Regulatory",
+      "duration": "12 months",
+      "startDate": "28 June 2027",
+      "locations": [
+        "Weybridge"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "In your 2nd year of study (England) or 3rd year (Scotland), or on an integrated master's, and doing a year in industry with your university.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "required",
+        "subjects": "Chemical, pharmaceutical, food, cosmetic or medical sciences"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "£28,860",
+      "places": "",
+      "applicationSteps": [
+        "Application",
+        "Online assessment with a one-way video interview",
+        "Virtual interview",
+        "Offer"
+      ],
+      "applyUrl": "https://careers.haleon.com/careers/job/563705892697084",
+      "sourceUrl": "https://careers.haleon.com/careers/job/563705892697084",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "The advert says it is no longer accepting applications."
+    },
+    {
+      "id": "haleon-commercial-marketing-placement-2027",
+      "company": "Haleon",
+      "companySlug": "haleon",
+      "companySector": "Pharma",
+      "programmeName": "Commercial Business & Marketing Industrial Placement Student, 2027",
+      "type": "Year in industry",
+      "function": "Commercial & business",
+      "duration": "12 months",
+      "startDate": "June 2027",
+      "locations": [
+        "London (Bankside)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "In your 2nd year of study (England) or 3rd year (Scotland), or on an integrated master's, and doing a year in industry with your university.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "placementDegree": "required",
+        "subjects": ""
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "£28,860",
+      "places": "",
+      "applicationSteps": [
+        "Application",
+        "Online assessment with a one-way video interview",
+        "Virtual interview",
+        "Offer"
+      ],
+      "applyUrl": "https://careers.haleon.com/careers/job/563705892697075",
+      "sourceUrl": "https://careers.haleon.com/careers/job/563705892697075",
+      "moreSources": [
+        "https://careers.haleon.com/careers/job/563705890209177"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "Haleon also has a register-your-interest page for its 2027 UK early talent roles."
+    },
+    {
+      "id": "oxford-nanopore-intern-programme-2027",
+      "company": "Oxford Nanopore Technologies",
+      "companySlug": "oxford-nanopore",
+      "companySector": "Tools & Dx",
+      "programmeName": "2027 Intern Programme",
+      "type": "Summer internship",
+      "function": "Other",
+      "duration": "Varies (set at offer)",
+      "startDate": "Set at the offer stage (the programme has usually started in April)",
+      "locations": [
+        "Oxford"
+      ],
+      "cycle": "Internships 2027",
+      "opensDate": "2026-12",
+      "closesDate": "",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "The 2026 round had a two-week application window.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Undergraduate and postgraduate students.",
+        "yearGroups": [],
+        "subjects": "Varies by role",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "26 places in 2025, from about 2,600 applications (company figures)",
+      "applicationSteps": [],
+      "applyUrl": "https://nanoporetech.com/about/careers/early-careers",
+      "sourceUrl": "https://nanoporetech.com/about/careers/early-careers",
+      "moreSources": [
+        "https://nanoporetech.com/api/assets/f/196663/x/f2c39e4e59/oxford-nanopore-sustainability-report-2025.pdf"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "The page says applications open in December 2026. Watch it closely: last year's window was only two weeks."
+    },
+    {
+      "id": "siemens-healthineers-industrial-placements",
+      "company": "Siemens Healthineers",
+      "companySlug": "siemens-healthineers",
+      "companySector": "Tools & Dx",
+      "programmeName": "12-month Industrial Placements",
+      "type": "Year in industry",
+      "function": "Manufacturing & quality",
+      "duration": "12 months",
+      "startDate": "Summer",
+      "locations": [
+        "UK manufacturing sites",
+        "Sales and Service team"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "",
+        "yearGroups": [],
+        "subjects": "Manufacturing engineering, logistics, health and safety, data and more",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Recent adverts (2026–27 cycle) asked for eligibility to work in the UK for the whole placement.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements",
+      "sourceUrl": "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "The first three months include a handover with the previous placement student. No 2027–28 adverts were found yet."
+    },
+    {
+      "id": "smith-nephew-year-in-industry",
+      "company": "Smith+Nephew",
+      "companySlug": "smith-nephew",
+      "companySector": "Tools & Dx",
+      "programmeName": "Co-ops and Year in Industry placements",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "",
+      "startDate": "",
+      "locations": [
+        "Hull"
+      ],
+      "cycle": "Placement year (cycle not stated on the page)",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "UK placements are paid and count towards your degree.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Paid (amount not published)",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns",
+      "sourceUrl": "https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "agilent-student-internships",
+      "company": "Agilent",
+      "companySlug": "agilent",
+      "companySector": "Tools & Dx",
+      "programmeName": "Student internships (3 to 12 months)",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "3–12 months",
+      "startDate": "",
+      "locations": [
+        "Cheadle",
+        "Church Stretton",
+        "Craven Arms"
+      ],
+      "cycle": "Year-round hiring",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "rolling",
+      "expectedWindow": null,
+      "closesEarly": "Agilent hires students throughout the year instead of following a campus recruiting cycle.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Paid student roles on a sponsored assignment or for a final-year thesis.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Paid (amount not published)",
+      "places": "",
+      "applicationSteps": [
+        "Apply online through the student careers portal (never by email)"
+      ],
+      "applyUrl": "https://agilent.wd5.myworkdayjobs.com/Agilent_Student_Careers",
+      "sourceUrl": "https://careers.agilent.com/graduates-students/",
+      "moreSources": [
+        "https://careers.agilent.com/locations/europe/united-kingdom/"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "unilever-rd-industrial-placement-2027",
+      "company": "Unilever",
+      "companySlug": "unilever",
+      "companySector": "Consumer & agri",
+      "programmeName": "UK&I Industrial Placement in Research and Development",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "",
+      "startDate": "June 2027",
+      "locations": [
+        "Port Sunlight (Wirral)",
+        "Leeds"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-10-12",
+      "closesDate": "",
+      "dateStatus": "rolling",
+      "expectedWindow": null,
+      "closesEarly": "Rolling deadline: Unilever advises applying early.",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "A strong technical degree in chemical, biological or physical sciences (data science, materials and engineering also considered). You must have finished the penultimate year of your degree by the start date and return to study afterwards.",
+        "yearGroups": [
+          "penultimate"
+        ],
+        "subjects": "Chemical, biological or physical sciences; data science; materials; engineering",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.unilever.com/en/uk-and-ireland-early-careers-industrial-placement-Research-and-Development",
+      "sourceUrl": "https://careers.unilever.com/en/uk-and-ireland-early-careers-industrial-placement-Research-and-Development",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Hybrid, with at least three days a week on site."
+    },
+    {
+      "id": "pg-rd-placement-bsc-2027",
+      "company": "Procter & Gamble",
+      "companySlug": "procter-gamble",
+      "companySector": "Consumer & agri",
+      "programmeName": "Research & Development Industrial Placement (Associate Researcher - BSc) 2027",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "5 July 2027 (to 30 June 2028)",
+      "locations": [
+        "Newcastle Innovation Centre"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-11-13",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "In the penultimate or final year of a science or engineering BSc; 2027 and 2028 graduates and recent graduates available for 12 months can also apply.",
+        "yearGroups": [
+          "penultimate",
+          "final",
+          "graduate"
+        ],
+        "subjects": "Science or engineering",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "You need the right to work in the UK for the whole placement without sponsorship.",
+      "internationalEligible": "no",
+      "pay": "£27,000 a year",
+      "places": "",
+      "applicationSteps": [
+        "Online application (closed 1pm GMT, 13 November 2026)",
+        "Online assessments (due 20 November 2026)"
+      ],
+      "applyUrl": "https://www.pgcareers.com/global/en/job/R000160058/Research-Development-Industrial-Placement-Associate-Researcher-BSc-2027",
+      "sourceUrl": "https://www.pgcareers.com/global/en/job/R000160058/Research-Development-Industrial-Placement-Associate-Researcher-BSc-2027",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Fabric and home care products. Not a medical company, but lab R&D that suits chemistry and biology students."
+    },
+    {
+      "id": "reckitt-year-in-industry-2027",
+      "company": "Reckitt",
+      "companySlug": "reckitt",
+      "companySector": "Consumer & agri",
+      "programmeName": "Year in Industry Placement - Lab & Non-Lab Based",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "June",
+      "locations": [
+        "Hull"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2026-09",
+        "basis": "Last cycle (June 2026 start) closed on 8 September 2025."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Lab placements need a science degree: chemistry, biology, biomedical science, microbiology, pharmaceutical science or another life science.",
+        "yearGroups": [],
+        "subjects": "Chemistry, biology, biomedical science, microbiology, pharmaceutical science",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/",
+      "sourceUrl": "https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "This is last year's advert. No 2027 advert was found; if the timing repeats, the 2027 round closed in early September 2026."
+    },
+    {
+      "id": "croda-industrial-placements",
+      "company": "Croda",
+      "companySlug": "croda",
+      "companySector": "Consumer & agri",
+      "programmeName": "Industrial Placements",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "",
+      "locations": [
+        "Ditton",
+        "Snaith (Cowick Hall)"
+      ],
+      "cycle": "Placement year (cycle not stated on the page)",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "University students in STEM subjects, from chemistry and biology to data science and manufacturing.",
+        "yearGroups": [],
+        "subjects": "Chemistry, biology, data science, manufacturing",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.croda.com/en-gb/media-hub/life-at-croda/industrial-placements-at-croda",
+      "sourceUrl": "https://www.croda.com/en-gb/media-hub/life-at-croda/industrial-placements-at-croda",
+      "moreSources": [
+        "https://croda.com/en-gb/careers/our-locations/europe-and-eemea/united-kingdom"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "Croda says it offers industrial placements every year. No dates were published."
+    },
+    {
+      "id": "syngenta-uk-student-placements",
+      "company": "Syngenta",
+      "companySlug": "syngenta",
+      "companySector": "Consumer & agri",
+      "programmeName": "Student placements (industrial placement and summer)",
+      "type": "Year in industry",
+      "function": "Other",
+      "duration": "",
+      "startDate": "",
+      "locations": [
+        "Jealott's Hill, Bracknell"
+      ],
+      "cycle": "Placement year (cycle not stated on the page)",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.syngenta.co.uk/careers",
+      "sourceUrl": "https://www.syngenta.co.uk/careers",
+      "moreSources": [
+        "https://www.syngenta.co.uk/work-experience"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "Syngenta UK lists student placements (industrial placement and summer harvest work) and work experience at Jealott's Hill for university students, without dates."
+    },
+    {
+      "id": "crick-sandwich-students-2027",
+      "company": "Francis Crick Institute",
+      "companySlug": "francis-crick-institute",
+      "companySector": "Institute",
+      "programmeName": "Sandwich student programme",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "Friday 2 July 2027",
+      "locations": [
+        "London (King's Cross)"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "2026-11-30",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "In the second year of an undergraduate degree at a university in England, Wales or Northern Ireland, or the third year at a university in Scotland.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Life sciences",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Application (closed Monday 30 November 2026)",
+        "Interview",
+        "Outcome by Wednesday 23 December 2026"
+      ],
+      "applyUrl": "https://www.crick.ac.uk/careers-and-study/students/sandwich-students/for-applicants-sandwich-student-programme",
+      "sourceUrl": "https://www.crick.ac.uk/careers-and-study/students/sandwich-students/for-applicants-sandwich-student-programme",
+      "moreSources": [
+        "https://www.crick.ac.uk/careers-and-study/students/sandwich-students"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "id": "crick-summer-students-2027",
+      "company": "Francis Crick Institute",
+      "companySlug": "francis-crick-institute",
+      "companySector": "Institute",
+      "programmeName": "Summer Student Training Programme",
+      "type": "Summer internship",
+      "function": "R&D lab",
+      "duration": "9 weeks",
+      "startDate": "Summer",
+      "locations": [
+        "London (King's Cross)"
+      ],
+      "cycle": "Summer 2027",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2027-03",
+        "closes": "",
+        "basis": "The summer students page says applications open in spring. No 2027 dates yet."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Undergraduates who are Black, receive enhanced maintenance support and study at a university on the Crick's priority list.",
+        "yearGroups": [],
+        "subjects": "Life sciences",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.crick.ac.uk/careers-and-study/students/summer-students",
+      "sourceUrl": "https://www.crick.ac.uk/careers-and-study/students/summer-students",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Operational and science-platform summer roles at the Crick are filled through the 10,000 Interns Foundation instead."
+    },
+    {
+      "id": "jic-undergraduate-summer-school-2027",
+      "company": "John Innes Centre",
+      "companySlug": "john-innes-centre",
+      "companySector": "Institute",
+      "programmeName": "International Undergraduate Summer School 2027",
+      "type": "Summer internship",
+      "function": "R&D lab",
+      "duration": "8 weeks",
+      "startDate": "28 June 2027 (to 20 August 2027)",
+      "locations": [
+        "Norwich Research Park"
+      ],
+      "cycle": "Summer 2027",
+      "opensDate": "",
+      "closesDate": "2027-01-15",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Registered undergraduates between their second and third year (or third and fourth year of a four-year degree). Not open to students in their first or final year.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Plant and microbial sciences and related subjects",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Open to undergraduates worldwide.",
+      "internationalEligible": "yes",
+      "pay": "£250 a week bursary plus free accommodation",
+      "places": "16 places",
+      "applicationSteps": [
+        "Online application with project choices"
+      ],
+      "applyUrl": "https://jic.ac.uk/training-careers/summer-schools/international-undergraduate/",
+      "sourceUrl": "https://jic.ac.uk/training-careers/summer-schools/international-undergraduate/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Residential research projects at the John Innes Centre, the Sainsbury Laboratory or the Earlham Institute."
+    },
+    {
+      "id": "jic-year-in-industry-2027",
+      "company": "John Innes Centre",
+      "companySlug": "john-innes-centre",
+      "companySector": "Institute",
+      "programmeName": "Year in Industry",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "9–12 months",
+      "startDate": "",
+      "locations": [
+        "Norwich Research Park"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2026-09",
+        "closes": "2026-10",
+        "basis": "2026 intake: applications opened 12 September and closed 6 October 2025."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "UK undergraduate students only, enrolled on a degree with a placement year.",
+        "yearGroups": [],
+        "subjects": "Biological sciences",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Open to UK undergraduate students only.",
+      "internationalEligible": "no",
+      "pay": "£20,780 a year pro rata (2026–27 rate)",
+      "places": "3 funded places in 2026–27",
+      "applicationSteps": [],
+      "applyUrl": "https://www.jic.ac.uk/training-careers/year-in-industry/",
+      "sourceUrl": "https://www.jic.ac.uk/training-careers/year-in-industry/",
+      "moreSources": [
+        "https://www.jic.ac.uk/blog/a-year-in-industry-a-world-of-opportunities/"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "The page still describes the 2026 intake. No 2027–28 dates were published."
+    },
+    {
+      "id": "babraham-research-access-programme",
+      "company": "Babraham Institute",
+      "companySlug": "babraham-institute",
+      "companySector": "Institute",
+      "programmeName": "Research Access Programme (summer placements)",
+      "type": "Summer internship",
+      "function": "R&D lab",
+      "duration": "8 weeks",
+      "startDate": "Summer",
+      "locations": [
+        "Babraham, Cambridge"
+      ],
+      "cycle": "Summer 2027",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Undergraduates in the middle years of their first degree, registered for a basic science or veterinary degree at a UK university and expected to get a first or 2:1. Applicants from under-represented or disadvantaged groups are especially welcome.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Basic science or veterinary science",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Stipend for living costs, plus accommodation near the Institute",
+      "places": "",
+      "applicationSteps": [
+        "Apply through the In2Research partner programme"
+      ],
+      "applyUrl": "https://www.babraham.ac.uk/research-access-programme",
+      "sourceUrl": "https://www.babraham.ac.uk/research-access-programme",
+      "moreSources": [
+        "https://www.babraham.ac.uk/work-and-study/short-term-opportunities"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "The Institute also accepts ad hoc expressions of interest for summer placements funded by bursary schemes."
+    },
+    {
+      "id": "nhs-scientist-training-programme-2027",
+      "company": "NHS (National School of Healthcare Science)",
+      "companySlug": "nhs-healthcare-science",
+      "companySector": "Institute",
+      "programmeName": "NHS Scientist Training Programme (STP)",
+      "type": "Other",
+      "function": "Clinical",
+      "duration": "3 years (work-based, with a master's degree)",
+      "startDate": "",
+      "locations": [
+        "NHS trusts across England"
+      ],
+      "cycle": "STP 2027 intake",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2027-01",
+        "closes": "",
+        "basis": "The National School says the application window is expected to open in January 2027; confirmed dates will be published later."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "A graduate scheme, for final-year students and graduates: a 1st or 2:1 in a relevant science degree, or a 2:2 plus a relevant higher degree.",
+        "yearGroups": [
+          "final",
+          "graduate"
+        ],
+        "subjects": "Relevant science degree",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Not stated on the pages checked",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://nshcs.hee.nhs.uk/programmes/stp/applicants/",
+      "sourceUrl": "https://nshcs.hee.nhs.uk/programmes/stp/applicants/",
+      "moreSources": [
+        "https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities/nhs-scientist-training-programme"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "Not an internship: listed because it is the main NHS route for life science graduates, and final-year students apply in January."
+    },
+    {
+      "id": "clearview-summer-internship-london",
+      "company": "ClearView Healthcare Partners",
+      "companySlug": "clearview-healthcare-partners",
+      "companySector": "Adjacent",
+      "programmeName": "Summer internship for undergraduate and master's students",
+      "type": "Summer internship",
+      "function": "Commercial & business",
+      "duration": "9 weeks",
+      "startDate": "Summer",
+      "locations": [
+        "London"
+      ],
+      "cycle": "Summer 2027",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2026-09",
+        "closes": "",
+        "basis": "The undergraduate page says applications open \"in September for our UK applicants\". It doesn't name a year or a closing date."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Undergraduate and two-year master's students with a life sciences background.",
+        "yearGroups": [],
+        "subjects": "Life sciences",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://clearviewhcp.com/careers/explore-opportunities/opportunities-for-undergraduate-students/",
+      "sourceUrl": "https://clearviewhcp.com/careers/explore-opportunities/opportunities-for-undergraduate-students/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "Life sciences strategy consulting. A job board listed this internship as 12 July to 10 September 2027; ClearView's own page doesn't give 2027 dates."
+    },
+    {
+      "id": "zs-strategy-insights-intern-london-2027",
+      "company": "ZS",
+      "companySlug": "zs",
+      "companySector": "Adjacent",
+      "programmeName": "Strategy Insights & Planning Associate Intern - London 2027",
+      "type": "Summer internship",
+      "function": "Commercial & business",
+      "duration": "10 weeks (ZS European summer programme)",
+      "startDate": "Summer 2027",
+      "locations": [
+        "London"
+      ],
+      "cycle": "Summer 2027",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Physical or life sciences backgrounds are accepted, among others. Interns are considered for a full-time offer at the end.",
+        "yearGroups": [],
+        "subjects": "Any, including life and physical sciences",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "You must have, or be able to get, work authorisation for the country of employment.",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Online application with a full set of transcripts"
+      ],
+      "applyUrl": "https://jobs.zs.com/jobs/68258?lang=en-us",
+      "sourceUrl": "https://jobs.zs.com/jobs/68258?lang=en-us",
+      "moreSources": [
+        "https://www.zs.com/careers/find-your-path/internships"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "ZS is a consulting firm that works mostly with pharma and life sciences companies."
+    },
+    {
+      "id": "carpmaels-spring-open-day-2027",
+      "company": "Carpmaels & Ransford",
+      "companySlug": "carpmaels-ransford",
+      "companySector": "Adjacent",
+      "programmeName": "Spring open day (patent attorney careers)",
+      "type": "Insight day",
+      "function": "Other",
+      "duration": "1 day",
+      "startDate": "April 2027",
+      "locations": [
+        "London"
+      ],
+      "cycle": "Spring 2027",
+      "opensDate": "2027-01",
+      "closesDate": "2027-02",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Priority goes to applicants who have finished their studies or are in the final or penultimate year of an undergraduate or postgraduate degree.",
+        "yearGroups": [
+          "penultimate",
+          "final",
+          "graduate"
+        ],
+        "subjects": "Science and engineering",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://recruitment.carpmaels.com/graduate-careers/open-days/",
+      "sourceUrl": "https://recruitment.carpmaels.com/key-dates/",
+      "moreSources": [
+        "https://recruitment.carpmaels.com/graduate-careers/open-days/"
+      ],
+      "lastVerified": "2026-12-10",
+      "notes": "Patent attorney work suits life science students who like reading and writing about new science. The firm's key dates page gives months, not days."
+    },
+    {
+      "id": "dehns-summer-placement-scheme",
+      "company": "Dehns",
+      "companySlug": "dehns",
+      "companySector": "Adjacent",
+      "programmeName": "Summer placement scheme (patent attorney)",
+      "type": "Summer internship",
+      "function": "Other",
+      "duration": "2 weeks",
+      "startDate": "Summer",
+      "locations": [],
+      "cycle": "Summer 2027",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Paid (amount not published)",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.dehns.com/summer-placement-scheme/",
+      "sourceUrl": "https://www.dehns.com/summer-placement-scheme/",
+      "moreSources": [],
+      "lastVerified": "2026-12-10",
+      "notes": "No 2027 dates were published when we checked."
+    }
+  ]
+}

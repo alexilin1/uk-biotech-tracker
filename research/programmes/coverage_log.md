@@ -1,0 +1,119 @@
+# Coverage log: structured programmes (checked 10 December 2026)
+
+## How each company was checked
+
+1. **Discovery.** Job boards (TARGETjobs, Bright Network, Higherin/RateMyPlacement, Gradcracker, Milkround, Prospects) and general web searches, to find which companies advertise UK student programmes for the current cycle.
+2. **Confirmation.** Every record in `programmes.json` is confirmed on the company's or institute's **own site**, and its `sourceUrl` points there. Job boards are never the source.
+3. **Method limit.** The page reader could not reach company websites from the research sandbox, so confirmation used web searches restricted to each company's own domain. In those searches the search engine reads and quotes the official page. The bad side of this is that when the quoted text didn't include a closing date, we left the date empty rather than guessing. That is why 25 records show "Dates not published". `scripts/check-data.mjs` opens every `applyUrl` and `sourceUrl` each week, so dead links will show up.
+
+Status key: **Found**: at least one UK programme confirmed and added. **Found (no dates)**: a confirmed programme page, but no dates for this cycle. **Not found**: no UK undergraduate programme on the company's own site. **Previous cycle only**: only last year's advert, so dates are stored as "expected".
+
+## Pharma and big biotech
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| AstraZeneca | Found | 4 | Biosciences UIPS (confirmed, closed 2 Oct 2026), R&D UIPS page (marked closed), PT&D placement (opens 18 Feb 2027), UK summer internships (adverts launched in January; year not stated, so "expected"). An Alexion/AZ 6–9-month regulatory placement on TARGETjobs could not be confirmed on careers.astrazeneca.com. Graduate programmes (open 7 Dec 2026 to 2–3 Jan 2027) are out of scope. |
+| GSK | Found | 9 | Closing dates read for 5 adverts (6 Oct to 9 Dec 2026); 4 adverts without readable dates. The Engineering advert gave two different dates. A Bright Network "GSK Revealed" first-year event had no year and wasn't on gsk.com, so it was not added. |
+| Pfizer | Found | 4 | Programme page plus two vacancies with confirmed (passed) deadlines; Summer Student Programme 2027 opens mid-March 2027. |
+| Novartis | Not found | 0 | UK roles found are postgraduate (regulatory affairs programme). Next Generation Scientist 2027 is in Basel. |
+| Roche | Found | 2 | Bioanalysis placement (closed 30 Oct 2026, no visa sponsorship, 2 places); Data Science placement (dates not readable). Older Welwyn adverts from the 2025–26 cycle were ignored. |
+| Sanofi | Found | 4 | Four Reading placements starting July 2027; no deadlines readable. Regulatory Affairs assessment days were in December 2026. |
+| MSD | Found | 2 | Both closed 13 Oct 2026. MSD says roles usually open in October. |
+| Eli Lilly | Found (no dates) | 1 | Lilly UK pages describe 12-month placements; the Technology & Data page says applications are reviewed from 1 September to the end of November, stored as "expected". |
+| Johnson & Johnson | Found | 1 | Clinical Trial Assistant placement, June 2027 start; no deadline readable. |
+| Bayer | Found (no dates) | 1 | 2027/28 intake is "register your interest" only. |
+| Boehringer Ingelheim | Found | 4 | Closing date 26 Oct 2026 read for Supply Chain and Finance; another copy said 17 Nov 2026. Finance, Sales & Marketing and Oncology Marketing internships exist but were not added (business roles with no science link beyond the company). |
+| UCB | Not found | 0 | Only experienced roles at Slough on careers.ucb.com. |
+| Novo Nordisk | Not found | 0 | Only the master's-level graduate programme (mostly Denmark). |
+| Takeda | Found (no dates) | 1 | UK sandwich placement page has no dates or cycle. |
+| Astellas | Not found | 0 | Addlestone roles found are senior. |
+| Bristol Myers Squibb | Not found | 0 | UK careers page describes internships but gives no UK cycle; global page is US-centred. |
+| Ipsen | Not found | 0 | Slough office merged into Paddington; only a Wrexham graduate programme mentioned. |
+| Amgen | Not found | 0 | 2027 internships are US-only ("must be located in the United States"). |
+| Gilead | Not found | 0 | Internships "primarily based in the U.S." with US work authorisation. |
+| Biogen | Not found | 0 | Student programmes are US. Note: biogen.co.uk is an unrelated energy company. |
+| Moderna | Not found | 0 | Harwell site; UK student offer is research fellowships, not placements. |
+| Haleon | Found | 3 | £28,860, June 2027 start. Medical & Scientific Affairs page says closed. Product Development deadline (22 Oct 2026) seen only on Bright Network, so not stored. |
+
+## Life science tools, diagnostics and medtech
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Thermo Fisher Scientific | Found, not added | 0 | Manufacturing Engineering placements in Paisley and Swindon, for engineering students only, so out of the life-science scope. |
+| Illumina | Not found | 0 | Generic 12-week internship description, no UK cycle. |
+| Oxford Nanopore | Found | 1 | 2027 Intern Programme opens December 2026; 26 places from ~2,600 applications in 2025. |
+| Abcam (Danaher) | Not found | 0 | |
+| Agilent | Found | 1 | Year-round student hiring (rolling). |
+| Merck Life Science | Not found | 0 | |
+| Roche Diagnostics | Not found | 0 | Only Roche Pharma (Welwyn) placements found; see Roche above. |
+| Siemens Healthineers | Found (no dates) | 1 | Programme page for 12-month placements; current adverts are for the 2026–27 cycle. |
+| Smith+Nephew | Found (no dates) | 1 | Year in Industry in the UK (Hull named). |
+| Medtronic | Not found | 0 | UK early careers page is a postgraduate academy. |
+
+## CROs and services
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| IQVIA | Not found | 0 | A 9-month home-based CRA internship (graduate-level, no start date) and a 2025–26 finance placement. Neither is a 2027 undergraduate programme. |
+| Labcorp | Not found | 0 | |
+| Charles River | Not found | 0 | Tranent roles are permanent or fixed-term. |
+| ICON | Not found | 0 | An expired 12-month finance placement (Reading/Swansea) shows the scheme has existed. |
+| Parexel | Not found | 0 | No results on its own site. |
+| Syneos Health | Not found | 0 | No results on its own site. |
+
+## Consumer, agri and industrial bio
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Unilever | Found | 1 | R&D placement, opened 12 Oct 2026, rolling deadline. |
+| Procter & Gamble | Found | 1 | Discovered via Bright Network, confirmed on pgcareers.com. Closed 13 Nov 2026. |
+| Reckitt | Previous cycle only | 1 | June 2026 advert (closed 8 Sept 2025); stored as expected. |
+| Syngenta | Found (no dates) | 1 | |
+| Croda | Found (no dates) | 1 | |
+| Johnson Matthey | Found, not added | 0 | "Interns and summer students" mentioned, with no programme detail. |
+| Givaudan | Not found | 0 | Ashford internships are one-year graduate contracts. |
+
+## Research institutes and public bodies
+
+| Organisation | Status | Records | Notes and problems |
+|---|---|---|---|
+| Francis Crick Institute | Found | 2 | Sandwich programme (closed 30 Nov 2026, starts 2 July 2027); summer programme (spring, restricted eligibility). |
+| Wellcome Sanger Institute | Not found | 0 | Graduate scheme paused in 2026; the Sanger Prize is for students in low and middle income countries. |
+| MRC Laboratory of Molecular Biology | Not found | 0 | Summer studentships are arranged lab by lab; no central dates found. |
+| John Innes Centre | Found | 2 | Summer school (closes 15 Jan 2027, open worldwide); Year in Industry (2026 timing only). |
+| Babraham Institute | Found (no dates) | 1 | Research Access Programme via In2Research. |
+| Rothamsted Research | Not found | 0 | Occasional short projects only. |
+| Pirbright Institute | Not found | 0 | |
+| MHRA | Not found | 0 | Only a graduate scheme. |
+| UKHSA | Not found | 0 | |
+| NHS | Found | 1 | Scientist Training Programme (graduate scheme, expected to open January 2027), tagged "Other". |
+
+## Adjacent roles
+
+| Organisation | Status | Records | Notes and problems |
+|---|---|---|---|
+| ClearView Healthcare Partners | Found | 1 | UK applications open in September; 2027 dates seen only on a job board. |
+| ZS | Found | 1 | London 2027 intern advert; no deadline readable. |
+| L.E.K. Consulting | Found, not added | 0 | Summer Associate exists, but no UK 2027 detail. |
+| Access Infinity | Not found | 0 | Bright Network listing not confirmed on its own site. |
+| Carpmaels & Ransford | Found | 1 | Spring open day: apply January to February 2027. |
+| Dehns | Found (no dates) | 1 | Paid two-week summer placement. |
+| HGF | Found, not added | 0 | Life sciences open days for the 2026 trainee intake; closed. |
+| Marks & Clerk, J A Kemp, Mewburn Ellis | Not found | 0 | Trainee hiring only. |
+| Biotech VC analyst internships | Not found | 0 | No structured UK undergraduate scheme found. |
+| Science communication | Partly | 0 | GSK's Data Generation and Scientific Communication placement is listed under GSK. |
+
+## Spring weeks and insight days
+
+No life-science spring week was confirmed on a company site for 2027. Gradcracker lists general STEM insight events (Easter 2027, closing 15 January 2027), mostly engineering and finance employers. The only insight event added is Carpmaels & Ransford's open day.
+
+## Discovery sources
+
+| Source | Used for | Result |
+|---|---|---|
+| TARGETjobs | GSK, AstraZeneca adverts | Discovery only |
+| Bright Network | Haleon, P&G, ClearView, Access Infinity, GSK Revealed | Discovery only; P&G and Haleon confirmed |
+| Higherin (RateMyPlacement) | GSK, AstraZeneca | Discovery only |
+| Gradcracker | Insight events, summer placements | Discovery only |
+| Milkround, Prospects, Nature Careers, PharmiWeb | Searched | Nothing extra found for this cycle |
+| LinkedIn | Not used | Pages need sign-in |
