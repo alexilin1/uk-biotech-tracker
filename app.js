@@ -14,7 +14,7 @@ import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle
 import { renderDotField, renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
-import { draftEmail } from './email.js';
+import { draftEmail, wordCount } from './email.js';
 import { blankEntry, todayIso, trackerFromCsv, trackerRows } from './tracker.js';
 import { renderTrackerView } from './views-tracker.js';
 import { renderCompanyOutreach } from './views-company.js';
@@ -103,16 +103,24 @@ const listHref = () => document.querySelector('[data-nav="list"]').getAttribute(
 
 function wireEmailForm(company) {
   const draft = byId('email-draft');
-  draft.value = draftEmail(company, loadSender());
-  const fields = [['sender-name', 'name'], ['sender-course', 'course'], ['sender-university', 'uni']];
+  const showDraft = sender => {
+    draft.value = draftEmail(company, sender);
+    byId('email-words').textContent = `${wordCount(draft.value)} words`;
+  };
+  const saveAndShow = (key, value) => {
+    const sender = loadSender();
+    sender[key] = value;
+    saveSender(sender);
+    showDraft(sender);
+  };
+  showDraft(loadSender());
+  const fields = [['sender-name', 'name'], ['sender-course', 'course'], ['sender-university', 'uni'], ['sender-hook', 'hook']];
   for (const [id, key] of fields) {
-    byId(id).addEventListener('input', event => {
-      const sender = loadSender();
-      sender[key] = event.target.value;
-      saveSender(sender);
-      draft.value = draftEmail(company, sender);
-    });
+    byId(id).addEventListener('input', event => saveAndShow(key, event.target.value));
   }
+  document.querySelectorAll('input[name="offer"]').forEach(radio => {
+    radio.addEventListener('change', () => saveAndShow('offer', radio.value));
+  });
   byId('copy-email').addEventListener('click', async () => {
     const message = byId('copy-message');
     try {

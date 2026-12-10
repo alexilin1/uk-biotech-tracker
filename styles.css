@@ -1962,6 +1962,149 @@ button.field-chip:hover {
 }
 
 /* Write my email */
+.email-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.who-to-email {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--colour-rule);
+}
+
+.who-to-email .fact-note {
+  display: block;
+  margin-top: var(--space-2);
+}
+
+.contact-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-people li {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--colour-subtle);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+}
+
+.contact-links {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.contact-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-links .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--colour-ink-3);
+}
+
+.contact-links .contact-missing {
+  color: var(--colour-ink-3);
+}
+
+.offer-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.offer-picker legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--colour-ink-2);
+}
+
+.offer-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.offer-option {
+  position: relative;
+}
+
+.offer-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+}
+
+.offer-option span {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.offer-option span:hover {
+  border-color: var(--colour-ink-3);
+}
+
+.offer-option input:checked + span {
+  border-color: var(--colour-brand);
+  background: var(--colour-brand-subtle);
+  color: var(--colour-brand-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.offer-option input:focus-visible + span {
+  outline: 2px solid var(--colour-brand);
+  outline-offset: 2px;
+}
+
+.hook-field {
+  margin-top: var(--space-3);
+}
+
+.hook-field .fact-note {
+  font-weight: var(--weight-regular);
+}
+
+.word-count {
+  font-size: var(--text-xs);
+  color: var(--colour-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 899px) {
+  .email-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
 .tips {
   padding-left: var(--space-5);
   font-size: var(--text-s);
@@ -1990,6 +2133,7 @@ button.field-chip:hover {
 .sender-field .input {
   width: 100%;
   min-width: 0;
+  font-weight: var(--weight-regular);
 }
 
 .email-draft {
