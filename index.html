@@ -132,7 +132,12 @@ a{color:var(--accink);text-underline-offset:3px}
 .est div{font-size:13px;color:var(--soft)}
 .est b{display:block;font:600 18px/1.1 Sora,sans-serif;color:var(--ink);white-space:nowrap}
 .est b.hi{color:var(--accink)}
-.why{font-size:14px;color:var(--soft);margin:0}.why b{color:var(--ink);font-weight:600}
+.whybtn{border:0;background:none;padding:0;font:600 18px/1.1 Sora,sans-serif;color:var(--accink);display:inline-flex;align-items:center;gap:5px;cursor:help;min-height:32px}
+.whybtn.pill{font:600 15px/1.2 "Source Sans 3",sans-serif;color:var(--ink);padding:2px 8px;background:color-mix(in srgb,var(--acc) calc(var(--v) * 1%),var(--card));border-radius:999px}
+.whybtn i{font:600 11px/1 "Source Sans 3",sans-serif;font-style:normal;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;display:inline-grid;place-items:center;opacity:.75}
+#tip{position:fixed;z-index:20;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none}
+#tip b{font-weight:600}
+#tip .c{display:block;margin-top:6px;opacity:.8}
 .conf{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--rule)}
 .conf.high{background:color-mix(in srgb,#2f9e44 18%,var(--card))}.conf.medium{background:color-mix(in srgb,#f59f00 20%,var(--card))}.conf.low{background:color-mix(in srgb,var(--soft) 16%,var(--card))}
 .star{border:0;background:none;font-size:22px;line-height:1;min-width:44px;min-height:44px;color:var(--soft);margin:-10px -10px 0 0}
@@ -182,7 +187,7 @@ tr.row{cursor:pointer}
 tr.row:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
 .co{font-weight:600}
 .pill{display:inline-block;min-width:3.2em;text-align:center;padding:2px 8px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--acc) calc(var(--v) * 1%),var(--card))}
-@media(min-width:701px){#estTable table{min-width:1300px}#invTable table{min-width:1180px}#invTable td:nth-child(9){min-width:14em}}
+@media(min-width:701px){#estTable table{min-width:1100px}#invTable table{min-width:1180px}#invTable td:nth-child(9){min-width:14em}}
 @media(max-width:700px){thead{display:none}tr.row{display:grid;padding:10px 4px;border-bottom:1px solid var(--rule)}tr.row td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 10px;text-align:right}tr.row td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none;text-align:left}td.n{white-space:normal}}
 </style>
 <section data-page="investors" class="band" hidden><div class="wrap">
@@ -297,6 +302,7 @@ textarea#mail{width:100%;min-height:180px;border:1px solid var(--rule);border-ra
 @media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}.me{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer class="band"><div class="wrap">Compiled from public funding announcements up to December 2026. Estimates are our own rough model, explained on the Method page; they are not facts about any company and not investment advice. Startups rarely publish whether they take interns, so always ask.</div></footer>
+<div id="tip" role="tooltip" hidden></div>
 <dialog id="dlg" aria-labelledby="dTitle"><div class="dh"><div><h2 id="dTitle"></h2><div class="tag" id="dTag"></div></div><button class="x" id="dX" aria-label="Close">×</button></div><div class="db" id="dBody"></div></dialog>
 
 <script src="data.js"></script>
@@ -425,8 +431,7 @@ function students(r) {
     <span class="tag"><b style="background:${AREAS[d.area][1]}"></b>${AREAS[d.area][0]} · ${sn(d.stage)} · ${esc(d.city)}</span>
     <p>${esc(d.what)}</p>
     ${d.lead ? `<p class="meta">Contact: ${esc(d.lead)}</p>` : ''}${d.people ? `<p class="meta" style="color:var(--accink)">${esc(d.people)}</p>` : ''}
-    <div class="est"><div><b class="hi">${d.e.intern}%</b>internship chance<br>${d.e.iLo}–${d.e.iHi}%, ${d.e.confLabel} confidence</div><div><b>${d.e.known != null ? esc(d.team) : rng(d.e)}</b>team${d.e.known != null ? ' (known)' : ' (est.)'}</div><div><b>${d.e.potential}</b>potential /100</div></div>
-    <p class="why"><b>Why ${d.e.intern}%:</b> ${esc(d.e.whyTxt)}.</p>
+    <div class="est"><div><button class="whybtn hi" data-why="${d.id}" aria-describedby="tip">${d.e.intern}%<i aria-hidden="true">?</i></button>internship chance</div><div><b>${d.e.known != null ? esc(d.team) : rng(d.e)}</b>team${d.e.known != null ? ' (known)' : ' (est.)'}</div><div><b>${d.e.potential}</b>potential /100</div></div>
     <div class="acts"><button class="btn p" data-open="${d.id}">Details &amp; email</button><button class="btn" data-open="${d.id}" data-tab="est">Estimates</button></div></article>`).join('') + `</div>` : `<div class="empty">No startups match. Try clearing the search or choosing another field or location.</div>`;
   const sl = D.filter(d => stars.has(d.id));
   $('shortList').innerHTML = sl.length ? sl.map(d => `<p style="margin:0 0 8px"><a href="#students" data-open="${d.id}">${esc(d.name)}</a> <span class="meta">· ${d.e.intern}% · ${esc(d.city)}</span></p>`).join('') : '<p class="note">Nothing starred yet.</p>';
@@ -461,8 +466,8 @@ function estimates(r) {
   <div class="card"><h3>Average team vs Carta benchmarks</h3><p>Carta's averages count staff on the day of fundraising, across all sectors. Ours assume the money has been spent on hiring, and biotech labs need more people, so ours should sit somewhat higher.</p><div class="cmp">${stageRows}</div><div class="key"><span><b style="background:var(--acc)"></b>Our average estimate</span><span><b style="background:var(--ink);width:3px"></b>Carta average at fundraise</span></div></div>
   <div class="card"><h3>Internship chance across the list</h3><p>Average ${avgI}%. For comparison, 59% of UK employers polled by the Sutton Trust offer internships, and small firms are about half as likely as large ones, so tiny startups should land well below that.</p><div class="cmp">${internRows}</div><p class="note" style="margin:10px 0 0">Confidence: ${D.filter(d => d.e.confLabel === 'high').length} high, ${D.filter(d => d.e.confLabel === 'medium').length} medium, ${D.filter(d => d.e.confLabel === 'low').length} low. No startup here publishes intern numbers, so this can't yet be checked company by company.</p></div>
   <div class="card"><h3>Potential scores</h3><p>Scores range from ${Math.min(...ps)} to ${Math.max(...ps)}. Highest: ${top.map(d => esc(d.name) + ' (' + d.e.potential + ')').join(', ')}. For context, about 1 in 4 seed-funded startups in Carta's 2022 cohort raised a Series A within roughly four years.</p><div class="hist">${hb.map(v => `<i style="height:${v / hmax * 100}%" title="${v} startups"></i>`).join('')}</div><div class="hx">${hb.map((_, i) => `<span>${i * 10}</span>`).join('')}</div></div>`;
-  $('estTable').innerHTML = r.length ? `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Company</th><th>Field</th><th>Location</th><th>Money used</th><th>Team estimate</th><th>Known team</th><th>Internship chance</th><th>Confidence</th><th>Why</th><th>Potential</th></tr></thead><tbody>` +
-    r.map(d => `<tr class="row" data-open="${d.id}" data-tab="est" tabindex="0"><td data-l="Company" class="co">${esc(d.name)}</td><td data-l="Field">${AREAS[d.area][0]}</td><td data-l="Location">${esc(d.city)}</td><td data-l="Money used" class="n">${usdLabel(d.e.amt)}${d.e.assumed ? ' (stage typical)' : ''}</td><td data-l="Team estimate" class="n">${rng(d.e)}</td><td data-l="Known team" class="n">${esc(d.team || 'Not stated')}</td><td data-l="Internship chance" class="n">${pill(d.e.intern, .7, '%')}<br><span class="meta">${d.e.iLo}–${d.e.iHi}%</span></td><td data-l="Confidence" class="n"><span class="conf ${d.e.confLabel}">${d.e.confLabel} · ${d.e.conf}</span></td><td data-l="Why" style="min-width:16em;font-size:14px">${esc(d.e.whyTxt)}</td><td data-l="Potential" class="n">${pill(d.e.potential, .45)}</td></tr>`).join('') + `</tbody></table></div>` : `<div class="empty">No startups match.</div>`;
+  $('estTable').innerHTML = r.length ? `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Company</th><th>Field</th><th>Location</th><th>Money used</th><th>Team estimate</th><th>Known team</th><th>Internship chance</th><th>Confidence</th><th>Potential</th></tr></thead><tbody>` +
+    r.map(d => `<tr class="row" data-open="${d.id}" data-tab="est" tabindex="0"><td data-l="Company" class="co">${esc(d.name)}</td><td data-l="Field">${AREAS[d.area][0]}</td><td data-l="Location">${esc(d.city)}</td><td data-l="Money used" class="n">${usdLabel(d.e.amt)}${d.e.assumed ? ' (stage typical)' : ''}</td><td data-l="Team estimate" class="n">${rng(d.e)}</td><td data-l="Known team" class="n">${esc(d.team || 'Not stated')}</td><td data-l="Internship chance" class="n"><button class="whybtn pill" style="--v:${Math.round(d.e.intern * .7)}" data-why="${d.id}" aria-describedby="tip">${d.e.intern}%<i aria-hidden="true">?</i></button></td><td data-l="Confidence" class="n"><span class="conf ${d.e.confLabel}">${d.e.confLabel} · ${d.e.conf}</span></td><td data-l="Potential" class="n">${pill(d.e.potential, .45)}</td></tr>`).join('') + `</tbody></table></div>` : `<div class="empty">No startups match.</div>`;
 }
 
 function render() {
@@ -523,7 +528,29 @@ function openD(id, tab) {
   if (!$('dlg').open) $('dlg').showModal();
 }
 
+const tip = $('tip');
+let tipFor = null;
+function showTip(el) {
+  const d = D[+el.dataset.why], e = d.e;
+  tip.innerHTML = `<b>Why ${e.intern}%:</b> ${esc(e.whyTxt.charAt(0).toUpperCase() + e.whyTxt.slice(1))}.<span class="c">Likely range ${e.iLo}–${e.iHi}% · ${e.confLabel} confidence (${e.conf}/100)</span>`;
+  tip.hidden = false; tipFor = el;
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+  const top = r.bottom + 8 + h > innerHeight ? r.top - h - 8 : r.bottom + 8;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(8, top) + 'px';
+}
+const hideTip = () => { tip.hidden = true; tipFor = null; };
+let wasOpen = false;
+document.addEventListener('pointerover', ev => { if (ev.pointerType !== 'mouse') return; const el = ev.target.closest('[data-why]'); if (el && el !== tipFor) showTip(el); else if (!el && tipFor) hideTip(); });
+document.addEventListener('pointerdown', ev => { const el = ev.target.closest('[data-why]'); wasOpen = !!el && el === tipFor && !tip.hidden && ev.pointerType !== 'mouse'; });
+document.addEventListener('focusin', ev => { const el = ev.target.closest('[data-why]'); if (el) showTip(el); else if (tipFor) hideTip(); });
+addEventListener('scroll', hideTip, {passive: true});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') hideTip(); });
+
 document.addEventListener('click', ev => {
+  const w = ev.target.closest('[data-why]');
+  if (w) { ev.stopPropagation(); ev.preventDefault(); wasOpen ? hideTip() : showTip(w); wasOpen = false; return; }
+  if (tipFor) hideTip();
   const t = ev.target.closest('[data-star],[data-open]');
   if (!t) return;
   if (t.dataset.star !== undefined) { const id = +t.dataset.star; stars.has(id) ? stars.delete(id) : stars.add(id); store.set('bt-stars', [...stars]); if ($('dlg').open) openD(id); render(); }
