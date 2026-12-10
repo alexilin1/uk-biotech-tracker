@@ -496,7 +496,7 @@ select.input {
 
 /* Columns: company | field and place | latest round | internship chance | potential | confidence | star */
 .company-list {
-  --list-columns: minmax(0, 1fr) 168px 160px 132px 72px 84px 36px;
+  --list-columns: minmax(0, 1fr) 168px 160px 152px 72px 84px 36px;
 }
 
 .list-head,
@@ -621,6 +621,52 @@ select.input {
 
 .figure-value.main {
   font-size: var(--text-l);
+  line-height: 1.2;
+}
+
+/* "35%  25–45%  ▂▄▆": the figure, its likely range and the confidence level. */
+.figure-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.figure-range {
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--colour-ink-3);
+  white-space: nowrap;
+}
+
+.confidence-marker {
+  flex: none;
+  width: 11px;
+  height: 10px;
+}
+
+.confidence-marker .on {
+  fill: var(--colour-data);
+}
+
+.confidence-marker .off {
+  fill: var(--colour-data-track);
+}
+
+/* Thin 0–100 bar under each figure, one colour. */
+.figure-bar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: var(--space-1);
+}
+
+.bar-track {
+  fill: var(--colour-data-track);
+}
+
+.bar-value {
+  fill: var(--colour-data);
 }
 
 /* On wide screens the three figures are columns of the row; on phones, one line. */
@@ -681,7 +727,7 @@ select.input {
 
 @media (max-width: 1079px) {
   .company-list {
-    --list-columns: minmax(0, 1fr) 160px 124px 64px 80px 36px;
+    --list-columns: minmax(0, 1fr) 160px 144px 64px 80px 36px;
   }
 
   .round-cell,
@@ -741,7 +787,17 @@ select.input {
   }
 
   .figure-cell {
+    flex: 1 1 0;
+    min-width: 0;
     text-align: left;
+  }
+
+  .intern-cell {
+    flex-grow: 2;
+  }
+
+  .figure-line {
+    justify-content: flex-start;
   }
 
   .mobile-label {
@@ -1018,7 +1074,7 @@ select.input {
 .tooltip {
   position: fixed;
   z-index: 20;
-  max-width: min(320px, calc(100vw - 24px));
+  width: min(300px, calc(100vw - 24px));
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-m);
   background: var(--colour-tooltip);
@@ -1028,8 +1084,16 @@ select.input {
   pointer-events: none;
 }
 
-.tooltip .range {
-  display: block;
+.tip-title {
+  margin-bottom: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+
+.tooltip .points > div {
+  border-color: color-mix(in srgb, var(--colour-on-tooltip) 20%, transparent);
+}
+
+.tip-range {
   margin-top: var(--space-2);
   opacity: 0.8;
 }
@@ -1077,10 +1141,6 @@ select.input {
 }
 
 .detail-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
   margin-top: var(--space-1);
   font-size: var(--text-s);
   color: var(--colour-ink-3);
@@ -1127,37 +1187,117 @@ select.input {
   color: var(--colour-ink-2);
 }
 
-.detail-figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-7);
+
+
+
+.estimates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: var(--space-5);
-  padding-block: var(--space-4);
   border-block: 1px solid var(--colour-rule);
 }
 
-.detail-figures dt {
-  font-size: var(--text-xs);
+.estimate {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.estimate:first-child {
+  padding-left: 0;
+}
+
+.estimate:last-child {
+  padding-right: 0;
+}
+
+.estimate + .estimate {
+  border-left: 1px solid var(--colour-rule);
+}
+
+.estimate-label {
+  font-size: var(--text-s);
   font-weight: var(--weight-medium);
   color: var(--colour-ink-3);
 }
 
-.detail-figures dd {
+.estimate-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.estimate-value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.estimate-figure .figure-range {
+  font-size: var(--text-s);
+}
+
+.estimate .figure-bar {
+  margin-block: var(--space-2) var(--space-4);
+}
+
+.estimate-subhead {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-s);
+}
+
+.estimate-link {
+  margin-top: var(--space-3);
+  font-size: var(--text-s);
+}
+
+/* Label and points, one per line, used on the company page and in the tooltip. */
+.points {
+  font-size: var(--text-s);
+}
+
+.points > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: 3px;
+  border-top: 1px solid var(--colour-rule);
+}
+
+.points dd {
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.points-max {
+  font-weight: var(--weight-regular);
+  color: var(--colour-ink-3);
+}
+
+.points-note dt {
+  font-style: italic;
+}
+
+.check-mark {
+  display: inline-block;
+  width: 1.25em;
+}
+
+.inputs .unknown {
+  color: var(--colour-ink-3);
 }
 
 .detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-7);
   margin-top: var(--space-6);
   align-items: start;
 }
 
-.detail-main {
-  display: grid;
-  gap: var(--space-7);
-}
 
 .section-title {
   margin-bottom: var(--space-3);
@@ -1190,40 +1330,10 @@ select.input {
   padding: 0;
 }
 
-.breakdown {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-1) var(--space-3);
-  padding-block: var(--space-3);
-  border-top: 1px solid var(--colour-rule);
-  font-size: var(--text-s);
-}
 
-.breakdown b {
-  font-weight: var(--weight-medium);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
 
-.breakdown-title {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-3);
-  font-weight: var(--weight-semibold);
-}
 
-.breakdown .full-width {
-  grid-column: 1 / -1;
-  color: var(--colour-ink-2);
-}
 
-.aside-link {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--colour-rule);
-  font-size: var(--text-s);
-}
 
 .tips {
   padding-left: var(--space-5);
@@ -1250,6 +1360,11 @@ select.input {
   color: var(--colour-ink-3);
 }
 
+.sender-field .input {
+  width: 100%;
+  min-width: 0;
+}
+
 .email-draft {
   width: 100%;
   min-height: 280px;
@@ -1274,6 +1389,23 @@ select.input {
 @media (max-width: 959px) {
   .detail-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 719px) {
+  .estimates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .estimate,
+  .estimate:first-child,
+  .estimate:last-child {
+    padding-inline: 0;
+  }
+
+  .estimate + .estimate {
+    border-left: 0;
+    border-top: 1px solid var(--colour-rule);
   }
 }
 

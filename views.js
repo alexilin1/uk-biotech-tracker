@@ -1,6 +1,6 @@
 // Render functions: each takes data and returns an HTML string. No state, no events.
 
-import { FIELDS, CARTA_TEAM, MONTHLY_SPEND_PER_PERSON, TEAM_CAP, stageLabel } from './model.js';
+import { FIELDS, CARTA_TEAM, MONTHLY_SPEND_PER_PERSON, stageLabel } from './model.js';
 import { escapeHtml, formatDate, formatUsd, plural, percent, capitalise, sourceHost, initials } from './format.js';
 
 export const fieldLabel = company => FIELDS[company.field].label;
@@ -38,9 +38,40 @@ export function renderMonogram(company) {
   return `<span class="monogram field-${company.field}" aria-hidden="true">${escapeHtml(initials(company.name))}</span>`;
 }
 
+/* ---------- Figures: internship chance, potential, confidence ---------- */
+
+// A thin 0–100 bar, so figures compare at a glance down the list.
+export function renderBar(value) {
+  return '<svg class="figure-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">'
+    + `<rect class="bar-track" width="100" height="4"/><rect class="bar-value" width="${Math.max(0, Math.min(100, value))}" height="4"/></svg>`;
+}
+
+const CONFIDENCE_LEVELS = { low: 1, medium: 2, high: 3 };
+
+// Three steps, filled up to the confidence level.
+export function renderConfidenceMarker(level) {
+  const filled = CONFIDENCE_LEVELS[level];
+  const steps = [0, 1, 2].map(step => `<rect class="${step < filled ? 'on' : 'off'}" x="${step * 4}" y="${6 - step * 3}" width="3" height="${4 + step * 3}"/>`).join('');
+  return `<svg class="confidence-marker" viewBox="0 0 11 10" role="img" aria-label="${capitalise(level)} confidence"><title>${capitalise(level)} confidence</title>${steps}</svg>`;
+}
+
+const signed = points => (points > 0 ? `+${points}` : `${points}`);
+
+// The model labels the team factor "Team of about N"; say where N comes from.
+function factorLabel(company, factor) {
+  if (factor.key !== 'team') return factor.label;
+  const { team } = company.estimate;
+  return team.known != null ? `Published team of ${company.teamSize}` : `Estimated team of about ${team.mid}`;
+}
+
 function renderInternFigure(company) {
-  return `<button class="why-button figure-value main" type="button" data-why="${company.slug}" aria-describedby="tooltip">`
-    + `${company.estimate.internChance}%</button>`;
+  const { estimate } = company;
+  return `<div class="figure-line">
+      <button class="why-button figure-value main" type="button" data-why="${company.slug}" aria-describedby="tooltip" aria-label="Internship chance ${estimate.internChance}%, likely ${estimate.internLow} to ${estimate.internHigh}%">${estimate.internChance}%</button>
+      <span class="figure-range" aria-hidden="true">${estimate.internLow}–${estimate.internHigh}%</span>
+      ${renderConfidenceMarker(estimate.confidenceLabel)}
+    </div>
+    ${renderBar(estimate.internChance)}`;
 }
 
 export function renderCompanyRow(company, starred) {
@@ -63,8 +94,8 @@ export function renderCompanyRow(company, starred) {
     </div>
     <div class="figures">
       <div class="figure-cell intern-cell"><span class="mobile-label">Internship chance</span>${renderInternFigure(company)}</div>
-      <div class="figure-cell potential-cell"><span class="mobile-label">Potential</span><span class="figure-value">${estimate.potential}</span></div>
-      <div class="figure-cell confidence-cell"><span class="mobile-label">Confidence</span><span class="figure-value">${estimate.confidence}</span></div>
+      <div class="figure-cell potential-cell"><span class="mobile-label">Potential</span><span class="figure-value">${estimate.potential}</span>${renderBar(estimate.potential)}</div>
+      <div class="figure-cell confidence-cell"><span class="mobile-label">Confidence</span><span class="figure-value">${estimate.confidence}</span>${renderBar(estimate.confidence)}</div>
     </div>
     <div class="star-cell">${renderStarButton(company, starred)}</div>
   </li>`;
@@ -82,10 +113,20 @@ export function renderCompanyList(list, shortlist) {
   return `${LIST_HEAD}<ol class="company-rows">${list.map(company => renderCompanyRow(company, shortlist.has(company.slug))).join('')}</ol>`;
 }
 
+// Points behind the internship chance, with a note if the total was kept within 5–65%.
+function renderInternPoints(company) {
+  const { estimate } = company;
+  const rows = estimate.internFactors
+    .map(factor => `<div><dt>${escapeHtml(factorLabel(company, factor))}</dt><dd>${signed(factor.points)}</dd></div>`).join('');
+  const kept = estimate.internTotal !== estimate.internChance
+    ? `<div class="points-note"><dt>Kept between 5% and 65%</dt><dd>${estimate.internChance}</dd></div>` : '';
+  return `<dl class="points">${rows}${kept}</dl>`;
+}
+
 export function renderTooltip(company) {
   const { estimate } = company;
-  return `<b>Why ${estimate.internChance}%:</b> ${escapeHtml(capitalise(estimate.internReason))}.`
-    + `<span class="range">Likely range ${estimate.internLow}–${estimate.internHigh}% · ${estimate.confidenceLabel} confidence (${estimate.confidence}/100)</span>`;
+  return `<p class="tip-title">Why ${estimate.internChance}%</p>${renderInternPoints(company)}`
+    + `<p class="tip-range">Likely ${estimate.internLow}–${estimate.internHigh}% · ${estimate.confidenceLabel} confidence</p>`;
 }
 
 /* ---------- By field ---------- */
@@ -277,6 +318,15 @@ export function teamSizeLabel(company) {
   return team.known != null ? `${company.teamSize} (published)` : `~${teamRange(team)} (est.)`;
 }
 
+function teamSizeNote(company) {
+  const { estimate } = company;
+  if (estimate.team.known != null) return `Our model would estimate ${teamRange(estimate.team)}`;
+  const money = estimate.amountAssumed
+    ? `${formatUsd(estimate.amountUsed)}, typical for the stage (amount not public)`
+    : `${formatUsd(estimate.amountUsed)} raised`;
+  return `From ${money}, at $${MONTHLY_SPEND_PER_PERSON / 1000}k per person a month over 18–30 months`;
+}
+
 const DIRECTORS_PREFIX = 'Directors (Companies House): ';
 const COMPANIES_HOUSE = 'https://find-and-update.company-information.service.gov.uk/company/';
 
@@ -296,6 +346,19 @@ function renderPeople(company) {
   return ['Founders and leaders', escapeHtml(company.leaders)];
 }
 
+// One link per source, named by site; repeats of a site are numbered.
+function renderSources(urls) {
+  const seen = new Map();
+  const links = urls.map(url => {
+    const host = sourceHost(url);
+    const count = (seen.get(host) || 0) + 1;
+    seen.set(host, count);
+    const repeated = urls.filter(other => sourceHost(other) === host).length > 1;
+    return `<li>${externalLink(url, repeated ? `${host} (${count})` : host)}</li>`;
+  });
+  return `<ul class="source-links">${links.join('')}</ul>`;
+}
+
 function renderFacts(company) {
   const sources = [company.sourceUrl, ...(company.moreSources || [])];
   const facts = [
@@ -308,9 +371,9 @@ function renderFacts(company) {
     ['Total raised', escapeHtml(company.totalRaised || 'Not stated')],
     ['Investors', escapeHtml(company.investors || 'Not stated')],
     company.grants && ['Grants', escapeHtml(company.grants)],
-    ['Team size', escapeHtml(teamSizeLabel(company))],
+    ['Team size', escapeHtml(teamSizeLabel(company)) + note(teamSizeNote(company))],
     company.hiringSignal && ['Hiring', escapeHtml(company.hiringSignal)],
-    [sources.length > 1 ? 'Sources' : 'Source', `<ul class="source-links">${sources.map(url => `<li>${externalLink(url, sourceHost(url))}</li>`).join('')}</ul>`],
+    [sources.length > 1 ? 'Sources' : 'Source', renderSources(sources)],
   ].filter(Boolean);
   return `<dl class="facts">${facts.map(([term, detail]) => `<div><dt>${term}</dt><dd>${detail}</dd></div>`).join('')}</dl>`;
 }
@@ -341,37 +404,51 @@ function renderEmailSection(sender) {
     </div>`;
 }
 
-function renderDetailFigures(company) {
-  const { estimate } = company;
-  return `<dl class="detail-figures">
-    <div><dt>Internship chance</dt><dd class="figure-value main">${estimate.internChance}%</dd></div>
-    <div><dt>Potential</dt><dd class="figure-value">${estimate.potential}</dd></div>
-    <div><dt>Confidence</dt><dd class="figure-value">${estimate.confidence}</dd></div>
-  </dl>`;
+// What the confidence score rests on: each input, published or not.
+const CONFIDENCE_INPUTS = {
+  amount: 'Funding amount', date: 'Funding date', team: 'Team size', hiring: 'Hiring news', founded: 'Founding year',
+};
+
+function renderConfidenceInputs(company) {
+  const rows = company.estimate.confidenceParts.filter(part => CONFIDENCE_INPUTS[part.key]).map(part => {
+    const known = part.points > 0;
+    const label = part.key === 'date' && known && part.points < part.max ? 'Funding date (year only)' : CONFIDENCE_INPUTS[part.key];
+    return `<div class="${known ? 'known' : 'unknown'}"><dt><span class="check-mark" aria-hidden="true">${known ? '✓' : '✗'}</span>${label}`
+      + `<span class="visually-hidden">${known ? ', published' : ', not published'}</span></dt><dd>${signed(part.points)}</dd></div>`;
+  }).join('');
+  return `<dl class="points inputs"><div><dt>Starting point</dt><dd>+10</dd></div>${rows}</dl>`;
 }
 
-function renderBreakdownRows(parts, withMax) {
-  return parts.map(part => `<span>${escapeHtml(part.label)}</span><b>${withMax ? `${part.points} / ${part.max}` : `${part.points > 0 ? '+' : ''}${part.points}`}</b>`).join('');
+function renderPotentialPoints(company) {
+  return `<dl class="points">${company.estimate.potentialParts
+    .map(part => `<div><dt>${escapeHtml(part.label)}</dt><dd>${part.points}<span class="points-max"> / ${part.max}</span></dd></div>`).join('')}</dl>`;
 }
 
-function renderDetailEstimates(company) {
+function renderEstimate(id, label, figure, value, body) {
+  return `<section class="estimate" aria-labelledby="estimate-${id}">
+      <h2 class="estimate-label" id="estimate-${id}">${label}</h2>
+      <p class="estimate-figure">${figure}</p>
+      ${renderBar(value)}
+      ${body}
+    </section>`;
+}
+
+function renderEstimates(company) {
   const { estimate } = company;
-  const { team } = estimate;
-  const teamSummary = team.known != null
-    ? `${escapeHtml(company.teamSize)} known · model ${team.low}–${team.high}`
-    : team.low === team.high ? `about ${teamRange(team)} (at the cap)` : `about ${team.mid} (${team.low}–${team.high})`;
-  return `<div class="breakdown"><div class="breakdown-title"><span>Team size</span><span>${teamSummary}</span></div>
-      <span>Money used for the estimate</span><b>${formatUsd(estimate.amountUsed)}${estimate.amountAssumed ? ' (typical for stage)' : ''}</b>
-      <span>Spend per person per month</span><b>$${MONTHLY_SPEND_PER_PERSON / 1000}k</b>
-      <span>Assumed runway</span><b>18–30 months</b>
-      <span>Cap for ${stageLabel(company.stage).toLowerCase()}</span><b>${TEAM_CAP[company.stage]}</b></div>
-    <div class="breakdown"><div class="breakdown-title"><span>Internship chance</span><span>${estimate.internChance}% (likely ${estimate.internLow}–${estimate.internHigh}%)</span></div>
-      <span class="full-width">Why: ${escapeHtml(estimate.internReason)}.</span>
-      ${renderBreakdownRows(estimate.internFactors, false)}</div>
-    <div class="breakdown"><div class="breakdown-title"><span>Confidence</span><span>${estimate.confidence}/100 · ${estimate.confidenceLabel}</span></div>
-      ${renderBreakdownRows(estimate.confidenceParts, true)}</div>
-    <div class="breakdown"><div class="breakdown-title"><span>Potential</span><span>${estimate.potential}/100</span></div>
-      ${renderBreakdownRows(estimate.potentialParts, true)}</div>`;
+  const intern = renderEstimate('intern', 'Internship chance',
+    `<span class="estimate-value">${estimate.internChance}%</span><span class="figure-range">likely ${estimate.internLow}–${estimate.internHigh}%</span>${renderConfidenceMarker(estimate.confidenceLabel)}`,
+    estimate.internChance,
+    `<h3 class="estimate-subhead">Why ${estimate.internChance}%</h3>${renderInternPoints(company)}
+      <p class="estimate-link"><a href="#/method/internship">How we estimate this</a></p>`);
+  const potential = renderEstimate('potential', 'Potential',
+    `<span class="estimate-value">${estimate.potential}</span><span class="figure-range">out of 100</span>`,
+    estimate.potential,
+    `<h3 class="estimate-subhead">Public signals of momentum</h3>${renderPotentialPoints(company)}`);
+  const confidence = renderEstimate('confidence', 'Confidence',
+    `<span class="estimate-value">${estimate.confidence}</span><span class="figure-range">out of 100 · ${estimate.confidenceLabel}</span>`,
+    estimate.confidence,
+    `<h3 class="estimate-subhead">What's published</h3>${renderConfidenceInputs(company)}`);
+  return `<div class="estimates">${intern}${potential}${confidence}</div>`;
 }
 
 const renderBackLink = href => `<a class="back-link" href="${escapeHtml(href)}">← All companies</a>`;
@@ -388,22 +465,15 @@ export function renderCompanyPage(company, { sender, starred, backHref }) {
     </header>
     ${company.statusNote ? `<p class="notice">${escapeHtml(company.statusNote)}</p>` : ''}
     <p class="detail-description">${escapeHtml(company.description)}</p>
-    ${renderDetailFigures(company)}
+    ${renderEstimates(company)}
     <div class="detail-grid">
-      <div class="detail-main">
-        <section class="detail-section" aria-labelledby="facts-title">
-          <h2 class="section-title" id="facts-title">Company</h2>
-          ${renderFacts(company)}
-        </section>
-        <section class="detail-section" aria-labelledby="write-title">
-          <h2 class="section-title" id="write-title">Write to them</h2>
-          ${renderEmailSection(sender)}
-        </section>
-      </div>
-      <section class="detail-section detail-aside" aria-labelledby="estimates-title">
-        <h2 class="section-title" id="estimates-title">How the estimates are built</h2>
-        ${renderDetailEstimates(company)}
-        <p class="aside-link"><a href="#/method">How we estimate this</a></p>
+      <section class="detail-section" aria-labelledby="facts-title">
+        <h2 class="section-title" id="facts-title">Company</h2>
+        ${renderFacts(company)}
+      </section>
+      <section class="detail-section" aria-labelledby="write-title">
+        <h2 class="section-title" id="write-title">Write to them</h2>
+        ${renderEmailSection(sender)}
       </section>
     </div>`;
 }
