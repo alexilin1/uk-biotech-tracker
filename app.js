@@ -3,7 +3,7 @@
 
 import { COMPANIES } from './data.js';
 import { FIELDS, estimate, stageLabel, typicalRaisedByStage } from './model.js';
-import { loadShortlist, saveShortlist, loadSender, saveSender } from './storage.js';
+import { loadShortlist, saveShortlist, loadSender, saveSender, loadTheme, saveTheme } from './storage.js';
 import { escapeHtml, cityKey } from './format.js';
 import {
   fieldLabel, STAGE_ORDER, renderCompanyList, renderTooltip, renderFieldsView, renderMethodChecks,
@@ -99,7 +99,12 @@ function applyFiltersFromHash(query) {
 
 /* ---------- Views ---------- */
 
+// What the list on screen was rendered for, so returning to it doesn't redraw it
+// (redrawing would lose the scroll position). Stars update in place.
+let renderedListKey = null;
+
 function renderList() {
+  renderedListKey = `${filtersToHash()} ${readFilters().shortlistOnly}`;
   const list = visibleCompanies();
   byId('shortlist-count').textContent = shortlist.size;
   byId('result-count').textContent = list.length === companies.length
@@ -151,7 +156,7 @@ function renderCompanyView(slug) {
 // Each view renders itself and returns its page title.
 const VIEWS = {
   list: () => {
-    renderList();
+    if (renderedListKey !== `${filtersToHash()} ${readFilters().shortlistOnly}`) renderList();
     return '';
   },
   fields: () => {
@@ -322,7 +327,13 @@ function onFilterChange() {
   renderList();
 }
 
-Object.values(FILTER_INPUTS).forEach(id => byId(id).addEventListener('input', onFilterChange));
+// Typing in the search box re-renders after a short pause; the menus re-render at once.
+let searchTimer = null;
+Object.values(FILTER_INPUTS).forEach(id => byId(id).addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  if (id === 'search') searchTimer = setTimeout(onFilterChange, 120);
+  else onFilterChange();
+}));
 
 byId('shortlist-only').addEventListener('click', () => {
   const button = byId('shortlist-only');
@@ -375,6 +386,14 @@ function fillFilterOptions() {
     element.textContent = companies.length;
   });
 }
+
+const themeSelect = byId('theme');
+themeSelect.value = loadTheme();
+themeSelect.addEventListener('input', () => {
+  saveTheme(themeSelect.value);
+  if (themeSelect.value) document.documentElement.dataset.theme = themeSelect.value;
+  else delete document.documentElement.dataset.theme;
+});
 
 fillFilterOptions();
 window.addEventListener('hashchange', route);

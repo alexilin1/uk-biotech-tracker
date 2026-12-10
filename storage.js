@@ -3,6 +3,7 @@
 
 const SHORTLIST_KEY = 'bt-stars';
 const SENDER_KEY = 'bt-me';
+const THEME_KEY = 'bt-theme';
 
 // Until December 2026 the shortlist stored each company's position in the
 // list. These are the companies in that original order, so old shortlists
@@ -57,4 +58,14 @@ export function loadSender() {
 
 export function saveSender(sender) {
   write(SENDER_KEY, sender);
+}
+
+// '' follows the system; 'light' or 'dark' overrides it (applied early by theme.js).
+export function loadTheme() {
+  const theme = read(THEME_KEY, '');
+  return theme === 'light' || theme === 'dark' ? theme : '';
+}
+
+export function saveTheme(theme) {
+  write(THEME_KEY, theme);
 }
