@@ -16,12 +16,13 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="#/">UK Biotech Tracker</a>
+    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker">UK Biotech<span class="wordmark-end"> Tracker</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
       <a href="#/fields" data-nav="fields">By field</a>
       <a href="#/method" data-nav="method">Method</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
@@ -146,13 +147,6 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a></p>
-    <label class="theme-setting">Theme
-      <select class="input" id="theme">
-        <option value="">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </label>
   </div>
 </footer>
 

@@ -267,6 +267,7 @@ button {
 }
 
 .wordmark {
+  white-space: nowrap;
   font-weight: var(--weight-semibold);
   color: var(--colour-ink);
   text-decoration: none;
@@ -281,6 +282,7 @@ button {
 
 .site-nav a {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   min-height: 56px;
   padding-inline: var(--space-2);
@@ -301,6 +303,39 @@ button {
   border-bottom-color: var(--colour-accent);
 }
 
+/* Light/dark switch: a moon in light mode, a sun in dark mode. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--colour-ink-2);
+}
+
+.theme-toggle:hover {
+  color: var(--colour-ink);
+  background: var(--colour-subtle);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle[aria-pressed="true"] .icon-moon {
+  display: none;
+}
+
+.theme-toggle[aria-pressed="true"] .icon-sun {
+  display: block;
+}
+
 @media (max-width: 640px) {
   .header-inner {
     gap: var(--space-2);
@@ -309,6 +344,36 @@ button {
   .site-nav a {
     min-height: 52px;
     padding-inline: 6px;
+  }
+}
+
+/* Narrow phones: "UK Biotech" leaves room for the light/dark switch. */
+@media (max-width: 419px) {
+  .wordmark-end {
+    display: none;
+  }
+
+  .header-inner {
+    gap: var(--space-1);
+  }
+
+  .site-nav {
+    gap: 0;
+  }
+
+  .theme-toggle {
+    margin-right: calc(-1 * var(--space-2));
+  }
+}
+
+@media (max-width: 359px) {
+  .wordmark,
+  .site-nav a {
+    font-size: var(--text-xs);
+  }
+
+  .site-nav a {
+    padding-inline: var(--space-1);
   }
 }
 
@@ -1069,23 +1134,11 @@ select.input {
   color: var(--colour-ink-3);
 }
 
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-4) var(--space-6);
-}
-
 .footer-inner p {
   max-width: 80ch;
 }
 
-.theme-setting {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
+
 
 /* ---------- Tooltip ---------- */
 

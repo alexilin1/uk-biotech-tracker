@@ -387,13 +387,30 @@ function fillFilterOptions() {
   });
 }
 
-const themeSelect = byId('theme');
-themeSelect.value = loadTheme();
-themeSelect.addEventListener('input', () => {
-  saveTheme(themeSelect.value);
-  if (themeSelect.value) document.documentElement.dataset.theme = themeSelect.value;
+/* ---------- Light and dark mode ---------- */
+
+// The page follows the device until the switch is used. Switching to the
+// device's own mode clears the choice, so it follows the device again.
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const themeToggle = byId('theme-toggle');
+const isDark = () => (loadTheme() || (systemDark.matches ? 'dark' : 'light')) === 'dark';
+
+function showTheme() {
+  const theme = loadTheme();
+  if (theme) document.documentElement.dataset.theme = theme;
   else delete document.documentElement.dataset.theme;
+  themeToggle.setAttribute('aria-pressed', isDark());
+  themeToggle.title = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+}
+
+themeToggle.addEventListener('click', () => {
+  const wanted = isDark() ? 'light' : 'dark';
+  const deviceTheme = systemDark.matches ? 'dark' : 'light';
+  saveTheme(wanted === deviceTheme ? '' : wanted);
+  showTheme();
 });
+systemDark.addEventListener('change', showTheme);
+showTheme();
 
 fillFilterOptions();
 window.addEventListener('hashchange', route);
