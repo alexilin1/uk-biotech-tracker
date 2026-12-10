@@ -96,6 +96,8 @@ SUBSECTORS = [
 ]
 def subsector(text):
     t = text.lower()
+    if re.search(r'\bcrop|\bplant|agri|wheat|maize|livestock|aquacult|herbicid|weed', t) and not re.search(r'implant|plant-based medicine', t):
+        return 'agri / food biotech'
     for name, rx in SUBSECTORS:
         if re.search(rx, t):
             return name
@@ -124,6 +126,9 @@ def norm_round(s):
 COMPANY_LED = {'Collaborative R&D', 'Grant for R&D', 'Feasibility Studies', 'Study', 'Fast Start Response', 'Launchpad', 'Investment Accelerator',
                'Small Business Research Initiative', 'CR&D Bilateral', 'Research and Innovation', 'Smart', 'Knowledge Transfer Partnership', 'EU-Funded'}
 
+def norm_name(n):
+    return re.sub(r'[^a-z0-9]', '', re.sub(r'\b(limited|ltd)\b', '', n.lower()))
+
 def money_gbp(amount):
     a = (amount or '').strip()
     if not a or a.lower() == 'unknown':
@@ -148,7 +153,7 @@ for r in web:
 grant_nums = {k for k, v in gtr.items() if v.get('projects')}
 all_nums = set(by_num) | grant_nums
 
-rows, borderline, excluded = [], [], []
+rows, borderline, excluded, nonuk = [], [], [], []
 missing_profile = []
 for num in sorted(all_nums):
     p = prof.get(num)
@@ -168,6 +173,8 @@ for num in sorted(all_nums):
     rounds = [norm_round(r.get('round', '')) for r in recs]
     if 'LATE' in rounds:
         reasons.append('raised Series B or later / not early stage')
+    if 'public limited' in (p.get('type') or '').lower() or name.upper().endswith(' PLC'):
+        reasons.append('public limited company (listed or past early stage)')
     if 'IPO' in ' '.join(r.get('round', '') for r in recs):
         reasons.append('listed company')
     # projects
@@ -233,6 +240,8 @@ for num in sorted(all_nums):
             stage = 'Grant-funded'
         else:
             stage = 'unknown'
+    if stage.startswith('unknown') and recs and inc and inc.year <= 2021 and any(r.get('found_via', '').startswith(('investor:', 'directory:', 'campus:')) for r in recs):
+        border_reasons.append('stage not verified: venture-backed since 2021 or earlier and may be past Series A')
     reg, city = region(addr)
     origin = next((r['origin'] for r in recs if r.get('origin') and r['origin'] not in ('none', 'unknown')), '')
     spin = re.sub(r'\s*\((OSE|OCC) portfolio\)', '', origin) if origin and 'portfolio' not in origin.lower() or origin.startswith(('Oxford (OSE', 'Edinburgh (OCC')) else ''
@@ -279,8 +288,9 @@ for num in sorted(all_nums):
     if note_clean:
         desc_bits.append(note_clean[:160])
     if led and not note_clean:
-        t = led[0].get('title') or ''
-        desc_bits.append(f"{sub} company; UKRI-funded project on {t[:110].rstrip('.').lower()}")
+        cands = [x.get('title') or '' for x in led if norm_name(name) not in re.sub(r'[^a-z0-9]', '', (x.get('title') or '').lower())] or [led[0].get('title') or '']
+        t = cands[0]
+        desc_bits.append(f"{sub[0].upper() + sub[1:]} company; UKRI project: {t[:110].rstrip('.')}")
     if not desc_bits:
         desc_bits.append(f"{sub} company (SIC {sics.split(' - ')[0] if sics else 'n/a'})")
     desc = desc_bits[0]
@@ -302,6 +312,8 @@ for num in sorted(all_nums):
             conf = 'low'
     else:
         conf = ''
+    if conf == 'high' and not recs:
+        conf = 'medium'  # biotech status inferred from Companies House + UKRI grant titles only
     row = {
         'name': name.title() if name.isupper() else name,
         'website': 'unknown',
@@ -338,7 +350,12 @@ for num in sorted(all_nums):
     }
     if row['spinout_from'] == 'unknown' and recs and any(r.get('origin') in ('none',) for r in recs):
         row['spinout_from'] = 'none known'
-    if reasons:
+    if num.startswith(('BR', 'FC', 'OE')) or re.search(r'\b(CO\.,? LTD|INC\.?|GMBH|B\.V\.|S\.A\.|AG)$', name.upper()) or re.search(r'\b(UK|\(UK\)|U\.K\.|EUROPE|INTERNATIONAL)\s+(LIMITED|LTD\.?)$', name.upper()):
+        row['note'] = 'non-UK company with a UK establishment, or likely UK subsidiary of a non-UK company (name ends in UK/Europe/International Ltd)' 
+        nonuk.append(row)
+    elif reasons:
+        if recs and not BIO_RX.search(name) and not any(x.startswith(('72', '21', '20', '32', '86', '01', '10', '26')) for x in sics.split()):
+            reasons.append('NOTE: matched by name only and SIC is not life-science, so this may be a different company with the same name')
         row['exclusion_reason'] = '; '.join(reasons)
         excluded.append(row)
     elif border_reasons:
@@ -354,7 +371,7 @@ FIELDS = ['name', 'website', 'companies_house_number', 'incorporation_date', 'ci
           'source_urls', 'confidence', 'last_verified_date', 'activity_flag', 'registered_address', 'sic_codes', 'found_via']
 REG_ORDER = ['London', 'East of England', 'South East', 'South West', 'West Midlands', 'East Midlands', 'North West', 'Yorkshire and the Humber', 'North East', 'Scotland', 'Wales', 'Northern Ireland', 'Unknown']
 key = lambda r: (REG_ORDER.index(r['region']) if r['region'] in REG_ORDER else 99, r['subsector'], r['name'].lower())
-for lst, fn, extra in [(rows, 'companies', []), (borderline, 'borderline', ['borderline_reason']), (excluded, 'excluded', ['exclusion_reason'])]:
+for lst, fn, extra in [(rows, 'companies', []), (borderline, 'borderline', ['borderline_reason']), (excluded, 'excluded', ['exclusion_reason']), (nonuk, 'non_uk_with_uk_site', ['note', 'exclusion_reason'])]:
     lst.sort(key=key)
     with open(OUT + fn + '.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=FIELDS + extra, extrasaction='ignore'); w.writeheader(); w.writerows(lst)
@@ -366,4 +383,4 @@ for r in unmatched:
 with open(OUT + 'unmatched.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=['name', 'origin', 'round', 'amount', 'date', 'investors', 'urls', 'note', 'found_via']); w.writeheader(); w.writerows(um)
 json.dump({'rows': rows, 'borderline': borderline, 'excluded': excluded}, open(W + 'assembled.json', 'w'), default=str)
-print('main', len(rows), 'borderline', len(borderline), 'excluded', len(excluded), 'unmatched', len(um), 'missing profile', len(missing_profile))
+print('non-UK', len(nonuk), 'main', len(rows), 'borderline', len(borderline), 'excluded', len(excluded), 'unmatched', len(um), 'missing profile', len(missing_profile))
