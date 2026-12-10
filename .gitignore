@@ -1,0 +1,4 @@
+research/raw/pages/
+research/work/*.log
+research/work/t.txt
+__pycache__/
