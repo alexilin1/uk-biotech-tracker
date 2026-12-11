@@ -24,6 +24,8 @@ export const QUICK_FILTERS = {
   hiring: { label: 'Hiring signal', test: company => Boolean(company.hiringSignal) },
   spinout: { label: 'University spinout', test: isUniversitySpinout },
   intern30: { label: 'Internship chance ≥ 30%', test: company => company.estimate.internChance >= 30 },
+  website: { label: 'Has website', test: company => Boolean(company.website) },
+  careers: { label: 'Has careers page', test: company => Boolean(company.careersUrl) },
 };
 
 // Universities and institutes companies came out of, matched in the origin

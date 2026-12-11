@@ -7,14 +7,15 @@ Company data comes from public funding announcements, university and incubator p
 ## Features
 
 - **Companies** (home): a one-line pitch, the live number of startups, search as the main action, and a dot field drawn from the data (one dot per company, grouped by field, sized by internship chance). Below it, "Recently funded" cards, then the full list.
-- **The list**: every company with its field, place, latest round, internship chance (with its likely range and a "Why" breakdown), potential and confidence.
+- **The list**: every company with its field, place, latest round, internship chance (with its likely range and a "Why" breakdown), potential and confidence. A small link icon after the name opens the company's website, where one is confirmed.
   - Filters: field, location, university or institute, and stage.
-  - Quick chips: "Funded in last 6 months", "Hiring signal", "University spinout" and "Internship chance ≥ 30%".
+  - Quick chips: "Funded in last 6 months", "Hiring signal", "University spinout", "Internship chance ≥ 30%", "Has website" and "Has careers page".
   - Sorts. Group headings appear when sorted by date, location or field.
   - Comfortable or compact rows.
   - Filters and sort live in the URL (`#/?origin=cambridge&spinout=1&sort=intern`), so a filtered list can be shared.
-  - "Export view" downloads the companies on screen as CSV.
+  - "Export view" downloads the companies on screen as CSV, with their website, careers page and LinkedIn links.
 - **Company pages** (`#/company/<slug>`):
+  - Website, Careers and LinkedIn buttons under the name, each only where the link is confirmed (see `research/websites/`).
   - Three big figures, then About, Funding, People, Estimates and "Write my email".
   - Each page shows "Updated <month year>". Companies added in the last 30 days get a "New" badge.
 - **Write my email**:
@@ -29,6 +30,7 @@ Company data comes from public funding announcements, university and incubator p
   - Filters for type, kind of work, sector, location, year of study, "Paid (published)", "International students eligible (stated)" and "Confirmed dates only", plus search. All kept in the URL (`#/programmes?type=Year+in+industry&confirmed=1`).
   - A timeline view (`#/programmes?view=timeline`): one row per programme across 12 months, with expected windows drawn dashed.
   - Programme pages (`#/programmes/<id>`) and company pages (`#/programmes/company/<slug>`). A company page lists startups only where `data.js` already names that organisation as an investor or origin.
+  - Each employer's early-careers page is linked from its pages. When an advert has been taken down, its main button goes to the live careers page we found for it, or else to that early-careers page, never to the dead advert.
   - A short guide (`#/programmes/guide`): how a year in industry works, UCL routes, month by month, application stages and right to work. Every claim is cited.
   - "Add to my applications" saves a programme to the second tab of My list (`#/tracker/programmes`), with stages from Interested to Offer or Rejected, the date of the last change and a note. Export as CSV, or download an `.ics` calendar of confirmed opening and closing dates (for one programme or all saved ones).
 - **Investors** (`#/investors`): every investor named in the companies' latest rounds, with the companies it backed and a count. "Show in list" filters the list to that investor.
@@ -147,7 +149,9 @@ The tests serve the site themselves and run at 1440px and 390px, in light and da
 - the CSV export and import round trip;
 - that a shared filtered URL shows the same list;
 - the pre-filled GitHub issue;
-- internships & placements, with the clock fixed at 5 January 2027: status badges and their order, filters kept in a shared URL, the timeline, saved programmes with stage and note surviving a reload (without touching the startup tracker), the applications CSV, the `.ics` files (one programme and all saved), and the cross-links;
+- the Website, Careers and LinkedIn buttons on a company page (and none for a company without links);
+- the "Has website" and "Has careers page" chips: the counts, the list, the URL, a reload, that the website icon in a row can be clicked, and the links in "Export view";
+- internships & placements, with the clock fixed at 5 January 2027: status badges and their order, a taken-down advert linking to a live careers page, filters kept in a shared URL, the timeline, saved programmes with stage and note surviving a reload (without touching the startup tracker), the applications CSV, the `.ics` files (one programme and all saved), and the cross-links;
 - that no page logs a console error or scrolls sideways.
 
 The link checker has its own tests, which need no browser or internet:

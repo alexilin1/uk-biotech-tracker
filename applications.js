@@ -5,7 +5,7 @@
 
 import { isIsoDate } from './format.js';
 import { formatDay, todayIso } from './tracker.js';
-import { applicationWindow, expectedLabel, formatProgrammeDate, parseProgrammeDate, isMonthOnly } from './programmes-model.js';
+import { applicationWindow, applyTarget, expectedLabel, formatProgrammeDate, parseProgrammeDate, isMonthOnly } from './programmes-model.js';
 
 export const STAGES = [
   { key: 'interested', label: 'Interested' },
@@ -46,7 +46,7 @@ export function applicationRows(programmes, applications) {
       const window = applicationWindow(programme);
       return [programme.id, programme.company, programme.programmeName, programme.type, programme.cycle,
         STAGE_LABELS[entry.stage], entry.changed, window.opens, window.closes, programme.dateStatus,
-        entry.note, programme.applyUrl, programme.sourceUrl];
+        entry.note, applyTarget(programme), programme.sourceUrl];
     }),
   ];
 }
@@ -97,17 +97,18 @@ export function programmeEvents(programme, now = new Date()) {
   if (programme.dateStatus !== 'confirmed' && programme.dateStatus !== 'rolling') return [];
   const events = [];
   const name = `${programme.company}: ${programme.programmeName}`;
-  const base = `${name}\nCycle: ${programme.cycle}\nApply: ${programme.applyUrl}\nSource: ${programme.sourceUrl}`;
+  const apply = applyTarget(programme);
+  const base = `${name}\nCycle: ${programme.cycle}${apply ? `\nApply: ${apply}` : ''}\nSource: ${programme.sourceUrl}`;
   const opens = parseProgrammeDate(programme.opensDate, 'start');
   const closes = parseProgrammeDate(programme.closesDate, 'end');
   if (opens != null) {
     const note = isMonthOnly(programme.opensDate) ? `\nThe company gives the month only (${formatProgrammeDate(programme.opensDate)}): check its page from the 1st.` : '';
-    events.push(icsEvent({ uid: `${programme.id}-opens@uk-biotech-tracker`, time: opens, summary: `Opens: ${name}`, description: base + note, url: programme.applyUrl, now }));
+    events.push(icsEvent({ uid: `${programme.id}-opens@uk-biotech-tracker`, time: opens, summary: `Opens: ${name}`, description: base + note, url: apply, now }));
   }
   if (closes != null) {
     const note = isMonthOnly(programme.closesDate) ? `\nThe company gives the month only (${formatProgrammeDate(programme.closesDate)}): this is the last day of that month, so apply earlier.` : '';
     const early = programme.closesEarly ? `\n${programme.closesEarly}` : '';
-    events.push(icsEvent({ uid: `${programme.id}-closes@uk-biotech-tracker`, time: closes, summary: `Deadline: ${name}`, description: base + note + early, url: programme.applyUrl, now }));
+    events.push(icsEvent({ uid: `${programme.id}-closes@uk-biotech-tracker`, time: closes, summary: `Deadline: ${name}`, description: base + note + early, url: apply, now }));
   }
   return events;
 }

@@ -10,9 +10,13 @@
 //   - "Export my list" and "Import" round-trip the tracker through CSV
 //   - a shared filtered URL shows the same list in a fresh browser
 //   - "Suggest on GitHub" pre-fills a new issue
+//   - company pages link the website, careers page and LinkedIn we confirmed,
+//     list rows carry a website icon, and "Has website" / "Has careers page"
+//     filter the list
 //   - internships & placements: filters kept in a shared URL, status badges
 //     against a fixed date, the timeline, saved applications surviving a
-//     reload, the .ics calendar and the applications CSV
+//     reload, the .ics calendar and the applications CSV, and taken-down adverts
+//     falling back to a live careers page
 //   - no console errors or warnings on any page
 //
 // To test against another server, e.g. `python3 -m http.server 8000`:
@@ -55,6 +59,13 @@ else {
   await new Promise(resolve => server.listen(0, resolve));
   base = `http://localhost:${server.address().port}/`;
 }
+
+// Companies to test the link row with, picked from the data so the test survives edits.
+const { COMPANIES } = await import('../data.js');
+const { parseCsvRecords } = await import('../csv.js');
+const linked = COMPANIES.find(company => company.website && company.careersUrl && company.linkedin);
+const unlinked = COMPANIES.find(company => !company.website && !company.careersUrl && !company.linkedin);
+const withBoth = COMPANIES.filter(company => company.website && company.careersUrl).length;
 
 let failures = 0;
 const check = (label, ok, detail = '') => {
@@ -130,6 +141,50 @@ async function run(width, scheme) {
     && issue.searchParams.get('title') === 'Suggestion: Example Bio' && issue.searchParams.get('labels') === 'suggestion'
     && issue.searchParams.get('body').includes('https://example.org/news'));
 
+  // Website, Careers and LinkedIn on a company page, only where we have them.
+  await page.goto(`${base}#/company/${linked.slug}`, { waitUntil: 'networkidle' });
+  const chips = await page.$$eval('.company-head .company-links a.link-chip', links => links.map(link => ({
+    label: link.textContent.trim(), href: link.getAttribute('href'), external: link.target === '_blank' && link.rel.includes('noopener'),
+  })));
+  await page.goto(`${base}#/company/${unlinked.slug}`, { waitUntil: 'networkidle' });
+  const noChips = await page.locator('.company-links').count();
+  check(`${tag}: company page links its website, careers page and LinkedIn`,
+    chips.map(chip => chip.label).join() === 'Website,Careers,LinkedIn'
+    && chips.map(chip => chip.href).join() === [linked.website, linked.careersUrl, linked.linkedin].join()
+    && chips.every(chip => chip.external) && noChips === 0, `${linked.slug}: ${JSON.stringify(chips)}; ${unlinked.slug}: ${noChips}`);
+
+  // "Has website" and "Has careers page", and the website icon in each row.
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.click('[data-quick=website]');
+  await page.waitForFunction(() => location.hash.includes('website=1'));
+  const siteRows = await page.$$eval('.company-row', all => all.map(row => row.querySelector('.row-website')?.getAttribute('href') || ''));
+  const siteCount = Number(await page.textContent('[data-quick=website] .chip-count'));
+  const iconOnTop = await page.evaluate(() => {
+    const link = document.querySelector('.company-row .row-website');
+    link.scrollIntoView({ block: 'center' });
+    const box = link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  });
+  await page.click('[data-quick=careers]');
+  await page.waitForFunction(() => location.hash.includes('careers=1'));
+  const bothRows = await rows();
+  await page.reload({ waitUntil: 'networkidle' });
+  const kept = await page.getAttribute('[data-quick=website]', 'aria-pressed') === 'true'
+    && await page.getAttribute('[data-quick=careers]', 'aria-pressed') === 'true' && (await rows()) === bothRows;
+  check(`${tag}: "Has website" and "Has careers page" filter the list`, siteRows.length > 0 && siteRows.length === siteCount
+    && siteRows.every(href => href.startsWith('https://')) && iconOnTop && bothRows === withBoth && kept,
+  `${siteRows.length} with a website (chip says ${siteCount}), ${bothRows} with both, icon clickable ${iconOnTop}`);
+  // "Export view" carries the same links.
+  const [viewCsv] = await Promise.all([page.waitForEvent('download'), page.click('#export-view')]);
+  const exported = parseCsvRecords(await readFile(await viewCsv.path(), 'utf8'));
+  const bySlug = new Map(COMPANIES.map(company => [company.slug, company]));
+  const matches = exported.filter(row => {
+    const company = bySlug.get(row.profile.split('#/company/')[1]);
+    return company && row.website === company.website && row.careers_page === company.careersUrl && row.linkedin === (company.linkedin || '');
+  }).length;
+  check(`${tag}: "Export view" includes website, careers page and LinkedIn`, exported.length === bothRows && matches === bothRows,
+    `${matches} of ${exported.length} rows match the data`);
+
   await programmeChecks(context, page, tag, width, scheme);
 
   // Every page, for console errors and sideways scrolling.
@@ -150,7 +205,7 @@ async function run(width, scheme) {
 // Badges are worked out from today's date, so these checks fix the clock.
 // On 5 January 2027: the John Innes summer school closes on 15 January (10 days),
 // Carpmaels opens "January 2027" (month only), the Crick sandwich placement closed
-// on 30 November 2026 and AstraZeneca's summer internships are only expected.
+// on 6 October 2026 and AstraZeneca's summer internships are only expected.
 const FIXED_DAY = new Date('2027-01-05T10:00:00Z');
 const JIC = 'jic-undergraduate-summer-school-2027';
 
@@ -168,8 +223,8 @@ async function programmeChecks(context, page, tag, width, scheme) {
     && (await badge('sanofi-supply-chain-placement-2027')) === 'Advert taken down'
     && (await badge('pfizer-summer-student-2027')) === 'Opens soon',
   `first row ${first}, JIC "${await badge(JIC)}"`);
-  // A taken-down advert never gets a dead Apply link: it points at a live careers
-  // page when we have one, and has no Apply button when we don't.
+  // A taken-down advert never gets a dead Apply link: it points at the live careers
+  // page we found for it, else at the employer's early-careers page.
   if (width === 1440 && scheme === 'light') {
     const applyLinks = async id => {
       await page.goto(`${base}#/programmes/${id}`, { waitUntil: 'networkidle' });
@@ -177,8 +232,11 @@ async function programmeChecks(context, page, tag, width, scheme) {
     };
     const sanofi = await applyLinks('sanofi-supply-chain-placement-2027');
     const gsk = await applyLinks('gsk-clinical-operations-placement-2027');
+    const gskHub = 'https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/';
+    const hubNote = await page.$$eval('.detail-note a', links => links.map(link => link.href));
     check(`${tag}: taken-down adverts have no dead Apply link`,
-      sanofi.length === 1 && sanofi[0] === 'https://jobs.sanofi.com/en/early-careers-uk' && gsk.length === 0, `${sanofi} | ${gsk}`);
+      sanofi.length === 1 && sanofi[0] === 'https://jobs.sanofi.com/en/early-careers-uk'
+      && gsk.length === 1 && gsk[0] === gskHub && hubNote.includes(gskHub), `${sanofi} | ${gsk} | ${hubNote}`);
     await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
   }
   check(`${tag}: closed programmes come last`, await page.evaluate(() => {

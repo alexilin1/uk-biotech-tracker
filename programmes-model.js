@@ -131,6 +131,13 @@ export function programmeStatus(programme, now = new Date()) {
   return { key: 'unknown', label: 'Dates not published', tone: 'unknown', group: 'unknown', sortTime: Infinity };
 }
 
+// Where "Apply" goes. Never a taken-down advert: then the live careers page applyUrl
+// was pointed at, else the employer's early-careers page, else nowhere ('').
+export function applyTarget(programme) {
+  if (!programme.sourceRemoved || programme.applyUrl !== programme.sourceUrl) return programme.applyUrl;
+  return programme.careersHubUrl || '';
+}
+
 // Closing soonest first within each group; closed ones most recent first.
 export function compareByDeadline(a, b, now = new Date()) {
   const sa = programmeStatus(a, now);

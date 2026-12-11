@@ -1726,6 +1726,27 @@ button.field-chip[aria-pressed="true"] .dot {
   display: none;
 }
 
+/* The website link after a company's name in the list. */
+.row-website {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px;
+  border-radius: 4px;
+  color: var(--colour-ink-3);
+  vertical-align: -0.1em;
+}
+
+.row-website .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.row-website:hover,
+.row-website:focus-visible {
+  color: var(--field-ink, var(--colour-brand));
+}
+
 /* Buttons inside a row sit above the stretched link. */
 .company-row button:not(.company-open),
 .company-row a:not(.company-open) {
@@ -2393,6 +2414,47 @@ button.field-chip[aria-pressed="true"] .dot {
 .company-updated .icon {
   width: 13px;
   height: 13px;
+}
+
+/* Website, Careers and LinkedIn under the company name. */
+.company-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--colour-surface);
+  color: var(--colour-ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
+}
+
+.link-chip .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--field-ink, var(--colour-brand));
+}
+
+.link-chip:hover {
+  border-color: var(--field-ink, var(--colour-brand));
+  box-shadow: var(--glow-brand);
+}
+
+.link-chip:active {
+  transform: scale(0.97);
 }
 
 .company-tags span:not(.field-chip, .dot, .new-badge) + span::before {

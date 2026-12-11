@@ -1,7 +1,7 @@
 // The home page: hero visual, "Recently funded" cards and the company list.
 
 import { FIELDS, stageLabel } from './model.js';
-import { escapeHtml, formatDate } from './format.js';
+import { escapeHtml, formatDate, sourceHost } from './format.js';
 import { icon } from './icons.js';
 import {
   placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge,
@@ -53,6 +53,11 @@ export function renderRecentCards(companies) {
 
 /* ---------- Company list ---------- */
 
+// A small external-link icon after the name when the company has a confirmed website.
+const renderWebsiteLink = company => (company.website
+  ? `<a class="row-website" href="${escapeHtml(company.website)}" target="_blank" rel="noopener" aria-label="${escapeHtml(company.name)} website" title="${escapeHtml(sourceHost(company.website))}">${icon('external-link')}</a>`
+  : '');
+
 // entry: the company's outreach tracker entry, shown as a badge when it is shortlisted.
 export function renderCompanyRow(company, starred, headingLevel = 3, entry = null) {
   const { estimate } = company;
@@ -60,7 +65,7 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
     <div class="company-cell">
       ${renderMonogram(company)}
       <div class="company-text">
-        <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}</h${headingLevel}>
+        <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}${renderWebsiteLink(company)}</h${headingLevel}>
         <span class="row-status" data-row-status="${company.slug}">${starred ? renderStatusBadges(entry) : ''}</span>
         <p class="company-description">${escapeHtml(company.description)}</p>
       </div>

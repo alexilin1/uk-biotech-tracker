@@ -263,6 +263,19 @@ function renderStats(company) {
     </div>`;
 }
 
+// Website, careers and LinkedIn, each only when we have a confirmed link (every
+// one has a source; see the About section and research/websites/).
+export function renderCompanyLinks(company) {
+  const links = [
+    [company.website, 'globe', 'Website'],
+    [company.careersUrl, 'briefcase', 'Careers'],
+    [company.linkedin, 'linkedin', 'LinkedIn'],
+  ].filter(([url]) => url);
+  if (!links.length) return '';
+  return `<ul class="company-links" aria-label="Links">${links.map(([url, name, label]) => `<li>
+      <a class="link-chip" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="${escapeHtml(sourceHost(url))}">${icon(name)}${label}</a></li>`).join('')}</ul>`;
+}
+
 const renderBackLink = href => `<a class="back-link" href="${escapeHtml(href)}">${icon('arrow-left')}All companies</a>`;
 
 // Shortlisted: the outreach status menu and when it last changed. Otherwise a hint.
@@ -283,6 +296,7 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
           <div class="company-title">
             <h1 class="display" id="company-title" tabindex="-1">${escapeHtml(company.name)}</h1>
             <p class="company-tags">${renderNewBadge(company)}${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span></p>
+            ${renderCompanyLinks(company)}
             <p class="company-updated updated">${icon('clock')}${updatedLabel(company)}</p>
           </div>
           <div class="company-actions">
