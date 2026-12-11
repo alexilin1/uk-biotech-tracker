@@ -1,0 +1,1022 @@
+{
+ "octopath-ai": {
+  "website": "https://octopath.ai/",
+  "websiteSource": "https://www.startupmag.co.uk/funding/octopath-ai-2026-seed-funding/",
+  "careersUrl": "https://octopath.ai/career",
+  "careersSource": "https://octopath.ai/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "houdini-bio": {
+  "website": "https://www.houdinibio.com/",
+  "websiteSource": "https://www.enterprise.cam.ac.uk/?p=38610",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/houdinibio/",
+  "linkedinSource": "https://www.houdinibio.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "cambiotics": {
+  "website": "https://cambiotics.com/",
+  "websiteSource": "https://www.mrc-tox.cam.ac.uk/news/unit-spin-out-cambiotics-raises-4-million-euros-seed-funding",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/cambiotics/",
+  "linkedinSource": "https://cambiotics.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "cardiatec": {
+  "website": "https://cardiatec.ai/",
+  "websiteSource": "https://cardiatec.ai/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/cardiatec/",
+  "linkedinSource": "https://cardiatec.ai/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "tolemy-bio": {
+  "website": "https://tolemy.bio/",
+  "websiteSource": "https://tolemy.bio/privacy",
+  "careersUrl": "https://tolemy.bio/careers",
+  "careersSource": "https://tolemy.bio/",
+  "linkedin": "https://www.linkedin.com/company/tolemy-bio/",
+  "linkedinSource": "https://tolemy.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "ambitious-bio": {
+  "website": "https://ambitious.bio/",
+  "websiteSource": "https://www.the-scientist.com/how-cadavers-are-breathing-new-life-into-drug-discovery-75150",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "outsee": {
+  "website": "https://www.outsee.co.uk/",
+  "websiteSource": "https://iuk-business-connect.org.uk/projects/women-in-innovation/chang-lu/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "camgene-therapeutics": {
+  "website": "https://camgenetx.com/",
+  "websiteSource": "https://hearinghealthmatters.org/?p=41767",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/biotechbikers/",
+  "linkedinSource": "https://camgenetx.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "biotryp-therapeutics": {
+  "website": "https://biotryp.com/",
+  "websiteSource": "https://mtec-sc.org/life-sciences/biotryp-therapeutics",
+  "careersUrl": "https://biotryp.com/careers-no-vacancy",
+  "careersSource": "https://biotryp.com/",
+  "linkedin": "https://www.linkedin.com/company/biotryp-therapeutics/",
+  "linkedinSource": "https://biotryp.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "siftr-bio": {
+  "website": "https://siftr.bio/",
+  "websiteSource": "https://www.cancerresearchhorizons.com/news-and-events/our-articles/in-search-of-the-missing-link",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/siftr-bio/",
+  "linkedinSource": "https://siftr.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "nk-io": {
+  "website": "https://nk-io.com/",
+  "websiteSource": "https://imperial.ac.uk/news/246073/natural-killer-cell-therapy-under-development",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "korecyte-bio": {
+  "website": "https://korecyte.com/",
+  "websiteSource": "https://www.kcl.ac.uk/news/korecyte-bio-ltd-enters-a-spinout-agreement-with-kings-college-london-and-announces-new-investment",
+  "careersUrl": "https://korecyte.com/vacancies/",
+  "careersSource": "https://korecyte.com/",
+  "linkedin": "https://www.linkedin.com/company/korecytebio/",
+  "linkedinSource": "https://korecyte.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "big-picture-bio": {
+  "website": "https://bigpicturebio.com/",
+  "websiteSource": "https://www.cambridgenetwork.co.uk/news/big-picture-bio-founded-identify-design-and-optimise-promising-cancer-combination-therapies",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "outpost-bio": {
+  "website": "https://www.outpost.bio/",
+  "websiteSource": "https://huggingface.co/outpost-bio",
+  "careersUrl": "https://www.outpost.bio/career",
+  "careersSource": "https://www.outpost.bio/",
+  "linkedin": "https://www.linkedin.com/company/outpost-bio/",
+  "linkedinSource": "https://www.outpost.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "kiin-bio": {
+  "website": "https://kiin.bio/",
+  "websiteSource": "https://luma.com/w0629c94",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/kiin-bio/",
+  "linkedinSource": "https://kiin.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "sable-bio": {
+  "website": "https://sablebio.com/",
+  "websiteSource": "https://sablebio.com/",
+  "careersUrl": "https://sablebio.com/careers",
+  "careersSource": "https://sablebio.com/",
+  "linkedin": "https://www.linkedin.com/company/sable-bio/",
+  "linkedinSource": "https://sablebio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "neobe-therapeutics": {
+  "website": "https://www.neobetherapeutics.com/",
+  "websiteSource": "https://london.lafrenchtech.com/startupcohort2021/project-one-3hg7a-e3pjh-rlhn8-96kyl-j9zsb",
+  "careersUrl": "https://www.neobetherapeutics.com/careers",
+  "careersSource": "https://www.neobetherapeutics.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "entelo-bio": {
+  "website": "https://www.entelo.bio/",
+  "websiteSource": "https://tools.prnewswire.com/en-us/live/20813/release/20260424EN42755",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/entelobiosciences/",
+  "linkedinSource": "https://www.entelo.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "respiro-diagnostics": {
+  "website": "https://respirodiagnostics.com/",
+  "websiteSource": "https://tech.eu/2026/07/08/respiro-diagnostics-secures-ps1m-to-advance-lung-diagnostics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "imperagen": {
+  "website": "https://imperagen.com/",
+  "websiteSource": "https://techcrunch.com/2026/05/20/imperagen-raises-5-million-to-redefine-enzyme-engineering/",
+  "careersUrl": "https://imperagen.com/careers",
+  "careersSource": "https://imperagen.com/",
+  "linkedin": "https://www.linkedin.com/company/imperagen/",
+  "linkedinSource": "https://imperagen.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "cytotrait": {
+  "website": "https://www.cytotrait.com/",
+  "websiteSource": "https://www.manchester.ac.uk/about/news/biotechnology-spinout-cytotrait-secures-seed-funding/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "biocaptiva": {
+  "website": "https://www.biocaptiva.com/",
+  "websiteSource": "https://edinburgh-innovations.ed.ac.uk/news/spinout-biocaptiva-raises-1-58-million-and-launches-its-first-product-in-the-us",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/biocaptiva-limited/",
+  "linkedinSource": "https://www.biocaptiva.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "concinnity-genetics": {
+  "website": "https://www.concinnitygenetics.com/",
+  "websiteSource": "https://edinburgh-innovations.ed.ac.uk/news/new-spinout-concinnity-genetics-raises-3m-for-gene-control-systems-for-advanced-therapeutics",
+  "careersUrl": "https://www.concinnitygenetics.com/careers",
+  "careersSource": "https://www.concinnitygenetics.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "glox-therapeutics": {
+  "website": "https://www.gloxtherapeutics.com/",
+  "websiteSource": "https://www.gloxtherapeutics.com/privacy-policy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/glox-therapeutics-ltd/",
+  "linkedinSource": "https://www.gloxtherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "scarlet-therapeutics": {
+  "website": "https://scarlet-tx.com/",
+  "websiteSource": "https://scarlet-tx.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "cellvoyant": {
+  "website": "https://cellvoyant.com/",
+  "websiteSource": "https://www.bristol.ac.uk/news/2024/january/cellvoyant-funding.html",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/cellvoyant/",
+  "linkedinSource": "https://cellvoyant.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "tilebio": {
+  "website": "https://tilebio.com/",
+  "websiteSource": "https://tilebio.com/policies/privacy/",
+  "careersUrl": "https://tilebio.com/careers/",
+  "careersSource": "https://tilebio.com/",
+  "linkedin": "https://www.linkedin.com/company/tilebio/",
+  "linkedinSource": "https://tilebio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "entourage-ai": {
+  "website": "https://entourageai.com/",
+  "websiteSource": "https://digit.fyi/glasgow-healthtech-entourage-ai-lands-5m-pre-seed-raise/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "glen-clova-scientific": {
+  "website": "https://www.glenclovascientific.com/",
+  "websiteSource": "https://www.hutton.ac.uk/glen-clova-scientific-moves-to-new-laboratories-at-the-james-hutton-institute/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/glen-clova-scientific/",
+  "linkedinSource": "https://www.glenclovascientific.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "re-aim-therapeutics": {
+  "website": "https://re-aimtx.com/",
+  "websiteSource": "https://www.synconaltd.com/portfolio/pre-clinical-companies/re-aim-therapeutics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "helical": {
+  "website": "https://www.helical.bio/",
+  "websiteSource": "https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/",
+  "careersUrl": "https://apply.workable.com/helical/",
+  "careersSource": "https://www.helical.bio/",
+  "linkedin": "https://www.linkedin.com/company/helical-ai/",
+  "linkedinSource": "https://www.helical.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "scindo": {
+  "website": "https://scindo.bio/",
+  "websiteSource": "https://agfundernews.com/scindo-raises-5-4m-seed-round-for-ai-powered-enzyme-discovery-platform",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/scindo/",
+  "linkedinSource": "https://scindo.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "imphatec": {
+  "website": "https://imphatec.com/",
+  "websiteSource": "https://www.bioindustry.org/member/imphatec/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/imphatec-ltd/",
+  "linkedinSource": "https://imphatec.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "tagomics": {
+  "website": "https://tagomics.com/",
+  "websiteSource": "https://tagomics.com/privacy-policy",
+  "careersUrl": "https://tagomics.bamboohr.com/careers/",
+  "careersSource": "https://tagomics.com/about",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "silvia-bio": {
+  "website": "https://www.silviabio.com/",
+  "websiteSource": "https://sheffield.ac.uk/news/university-sheffield-spinout-company-raises-ps3-million-accelerate-next-generation-biomanufacturing",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/silviabio/",
+  "linkedinSource": "https://www.silviabio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "healome-therapeutics": {
+  "website": "https://www.healometx.com/",
+  "websiteSource": "https://www.healometx.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/healome-therapeutics/",
+  "linkedinSource": "https://www.healometx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "forge-genetics": {
+  "website": "https://www.forgegenetics.com/",
+  "websiteSource": "https://www.forgegenetics.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/forge-genetics/",
+  "linkedinSource": "https://www.forgegenetics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "axovia-therapeutics": {
+  "website": "https://axoviatherapeutics.com/",
+  "websiteSource": "https://drug-dev.com/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/axoviatherapeutics/",
+  "linkedinSource": "https://axoviatherapeutics.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "orthogonal-peptides": {
+  "website": "https://www.orthogonalpeptides.com/",
+  "websiteSource": "https://www.imperial.ac.uk/news/267673/new-imperial-spinout-developing-breakthrough-drugs/",
+  "careersUrl": "https://www.orthogonalpeptides.com/careers",
+  "careersSource": "https://www.orthogonalpeptides.com/",
+  "linkedin": "https://www.linkedin.com/company/orthogonal-peptides/",
+  "linkedinSource": "https://www.orthogonalpeptides.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "neela-biotech": {
+  "website": "https://neelabiotech.com/",
+  "websiteSource": "https://www.uktech.news/news/cambridge-biotech-startup-neela-raises-2-1m-20261008",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/neela-biotech/",
+  "linkedinSource": "https://neelabiotech.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "metallobio": {
+  "website": "https://www.metallobio.com/",
+  "websiteSource": "https://sheffield.ac.uk/commercialisation/news/biotech-spinout-metallobio-raises-ps400k-tackle-antibiotic-resistance",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/metallobio/",
+  "linkedinSource": "https://www.metallobio.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "awen-oncology": {
+  "website": "https://www.awenoncology.com/",
+  "websiteSource": "https://www.samedanltd.com/?p=11043",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "accession-therapeutics": {
+  "website": "https://www.accessiontherapeutics.com/",
+  "websiteSource": "https://www.accessiontherapeutics.com/",
+  "careersUrl": "https://www.accessiontherapeutics.com/careers",
+  "careersSource": "https://www.accessiontherapeutics.com/",
+  "linkedin": "https://www.linkedin.com/company/accession-therapeutics-limited/",
+  "linkedinSource": "https://www.accessiontherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "alchemab-therapeutics": {
+  "website": "https://www.alchemab.com/",
+  "websiteSource": "https://www.alchemab.com/privacy-policy",
+  "careersUrl": "https://www.alchemab.com/careers/",
+  "careersSource": "https://www.alchemab.com/",
+  "linkedin": "https://www.linkedin.com/company/alchemab-therapeutics-ltd/",
+  "linkedinSource": "https://www.alchemab.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "alveogene": {
+  "website": "https://alveogene.com/",
+  "websiteSource": "https://www.oxfordscienceenterprises.com/portfolio/alveogene",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/alveogene/",
+  "linkedinSource": "https://alveogene.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "assuredrop": {
+  "website": "https://www.assuredrop.com/",
+  "websiteSource": "https://www.bioindustry.org/member/assuredrop-ltd/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/assuredrop/",
+  "linkedinSource": "https://www.assuredrop.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "astronautx": {
+  "website": "https://astronautx.bio/",
+  "websiteSource": "https://www.bioindustry.org/member/astronautx-ltd/",
+  "careersUrl": "https://astronautx.bio/careers/",
+  "careersSource": "https://astronautx.bio/",
+  "linkedin": "https://www.linkedin.com/company/astronautx/",
+  "linkedinSource": "https://astronautx.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "better-dairy": {
+  "website": "https://betterdairy.com/",
+  "websiteSource": "https://vegconomist.com/cultivated-cell-cultured-biotechnology/fermentation/better-dairy-raises-e22m-at-forefront-of-cow-free-dairy-cheese/",
+  "careersUrl": "https://betterdairy.com/careers",
+  "careersSource": "https://betterdairy.com/",
+  "linkedin": "https://www.linkedin.com/company/betterdairy/",
+  "linkedinSource": "https://betterdairy.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "bioorbit": {
+  "website": "https://www.bioorbit.com/",
+  "websiteSource": "https://www.bioorbit.com/terms-of-use/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/bioorbit/",
+  "linkedinSource": "https://www.bioorbit.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "bitrobius-genetics": {
+  "website": "https://bitrobius.com/",
+  "websiteSource": "https://www.bioindustry.org/member/bitrobius-genetics-ltd/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/bitrobius-genetics/",
+  "linkedinSource": "https://bitrobius.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "bright-biotech": {
+  "website": "https://www.brightbiotech.co.uk/",
+  "websiteSource": "https://www.bioindustry.org/member/bright-biotech-ltd/",
+  "careersUrl": "https://www.brightbiotech.co.uk/careers/",
+  "careersSource": "https://www.brightbiotech.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/brightbiotech/",
+  "linkedinSource": "https://www.brightbiotech.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "cellular-origins": {
+  "website": "https://cellularorigins.com/",
+  "websiteSource": "https://www.bioindustry.org/member/cellular-origins/",
+  "careersUrl": "https://cellularorigins.com/vacancies/",
+  "careersSource": "https://cellularorigins.com/",
+  "linkedin": "https://www.linkedin.com/company/cellularorigins/",
+  "linkedinSource": "https://cellularorigins.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "clean-food-group": {
+  "website": "https://www.cleangrowthfund.com/",
+  "websiteSource": "https://vegconomist.com/investments-finance/clean-food-group-raises-4-5m-bring-worlds-largest-yeast-oil-facility-full-capacity/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/clean-growth-fund/",
+  "linkedinSource": "https://www.cleangrowthfund.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "concert-bio": {
+  "website": "https://www.concert.bio/",
+  "websiteSource": "https://www.concert.bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/concert-bio/",
+  "linkedinSource": "https://www.concert.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "concr": {
+  "website": "https://concr.co/",
+  "websiteSource": "https://concr.co/",
+  "careersUrl": "https://concr.co/career-opportunities",
+  "careersSource": "https://concr.co/",
+  "linkedin": "https://www.linkedin.com/company/concr/",
+  "linkedinSource": "https://concr.co/",
+  "interns": "careers page mentions \"internship\" (seen 2026-12-11)",
+  "confidence": "high"
+ },
+ "constructive-biology": {
+  "website": "https://constructive.bio/",
+  "websiteSource": "https://www.bioindustry.org/member/constructive-bio/",
+  "careersUrl": "https://constructive.bio/careers/",
+  "careersSource": "https://constructive.bio/",
+  "linkedin": "https://www.linkedin.com/company/constructive-bio/",
+  "linkedinSource": "https://constructive.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "curve-therapeutics": {
+  "website": "https://www.curvetx.com/",
+  "websiteSource": "https://www.southampton.ac.uk/chemistry/news/2024/02/27-university-spinout-curve-therapeutics-to-turbocharge-discovery-platform.page",
+  "careersUrl": "https://www.curvetx.com/careers/",
+  "careersSource": "https://www.curvetx.com/",
+  "linkedin": "https://www.linkedin.com/company/curve-therapeutics-limited/",
+  "linkedinSource": "https://www.curvetx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "daltontx": {
+  "website": "https://daltontx.com/",
+  "websiteSource": "https://daltontx.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/dalton-tx/",
+  "linkedinSource": "https://daltontx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "draig-therapeutics": {
+  "website": "https://draigtherapeutics.com/",
+  "websiteSource": "https://draigtherapeutics.com/privacy-policy",
+  "careersUrl": "https://draigtherapeutics.com/careers/",
+  "careersSource": "https://draigtherapeutics.com/",
+  "linkedin": "https://www.linkedin.com/company/draigtherapeutics/",
+  "linkedinSource": "https://draigtherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "econic-biosciences": {
+  "website": "https://www.econicbio.com/",
+  "websiteSource": "https://www.bioindustry.org/member/econic-biosciences-limited/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/econicbio/",
+  "linkedinSource": "https://www.econicbio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "ena-biologics": {
+  "website": "https://www.enabiologics.com/",
+  "websiteSource": "https://www.bioindustry.org/member/ena-biologics-ltd/",
+  "careersUrl": "https://www.enabiologics.com/careers",
+  "careersSource": "https://www.enabiologics.com/",
+  "linkedin": "https://www.linkedin.com/company/ena-biologics/",
+  "linkedinSource": "https://www.enabiologics.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "epitopea": {
+  "website": "https://www.epitopea.com/",
+  "websiteSource": "https://www.epitopea.com/terms-conditions/",
+  "careersUrl": "https://www.epitopea.com/careers/",
+  "careersSource": "https://www.epitopea.com/",
+  "linkedin": "https://www.linkedin.com/company/epitopea/",
+  "linkedinSource": "https://www.epitopea.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "epoch-biodesign": {
+  "website": "https://www.epochbiodesign.com/",
+  "websiteSource": "https://www.epochbiodesign.com/terms-conditions",
+  "careersUrl": "https://www.epochbiodesign.com/careers",
+  "careersSource": "https://www.epochbiodesign.com/",
+  "linkedin": "https://www.linkedin.com/company/the-t2t-alliance-powering-policy-for-a-textile-to-textile-future/",
+  "linkedinSource": "https://www.epochbiodesign.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "etcembly": {
+  "website": "https://www.etcembly.io/",
+  "websiteSource": "https://www.etcembly.io/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/wix-com/",
+  "linkedinSource": "https://www.etcembly.io/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "evolution-therapeutics": {
+  "website": "https://www.evolutiontherapeutics.com/",
+  "websiteSource": "https://www.bioindustry.org/member/evolution-therapeutics-ltd/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/evolution-therapeutics/",
+  "linkedinSource": "https://www.evolutiontherapeutics.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "evoralis": {
+  "website": "https://www.evoralis.com/",
+  "websiteSource": "https://www.enterprise.cam.ac.uk/news/cambridge-spinout-evoralis-secures-2-5m-to-solve-enzymatic-recycling-for-textiles",
+  "careersUrl": "https://www.evoralis.com/careers",
+  "careersSource": "https://www.evoralis.com/",
+  "linkedin": "https://www.linkedin.com/company/evoralis/",
+  "linkedinSource": "https://www.evoralis.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "expressionedits": {
+  "website": "https://www.expressionedits.com/",
+  "websiteSource": "https://www.expressionedits.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "fabricnano": {
+  "website": "https://fabricnano.com/",
+  "websiteSource": "https://fabricnano.com/privacy-policy/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/fabricnano/",
+  "linkedinSource": "https://fabricnano.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "harness-therapeutics": {
+  "website": "https://www.harnesstx.com/",
+  "websiteSource": "https://www.harnesstx.com/",
+  "careersUrl": "https://www.harnesstx.com/careers/",
+  "careersSource": "https://www.harnesstx.com/",
+  "linkedin": "https://www.linkedin.com/company/harness-therapeutics/",
+  "linkedinSource": "https://www.harnesstx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "ikarovec": {
+  "website": "https://ikarovec.com/",
+  "websiteSource": "https://www.bioindustry.org/member/ikarovec-limited/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/ikarovec/",
+  "linkedinSource": "https://ikarovec.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "immunokey": {
+  "website": "https://www.immunokey.co.uk/",
+  "websiteSource": "https://www.bioindustry.org/member/immunokey/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/immunokey/",
+  "linkedinSource": "https://www.immunokey.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "immuone": {
+  "website": "https://immuone.com/",
+  "websiteSource": "https://www.bioindustry.org/member/immuone-ltd/",
+  "careersUrl": "https://immuone.com/careers/",
+  "careersSource": "https://immuone.com/",
+  "linkedin": "https://www.linkedin.com/company/14818512/",
+  "linkedinSource": "https://immuone.com/",
+  "interns": "careers page mentions \"internships\" (seen 2026-12-11)",
+  "confidence": "medium"
+ },
+ "immutrin": {
+  "website": "https://www.immutrin.com/",
+  "websiteSource": "https://www.immutrin.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/immutrin/",
+  "linkedinSource": "https://www.immutrin.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "infinitopes": {
+  "website": "https://www.infinitopes.com/",
+  "websiteSource": "https://www.bioindustry.org/member/infinitopes-limited/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/infinitopes/",
+  "linkedinSource": "https://www.infinitopes.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "isogenix": {
+  "website": "https://isogenixtx.com/",
+  "websiteSource": "https://isogenixtx.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/isogenixtx-limited/",
+  "linkedinSource": "https://isogenixtx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "linkgevity": {
+  "website": "https://www.linkgevity.com/",
+  "websiteSource": "https://www.bioindustry.org/member/linkgevity-limited/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/linkgevity/",
+  "linkedinSource": "https://www.linkgevity.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "lypo": {
+  "website": "https://lypo.info/",
+  "websiteSource": "https://www.bioindustry.org/member/lypo/",
+  "careersUrl": "https://lypo.info/careers",
+  "careersSource": "https://lypo.info/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "macomics": {
+  "website": "https://www.macomics.com/",
+  "websiteSource": "https://www.bioindustry.org/member/macomics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/macomics/",
+  "linkedinSource": "https://www.macomics.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "magnitude-biosciences": {
+  "website": "https://magnitudebiosciences.com/",
+  "websiteSource": "https://magnitudebiosciences.com/",
+  "careersUrl": "https://magnitudebiosciences.com/jobs/",
+  "careersSource": "https://magnitudebiosciences.com/",
+  "linkedin": "https://www.linkedin.com/company/magnitudebiosciences/",
+  "linkedinSource": "https://magnitudebiosciences.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "matchbio": {
+  "website": "https://www.matchbiotx.com/",
+  "websiteSource": "https://www.oxfordscienceenterprises.com/portfolio/matchbio",
+  "careersUrl": "https://www.matchbiotx.com/careers",
+  "careersSource": "https://www.matchbiotx.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "mestag-therapeutics": {
+  "website": "https://www.mestagtherapeutics.com/",
+  "websiteSource": "https://www.mestagtherapeutics.com/contact/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/mestag-therapeutics/",
+  "linkedinSource": "https://www.mestagtherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "mitorx-therapeutics": {
+  "website": "https://mitorxtherapeutics.com/",
+  "websiteSource": "https://mitorxtherapeutics.com/",
+  "careersUrl": "https://mitorxtherapeutics.com/join-us/",
+  "careersSource": "https://mitorxtherapeutics.com/",
+  "linkedin": "https://www.linkedin.com/company/mitorx-therapeutics/",
+  "linkedinSource": "https://mitorxtherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "nanosyrinx": {
+  "website": "https://www.nanosyrinx.com/",
+  "websiteSource": "https://www.nanosyrinx.com/",
+  "careersUrl": "https://www.nanosyrinx.com/careers/",
+  "careersSource": "https://www.nanosyrinx.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "nrg-therapeutics": {
+  "website": "https://www.nrgtherapeutics.com/",
+  "websiteSource": "https://www.nrgtherapeutics.com/terms-conditions/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/nrgtherapeutics/",
+  "linkedinSource": "https://www.nrgtherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "nucleome-therapeutics": {
+  "website": "https://nucleome.com/",
+  "websiteSource": "https://nucleome.com/",
+  "careersUrl": "https://nucleome.com/careers/",
+  "careersSource": "https://nucleome.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "ochre-bio": {
+  "website": "https://www.ochre-bio.com/",
+  "websiteSource": "https://www.bioindustry.org/member/ochre-bio/",
+  "careersUrl": "https://www.ochre-bio.com/careers/",
+  "careersSource": "https://www.ochre-bio.com/",
+  "linkedin": "https://www.linkedin.com/company/ochre-bio/",
+  "linkedinSource": "https://www.ochre-bio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "oyster-therapeutics": {
+  "website": "https://oyster-tx.com/",
+  "websiteSource": "https://oyster-tx.com/privacy-policy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "pheno-therapeutics": {
+  "website": "https://phenotherapeutics.com/",
+  "websiteSource": "https://phenotherapeutics.com/privacy-policy/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "prothea-technologies": {
+  "website": "https://prothea.tech/",
+  "websiteSource": "https://prothea.tech/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "revolver-therapeutics": {
+  "website": "https://www.revolvertherapeutics.com/",
+  "websiteSource": "https://www.startupmag.co.uk/funding/revolver-therapeutics-2026-pre-seed-funding/",
+  "careersUrl": "https://www.revolvertherapeutics.com/careers",
+  "careersSource": "https://www.revolvertherapeutics.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "scripta-therapeutics": {
+  "website": "https://www.scriptatherapeutics.com/",
+  "websiteSource": "https://www.bioindustry.org/member/scripta-therapeutics/",
+  "careersUrl": "https://www.scriptatherapeutics.com/join-us",
+  "careersSource": "https://www.scriptatherapeutics.com/",
+  "linkedin": "https://www.linkedin.com/company/scripta-therapeutics/",
+  "linkedinSource": "https://www.scriptatherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "simplex-molecular": {
+  "website": "https://simplexmolecular.com/",
+  "websiteSource": "https://www.bioindustry.org/member/simplex-molecular-ltd/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/simplex-molecular/",
+  "linkedinSource": "https://simplexmolecular.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "solena-materials": {
+  "website": "https://www.solena-materials.com/",
+  "websiteSource": "https://www.solena-materials.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/solena-materials-limited/",
+  "linkedinSource": "https://www.solena-materials.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "sortera-bio": {
+  "website": "https://sortera.bio/",
+  "websiteSource": "https://sortera.bio/",
+  "careersUrl": "https://sortera.bio/careers/",
+  "careersSource": "https://sortera.bio/",
+  "linkedin": "https://www.linkedin.com/company/sortera-bio/",
+  "linkedinSource": "https://sortera.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "swarm-oncology": {
+  "website": "https://swarmoncology.bio/",
+  "websiteSource": "https://swarmoncology.bio/",
+  "careersUrl": "https://swarmoncology.bio/careers",
+  "careersSource": "https://swarmoncology.bio/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "symphorna": {
+  "website": "https://www.symphorna.com/",
+  "websiteSource": "https://www.bioindustry.org/member/symphorna/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "syngensys": {
+  "website": "https://www.syngensys.com/",
+  "websiteSource": "https://www.syngensys.com/legal/terms-conditions",
+  "careersUrl": "https://www.syngensys.com/careers",
+  "careersSource": "https://www.syngensys.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "trimtech-therapeutics": {
+  "website": "https://trimtechtherapeutics.com/",
+  "websiteSource": "https://www.bioindustry.org/member/trimtech-therapeutics/",
+  "careersUrl": "https://trimtechtherapeutics.com/careers/",
+  "careersSource": "https://trimtechtherapeutics.com/",
+  "linkedin": "https://www.linkedin.com/company/trimtech-therapeutics-limited/",
+  "linkedinSource": "https://trimtechtherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "trogenix": {
+  "website": "https://trogenix.com/",
+  "websiteSource": "https://www.iqcapital.vc/company/trogenix",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/trogenixbio/",
+  "linkedinSource": "https://trogenix.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "vasodynamics": {
+  "website": "https://www.vasodynamics.co.uk/",
+  "websiteSource": "https://www.bioindustry.org/member/vasodynamics-ltd/",
+  "careersUrl": "https://www.vasodynamics.co.uk/careers-page/",
+  "careersSource": "https://www.vasodynamics.co.uk/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "vector-bioscience-cambridge": {
+  "website": "https://vectorbiocam.com/",
+  "websiteSource": "https://www.bioindustry.org/member/vector-bioscience-cambridge/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/vector-bioscience-cambridge/",
+  "linkedinSource": "https://vectorbiocam.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "vivid-dx": {
+  "website": "https://www.vivid-dx.com/",
+  "websiteSource": "https://www.bioindustry.org/member/vivid-dx-ltd/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ }
+}

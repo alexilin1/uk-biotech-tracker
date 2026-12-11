@@ -1,0 +1,183 @@
+{
+ "octopath-ai": {
+  "queries": [
+   "\"Octopath AI\" UCL pathology spinout"
+  ]
+ },
+ "epilepsygtx": {
+  "queries": [
+   "\"EpilepsyGTx\" gene therapy UCL Koebel"
+  ]
+ },
+ "houdini-bio": {
+  "queries": [
+   "\"Houdini Bio\" Cambridge gene therapy machine learning"
+  ]
+ },
+ "ambitious-bio": {
+  "queries": [
+   "\"Ambitious Bio\" Cambridge proteins AI",
+   "Ambitious Bio \"Corpus\" healthy human protein atlas website"
+  ]
+ },
+ "outsee": {
+  "queries": [
+   "\"OutSee\" Cambridge genomics drug discovery o2h",
+   "OutSee \"Nomaly\" genomics target identification Cambridge"
+  ]
+ },
+ "camgene-therapeutics": {
+  "queries": [
+   "\"CamGene Therapeutics\" hearing loss RNA"
+  ]
+ },
+ "biotryp-therapeutics": {
+  "queries": [
+   "\"BioTryp Therapeutics\" Cambridge biofilm"
+  ]
+ },
+ "siftr-bio": {
+  "queries": [
+   "\"Siftr Bio\" Imperial antibody-drug conjugate"
+  ]
+ },
+ "nk-io": {
+  "queries": [
+   "\"NK:IO\" natural killer cell therapy Imperial"
+  ]
+ },
+ "outpost-bio": {
+  "queries": [
+   "\"Outpost Bio\" Jenny Yang microbiology AI"
+  ]
+ },
+ "kiin-bio": {
+  "queries": [
+   "\"Kiin Bio\" virtual scientist drug discovery London"
+  ]
+ },
+ "neobe-therapeutics": {
+  "queries": [
+   "\"Neobe Therapeutics\" engineered bacteria cancer"
+  ]
+ },
+ "respiro-diagnostics": {
+  "queries": [
+   "\"Respiro Diagnostics\" breath test lung cancer KQ Labs"
+  ]
+ },
+ "imperagen": {
+  "queries": [
+   "\"Imperagen\" Manchester enzyme engineering quantum"
+  ]
+ },
+ "glox-therapeutics": {
+  "queries": [
+   "\"Glox Therapeutics\" antibiotic Glasgow Oxford"
+  ]
+ },
+ "tolemy-bio": {
+  "queries": [
+   "\"Tolemy Bio\" Orbit cell-based products"
+  ]
+ },
+ "kodiform-therapeutics": {
+  "queries": [
+   "\"Kodiform Therapeutics\" ICR Oxford spinout",
+   "Kodiform Therapeutics website"
+  ]
+ },
+ "singula-bio": {
+  "queries": [
+   "\"Singula Bio\" Oxford ovarian cancer"
+  ]
+ },
+ "orfonyx-bio": {
+  "queries": [
+   "\"Orfonyx Bio\" Oxford protein upregulation",
+   "Orfonyx Bio Ltd Oxford"
+  ]
+ },
+ "sandbox-bioscience": {
+  "queries": [
+   "\"Sandbox Bioscience\" Oxford virology spinout"
+  ]
+ },
+ "entourage-ai": {
+  "queries": [
+   "\"Entourage AI\" Glasgow aging clock proteomics"
+  ]
+ },
+ "glen-clova-scientific": {
+  "queries": [
+   "\"Glen Clova Scientific\" Dundee virus-like particle"
+  ]
+ },
+ "re-aim-therapeutics": {
+  "queries": [
+   "\"Re-Aim Therapeutics\" Oxford autoimmune T cell"
+  ]
+ },
+ "recondria-therapeutics": {
+  "queries": [
+   "\"Recondria Therapeutics\" mitochondrial transplantation Oxford"
+  ]
+ },
+ "biotix": {
+  "queries": [
+   "\"Biotix\" Oxford AI drug discovery inflammatory skin"
+  ]
+ },
+ "eterna-biologics": {
+  "queries": [
+   "\"Eterna Biologics\" Oxford RNA medicines",
+   "Eterna Biologics Ltd RNA Oxford website"
+  ]
+ },
+ "helical": {
+  "queries": [
+   "\"Helical\" virtual AI lab pharma drug programmes London startup"
+  ]
+ },
+ "imphatec": {
+  "queries": [
+   "\"Imphatec\" synthetic biology implant"
+  ]
+ },
+ "syntato": {
+  "queries": [
+   "\"Syntato\" chromosome engineering crops Imperial",
+   "Syntato Ltd chromosome engineering website"
+  ]
+ },
+ "forge-genetics": {
+  "queries": [
+   "\"Forge Genetics\" Nottingham gene editing Minton"
+  ]
+ },
+ "qmatter": {
+  "queries": [
+   "\"QMatter\" Edinburgh liquid biopsy cancer",
+   "QMatter Ltd Edinburgh cancer detection startup",
+   "QMatter \"55 North\" OR \"XTX Ventures\" pre-seed liquid biopsy"
+  ],
+  "note": "the round in our record (55 North, XTX Ventures, April 2026) belongs to a quantum-compression software company in Boston and London, not an Edinburgh liquid-biopsy company: the record looks wrong"
+ },
+ "biotalife-healthcare": {
+  "queries": [
+   "\"BiotaLife\" women's intimate health microbiome UCL",
+   "BiotaLife Healthcare women's health microbiome"
+  ]
+ },
+ "axovia-therapeutics": {
+  "queries": [
+   "\"Axovia Therapeutics\" ciliopathies UCL",
+   "Axovia Therapeutics ciliopathy gene therapy company site"
+  ]
+ },
+ "bloomsbury-genetic-therapies": {
+  "queries": [
+   "\"Bloomsbury Genetic Therapies\" UCL gene therapy"
+  ]
+ }
+}

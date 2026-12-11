@@ -1,0 +1,89 @@
+{
+ "kiin-bio": {
+  "signals": {
+   "https://kiin.bio/": {
+    "S3": "site presents KiinOS, the scientific-agent platform named in the funding coverage (checked by hand)"
+   }
+  }
+ },
+ "cytotrait": {
+  "signals": {
+   "https://cytotrait.com/": {
+    "S3": "site: 'development of novel traits for food and agriculture', 'food security': matches our record (checked by hand)"
+   }
+  }
+ },
+ "big-picture-bio": {
+  "signals": {
+   "https://bigpicturebio.com/": {
+    "S3": "site: 'the world model for combination therapy' against tumour resistance: matches our record (checked by hand)"
+   }
+  }
+ },
+ "epilepsygtx": {
+  "reject": {
+   "https://epilepsygtx.com/": "epilepsygtx.com now redirects to focalisbio.com (Focalis Bio), which names the same CEO (Nicolas Koebel) and scientific founder (Dimitri Kullmann); no source says whether Focalis Bio is a new name, a subsidiary or a separate company"
+  },
+  "notes": [
+   "epilepsygtx.com redirects to focalisbio.com: possible rename to Focalis Bio, unconfirmed"
+  ]
+ },
+ "outsee": {
+  "signals": {
+   "https://outsee.co.uk/": {
+    "S3": "site: 'OutSee Limited, Cambridge', 'Genomics Led Discovery' with the Nomaly engine named in the funding news (checked by hand)"
+   }
+  }
+ },
+ "entourage-ai": {
+  "signals": {
+   "https://entourageai.com/": {
+    "S3": "site describes plasma-proteomics biological age, organ, inflammation and senescence reports, matching the record (proteomics aging clock and organ health tests)"
+   }
+  },
+  "reject": {
+   "https://entourage.io/": "Entourage is a VC fund (portfolio page), not this company"
+  }
+ },
+ "imphatec": {
+  "signals": {
+   "https://imphatec.com/": {
+    "S3": "site says 'imphatec Ltd. A Pill-Free Future: one year of tablets = one annual implant', matching the record (drug implants to replace daily pills)"
+   }
+  }
+ },
+ "bloomsbury-genetic-therapies": {
+  "reject": {
+   "https://bloomsburygtx.com/": "domain now serves a Thai online-lottery page: the company's old domain has lapsed and been taken over"
+  },
+  "notes": [
+   "bloomsburygtx.com, the domain in the 2022 launch news, now serves unrelated lottery content; no current company site found"
+  ]
+ },
+ "qmatter": {
+  "reject": {
+   "https://qmatter.xyz/": "qmatter.xyz is QMatter the quantum-compression software company; our record describes an Edinburgh liquid-biopsy company. The funding in our record (55 North, XTX, April 2026) is this quantum company's round, so the record itself looks wrong"
+  },
+  "notes": [
+   "record mismatch: the round matches QMatter, a quantum-software start-up (Boston/London), not a liquid-biopsy company. Recommend correcting or removing the record"
+  ]
+ },
+ "singula-bio": {
+  "reject": {
+   "https://singulabio.com/": "domain has no DNS record (checked 2026-12-11): the site linked from the 2021 launch news is gone"
+  },
+  "notes": [
+   "singulabio.com, linked from the Oxford launch news, no longer resolves; no other site found"
+  ]
+ },
+ "eterna-biologics": {
+  "signals": {
+   "https://www.eternabiologics.com/": {
+    "S3": "site names 'Eterna Biologics Ltd' and says it engineers CRISPR for RNA-targeting therapeutics, matching the record (RNA medicines) and the Oxford BioEscalator profile (platform targeting RNA)"
+   }
+  },
+  "notes": [
+   "eternabiologics.com is a one-page holding site (contact email only)"
+  ]
+ }
+}

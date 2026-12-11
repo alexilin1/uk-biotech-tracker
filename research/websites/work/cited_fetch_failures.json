@@ -1,0 +1,374 @@
+{
+ "https://049.medsci.ox.ac.uk/news/eterna-biologics-revolutionising-rna-therapeutics": {
+  "url": "https://049.medsci.ox.ac.uk/news/eterna-biologics-revolutionising-rna-therapeutics",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for '049.medsci.ox.ac.uk'. (_ssl.c:1035)>",
+  "fetched": "2026-12-11"
+ },
+ "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech": {
+  "url": "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech",
+  "status": 429,
+  "final": "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://convention.bio.org/exhibitors/orfonyx": {
+  "url": "https://convention.bio.org/exhibitors/orfonyx",
+  "status": 404,
+  "final": "https://convention.bio.org/exhibitors/orfonyx",
+  "fetched": "2026-12-11"
+ },
+ "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix": {
+  "url": "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix",
+  "status": 404,
+  "final": "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix",
+  "fetched": "2026-12-11"
+ },
+ "https://icr.ac.uk/industry-partnerships/why-partner-with-us/spin-out-companies": {
+  "url": "https://icr.ac.uk/industry-partnerships/why-partner-with-us/spin-out-companies",
+  "status": 403,
+  "final": "https://www.icr.ac.uk/industry-partnerships/why-partner-with-us/spin-out-companies",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://innovation.ox.ac.uk/spinout-sector/therapeutics-and-biotech/page/2": {
+  "url": "https://innovation.ox.ac.uk/spinout-sector/therapeutics-and-biotech/page/2",
+  "status": 404,
+  "final": "https://innovation.ox.ac.uk/spinout-sector/therapeutics-and-biotech/page/2",
+  "fetched": "2026-12-11"
+ },
+ "https://open.endole.co.uk/insight/company/14212968-orfonyx-bio-ltd": {
+  "url": "https://open.endole.co.uk/insight/company/14212968-orfonyx-bio-ltd",
+  "status": 403,
+  "final": "https://open.endole.co.uk/insight/company/14212968-orfonyx-bio-ltd",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://pharmiweb.com/press-release/2023-09-19/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics-to-treat-ciliopathies": {
+  "url": "https://pharmiweb.com/press-release/2023-09-19/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics-to-treat-ciliopathies",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+  "fetched": "2026-12-11"
+ },
+ "https://seedtable.com/companies/laverock-therapeutics/funding-rounds/seed-2026-06": {
+  "url": "https://seedtable.com/companies/laverock-therapeutics/funding-rounds/seed-2026-06",
+  "status": 403,
+  "final": "https://seedtable.com/companies/laverock-therapeutics/funding-rounds/seed-2026-06",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://techfundingnews.com/qmatter-1-2m-pre-seed-quantum-compression-drug-discovery/": {
+  "url": "https://techfundingnews.com/qmatter-1-2m-pre-seed-quantum-compression-drug-discovery/",
+  "status": 403,
+  "final": "https://techfundingnews.com/qmatter-1-2m-pre-seed-quantum-compression-drug-discovery/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://thebusinessmagazine.co.uk/technology-innovation/cancer-therapy-biotech-is-latest-oxford-university-spin-out/amp/": {
+  "url": "https://thebusinessmagazine.co.uk/technology-innovation/cancer-therapy-biotech-is-latest-oxford-university-spin-out/amp/",
+  "status": 403,
+  "final": "https://thebusinessmagazine.co.uk/technology-innovation/cancer-therapy-biotech-is-latest-oxford-university-spin-out/amp/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://village.ai/company/camgenetx": {
+  "url": "https://village.ai/company/camgenetx",
+  "status": 403,
+  "final": "https://village.ai/company/camgenetx",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/@@search": {
+  "url": "https://www.bioescalator.ox.ac.uk/@@search",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/@@search",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/files/bioescalator-portfolio/bioescalator_brochure_2025_digital.pdf/view": {
+  "url": "https://www.bioescalator.ox.ac.uk/files/bioescalator-portfolio/bioescalator_brochure_2025_digital.pdf/view",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/files/bioescalator-portfolio/bioescalator_brochure_2025_digital.pdf/view",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/biotix-joins-the-bioescalator-community-to-expand-skin-disease-drug-discovery-research": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/biotix-joins-the-bioescalator-community-to-expand-skin-disease-drug-discovery-research",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/biotix-joins-the-bioescalator-community-to-expand-skin-disease-drug-discovery-research",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/eterna-biologics-revolutionising-rna-therapeutics": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/eterna-biologics-revolutionising-rna-therapeutics",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/eterna-biologics-revolutionising-rna-therapeutics",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/integrated-cancer-biotech-infinitopes-secures-12-8m-seed-financing-to-enhance-its-precision-immunomics-tm-antigen-discovery-technologies-to-target-five-more-cancers": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/integrated-cancer-biotech-infinitopes-secures-12-8m-seed-financing-to-enhance-its-precision-immunomics-tm-antigen-discovery-technologies-to-target-five-more-cancers",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/integrated-cancer-biotech-infinitopes-secures-12-8m-seed-financing-to-enhance-its-precision-immunomics-tm-antigen-discovery-technologies-to-target-five-more-cancers",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/introducing-singula-bio": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/introducing-singula-bio",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/introducing-singula-bio",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/orfonyx-bio-2013-big-ambitions-in-protein-upregulation": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/orfonyx-bio-2013-big-ambitions-in-protein-upregulation",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/orfonyx-bio-2013-big-ambitions-in-protein-upregulation",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/re-aim-therapeutics-launches-with-ps7m-seed-financing": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/re-aim-therapeutics-launches-with-ps7m-seed-financing",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/re-aim-therapeutics-launches-with-ps7m-seed-financing",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/re-aim-therapeutics-targeting-disease-causal-cells-to-cure-autoimmunity": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/re-aim-therapeutics-targeting-disease-causal-cells-to-cure-autoimmunity",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/re-aim-therapeutics-targeting-disease-causal-cells-to-cure-autoimmunity",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/the-bioescalator-welcomes-the-15th-company-to-join-its-current-cohort-recondria-therapeutics": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/the-bioescalator-welcomes-the-15th-company-to-join-its-current-cohort-recondria-therapeutics",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/the-bioescalator-welcomes-the-15th-company-to-join-its-current-cohort-recondria-therapeutics",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/welcome-sandbox-bioscience-to-the-bioescalator-community": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/welcome-sandbox-bioscience-to-the-bioescalator-community",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/welcome-sandbox-bioscience-to-the-bioescalator-community",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businessweekly.co.uk/posts/cambridge-startup-tolemy-bio-and-californias-geminibio-unite-for-cell-therapy-mission": {
+  "url": "https://www.businessweekly.co.uk/posts/cambridge-startup-tolemy-bio-and-californias-geminibio-unite-for-cell-therapy-mission",
+  "status": 429,
+  "final": "https://www.businessweekly.co.uk/posts/cambridge-startup-tolemy-bio-and-californias-geminibio-unite-for-cell-therapy-mission",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businessweekly.co.uk/posts/outsee-closes-ps25m-seed-round-and-seals-o2h-alliance": {
+  "url": "https://www.businessweekly.co.uk/posts/outsee-closes-ps25m-seed-round-and-seals-o2h-alliance",
+  "status": 429,
+  "final": "https://www.businessweekly.co.uk/posts/outsee-closes-ps25m-seed-round-and-seals-o2h-alliance",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businessweekly.co.uk/posts/oxbridge-techbio-startup-aims-to-reinvent-ai-drug-discovery": {
+  "url": "https://www.businessweekly.co.uk/posts/oxbridge-techbio-startup-aims-to-reinvent-ai-drug-discovery",
+  "status": 429,
+  "final": "https://www.businessweekly.co.uk/posts/oxbridge-techbio-startup-aims-to-reinvent-ai-drug-discovery",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businessweekly.co.uk/posts/sbc-hails-virtual-scientists-in-novel-ai-partnership-to-speed-biotech-innovation": {
+  "url": "https://www.businessweekly.co.uk/posts/sbc-hails-virtual-scientists-in-novel-ai-partnership-to-speed-biotech-innovation",
+  "status": 429,
+  "final": "https://www.businessweekly.co.uk/posts/sbc-hails-virtual-scientists-in-novel-ai-partnership-to-speed-biotech-innovation",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businessweekly.co.uk/posts/uk-canada-alliance-as-biotryp-therapeutics-and-intellisyn-pharma-collaborate": {
+  "url": "https://www.businessweekly.co.uk/posts/uk-canada-alliance-as-biotryp-therapeutics-and-intellisyn-pharma-collaborate",
+  "status": 429,
+  "final": "https://www.businessweekly.co.uk/posts/uk-canada-alliance-as-biotryp-therapeutics-and-intellisyn-pharma-collaborate",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businesswire.com/news/home/20230725932870/en/": {
+  "url": "https://www.businesswire.com/news/home/20230725932870/en/",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20230725932870/en/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businesswire.com/news/home/20240624595115/en/EpilepsyGTx-announces-a-10M-fundraise-to-complete-the-CTA-enabling-nonclinical-package-for-lead-program-EPY201": {
+  "url": "https://www.businesswire.com/news/home/20240624595115/en/EpilepsyGTx-announces-a-10M-fundraise-to-complete-the-CTA-enabling-nonclinical-package-for-lead-program-EPY201",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20240624595115/en/EpilepsyGTx-announces-a-10M-fundraise-to-complete-the-CTA-enabling-nonclinical-package-for-lead-program-EPY201",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businesswire.com/news/home/20250624928907/en": {
+  "url": "https://www.businesswire.com/news/home/20250624928907/en",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20250624928907/en",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businesswire.com/news/home/20260112437635/en/": {
+  "url": "https://www.businesswire.com/news/home/20260112437635/en/",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20260112437635/en/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businesswire.com/news/home/20260521648121/en/": {
+  "url": "https://www.businesswire.com/news/home/20260521648121/en/",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20260521648121/en/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.cancer.ox.ac.uk/news/new-oxford-spin-out-singula-bio-launches": {
+  "url": "https://www.cancer.ox.ac.uk/news/new-oxford-spin-out-singula-bio-launches",
+  "status": 202,
+  "final": "https://www.cancer.ox.ac.uk/news/new-oxford-spin-out-singula-bio-launches",
+  "fetched": "2026-12-11"
+ },
+ "https://www.clarehall.cam.ac.uk/news/biotryp-therapeutics-co-founded-by-dr-jehangir-cama-secures-funding-to-advance-novel-biofilm-inhibiting-technology/": {
+  "url": "https://www.clarehall.cam.ac.uk/news/biotryp-therapeutics-co-founded-by-dr-jehangir-cama-secures-funding-to-advance-novel-biofilm-inhibiting-technology/",
+  "status": 404,
+  "final": "https://www.clarehall.cam.ac.uk/news/biotryp-therapeutics-co-founded-by-dr-jehangir-cama-secures-funding-to-advance-novel-biofilm-inhibiting-technology/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.dundee.ac.uk/stories/new-spin-out-targets-obesity-muscle-sparing-therapies": {
+  "url": "https://www.dundee.ac.uk/stories/new-spin-out-targets-obesity-muscle-sparing-therapies",
+  "status": 403,
+  "final": "https://www.dundee.ac.uk/stories/new-spin-out-targets-obesity-muscle-sparing-therapies",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.icr.ac.uk/about-us/icr-news/detail/precision-oncology-company-sentinal4d-completes-pre-seed-funding-round-and-launches-to-the-public": {
+  "url": "https://www.icr.ac.uk/about-us/icr-news/detail/precision-oncology-company-sentinal4d-completes-pre-seed-funding-round-and-launches-to-the-public",
+  "status": 403,
+  "final": "https://www.icr.ac.uk/about-us/icr-news/detail/precision-oncology-company-sentinal4d-completes-pre-seed-funding-round-and-launches-to-the-public",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.icr.ac.uk/about-us/icr-news/detail/seed-financing-announcement-for-new-icr-and-oxford-spinout-company-kodiform-therapeutics": {
+  "url": "https://www.icr.ac.uk/about-us/icr-news/detail/seed-financing-announcement-for-new-icr-and-oxford-spinout-company-kodiform-therapeutics",
+  "status": 403,
+  "final": "https://www.icr.ac.uk/about-us/icr-news/detail/seed-financing-announcement-for-new-icr-and-oxford-spinout-company-kodiform-therapeutics",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.labiotech.eu/startup-scout/neobe-therapeutics-cancer-bacteria/": {
+  "url": "https://www.labiotech.eu/startup-scout/neobe-therapeutics-cancer-bacteria/",
+  "status": 403,
+  "final": "https://www.labiotech.eu/startup-scout/neobe-therapeutics-cancer-bacteria/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/spinout-marrabio-secures-seed-investment": {
+  "url": "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/spinout-marrabio-secures-seed-investment",
+  "status": 404,
+  "final": "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/spinout-marrabio-secures-seed-investment",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ox.ac.uk/news/2021-02-25-singula-bio-new-oxford-spin-out-company-cancer-need-not-be-fatal-0": {
+  "url": "https://www.ox.ac.uk/news/2021-02-25-singula-bio-new-oxford-spin-out-company-cancer-need-not-be-fatal-0",
+  "status": 403,
+  "final": "https://www.ox.ac.uk/news/2021-02-25-singula-bio-new-oxford-spin-out-company-cancer-need-not-be-fatal-0",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ox.ac.uk/news/2023-11-14-43m-boost-oxford-glasgow-spinout-tackling-antimicrobial-resistance": {
+  "url": "https://www.ox.ac.uk/news/2023-11-14-43m-boost-oxford-glasgow-spinout-tackling-antimicrobial-resistance",
+  "status": 403,
+  "final": "https://www.ox.ac.uk/news/2023-11-14-43m-boost-oxford-glasgow-spinout-tackling-antimicrobial-resistance",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.pharmiweb.com/press-release/2025-10-01/spin-out-raises-2m-for-new-gene-editing-tool": {
+  "url": "https://www.pharmiweb.com/press-release/2025-10-01/spin-out-raises-2m-for-new-gene-editing-tool",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+  "fetched": "2026-12-11"
+ },
+ "https://www.startuphub.ai/startups/tolemy-bio": {
+  "url": "https://www.startuphub.ai/startups/tolemy-bio",
+  "status": 403,
+  "final": "https://www.startuphub.ai/startups/tolemy-bio",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.thejc.com/news/uk/houdini-british-jewish-start-ai-fix-genes-fatal-diseases-xxdabng8": {
+  "url": "https://www.thejc.com/news/uk/houdini-british-jewish-start-ai-fix-genes-fatal-diseases-xxdabng8",
+  "status": 429,
+  "final": "https://www.thejc.com/news/uk/houdini-british-jewish-start-ai-fix-genes-fatal-diseases-xxdabng8",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ucl.ac.uk/brain-sciences/enterprise/brain-sciences-spinout-brings-hope-life-changing-epilepsy-treatment": {
+  "url": "https://www.ucl.ac.uk/brain-sciences/enterprise/brain-sciences-spinout-brings-hope-life-changing-epilepsy-treatment",
+  "status": 403,
+  "final": "https://www.ucl.ac.uk/brain-sciences/enterprise/brain-sciences-spinout-brings-hope-life-changing-epilepsy-treatment",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ucl.ac.uk/engage/news/2025/dec/ucl-spinout-epilepsygtx-raises-33-million-new-epilepsy-treatments": {
+  "url": "https://www.ucl.ac.uk/engage/news/2025/dec/ucl-spinout-epilepsygtx-raises-33-million-new-epilepsy-treatments",
+  "status": 403,
+  "final": "https://www.ucl.ac.uk/engage/news/2025/dec/ucl-spinout-epilepsygtx-raises-33-million-new-epilepsy-treatments",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ucl.ac.uk/engineering/news/2026/jul/new-ai-foundation-model-kraken-1-biopsies-precision-medicine-insights-under-2-minutes": {
+  "url": "https://www.ucl.ac.uk/engineering/news/2026/jul/new-ai-foundation-model-kraken-1-biopsies-precision-medicine-insights-under-2-minutes",
+  "status": 403,
+  "final": "https://www.ucl.ac.uk/engineering/news/2026/jul/new-ai-foundation-model-kraken-1-biopsies-precision-medicine-insights-under-2-minutes",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ucl.ac.uk/life-sciences/news/womens-health-company-launches-ucl-and-kings-research-partnership": {
+  "url": "https://www.ucl.ac.uk/life-sciences/news/womens-health-company-launches-ucl-and-kings-research-partnership",
+  "status": 403,
+  "final": "https://www.ucl.ac.uk/life-sciences/news/womens-health-company-launches-ucl-and-kings-research-partnership",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ucl.ac.uk/news/2026/nov/ucl-spinout-octopathai-aims-develop-tool-precision-cancer-treatment": {
+  "url": "https://www.ucl.ac.uk/news/2026/nov/ucl-spinout-octopathai-aims-develop-tool-precision-cancer-treatment",
+  "status": 403,
+  "final": "https://www.ucl.ac.uk/news/2026/nov/ucl-spinout-octopathai-aims-develop-tool-precision-cancer-treatment",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.uclb.com/2022/10/07/bloomsbury-genetic-therapies-launches-with-seed-financing-of-5-million-to-develop-potentially-curative-gene-therapy-treatments-for-rare-neurological-and-metabolic-diseases/": {
+  "url": "https://www.uclb.com/2022/10/07/bloomsbury-genetic-therapies-launches-with-seed-financing-of-5-million-to-develop-potentially-curative-gene-therapy-treatments-for-rare-neurological-and-metabolic-diseases/",
+  "status": 404,
+  "final": "https://www.uclventures.com/2022/10/07/bloomsbury-genetic-therapies-launches-with-seed-financing-of-5-million-to-develop-potentially-curative-gene-therapy-treatments-for-rare-neurological-and-metabolic-diseases/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.uclb.com/2023/11/14/bloomsbury-genetic-therapies-first-year-key-strategic-and-operational-achievements/": {
+  "url": "https://www.uclb.com/2023/11/14/bloomsbury-genetic-therapies-first-year-key-strategic-and-operational-achievements/",
+  "status": 404,
+  "final": "https://www.uclventures.com/2023/11/14/bloomsbury-genetic-therapies-first-year-key-strategic-and-operational-achievements/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.uclb.com/2025/12/10/epilepsygtxs-33m-series-a-brings-hope-for-life-changing-focal-refractory-epilepsy-treatment/": {
+  "url": "https://www.uclb.com/2025/12/10/epilepsygtxs-33m-series-a-brings-hope-for-life-changing-focal-refractory-epilepsy-treatment/",
+  "status": 404,
+  "final": "https://www.uclventures.com/2025/12/10/epilepsygtxs-33m-series-a-brings-hope-for-life-changing-focal-refractory-epilepsy-treatment/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.uclb.com/about/timeline/": {
+  "url": "https://www.uclb.com/about/timeline/",
+  "status": 404,
+  "final": "https://www.uclventures.com/about/timeline/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.uclb.com/portfolio/our-spinouts/axovia-therapeutics/": {
+  "url": "https://www.uclb.com/portfolio/our-spinouts/axovia-therapeutics/",
+  "status": 404,
+  "final": "https://www.uclventures.com/portfolio/our-spinouts/axovia-therapeutics/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.uclb.com/portfolio/our-spinouts/biotalife/": {
+  "url": "https://www.uclb.com/portfolio/our-spinouts/biotalife/",
+  "status": 404,
+  "final": "https://www.uclventures.com/portfolio/our-spinouts/biotalife/",
+  "fetched": "2026-12-11"
+ }
+}

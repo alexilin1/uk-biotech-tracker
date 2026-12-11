@@ -1,0 +1,2596 @@
+{
+ "octopath-ai": [
+  {
+   "url": "https://octopath.ai/",
+   "independent": [
+    "https://www.startupmag.co.uk/funding/octopath-ai-2026-seed-funding/",
+    "https://www.thesaasnews.com/news/octopath-ai-raises-1-5m-seed/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://octopath.ai/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.startupmag.co.uk/funding/octopath-ai-2026-seed-funding/, https://www.thesaasnews.com/news/octopath-ai-raises-1-5m-seed/",
+    "S3": "names charles-antoine fekete, zhuoyan shen"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://octopath.ai/career",
+    "source": "https://octopath.ai/"
+   }
+  }
+ ],
+ "epilepsygtx": [
+  {
+   "url": "https://epilepsygtx.com/",
+   "independent": [
+    "https://www.news-medical.net/news/20251210/EpilepsyGTx-raises-2433-million-Series-A-to-develop-single-dose-gene-therapy-for-focal-refractory-epilepsy.aspx"
+   ],
+   "notes": [
+    "redirects to focalisbio.com",
+    "redirect target does not carry the company name: check for an acquisition"
+   ],
+   "status": 200,
+   "final": "https://focalisbio.com/",
+   "name_on_site": false,
+   "signals": {
+    "S2": "linked from https://www.news-medical.net/news/20251210/EpilepsyGTx-raises-2433-million-Series-A-to-develop-single-dose-gene-therapy-for-focal-refractory-epilepsy.aspx",
+    "S3": "names dimitri kullmann, nicolas koebel"
+   },
+   "confidence": "low"
+  }
+ ],
+ "big-picture-bio": [
+  {
+   "url": "https://bigpicturebio.com/",
+   "independent": [
+    "https://www.cambridgenetwork.co.uk/news/big-picture-bio-founded-identify-design-and-optimise-promising-cancer-combination-therapies"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://bigpicturebio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.cambridgenetwork.co.uk/news/big-picture-bio-founded-identify-design-and-optimise-promising-cancer-combination-therapies"
+   },
+   "confidence": "low"
+  }
+ ],
+ "neobe-therapeutics": [
+  {
+   "url": "https://neobetherapeutics.com/",
+   "independent": [
+    "https://london.lafrenchtech.com/startupcohort2021/project-one-3hg7a-e3pjh-rlhn8-96kyl-j9zsb",
+    "https://mtec-sc.org/life-sciences/neobe-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.neobetherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB1 2LA shown on https://www.neobetherapeutics.com/",
+    "S2": "linked from https://london.lafrenchtech.com/startupcohort2021/project-one-3hg7a-e3pjh-rlhn8-96kyl-j9zsb, https://mtec-sc.org/life-sciences/neobe-therapeutics",
+    "S3": "names annelise soulier, keith blundy"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.neobetherapeutics.com/careers",
+    "source": "https://www.neobetherapeutics.com/"
+   }
+  }
+ ],
+ "respiro-diagnostics": [
+  {
+   "url": "https://respirodiagnostics.com/",
+   "independent": [
+    "https://tech.eu/2026/07/08/respiro-diagnostics-secures-ps1m-to-advance-lung-diagnostics/",
+    "https://www.cancerresearchhorizons.com/news-and-events/our-news/respiro-diagnostics-secures-ps1m-advance-lung-diagnostics",
+    "https://www.startupmag.co.uk/funding/respiro-diagnostics-2026-pre-seed-funding/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://respirodiagnostics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://tech.eu/2026/07/08/respiro-diagnostics-secures-ps1m-to-advance-lung-diagnostics/, https://www.cancerresearchhorizons.com/news-and-events/our-news/respiro-diagnostics-secures-ps1m-advance-lung-diagnostics, https://www.startupmag.co.uk/funding/respiro-diagnostics-2026-pre-seed-funding/",
+    "S3": "names alison quinn, theo issitt"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "cytotrait": [
+  {
+   "url": "https://cytotrait.com/",
+   "independent": [
+    "https://www.manchester.ac.uk/about/news/biotechnology-spinout-cytotrait-secures-seed-funding/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.cytotrait.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.manchester.ac.uk/about/news/biotechnology-spinout-cytotrait-secures-seed-funding/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "concinnity-genetics": [
+  {
+   "url": "https://concinnitygenetics.com/",
+   "independent": [
+    "https://edinburgh-innovations.ed.ac.uk/news/new-spinout-concinnity-genetics-raises-3m-for-gene-control-systems-for-advanced-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.concinnitygenetics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode EH1 2EN shown on https://www.concinnitygenetics.com/terms-conditions",
+    "S2": "linked from https://edinburgh-innovations.ed.ac.uk/news/new-spinout-concinnity-genetics-raises-3m-for-gene-control-systems-for-advanced-therapeutics",
+    "S3": "names david venables, jessica birt"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.concinnitygenetics.com/careers",
+    "source": "https://www.concinnitygenetics.com/"
+   }
+  }
+ ],
+ "scarlet-therapeutics": [
+  {
+   "url": "https://scarlet-tx.com/",
+   "independent": [
+    "https://www.bristol.ac.uk/news/2026/may/scarlet-secures-funding.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://scarlet-tx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13536278 shown on https://scarlet-tx.com/",
+    "S2": "linked from https://www.bristol.ac.uk/news/2026/may/scarlet-secures-funding.html",
+    "S3": "same city (bristol) and technology (metabolic, therapeutic)"
+   },
+   "confidence": "high"
+  }
+ ],
+ "tagomics": [
+  {
+   "url": "https://tagomics.com/",
+   "independent": [
+    "https://www.birmingham.ac.uk/news/2026/tagomics-closes-10-million-extension-to-seed-funding-round"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://tagomics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12760846 shown on https://tagomics.com/privacy-policy",
+    "S2": "linked from https://www.birmingham.ac.uk/news/2026/tagomics-closes-10-million-extension-to-seed-funding-round",
+    "S3": "names jack kennefick, robert neely"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://tagomics.bamboohr.com/careers/",
+    "source": "https://tagomics.com/about"
+   }
+  }
+ ],
+ "awen-oncology": [
+  {
+   "url": "https://awenoncology.com/",
+   "independent": [
+    "https://www.samedanltd.com/?p=11043"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.awenoncology.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.samedanltd.com/?p=11043",
+    "S3": "names ramsay mcfarlane"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "alceus-biosciences": [
+  {
+   "url": "https://alceus.bio/",
+   "independent": [
+    "https://www.milner.cam.ac.uk/?p=24711"
+   ],
+   "notes": [
+    "placeholder page (\"coming soon\")"
+   ],
+   "status": 200,
+   "final": "https://alceus.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.milner.cam.ac.uk/?p=24711"
+   },
+   "confidence": "low"
+  }
+ ],
+ "expressionedits": [
+  {
+   "url": "https://expressionedits.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/expressionedits-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.expressionedits.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13517470 shown on https://www.expressionedits.com/",
+    "S2": "linked from https://www.bioindustry.org/member/expressionedits-ltd/",
+    "S3": "names allan bradley, michael sidler, oliver sims"
+   },
+   "confidence": "high"
+  }
+ ],
+ "finaldose": [
+  {
+   "url": "https://finaldose.ai/",
+   "independent": [
+    "https://www.ycombinator.com/companies/finaldose"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.finaldose.ai/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.ycombinator.com/companies/finaldose"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://www.finaldose.ai/careers/",
+    "source": "https://www.finaldose.ai/"
+   }
+  }
+ ],
+ "lypo": [
+  {
+   "url": "https://lypo.info/",
+   "independent": [
+    "https://www.bioindustry.org/member/lypo/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://lypo.info/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SE19 3HF shown on https://lypo.info/contact",
+    "S2": "linked from https://www.bioindustry.org/member/lypo/",
+    "S3": "names rory gordon"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://lypo.info/careers",
+    "source": "https://lypo.info/"
+   }
+  }
+ ],
+ "matchbio": [
+  {
+   "url": "https://matchbiotx.com/",
+   "independent": [
+    "https://www.oxfordscienceenterprises.com/portfolio/matchbio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.matchbiotx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode WC2B 6AH shown on https://www.matchbiotx.com/privacy",
+    "S2": "linked from https://www.oxfordscienceenterprises.com/portfolio/matchbio",
+    "S3": "names omer dushek"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.matchbiotx.com/careers",
+    "source": "https://www.matchbiotx.com/"
+   }
+  }
+ ],
+ "nanosyrinx": [
+  {
+   "url": "https://nanosyrinx.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/nanosyrinx-ltd/",
+    "https://www.iqcapital.vc/company/nanosyrinx"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.nanosyrinx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11595354 shown on https://www.nanosyrinx.com/",
+    "S2": "linked from https://www.bioindustry.org/member/nanosyrinx-ltd/, https://www.iqcapital.vc/company/nanosyrinx",
+    "S3": "names edwin moses, jane dancer, lucy jones"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.nanosyrinx.com/careers/",
+    "source": "https://www.nanosyrinx.com/"
+   }
+  }
+ ],
+ "nucleome-therapeutics": [
+  {
+   "url": "https://nucleome.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/nucleome-therapeutics/",
+    "https://www.oxfordscienceenterprises.com/portfolio/nucleome-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://nucleome.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12109297 shown on https://nucleome.com/",
+    "S2": "linked from https://www.bioindustry.org/member/nucleome-therapeutics/, https://www.oxfordscienceenterprises.com/portfolio/nucleome-therapeutics",
+    "S3": "names bauke anninga, john davis, jonathan hepple"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://nucleome.com/careers/",
+    "source": "https://nucleome.com/"
+   }
+  }
+ ],
+ "oyster-therapeutics": [
+  {
+   "url": "https://oyster-tx.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/oyster-therapeutics/",
+    "https://www.oxfordscienceenterprises.com/portfolio/oyster-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://oyster-tx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12961631 shown on https://oyster-tx.com/privacy-policy",
+    "S2": "linked from https://www.bioindustry.org/member/oyster-therapeutics/, https://www.oxfordscienceenterprises.com/portfolio/oyster-therapeutics",
+    "S3": "names chaya patel, directors clackson, owen smith"
+   },
+   "confidence": "high"
+  }
+ ],
+ "pheno-therapeutics": [
+  {
+   "url": "https://phenotherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/pheno-therapeutics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://phenotherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number SC612347 shown on https://phenotherapeutics.com/privacy-policy/",
+    "S2": "linked from https://www.bioindustry.org/member/pheno-therapeutics/",
+    "S3": "names dominic schmidt, jane rhodes, sohaib mir"
+   },
+   "confidence": "high"
+  }
+ ],
+ "prothea-technologies": [
+  {
+   "url": "https://prothea.tech/",
+   "independent": [
+    "https://www.ed.ac.uk/news/2024/spinout-tech-firm-to-focus-on-lung-cancer"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://prothea.tech/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number SC701542 shown on https://prothea.tech/",
+    "S2": "linked from https://www.ed.ac.uk/news/2024/spinout-tech-firm-to-focus-on-lung-cancer",
+    "S3": "names charles carignan, peter stratford, thomas raueiser"
+   },
+   "confidence": "high"
+  }
+ ],
+ "revolver-therapeutics": [
+  {
+   "url": "https://revolvertherapeutics.com/",
+   "independent": [
+    "https://www.startupmag.co.uk/funding/revolver-therapeutics-2026-pre-seed-funding/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.revolvertherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode BA2 7AY shown on https://www.revolvertherapeutics.com/",
+    "S2": "linked from https://www.startupmag.co.uk/funding/revolver-therapeutics-2026-pre-seed-funding/",
+    "S3": "names jody mason"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.revolvertherapeutics.com/careers",
+    "source": "https://www.revolvertherapeutics.com/"
+   }
+  }
+ ],
+ "sensible-biotechnologies": [
+  {
+   "url": "https://sensible.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.sensible.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/sensible-biotechnologies-ltd/"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://jobs.sloneek.com/ats-v2/sensible",
+    "source": "https://www.sensible.bio/",
+    "interns": "Internship"
+   }
+  }
+ ],
+ "swarm-oncology": [
+  {
+   "url": "https://swarmoncology.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/swarm-oncology/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://swarmoncology.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14372453 shown on https://swarmoncology.bio/",
+    "S2": "linked from https://www.bioindustry.org/member/swarm-oncology/",
+    "S3": "names bernhard ehmer, colin freund, jonathan hay"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://swarmoncology.bio/careers",
+    "source": "https://swarmoncology.bio/"
+   }
+  }
+ ],
+ "switch-biologics": [
+  {
+   "url": "https://switch-biologics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/switch-biologics-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://switch-biologics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/switch-biologics-ltd/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "symphorna": [
+  {
+   "url": "https://symphorna.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/symphorna/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.symphorna.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/symphorna/",
+    "S3": "names benjamina bollag, ruth faram"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "syngensys": [
+  {
+   "url": "https://syngensys.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/syngensys-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.syngensys.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13244451 shown on https://www.syngensys.com/legal/terms-conditions",
+    "S2": "linked from https://www.bioindustry.org/member/syngensys-ltd/",
+    "S3": "names charles gillespie, david james"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.syngensys.com/careers",
+    "source": "https://www.syngensys.com/"
+   }
+  }
+ ],
+ "vasodynamics": [
+  {
+   "url": "https://vasodynamics.co.uk/",
+   "independent": [
+    "https://www.bioindustry.org/member/vasodynamics-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.vasodynamics.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SG1 2FX shown on https://www.vasodynamics.co.uk/contact/",
+    "S2": "linked from https://www.bioindustry.org/member/vasodynamics-ltd/"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.vasodynamics.co.uk/careers-page/",
+    "source": "https://www.vasodynamics.co.uk/"
+   }
+  }
+ ],
+ "vivid-dx": [
+  {
+   "url": "https://vivid-dx.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/vivid-dx-ltd/",
+    "https://www.oxfordscienceenterprises.com/portfolio/vivid-dx"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.vivid-dx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/vivid-dx-ltd/, https://www.oxfordscienceenterprises.com/portfolio/vivid-dx",
+    "S3": "names keith o'neill, monique andersson, timothy still"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "ambitious-bio": [
+  {
+   "url": "https://ambitious.bio/",
+   "independent": [
+    "https://www.the-scientist.com/how-cadavers-are-breathing-new-life-into-drug-discovery-75150"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://ambitious.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.the-scientist.com/how-cadavers-are-breathing-new-life-into-drug-discovery-75150",
+    "S3": "same city (cambridge) and technology (models, proteins)"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "outsee": [
+  {
+   "url": "https://outsee.co.uk/",
+   "independent": [
+    "https://iuk-business-connect.org.uk/projects/women-in-innovation/chang-lu/",
+    "https://tech.eu/2025/06/24/outsee-raises-ps18m-to-expand-therapeutic-pipeline-using-predictive-genomics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.outsee.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://iuk-business-connect.org.uk/projects/women-in-innovation/chang-lu/, https://tech.eu/2025/06/24/outsee-raises-ps18m-to-expand-therapeutic-pipeline-using-predictive-genomics/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "nk-io": [
+  {
+   "url": "https://nk-io.com/",
+   "independent": [
+    "https://imperial.ac.uk/news/246073/natural-killer-cell-therapy-under-development",
+    "https://imperialbrc.nihr.ac.uk/2023/07/27/imperial-start-up-raises-additional-investment-for-cell-therapy-targeting-ovarian-cancer/",
+    "https://imperialbrc.nihr.ac.uk/?p=8884",
+    "https://www.imperial.ac.uk/news/246416/nkio-raises-further-investment-cell-therapy/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://nk-io.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://imperial.ac.uk/news/246073/natural-killer-cell-therapy-under-development, https://imperialbrc.nihr.ac.uk/2023/07/27/imperial-start-up-raises-additional-investment-for-cell-therapy-targeting-ovarian-cancer/, https://imperialbrc.nihr.ac.uk/?p=8884",
+    "S3": "names hugh brady, matthew fuchter, richard hopkins"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "bloomsbury-genetic-therapies": [
+  {
+   "url": "https://bloomsburygtx.com/",
+   "independent": [
+    "https://albion.vc/?p=5014",
+    "https://albion.vc/spotlight/news/bloomsbury-gtx-launches-with-seed-financing-of-5m-to-develop-potentially-curative-gene-therapy-treatments/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://bloomsburygtx.com/",
+   "name_on_site": false,
+   "signals": {
+    "S2": "linked from https://albion.vc/?p=5014, https://albion.vc/spotlight/news/bloomsbury-gtx-launches-with-seed-financing-of-5m-to-develop-potentially-curative-gene-therapy-treatments/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "re-aim-therapeutics": [
+  {
+   "url": "https://re-aimtx.com/",
+   "independent": [
+    "https://www.synconaltd.com/portfolio/pre-clinical-companies/re-aim-therapeutics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://re-aimtx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode OX3 7FZ shown on https://re-aimtx.com/",
+    "S2": "linked from https://www.synconaltd.com/portfolio/pre-clinical-companies/re-aim-therapeutics/",
+    "S3": "names iain mcgill, roel bulthuis"
+   },
+   "confidence": "high"
+  }
+ ],
+ "singula-bio": [
+  {
+   "url": "https://singulabio.com/",
+   "independent": [
+    "https://www.cancerresearchhorizons.com/news-and-events/our-news/singula-bio-provides-new-hope-cancer-diverse-individualised-therapies"
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>)"
+   ],
+   "rendered": true,
+   "status": 0,
+   "final": "https://singulabio.com/",
+   "confidence": "none"
+  }
+ ],
+ "cellestial-health": [
+  {
+   "url": "https://cellestialhealth.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/cellestial-health-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cellestialhealth.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/cellestial-health-ltd/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "eterna-biologics": [
+  {
+   "url": "https://eternabiologics.com/",
+   "independent": [
+    "https://www.cbinsights.com/company/eterna-biologics/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.eternabiologics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.cbinsights.com/company/eterna-biologics/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "houdini-bio": [
+  {
+   "url": "https://houdinibio.com/",
+   "independent": [
+    "https://www.enterprise.cam.ac.uk/?p=38610",
+    "https://www.sciencecreates.co.uk/companies/houdini-bio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.houdinibio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.enterprise.cam.ac.uk/?p=38610, https://www.sciencecreates.co.uk/companies/houdini-bio",
+    "S3": "names harry destecroix, jonathan cohen-gold, lee dunham"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/houdinibio/",
+    "source": "https://www.houdinibio.com/"
+   }
+  }
+ ],
+ "cambiotics": [
+  {
+   "url": "https://cambiotics.com/",
+   "independent": [
+    "https://www.mrc-tox.cam.ac.uk/news/unit-spin-out-cambiotics-raises-4-million-euros-seed-funding"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cambiotics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.mrc-tox.cam.ac.uk/news/unit-spin-out-cambiotics-raises-4-million-euros-seed-funding",
+    "S3": "same city (cambridge) and technology (chemicals, designed, forever, launch)"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cambiotics/",
+    "source": "https://cambiotics.com/"
+   }
+  }
+ ],
+ "cardiatec": [
+  {
+   "url": "https://cardiatec.ai/",
+   "independent": [
+    "https://techcrunch.com/?p=2847960"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cardiatec.ai/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13634184 shown on https://cardiatec.ai/",
+    "S2": "linked from https://techcrunch.com/?p=2847960",
+    "S3": "names namshik han, niall santamaria, raphael peralta"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cardiatec/",
+    "source": "https://cardiatec.ai/"
+   }
+  }
+ ],
+ "tolemy-bio": [
+  {
+   "url": "https://tolemy.bio/",
+   "independent": [
+    "https://jobs.norrsken.org/companies/tolemy-bio",
+    "https://tech.eu/2026/05/12/tolemy-bio-lands-eur14m-to-power-ai-driven-cell-biology/",
+    "https://www.sciencecreates.co.uk/companies/tolemy-bio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://tolemy.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15597383 shown on https://tolemy.bio/privacy",
+    "S2": "linked from https://jobs.norrsken.org/companies/tolemy-bio, https://tech.eu/2026/05/12/tolemy-bio-lands-eur14m-to-power-ai-driven-cell-biology/, https://www.sciencecreates.co.uk/companies/tolemy-bio",
+    "S3": "names alex ward, caelan anderson"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://tolemy.bio/careers",
+    "source": "https://tolemy.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/tolemy-bio/",
+    "source": "https://tolemy.bio/"
+   }
+  }
+ ],
+ "camgene-therapeutics": [
+  {
+   "url": "https://camgenetx.com/",
+   "independent": [
+    "https://hearinghealthmatters.org/?p=41767",
+    "https://www.enterprise.cam.ac.uk/?p=36934"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://camgenetx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://hearinghealthmatters.org/?p=41767, https://www.enterprise.cam.ac.uk/?p=36934",
+    "S3": "names arpan desai, manohar bance"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biotechbikers/",
+    "source": "https://camgenetx.com/"
+   }
+  }
+ ],
+ "biotryp-therapeutics": [
+  {
+   "url": "https://biotryp.com/",
+   "independent": [
+    "https://mtec-sc.org/life-sciences/biotryp-therapeutics",
+    "https://www.enterprise.cam.ac.uk/case-studies/biotryp-therapeutics-breaking-down-bacterial-defences/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://biotryp.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://mtec-sc.org/life-sciences/biotryp-therapeutics, https://www.enterprise.cam.ac.uk/case-studies/biotryp-therapeutics-breaking-down-bacterial-defences/",
+    "S3": "same city (cambridge) and technology (bacterial, biofilms, forming)"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://biotryp.com/careers-no-vacancy",
+    "source": "https://biotryp.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biotryp-therapeutics/",
+    "source": "https://biotryp.com/"
+   }
+  }
+ ],
+ "siftr-bio": [
+  {
+   "url": "https://siftr.bio/",
+   "independent": [
+    "https://www.cancerresearchhorizons.com/news-and-events/our-articles/in-search-of-the-missing-link",
+    "https://www.imperial.ac.uk/news/258735/imperial-spinout-siftr-bio-aims-improve/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://siftr.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode W12 7RZ shown on https://siftr.bio/privacy-policy",
+    "S2": "linked from https://www.cancerresearchhorizons.com/news-and-events/our-articles/in-search-of-the-missing-link, https://www.imperial.ac.uk/news/258735/imperial-spinout-siftr-bio-aims-improve/",
+    "S3": "names archie wall"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/siftr-bio/",
+    "source": "https://siftr.bio/"
+   }
+  }
+ ],
+ "korecyte-bio": [
+  {
+   "url": "https://korecyte.com/",
+   "independent": [
+    "https://www.kcl.ac.uk/news/korecyte-bio-ltd-enters-a-spinout-agreement-with-kings-college-london-and-announces-new-investment"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://korecyte.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode W1G 0PW shown on https://korecyte.com/",
+    "S2": "linked from https://www.kcl.ac.uk/news/korecyte-bio-ltd-enters-a-spinout-agreement-with-kings-college-london-and-announces-new-investment",
+    "S3": "names james arnold, leon spijkers"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://korecyte.com/vacancies/",
+    "source": "https://korecyte.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/korecytebio/",
+    "source": "https://korecyte.com/"
+   }
+  }
+ ],
+ "outpost-bio": [
+  {
+   "url": "https://outpost.bio/",
+   "independent": [
+    "https://huggingface.co/outpost-bio",
+    "https://www.biopharmadive.com/press-release/20260304-outpost-bio-raises-35m-pre-seed-to-build-frontier-models-for-human-microb-1/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.outpost.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://huggingface.co/outpost-bio, https://www.biopharmadive.com/press-release/20260304-outpost-bio-raises-35m-pre-seed-to-build-frontier-models-for-human-microb-1/",
+    "S3": "names alex merwin, jenny yang"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.outpost.bio/career",
+    "source": "https://www.outpost.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/outpost-bio/",
+    "source": "https://www.outpost.bio/"
+   }
+  }
+ ],
+ "kiin-bio": [
+  {
+   "url": "https://kiin.bio/",
+   "independent": [
+    "https://luma.com/w0629c94",
+    "https://vestbee.com/insights/articles/uk-s-biotech-startup-secures-2-2-m-to-launch-the-virtual-scientist-platform-for-drug-discovery"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://kiin.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://luma.com/w0629c94, https://vestbee.com/insights/articles/uk-s-biotech-startup-secures-2-2-m-to-launch-the-virtual-scientist-platform-for-drug-discovery"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/kiin-bio/",
+    "source": "https://kiin.bio/"
+   }
+  }
+ ],
+ "sable-bio": [
+  {
+   "url": "https://sablebio.com/",
+   "independent": [
+    "https://www.startupmag.co.uk/funding/sable-bio-2026-pre-seed-funding"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://sablebio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15084894 shown on https://sablebio.com/",
+    "S2": "linked from https://www.startupmag.co.uk/funding/sable-bio-2026-pre-seed-funding"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://sablebio.com/careers",
+    "source": "https://sablebio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/sable-bio/",
+    "source": "https://sablebio.com/"
+   }
+  }
+ ],
+ "entelo-bio": [
+  {
+   "url": "https://entelo.bio/",
+   "independent": [
+    "https://tools.prnewswire.com/en-us/live/20813/release/20260424EN42755"
+   ],
+   "notes": [
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/entelobio/"
+   ],
+   "status": 200,
+   "final": "https://www.entelo.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://tools.prnewswire.com/en-us/live/20813/release/20260424EN42755",
+    "S3": "same city (london) and technology (physical, resilience)"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/entelobiosciences/",
+    "source": "https://www.entelo.bio/"
+   }
+  }
+ ],
+ "imperagen": [
+  {
+   "url": "https://imperagen.com/",
+   "independent": [
+    "https://techcrunch.com/2026/05/20/imperagen-raises-5-million-to-redefine-enzyme-engineering/",
+    "https://thequantuminsider.com/2026/05/27/manchester-spinout-imperagen-raises-5m-in-seed-funding-to-deploy-quantum-physics-ai-modelling-and-automated-labs-for-enzyme-engineering/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://imperagen.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode M15 6SE shown on https://imperagen.com/cookie-policy",
+    "S2": "linked from https://techcrunch.com/2026/05/20/imperagen-raises-5-million-to-redefine-enzyme-engineering/, https://thequantuminsider.com/2026/05/27/manchester-spinout-imperagen-raises-5m-in-seed-funding-to-deploy-quantum-physics-ai-modelling-and-automated-labs-for-enzyme-engineering/",
+    "S3": "names andrew currin, guy levy-yurista"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://imperagen.com/careers",
+    "source": "https://imperagen.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/imperagen/",
+    "source": "https://imperagen.com/"
+   }
+  }
+ ],
+ "biocaptiva": [
+  {
+   "url": "https://biocaptiva.com/",
+   "independent": [
+    "https://edinburgh-innovations.ed.ac.uk/news/spinout-biocaptiva-raises-1-58-million-and-launches-its-first-product-in-the-us"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.biocaptiva.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://edinburgh-innovations.ed.ac.uk/news/spinout-biocaptiva-raises-1-58-million-and-launches-its-first-product-in-the-us",
+    "S3": "names alan schafer, alison williamson, jeremy wheeler"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biocaptiva-limited/",
+    "source": "https://www.biocaptiva.com/"
+   }
+  }
+ ],
+ "glox-therapeutics": [
+  {
+   "url": "https://gloxtherapeutics.com/",
+   "independent": [
+    "https://www.gla.ac.uk/news/archiveofnews/2024/november/headline_1130233_en.html",
+    "https://www.gla.ac.uk/news/headline_1020169_en.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.gloxtherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number SC760230 shown on https://www.gloxtherapeutics.com/privacy-policy",
+    "S2": "linked from https://www.gla.ac.uk/news/archiveofnews/2024/november/headline_1130233_en.html, https://www.gla.ac.uk/news/headline_1020169_en.html",
+    "S3": "names michael murray"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/glox-therapeutics-ltd/",
+    "source": "https://www.gloxtherapeutics.com/"
+   }
+  }
+ ],
+ "cellvoyant": [
+  {
+   "url": "https://cellvoyant.com/",
+   "independent": [
+    "https://www.bristol.ac.uk/news/2024/january/cellvoyant-funding.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cellvoyant.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bristol.ac.uk/news/2024/january/cellvoyant-funding.html",
+    "S3": "names rafael salas"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cellvoyant/",
+    "source": "https://cellvoyant.com/"
+   }
+  }
+ ],
+ "tilebio": [
+  {
+   "url": "https://tilebio.com/",
+   "independent": [
+    "https://www.gla.ac.uk/news/headline_1249369_en.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://tilebio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number SC858142 shown on https://tilebio.com/policies/privacy/",
+    "S2": "linked from https://www.gla.ac.uk/news/headline_1249369_en.html",
+    "S3": "names christopher walsh, david chang, david tuch"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://tilebio.com/careers/",
+    "source": "https://tilebio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/tilebio/",
+    "source": "https://tilebio.com/"
+   }
+  }
+ ],
+ "entourage-ai": [
+  {
+   "url": "https://entourageai.com/",
+   "independent": [
+    "https://digit.fyi/glasgow-healthtech-entourage-ai-lands-5m-pre-seed-raise/",
+    "https://startupintros.com/orgs/entourage-ai",
+    "https://www.gla.ac.uk/news/archiveofnews/2026/march/headline_1254829_en.html",
+    "https://www.gla.ac.uk/news/headline_1254829_en.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://entourageai.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://digit.fyi/glasgow-healthtech-entourage-ai-lands-5m-pre-seed-raise/, https://startupintros.com/orgs/entourage-ai, https://www.gla.ac.uk/news/archiveofnews/2026/march/headline_1254829_en.html"
+   },
+   "confidence": "low"
+  },
+  {
+   "url": "https://entourage.io/",
+   "independent": [
+    "https://startupintros.com/orgs/entourage-ai"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://entourage.io/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://startupintros.com/orgs/entourage-ai"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://entourage.io/jobs.html",
+    "source": "https://entourage.io/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/entouragevc/",
+    "source": "https://entourage.io/"
+   }
+  }
+ ],
+ "glen-clova-scientific": [
+  {
+   "url": "https://glenclovascientific.com/",
+   "independent": [
+    "https://www.hutton.ac.uk/glen-clova-scientific-moves-to-new-laboratories-at-the-james-hutton-institute/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.glenclovascientific.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.hutton.ac.uk/glen-clova-scientific-moves-to-new-laboratories-at-the-james-hutton-institute/",
+    "S3": "names daniel galbraith, jamie hodgson"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/glen-clova-scientific/",
+    "source": "https://www.glenclovascientific.com/"
+   }
+  }
+ ],
+ "helical": [
+  {
+   "url": "https://helical-ai.com/",
+   "independent": [
+    "https://aws.amazon.com/aws-startups/learn/from-data-to-discovery-helical-powers-a-virtual-lab-for-pfizer-with-aws/",
+    "https://thenextweb.com/news/helical-10m-seed-bio-foundation-models-pharma-ai"
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1035)>)"
+   ],
+   "rendered": true,
+   "status": 0,
+   "final": "https://helical-ai.com/",
+   "confidence": "none"
+  },
+  {
+   "url": "https://helical.bio/",
+   "independent": [
+    "https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/",
+    "https://siliconangle.com/2026/04/14/helical-raises-10m-bridge-gap-foundation-models-drug-discovery-decisions/",
+    "https://tech.eu/2026/04/14/helical-secures-10m-to-advance-virtual-ai-lab-for-pharma-research/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.helical.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/, https://siliconangle.com/2026/04/14/helical-raises-10m-bridge-gap-foundation-models-drug-discovery-decisions/, https://tech.eu/2026/04/14/helical-secures-10m-to-advance-virtual-ai-lab-for-pharma-research/",
+    "S3": "same city (london) and technology (programmes, virtual)"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://apply.workable.com/helical/",
+    "source": "https://www.helical.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/helical-ai/",
+    "source": "https://www.helical.bio/"
+   }
+  }
+ ],
+ "scindo": [
+  {
+   "url": "https://scindo.bio/",
+   "independent": [
+    "https://agfundernews.com/scindo-raises-5-4m-seed-round-for-ai-powered-enzyme-discovery-platform"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://scindo.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://agfundernews.com/scindo-raises-5-4m-seed-round-for-ai-powered-enzyme-discovery-platform",
+    "S3": "names hugh macfarlane, juliet sword"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/scindo/",
+    "source": "https://scindo.bio/"
+   }
+  }
+ ],
+ "imphatec": [
+  {
+   "url": "https://imphatec.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/imphatec/"
+   ],
+   "notes": [
+    "placeholder page (\"coming soon\")"
+   ],
+   "status": 200,
+   "final": "https://imphatec.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/imphatec/"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/imphatec-ltd/",
+    "source": "https://imphatec.com/"
+   }
+  }
+ ],
+ "silvia-bio": [
+  {
+   "url": "https://silviabio.com/",
+   "independent": [
+    "https://sheffield.ac.uk/news/university-sheffield-spinout-company-raises-ps3-million-accelerate-next-generation-biomanufacturing"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.silviabio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode S1 4DP shown on https://www.silviabio.com/",
+    "S2": "linked from https://sheffield.ac.uk/news/university-sheffield-spinout-company-raises-ps3-million-accelerate-next-generation-biomanufacturing",
+    "S3": "names edward curry, joanna smart, melinda pohle"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/silviabio/",
+    "source": "https://www.silviabio.com/"
+   }
+  }
+ ],
+ "healome-therapeutics": [
+  {
+   "url": "https://healometx.com/",
+   "independent": [
+    "https://www.aap.com.au/aapreleases/cision20260707ae98050/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.healometx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13123884 shown on https://www.healometx.com/",
+    "S2": "linked from https://www.aap.com.au/aapreleases/cision20260707ae98050/"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/healome-therapeutics/",
+    "source": "https://www.healometx.com/"
+   }
+  }
+ ],
+ "forge-genetics": [
+  {
+   "url": "https://forgegenetics.com/",
+   "independent": [
+    "https://www.mercia.co.uk/spinout-raises-2m-for-new-gene-editing-tool/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.forgegenetics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15022605 shown on https://www.forgegenetics.com/",
+    "S2": "linked from https://www.mercia.co.uk/spinout-raises-2m-for-new-gene-editing-tool/",
+    "S3": "names chris humphreys, craig woods, lisa thomas"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/forge-genetics/",
+    "source": "https://www.forgegenetics.com/"
+   }
+  }
+ ],
+ "qmatter": [
+  {
+   "url": "https://qmatter.xyz/",
+   "independent": [
+    "https://quantumcomputingreport.com/qmatter-secures-1-2m-pre-seed-to-create-software-that-compresses-complex-quantum-problems-to-their-essential-core/",
+    "https://thequantuminsider.com/2026/04/22/qmatter-raises-1-2-million-in-funding-and-introduces-quantum-compression-to-tackle-scaling/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://qmatter.xyz/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://quantumcomputingreport.com/qmatter-secures-1-2m-pre-seed-to-create-software-that-compresses-complex-quantum-problems-to-their-essential-core/, https://thequantuminsider.com/2026/04/22/qmatter-raises-1-2-million-in-funding-and-introduces-quantum-compression-to-tackle-scaling/"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/qmatter/",
+    "source": "https://qmatter.xyz/"
+   }
+  }
+ ],
+ "axovia-therapeutics": [
+  {
+   "url": "https://axoviatherapeutics.com/",
+   "independent": [
+    "https://drug-dev.com/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics/",
+    "https://www.biospace.com/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics-to-treat-ciliopathies"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://axoviatherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://drug-dev.com/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics/, https://www.biospace.com/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics-to-treat-ciliopathies",
+    "S3": "same city (london) and technology (ciliopathies, genetic)"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/axoviatherapeutics/",
+    "source": "https://axoviatherapeutics.com/"
+   }
+  }
+ ],
+ "orthogonal-peptides": [
+  {
+   "url": "https://orthogonalpeptides.com/",
+   "independent": [
+    "https://www.imperial.ac.uk/news/267673/new-imperial-spinout-developing-breakthrough-drugs/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.orthogonalpeptides.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.imperial.ac.uk/news/267673/new-imperial-spinout-developing-breakthrough-drugs/",
+    "S3": "names daryl williams, oscar valenzo"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.orthogonalpeptides.com/careers",
+    "source": "https://www.orthogonalpeptides.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/orthogonal-peptides/",
+    "source": "https://www.orthogonalpeptides.com/"
+   }
+  }
+ ],
+ "neela-biotech": [
+  {
+   "url": "https://neelabiotech.com/",
+   "independent": [
+    "https://www.uktech.news/news/cambridge-biotech-startup-neela-raises-2-1m-20261008"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://neelabiotech.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.uktech.news/news/cambridge-biotech-startup-neela-raises-2-1m-20261008",
+    "S3": "names deepanshu singh, friederike nintzel"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/neela-biotech/",
+    "source": "https://neelabiotech.com/"
+   }
+  }
+ ],
+ "cirrus-therapeutics": [
+  {
+   "url": "https://cirrustx.com/",
+   "independent": [
+    "https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cirrustx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cirrus-therapeutics/",
+    "source": "https://cirrustx.com/"
+   }
+  }
+ ],
+ "metallobio": [
+  {
+   "url": "https://metallobio.com/",
+   "independent": [
+    "https://sheffield.ac.uk/commercialisation/news/biotech-spinout-metallobio-raises-ps400k-tackle-antibiotic-resistance"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.metallobio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://sheffield.ac.uk/commercialisation/news/biotech-spinout-metallobio-raises-ps400k-tackle-antibiotic-resistance",
+    "S3": "names michael murray, richard senior, ross mcmaster"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/metallobio/",
+    "source": "https://www.metallobio.com/"
+   }
+  }
+ ],
+ "accession-therapeutics": [
+  {
+   "url": "https://accessiontherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/accession-therapeutics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.accessiontherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13083685 shown on https://www.accessiontherapeutics.com/",
+    "S2": "linked from https://www.bioindustry.org/member/accession-therapeutics/",
+    "S3": "names bent jakobsen, ian laing"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.accessiontherapeutics.com/careers",
+    "source": "https://www.accessiontherapeutics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/accession-therapeutics-limited/",
+    "source": "https://www.accessiontherapeutics.com/"
+   }
+  }
+ ],
+ "alchemab-therapeutics": [
+  {
+   "url": "https://alchemab.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/alchemab-therapeutics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.alchemab.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12156844 shown on https://www.alchemab.com/privacy-policy",
+    "S2": "linked from https://www.bioindustry.org/member/alchemab-therapeutics/",
+    "S3": "names directors bingham, jane osbourn, jenna hebert"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.alchemab.com/careers/",
+    "source": "https://www.alchemab.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/alchemab-therapeutics-ltd/",
+    "source": "https://www.alchemab.com/"
+   }
+  }
+ ],
+ "alveogene": [
+  {
+   "url": "https://alveogene.com/",
+   "independent": [
+    "https://www.oxfordscienceenterprises.com/portfolio/alveogene"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://alveogene.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode OX2 6HT shown on https://alveogene.com/contact/",
+    "S2": "linked from https://www.oxfordscienceenterprises.com/portfolio/alveogene",
+    "S3": "names david hipkiss, eric alton"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/alveogene/",
+    "source": "https://alveogene.com/"
+   }
+  }
+ ],
+ "assuredrop": [
+  {
+   "url": "https://assuredrop.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/assuredrop-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.assuredrop.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/assuredrop-ltd/",
+    "S3": "names ankur chaurasia"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/assuredrop/",
+    "source": "https://www.assuredrop.com/"
+   }
+  }
+ ],
+ "astronautx": [
+  {
+   "url": "https://astronautx.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/astronautx-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://astronautx.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/astronautx-ltd/",
+    "S3": "names jane rhodes"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://astronautx.bio/careers/",
+    "source": "https://astronautx.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/astronautx/",
+    "source": "https://astronautx.bio/"
+   }
+  }
+ ],
+ "better-dairy": [
+  {
+   "url": "https://betterdairy.co.uk/",
+   "independent": [
+    "https://vegconomist.com/cultivated-cell-cultured-biotechnology/fermentation/better-dairy-raises-e22m-at-forefront-of-cow-free-dairy-cheese/"
+   ],
+   "notes": [
+    "redirects to betterdairy.com"
+   ],
+   "status": 200,
+   "final": "https://betterdairy.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://vegconomist.com/cultivated-cell-cultured-biotechnology/fermentation/better-dairy-raises-e22m-at-forefront-of-cow-free-dairy-cheese/",
+    "S3": "names jevan nagarajah"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://betterdairy.com/careers",
+    "source": "https://betterdairy.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/betterdairy/",
+    "source": "https://betterdairy.com/"
+   }
+  }
+ ],
+ "bioorbit": [
+  {
+   "url": "https://bioorbit.space/",
+   "independent": [
+    "https://www.bioindustry.org/member/bioorbit-ltd/"
+   ],
+   "notes": [
+    "redirects to bioorbit.com"
+   ],
+   "status": 200,
+   "final": "https://www.bioorbit.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15035829 shown on https://www.bioorbit.com/terms-of-use/",
+    "S2": "linked from https://www.bioindustry.org/member/bioorbit-ltd/"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/bioorbit/",
+    "source": "https://www.bioorbit.com/"
+   }
+  }
+ ],
+ "bitrobius-genetics": [
+  {
+   "url": "https://bitrobius.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/bitrobius-genetics-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://bitrobius.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SK10 4TG shown on https://bitrobius.com/",
+    "S2": "linked from https://www.bioindustry.org/member/bitrobius-genetics-ltd/",
+    "S3": "names laura davies, rocky cranenburgh, steven powell"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/bitrobius-genetics/",
+    "source": "https://bitrobius.com/"
+   }
+  }
+ ],
+ "bright-biotech": [
+  {
+   "url": "https://brightbiotech.co.uk/",
+   "independent": [
+    "https://www.bioindustry.org/member/bright-biotech-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.brightbiotech.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode M15 6SZ shown on https://www.brightbiotech.co.uk/",
+    "S2": "linked from https://www.bioindustry.org/member/bright-biotech-ltd/",
+    "S3": "names adrian friederich, mohammad khan"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.brightbiotech.co.uk/careers/",
+    "source": "https://www.brightbiotech.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/brightbiotech/",
+    "source": "https://www.brightbiotech.co.uk/"
+   }
+  }
+ ],
+ "cellular-origins": [
+  {
+   "url": "https://cellularorigins.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/cellular-origins/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cellularorigins.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SG8 6HB shown on https://cellularorigins.com/contact/",
+    "S2": "linked from https://www.bioindustry.org/member/cellular-origins/",
+    "S3": "names asish xavier, edwin stone, laurence garrett"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://cellularorigins.com/vacancies/",
+    "source": "https://cellularorigins.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cellularorigins/",
+    "source": "https://cellularorigins.com/"
+   }
+  }
+ ],
+ "clean-food-group": [
+  {
+   "url": "https://cleanfood.group/",
+   "independent": [
+    "https://vegconomist.com/investments-finance/clean-food-group-raises-4-5m-bring-worlds-largest-yeast-oil-facility-full-capacity/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cleanfood.group/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://vegconomist.com/investments-finance/clean-food-group-raises-4-5m-bring-worlds-largest-yeast-oil-facility-full-capacity/"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/clean-food-group-ltd/",
+    "source": "https://cleanfood.group/"
+   }
+  },
+  {
+   "url": "https://cleangrowthfund.com/",
+   "independent": [
+    "https://vegconomist.com/investments-finance/clean-food-group-raises-4-5m-bring-worlds-largest-yeast-oil-facility-full-capacity/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.cleangrowthfund.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://vegconomist.com/investments-finance/clean-food-group-raises-4-5m-bring-worlds-largest-yeast-oil-facility-full-capacity/",
+    "S3": "names connor duffy"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/clean-growth-fund/",
+    "source": "https://www.cleangrowthfund.com/"
+   }
+  }
+ ],
+ "concert-bio": [
+  {
+   "url": "https://concert.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/concert-bio/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.concert.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13568883 shown on https://www.concert.bio/",
+    "S2": "linked from https://www.bioindustry.org/member/concert-bio/",
+    "S3": "names paul rutten"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/concert-bio/",
+    "source": "https://www.concert.bio/"
+   }
+  }
+ ],
+ "concr": [
+  {
+   "url": "https://concr.co/",
+   "independent": [
+    "https://www.bioindustry.org/member/concr-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://concr.co/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11326653 shown on https://concr.co/",
+    "S2": "linked from https://www.bioindustry.org/member/concr-ltd/",
+    "S3": "names andrew biankin, irina babina, matthew griffiths"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://concr.co/career-opportunities",
+    "source": "https://concr.co/",
+    "interns": "internship"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/concr/",
+    "source": "https://concr.co/"
+   }
+  }
+ ],
+ "constructive-biology": [
+  {
+   "url": "https://constructive.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/constructive-bio/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://constructive.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode WC1N 3AX shown on https://constructive.bio/privacy-policy/",
+    "S2": "linked from https://www.bioindustry.org/member/constructive-bio/",
+    "S3": "names gregory winter, jason chin, paul conley"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://constructive.bio/careers/",
+    "source": "https://constructive.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/constructive-bio/",
+    "source": "https://constructive.bio/"
+   }
+  }
+ ],
+ "curve-therapeutics": [
+  {
+   "url": "https://curvetx.com/",
+   "independent": [
+    "https://www.southampton.ac.uk/chemistry/news/2024/02/27-university-spinout-curve-therapeutics-to-turbocharge-discovery-platform.page"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.curvetx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SO16 7NS shown on https://www.curvetx.com/contact/",
+    "S2": "linked from https://www.southampton.ac.uk/chemistry/news/2024/02/27-university-spinout-curve-therapeutics-to-turbocharge-discovery-platform.page",
+    "S3": "names carmine circelli, marie-claire peakman, peter finan"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.curvetx.com/careers/",
+    "source": "https://www.curvetx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/curve-therapeutics-limited/",
+    "source": "https://www.curvetx.com/"
+   }
+  }
+ ],
+ "daltontx": [
+  {
+   "url": "https://daltontx.com/",
+   "independent": [
+    "https://seedcamp.com/views/daltontx-raises-4-million-seed-round-to-build-adaptive-ai-enabled-drug-discovery-platforms/",
+    "https://tech.eu/2025/09/23/daltontx-lands-ps4m-to-advance-the-intelligence-backbone-of-drug-discovery/",
+    "https://www.iqcapital.vc/company/daltontx"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://daltontx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15844036 shown on https://daltontx.com/",
+    "S2": "linked from https://seedcamp.com/views/daltontx-raises-4-million-seed-round-to-build-adaptive-ai-enabled-drug-discovery-platforms/, https://tech.eu/2025/09/23/daltontx-lands-ps4m-to-advance-the-intelligence-backbone-of-drug-discovery/, https://www.iqcapital.vc/company/daltontx",
+    "S3": "names adrian rossall, anthony bradley, garry pairaudeau"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/dalton-tx/",
+    "source": "https://daltontx.com/"
+   }
+  }
+ ],
+ "draig-therapeutics": [
+  {
+   "url": "https://draigtherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/draig-therapeutics-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://draigtherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13405365 shown on https://draigtherapeutics.com/privacy-policy",
+    "S2": "linked from https://www.bioindustry.org/member/draig-therapeutics-limited/",
+    "S3": "names colleen cuffaro, douglas williams, jamil beg"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://draigtherapeutics.com/careers/",
+    "source": "https://draigtherapeutics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/draigtherapeutics/",
+    "source": "https://draigtherapeutics.com/"
+   }
+  }
+ ],
+ "econic-biosciences": [
+  {
+   "url": "https://econicbio.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/econic-biosciences-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.econicbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode W6 9RU shown on https://www.econicbio.com/",
+    "S2": "linked from https://www.bioindustry.org/member/econic-biosciences-limited/",
+    "S3": "names rodger novak, shaun foy"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/econicbio/",
+    "source": "https://www.econicbio.com/"
+   }
+  }
+ ],
+ "ena-biologics": [
+  {
+   "url": "https://enabiologics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/ena-biologics-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.enabiologics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/ena-biologics-ltd/",
+    "S3": "names charlotte stock, harald stock"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.enabiologics.com/careers",
+    "source": "https://www.enabiologics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/ena-biologics/",
+    "source": "https://www.enabiologics.com/"
+   }
+  }
+ ],
+ "epitopea": [
+  {
+   "url": "https://epitopea.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/epitopea-ltd/",
+    "https://www.cic.vc/company/epitopea/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.epitopea.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13354764 shown on https://www.epitopea.com/terms-conditions/",
+    "S2": "linked from https://www.bioindustry.org/member/epitopea-ltd/, https://www.cic.vc/company/epitopea/",
+    "S3": "names alan rigby, claude perreault"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.epitopea.com/careers/",
+    "source": "https://www.epitopea.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/epitopea/",
+    "source": "https://www.epitopea.com/"
+   }
+  }
+ ],
+ "epoch-biodesign": [
+  {
+   "url": "https://epochbiodesign.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/epoch-biodesign/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.epochbiodesign.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11824812 shown on https://www.epochbiodesign.com/terms-conditions",
+    "S2": "linked from https://www.bioindustry.org/member/epoch-biodesign/",
+    "S3": "names jacob nathan"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.epochbiodesign.com/careers",
+    "source": "https://www.epochbiodesign.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/the-t2t-alliance-powering-policy-for-a-textile-to-textile-future/",
+    "source": "https://www.epochbiodesign.com/"
+   }
+  }
+ ],
+ "etcembly": [
+  {
+   "url": "https://etcembly.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/etcembly-ltd/"
+   ],
+   "notes": [
+    "redirects to etcembly.io"
+   ],
+   "status": 200,
+   "final": "https://www.etcembly.io/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12059749 shown on https://www.etcembly.io/",
+    "S2": "linked from https://www.bioindustry.org/member/etcembly-ltd/"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/wix-com/",
+    "source": "https://www.etcembly.io/"
+   }
+  }
+ ],
+ "evolution-therapeutics": [
+  {
+   "url": "https://evolutiontherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/evolution-therapeutics-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.evolutiontherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/evolution-therapeutics-ltd/",
+    "S3": "names ivana milic, james gavin"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/evolution-therapeutics/",
+    "source": "https://www.evolutiontherapeutics.com/"
+   }
+  }
+ ],
+ "evoralis": [
+  {
+   "url": "https://evoralis.com/",
+   "independent": [
+    "https://www.enterprise.cam.ac.uk/news/cambridge-spinout-evoralis-secures-2-5m-to-solve-enzymatic-recycling-for-textiles"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.evoralis.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.enterprise.cam.ac.uk/news/cambridge-spinout-evoralis-secures-2-5m-to-solve-enzymatic-recycling-for-textiles",
+    "S3": "names josephin holstein, justin guest, mariana pereira"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.evoralis.com/careers",
+    "source": "https://www.evoralis.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/evoralis/",
+    "source": "https://www.evoralis.com/"
+   }
+  }
+ ],
+ "fabricnano": [
+  {
+   "url": "https://fabricnano.com/",
+   "independent": [
+    "https://techcrunch.com/2021/07/06/fabricnano-raises-12-5m-to-help-scale-its-cell-free-fossil-fuel-alternative-technology"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://fabricnano.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11673047 shown on https://fabricnano.com/privacy-policy/",
+    "S2": "linked from https://techcrunch.com/2021/07/06/fabricnano-raises-12-5m-to-help-scale-its-cell-free-fossil-fuel-alternative-technology"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/fabricnano/",
+    "source": "https://fabricnano.com/"
+   }
+  }
+ ],
+ "harness-therapeutics": [
+  {
+   "url": "https://harnesstx.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/harness-therapeutics-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.harnesstx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11532498 shown on https://www.harnesstx.com/",
+    "S2": "linked from https://www.bioindustry.org/member/harness-therapeutics-limited/",
+    "S3": "names christian jung, heather preston, jan thirkettle"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.harnesstx.com/careers/",
+    "source": "https://www.harnesstx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/harness-therapeutics/",
+    "source": "https://www.harnesstx.com/"
+   }
+  }
+ ],
+ "ikarovec": [
+  {
+   "url": "https://ikarovec.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/ikarovec-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://ikarovec.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/ikarovec-limited/",
+    "S3": "names david guyer, jean-philippe combal, katie binley"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/ikarovec/",
+    "source": "https://ikarovec.com/"
+   }
+  }
+ ],
+ "immunokey": [
+  {
+   "url": "https://immunokey.co.uk/",
+   "independent": [
+    "https://www.bioindustry.org/member/immunokey/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.immunokey.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SK9 5HN shown on https://www.immunokey.co.uk/immunokey-privacy-notice",
+    "S2": "linked from https://www.bioindustry.org/member/immunokey/",
+    "S3": "names gray kueberuwa, nicola price, robert hawkins"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/immunokey/",
+    "source": "https://www.immunokey.co.uk/"
+   }
+  }
+ ],
+ "immuone": [
+  {
+   "url": "https://immuone.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/immuone-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://immuone.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/immuone-ltd/",
+    "S3": "names abigail martin, richard weaver"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://immuone.com/careers/",
+    "source": "https://immuone.com/",
+    "interns": "internships"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/14818512/",
+    "source": "https://immuone.com/"
+   }
+  }
+ ],
+ "immutrin": [
+  {
+   "url": "https://immutrin.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/immutrin-ltd/",
+    "https://www.cic.vc/company/immutrin/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.immutrin.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12217886 shown on https://www.immutrin.com/",
+    "S2": "linked from https://www.bioindustry.org/member/immutrin-ltd/, https://www.cic.vc/company/immutrin/",
+    "S3": "names nihal sinha, sef kurstjens"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/immutrin/",
+    "source": "https://www.immutrin.com/"
+   }
+  }
+ ],
+ "infinitopes": [
+  {
+   "url": "https://infinitopes.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/infinitopes-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.infinitopes.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode OX3 7FZ shown on https://www.infinitopes.com/",
+    "S2": "linked from https://www.bioindustry.org/member/infinitopes-limited/",
+    "S3": "names elliot hershberg, hitesh sanganee, jonathan kwok"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/infinitopes/",
+    "source": "https://www.infinitopes.com/"
+   }
+  }
+ ],
+ "isogenix": [
+  {
+   "url": "https://isogenixtx.com/",
+   "independent": [
+    "https://www.oxfordscienceenterprises.com/portfolio/isogenix"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://isogenixtx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14544942 shown on https://isogenixtx.com/",
+    "S2": "linked from https://www.oxfordscienceenterprises.com/portfolio/isogenix",
+    "S3": "names matthew wood"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/isogenixtx-limited/",
+    "source": "https://isogenixtx.com/"
+   }
+  }
+ ],
+ "linkgevity": [
+  {
+   "url": "https://linkgevity.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/linkgevity-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.linkgevity.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/linkgevity-limited/",
+    "S3": "names carina kern, lukasz rzeczkowski, serena kern-libera"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/linkgevity/",
+    "source": "https://www.linkgevity.com/"
+   }
+  }
+ ],
+ "macomics": [
+  {
+   "url": "https://macomics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/macomics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.macomics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/macomics/",
+    "S3": "names jane dancer, kevin lee"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/macomics/",
+    "source": "https://www.macomics.com/"
+   }
+  }
+ ],
+ "magnitude-biosciences": [
+  {
+   "url": "https://magnitudebiosciences.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/magnitude-biosciences/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://magnitudebiosciences.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11579884 shown on https://magnitudebiosciences.com/",
+    "S2": "linked from https://www.bioindustry.org/member/magnitude-biosciences/",
+    "S3": "names derek mcferran, fozia saleem, sally waterman"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://magnitudebiosciences.com/jobs/",
+    "source": "https://magnitudebiosciences.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/magnitudebiosciences/",
+    "source": "https://magnitudebiosciences.com/"
+   }
+  }
+ ],
+ "mechanome-bio": [
+  {
+   "url": "https://mechanome.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/mechanome-bio/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.mechanome.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/mechanome-bio/"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mechanomebio/",
+    "source": "https://www.mechanome.bio/"
+   }
+  }
+ ],
+ "mestag-therapeutics": [
+  {
+   "url": "https://mestagtherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/mestag-therapeutics-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.mestagtherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12466144 shown on https://www.mestagtherapeutics.com/contact/",
+    "S2": "linked from https://www.bioindustry.org/member/mestag-therapeutics-limited/",
+    "S3": "names diana bernstein, fiona maclaughlin, issi rozen"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mestag-therapeutics/",
+    "source": "https://www.mestagtherapeutics.com/"
+   }
+  }
+ ],
+ "mitorx-therapeutics": [
+  {
+   "url": "https://mitorxtherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/mitorx-therapeutics-limited/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://mitorxtherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13237941 shown on https://mitorxtherapeutics.com/",
+    "S2": "linked from https://www.bioindustry.org/member/mitorx-therapeutics-limited/",
+    "S3": "names alexander fink, didier cowling, glyn edwards"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://mitorxtherapeutics.com/join-us/",
+    "source": "https://mitorxtherapeutics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mitorx-therapeutics/",
+    "source": "https://mitorxtherapeutics.com/"
+   }
+  }
+ ],
+ "nrg-therapeutics": [
+  {
+   "url": "https://nrgtherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/nrg-therapeutics-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.nrgtherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11294505 shown on https://www.nrgtherapeutics.com/terms-conditions/",
+    "S2": "linked from https://www.bioindustry.org/member/nrg-therapeutics-ltd/",
+    "S3": "names charlotte kremers, claudio nessi, francesco draetta"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/nrgtherapeutics/",
+    "source": "https://www.nrgtherapeutics.com/"
+   }
+  }
+ ],
+ "ochre-bio": [
+  {
+   "url": "https://ochre-bio.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/ochre-bio/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.ochre-bio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode OX4 4GB shown on https://www.ochre-bio.com/privacy-policy",
+    "S2": "linked from https://www.bioindustry.org/member/ochre-bio/",
+    "S3": "same city (oxford) and technology (genomics, metabolic)"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.ochre-bio.com/careers/",
+    "source": "https://www.ochre-bio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/ochre-bio/",
+    "source": "https://www.ochre-bio.com/"
+   }
+  }
+ ],
+ "scripta-therapeutics": [
+  {
+   "url": "https://scriptatherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/scripta-therapeutics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.scriptatherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode OX4 4GA shown on https://www.scriptatherapeutics.com/privacy-policy",
+    "S2": "linked from https://www.bioindustry.org/member/scripta-therapeutics/",
+    "S3": "names claire brown, marianne mertens, peter hamley"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.scriptatherapeutics.com/join-us",
+    "source": "https://www.scriptatherapeutics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/scripta-therapeutics/",
+    "source": "https://www.scriptatherapeutics.com/"
+   }
+  }
+ ],
+ "simplex-molecular": [
+  {
+   "url": "https://simplexmolecular.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/simplex-molecular-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://simplexmolecular.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode M4 5JW shown on https://simplexmolecular.com/",
+    "S2": "linked from https://www.bioindustry.org/member/simplex-molecular-ltd/",
+    "S3": "same city (manchester) and technology (decentralised, diagnostics, isothermal, project)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/simplex-molecular/",
+    "source": "https://simplexmolecular.com/"
+   }
+  }
+ ],
+ "solena-materials": [
+  {
+   "url": "https://solena-materials.com/",
+   "independent": [
+    "https://www.imperial.ac.uk/news/263613/solena-raises-67m-create-next-gen-textiles/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.solena-materials.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13526395 shown on https://www.solena-materials.com/",
+    "S2": "linked from https://www.imperial.ac.uk/news/263613/solena-raises-67m-create-next-gen-textiles/",
+    "S3": "names james macdonald, jens klein, milo shaffer"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/solena-materials-limited/",
+    "source": "https://www.solena-materials.com/"
+   }
+  }
+ ],
+ "sortera-bio": [
+  {
+   "url": "https://sortera.bio/",
+   "independent": [
+    "https://mrclmb.ac.uk/?p=4901",
+    "https://www.cic.vc/company/sortera-bio/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://sortera.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15052487 shown on https://sortera.bio/",
+    "S2": "linked from https://mrclmb.ac.uk/?p=4901, https://www.cic.vc/company/sortera-bio/",
+    "S3": "names david llewellyn, jian lin, michael skynner"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://sortera.bio/careers/",
+    "source": "https://sortera.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/sortera-bio/",
+    "source": "https://sortera.bio/"
+   }
+  }
+ ],
+ "tailor-bio": [
+  {
+   "url": "https://tailor.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/tailor-bio/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.tailor.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/tailor-bio/"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/tailor-bio/",
+    "source": "https://www.tailor.bio/"
+   }
+  }
+ ],
+ "trimtech-therapeutics": [
+  {
+   "url": "https://trimtechtherapeutics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/trimtech-therapeutics/",
+    "https://www.cic.vc/company/trimtech-therapeutics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://trimtechtherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB22 3FH shown on https://trimtechtherapeutics.com/contact/",
+    "S2": "linked from https://www.bioindustry.org/member/trimtech-therapeutics/, https://www.cic.vc/company/trimtech-therapeutics/",
+    "S3": "names alison lawton, hakan goker, laurence barker"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://trimtechtherapeutics.com/careers/",
+    "source": "https://trimtechtherapeutics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/trimtech-therapeutics-limited/",
+    "source": "https://trimtechtherapeutics.com/"
+   }
+  }
+ ],
+ "trogenix": [
+  {
+   "url": "https://trogenixbio.com/",
+   "independent": [
+    "https://www.iqcapital.vc/company/trogenix"
+   ],
+   "notes": [
+    "redirects to trogenix.com"
+   ],
+   "status": 200,
+   "final": "https://trogenix.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.iqcapital.vc/company/trogenix",
+    "S3": "names john young"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/trogenixbio/",
+    "source": "https://trogenix.com/"
+   }
+  }
+ ],
+ "vector-bioscience-cambridge": [
+  {
+   "url": "https://vectorbiocam.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/vector-bioscience-cambridge/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://vectorbiocam.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/vector-bioscience-cambridge/",
+    "S3": "names david fairen-jimenez, jogchum brinksma"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/vector-bioscience-cambridge/",
+    "source": "https://vectorbiocam.com/"
+   }
+  }
+ ]
+}
