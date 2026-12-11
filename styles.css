@@ -213,6 +213,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  scroll-behavior: smooth;
 }
 
 body {
@@ -2184,6 +2185,52 @@ button.field-chip[aria-pressed="true"] .dot {
   opacity: 0.8;
 }
 
+/* ---------- Back to top ---------- */
+
+.back-to-top {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--colour-surface) 85%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--colour-ink);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  animation: view-in var(--medium) var(--ease);
+  transition: border-color var(--fast) var(--ease), box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:hover {
+  border-color: var(--colour-brand);
+  box-shadow: var(--glow-brand);
+}
+
+.back-to-top:active {
+  transform: scale(0.94);
+}
+
+.back-to-top .icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* ---------- Fields page chart ---------- */
 
 /* Bubbles on an ink panel, in both themes: the stains glow best on dark. */
@@ -3678,12 +3725,12 @@ button.field-chip[aria-pressed="true"] .dot {
 /* ---------- Internships & placements ---------- */
 
 /* Sectors colour the monograms; programme types colour their chips. */
-.sector-pharma { --field: var(--field-ai); --field-ink: var(--field-ai-ink); }
-.sector-tools { --field: var(--field-tools); --field-ink: var(--field-tools-ink); }
-.sector-cro { --field: var(--field-micro); --field-ink: var(--field-micro-ink); }
-.sector-consumer { --field: var(--field-ind); --field-ink: var(--field-ind-ink); }
-.sector-institute { --field: var(--field-gene); --field-ink: var(--field-gene-ink); }
-.sector-adjacent { --field: var(--field-other); --field-ink: var(--field-other-ink); }
+.sector-pharma { --field: var(--field-ai); --field-ink: var(--field-ai-ink); --field-tint: var(--field-ai-tint); --field-solid: var(--field-ai-solid); }
+.sector-tools { --field: var(--field-tools); --field-ink: var(--field-tools-ink); --field-tint: var(--field-tools-tint); --field-solid: var(--field-tools-solid); }
+.sector-cro { --field: var(--field-micro); --field-ink: var(--field-micro-ink); --field-tint: var(--field-micro-tint); --field-solid: var(--field-micro-solid); }
+.sector-consumer { --field: var(--field-ind); --field-ink: var(--field-ind-ink); --field-tint: var(--field-ind-tint); --field-solid: var(--field-ind-solid); }
+.sector-institute { --field: var(--field-gene); --field-ink: var(--field-gene-ink); --field-tint: var(--field-gene-tint); --field-solid: var(--field-gene-solid); }
+.sector-adjacent { --field: var(--field-other); --field-ink: var(--field-other-ink); --field-tint: var(--field-other-tint); --field-solid: var(--field-other-solid); }
 .type-summer { --field: var(--field-dx); --field-ink: var(--field-dx-ink); }
 .type-placement { --field: var(--field-ther); --field-ink: var(--field-ther-ink); }
 .type-spring { --field: var(--field-gene); --field-ink: var(--field-gene-ink); }
@@ -3862,6 +3909,10 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .programme-group:first-child .group-head {
   border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.programme-group .group-head {
+  padding-inline: var(--space-4);
 }
 
 .programme-group.group-closing .group-head {

@@ -57,6 +57,8 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
   - `bt-me`: email details.
   - `bt-theme` and `bt-density`: display choices.
 - `theme.js`: applies a saved light or dark theme before the page draws.
+- `cells.js`: the glowing cells: the home hero (every startup as a cell, clustered by field) and the Fields page bubble chart. One canvas each; it pauses off screen or in a hidden tab and stands still with reduced motion.
+- `design/style-tile.html`: the style tile for the current look (palette with contrast ratios, type, buttons, chips, rows, rings). Open it through the local server; add `?theme=dark` for dark mode.
 - `data.js`: one object per company. The field list is at the top of the file. Every value needs a public source; leave a field empty rather than guess.
 - `programmes.js`: one object per programme (internships and placements). The field list is at the top of the file. `programmes-model.js` works out status badges, sorting, filters and the timeline; `applications.js` holds the application stages, the CSV and the `.ics` calendar; `programme-links.js` finds startups linked to an organisation; `app-programmes.js`, `views-programmes.js` and `views-guide.js` are the section's events and pages.
 - `fonts/`: Inter and Space Grotesk, served from the site itself (SIL Open Font License, `fonts/SPACE-GROTESK-OFL.txt`), and the Lucide icon licence.

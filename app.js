@@ -176,6 +176,26 @@ byId('field-chips').addEventListener('click', event => {
 
 // The filter bar sticks under the header on wide screens; the list's column labels
 // stick under it, so they need its height. "is-stuck" adds the frosted background.
+// "Back to top" appears once the page has scrolled well down.
+function watchBackToTop() {
+  const button = byId('back-to-top');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    button.hidden = scrollY < 1400;
+  };
+  addEventListener('scroll', () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  button.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    document.querySelector('[data-view]:not([hidden]) h1')?.focus({ preventScroll: true });
+  });
+}
+
 function watchFilterBar() {
   const bar = byId('filter-bar');
   const sentinel = document.createElement('div');
@@ -486,13 +506,13 @@ function routeNow(fade) {
 
   const target = page.section && byId(`method-${page.section}`);
   if (target) {
-    target.scrollIntoView();
+    target.scrollIntoView({ behavior: 'instant' });
     return;
   }
   if (!changedPage) return;
   if (page.view === 'list' && previous.view === 'company') {
     // Back from a company page: same scroll position, focus on the company just left.
-    scrollTo(0, listScrollY);
+    scrollTo({ top: listScrollY, behavior: 'instant' });
     const link = byId('company-list').querySelector(`a[href="#/company/${CSS.escape(previous.slug)}"]`);
     if (link) link.focus({ preventScroll: true });
     else focusHeading('list');
@@ -500,13 +520,13 @@ function routeNow(fade) {
   }
   if (page.view === 'programmes' && ['programme', 'programme-company'].includes(previous.view)) {
     // Back from a programme: same place in the list, focus on the programme just left.
-    scrollTo(0, programmesScrollY);
+    scrollTo({ top: programmesScrollY, behavior: 'instant' });
     const link = byId('programme-results').querySelector(`a[href="#/programmes/${CSS.escape(previous.slug)}"]`);
     if (link) link.focus({ preventScroll: true });
     else focusHeading('programmes');
     return;
   }
-  scrollTo(0, 0);
+  scrollTo({ top: 0, behavior: 'instant' });
   if (!isFirstRoute || ['company', 'programme', 'programme-company', 'guide'].includes(page.view)) focusHeading(page.view);
 }
 
@@ -904,6 +924,7 @@ showTheme();
 fillFilterOptions();
 renderFieldChips();
 watchFilterBar();
+watchBackToTop();
 setupProgrammes(companies);
 showShortlistCount();
 updateSuggestionLink();
