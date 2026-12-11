@@ -115,6 +115,7 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
     <div class="cell-stack place-cell">
       <span>${renderFieldChip(company.field)}</span>
       <span class="secondary">${escapeHtml(placeLabel(company))} · ${stageLabel(company.stage)}</span>
+      ${company.founded ? `<span class="secondary founded">Founded ${escapeHtml(company.founded)}</span>` : ''}
     </div>
     <div class="cell-stack round-cell">
       <span>${escapeHtml(company.latestRound || 'Not stated')}</span>
