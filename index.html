@@ -244,6 +244,15 @@
         <h1 class="display" id="fields-title" tabindex="-1">By field</h1>
         <p class="page-intro">Every company, grouped by field.</p>
       </div>
+      <figure class="field-chart" aria-labelledby="field-chart-caption">
+        <div class="field-chart-stage">
+          <canvas id="field-cells" aria-hidden="true"></canvas>
+          <div class="cluster-labels" id="field-cluster-labels" aria-hidden="true"></div>
+          <p class="cell-tip" id="field-cell-tip" hidden></p>
+        </div>
+        <figcaption id="field-chart-caption">One bubble per company, sized by the money it has raised (companies with no published total are the smallest). Hover for the name; click to open it.</figcaption>
+        <ul class="field-chart-legend" id="field-chart-legend" aria-label="Fields"></ul>
+      </figure>
       <div id="fields-content"></div>
     </div>
   </section>

@@ -133,8 +133,10 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 //   bubbles    true to draw solid discs (the Fields chart) rather than small glows
 //   tooltip    an element to show the hovered company's name in
 //   onOpen     called with the company when a cell is clicked
-// Returns { redraw, drawFrame, stop }.
-export function startCells(canvas, { layout, area, drift = false, bubbles = false, tooltip = null, onOpen = null, describe = null }) {
+//   labels     an element over the canvas: each cluster gets a label under it,
+//              from labelOf(cluster)
+// Returns { redraw, drawFrame, highlight(field or null), stop }.
+export function startCells(canvas, { layout, area, drift = false, bubbles = false, tooltip = null, onOpen = null, describe = null, labels = null, labelOf = null }) {
   const context = canvas.getContext('2d');
   const sprites = Object.fromEntries(Object.entries(STAINS).map(([field, colour]) => [field, glowSprite(colour)]));
   const { nodes } = layout;
@@ -154,6 +156,7 @@ export function startCells(canvas, { layout, area, drift = false, bubbles = fals
   let offsetX = 0;
   let offsetY = 0;
   let hovered = null;
+  let highlighted = null;
   let visible = true;
   let frame = 0;
   let grow = bubbles && !reducedMotion() ? 0 : 1;
@@ -171,6 +174,25 @@ export function startCells(canvas, { layout, area, drift = false, bubbles = fals
     scale = Math.min(box.w / (maxX - minX), box.h / (maxY - minY));
     offsetX = box.x + (box.w - (maxX - minX) * scale) / 2 - minX * scale;
     offsetY = box.y + (box.h - (maxY - minY) * scale) / 2 - minY * scale;
+    placeLabels();
+  }
+
+  // One label centred under each cluster.
+  function placeLabels() {
+    if (!labels || !labelOf) return;
+    labels.innerHTML = layout.clusters.map(cluster => {
+      const xs = cluster.nodes.map(node => node.x);
+      const bottom = Math.max(...cluster.nodes.map(node => node.y + node.r));
+      const x = (Math.min(...xs) + Math.max(...xs)) / 2 * scale + offsetX;
+      const y = bottom * scale + offsetY + 6;
+      return `<span class="cluster-label field-${cluster.field}" data-cluster-field="${cluster.field}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}">${labelOf(cluster)}</span>`;
+    }).join('');
+    // Centred under the cluster, but kept inside the canvas.
+    labels.querySelectorAll('.cluster-label').forEach(label => {
+      const left = Math.min(width - label.offsetWidth - 6, Math.max(6, label.dataset.x - label.offsetWidth / 2));
+      const top = Math.min(height - label.offsetHeight - 6, Number(label.dataset.y));
+      label.style.transform = `translate(${left}px, ${top}px)`;
+    });
   }
 
   const positionOf = (node, time) => {
@@ -192,7 +214,8 @@ export function startCells(canvas, { layout, area, drift = false, bubbles = fals
       node.sy = y;
       const r = node.r * scale * grow;
       if (bubbles) {
-        context.globalAlpha = hovered && hovered !== node ? 0.45 : 0.85;
+        const dimmed = (hovered && hovered !== node) || (highlighted && highlighted !== node.field);
+        context.globalAlpha = dimmed ? (highlighted && highlighted !== node.field ? 0.18 : 0.45) : 0.85;
         const glow = r * 2.6;
         context.drawImage(sprites[node.field], x - glow, y - glow, glow * 2, glow * 2);
       } else {
@@ -298,6 +321,13 @@ export function startCells(canvas, { layout, area, drift = false, bubbles = fals
     redraw,
     // Draws one frame now (used to time a frame in tests).
     drawFrame: () => draw(performance.now()),
+    highlight(field) {
+      highlighted = field;
+      labels?.querySelectorAll('[data-cluster-field]').forEach(label => {
+        label.classList.toggle('is-dimmed', Boolean(field) && label.dataset.clusterField !== field);
+      });
+      redraw();
+    },
     stop() {
       cancelAnimationFrame(frame);
       observer.disconnect();

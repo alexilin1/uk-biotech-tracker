@@ -222,6 +222,42 @@ function startHeroCells() {
   });
 }
 
+// The Fields page chart: a cluster of bubbles per field, each sized by the money
+// the company has raised. Started once, the first time the page is shown.
+let fieldChart = null;
+
+function startFieldChart() {
+  if (fieldChart) return;
+  const layout = layoutCells(companies, {
+    radiusOf: company => 3 + Math.sqrt((company.estimate.raised || 0) / 1e6) * 1.6, gap: 1.2, clusterGap: 30, aspect: innerWidth < 720 ? 0.75 : 1.7,
+  });
+  const legend = byId('field-chart-legend');
+  legend.innerHTML = layout.clusters.map(cluster => `<li><a class="field-chip field-${cluster.field}" href="#/?field=${cluster.field}" data-legend-field="${cluster.field}">`
+    + `<span class="dot" aria-hidden="true"></span>${cluster.label}<span class="chip-count">${cluster.members.length}</span></a></li>`).join('');
+  fieldChart = startCells(byId('field-cells'), {
+    layout,
+    bubbles: true,
+    tooltip: byId('field-cell-tip'),
+    labels: byId('field-cluster-labels'),
+    labelOf: cluster => cluster.label,
+    area: (width, height) => ({ x: 12, y: 12, w: width - 24, h: height - 44 }),
+    describe: company => {
+      const raised = company.estimate.raised ? ` · ${formatRaisedGbp(company.estimate.raised)} raised` : '';
+      return `${company.name}${raised}`;
+    },
+    onOpen: company => { location.hash = `#/company/${company.slug}`; },
+  });
+  const highlight = event => fieldChart.highlight(event.target.closest('[data-legend-field]')?.dataset.legendField || null);
+  ['pointerover', 'focusin'].forEach(type => legend.addEventListener(type, highlight));
+  ['pointerleave', 'focusout'].forEach(type => legend.addEventListener(type, () => fieldChart.highlight(null)));
+}
+
+// "£12M" from US dollars.
+const formatRaisedGbp = usd => {
+  const pounds = usd / USD_PER_GBP;
+  return pounds >= 1e6 ? `£${(pounds / 1e6).toFixed(pounds >= 1e7 ? 0 : 1).replace(/\.0$/, '')}M` : `£${Math.round(pounds / 1e3)}k`;
+};
+
 // "£2.1M" style totals for the hero: rounds announced in 2026, in pounds.
 const USD_PER_GBP = 1.35;
 const raisedIn2026 = () => companies
@@ -326,6 +362,7 @@ const VIEWS = {
     return 'Investors';
   },
   fields: () => {
+    startFieldChart();
     byId('fields-content').innerHTML = renderFieldsView(companies);
     return 'By field';
   },

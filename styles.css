@@ -1123,14 +1123,22 @@ button.field-chip[aria-pressed="true"] .dot {
   color: var(--field-ink);
 }
 
-.hero .field-ther { --field-stain-band: #a78bfa; }
-.hero .field-gene { --field-stain-band: #f472b6; }
-.hero .field-ai { --field-stain-band: #60a5fa; }
-.hero .field-dx { --field-stain-band: #fb923c; }
-.hero .field-micro { --field-stain-band: #facc15; }
-.hero .field-ind { --field-stain-band: #a3e635; }
-.hero .field-tools { --field-stain-band: #22d3ee; }
-.hero .field-other { --field-stain-band: #94a3b8; }
+.hero .field-ther,
+.cluster-labels .field-ther { --field-stain-band: #a78bfa; }
+.hero .field-gene,
+.cluster-labels .field-gene { --field-stain-band: #f472b6; }
+.hero .field-ai,
+.cluster-labels .field-ai { --field-stain-band: #60a5fa; }
+.hero .field-dx,
+.cluster-labels .field-dx { --field-stain-band: #fb923c; }
+.hero .field-micro,
+.cluster-labels .field-micro { --field-stain-band: #facc15; }
+.hero .field-ind,
+.cluster-labels .field-ind { --field-stain-band: #a3e635; }
+.hero .field-tools,
+.cluster-labels .field-tools { --field-stain-band: #22d3ee; }
+.hero .field-other,
+.cluster-labels .field-other { --field-stain-band: #94a3b8; }
 
 .hero .field-chip .dot {
   background: var(--field-stain-band);
@@ -2174,6 +2182,79 @@ button.field-chip[aria-pressed="true"] .dot {
 .tip-range {
   margin-top: var(--space-2);
   opacity: 0.8;
+}
+
+/* ---------- Fields page chart ---------- */
+
+/* Bubbles on an ink panel, in both themes: the stains glow best on dark. */
+.field-chart {
+  margin: 0 0 var(--space-7);
+}
+
+.field-chart-stage {
+  position: relative;
+  height: clamp(340px, 44vw, 560px);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(80% 70% at 50% 40%, var(--colour-band-2), var(--colour-band) 75%);
+  border: 1px solid light-dark(transparent, var(--colour-rule));
+  box-shadow: var(--shadow-card);
+}
+
+.field-chart-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cluster-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cluster-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0b1220cc;
+  color: var(--field-stain-band, #eef1fb);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  transition: opacity var(--medium) var(--ease);
+}
+
+.cluster-label.is-dimmed {
+  opacity: 0.3;
+}
+
+.field-chart figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-s);
+  color: var(--colour-ink-3);
+}
+
+.field-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.field-chart-legend .field-chip {
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .field-chart-stage {
+    height: 560px;
+  }
 }
 
 /* ---------- Company page ---------- */
