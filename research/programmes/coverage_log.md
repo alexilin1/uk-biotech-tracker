@@ -161,3 +161,16 @@ Each company's own careers site was opened first. Job boards (Bright Network, Ta
 | Sandoz | Out of scope | 0 | Cambridge device development placements are engineering only. |
 | UCB | Not confirmed | 0 | ABPI lists Slough sandwich placements and Cogent Skills ran earlier rounds; nothing on UCB's own site now. |
 | Accord, Bausch, Galderma, Almirall, Ipsen | Not found | 0 | No UK placement text on their careers pages. |
+
+## Contract manufacturers (CDMOs) (11 December 2026)
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Lonza (Slough) | Found (no dates) | 1 | Placement page gives a yearly timeline (Cogent Skills applications in December, July start). Cogent Skills had no live vacancies on 11 Dec 2026, so recorded as expected. |
+| Almac | Found | 1 | "Applications for Almac's 2027/28 Industrial Placement Programme are now closed!" No dates on Almac's own site. |
+| FUJIFILM Biotechnologies (Billingham) | Not found | 0 | No placement text on its careers pages; search only found news on the site expansion. |
+| Catalent | Not found | 0 | |
+| Oxford Biomedica (OXB) | Not found | 0 | Early careers page offers apprenticeships only. |
+| Cytiva | Not confirmed | 0 | Bright Network lists a 13-month lab filtration R&D placement in Portsmouth (no year). Danaher's Workday site shows only an IT undergraduate analyst role (Pall, Portsmouth). |
+| Ipsen (Wrexham) | Out of scope | 0 | A 12-month HR placement in Wrexham; the last science placement seen was in 2022. |
+| Piramal (Morpeth), Seqens | Not found | 0 | |

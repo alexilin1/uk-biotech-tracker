@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-11",
-  "count": 57,
+  "count": 59,
   "programmes": [
     {
       "id": "gsk-global-health-placement-2027",
@@ -2516,6 +2516,97 @@
       "notes": "Vertex's UK placement page gives the 2027–28 timeline: recruitment kicks off in October 2026, interviews run November 2026 to March 2027, and the placement runs September 2027 to August 2028. No closing date is given. Placements cover several departments, lab and non-lab. On 11 December 2026 Vertex's job site listed no UK placement adverts, so check back for individual roles.",
       "careersHubUrl": "https://www.vrtx.com/en-global/careers/career-growth-and-opportunities/industrial-placements/",
       "careersHubSource": "https://www.vrtx.com/en-global/careers/career-growth-and-opportunities/industrial-placements/"
+    },
+    {
+      "id": "lonza-slough-industrial-placement-2027",
+      "company": "Lonza",
+      "companySlug": "lonza",
+      "companySector": "CRO",
+      "programmeName": "Industrial Placement Program (Slough)",
+      "type": "Year in industry",
+      "function": "Manufacturing & quality",
+      "duration": "12 months",
+      "startDate": "July",
+      "locations": [
+        "Slough"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2026-12",
+        "closes": "",
+        "basis": "Lonza's placement page gives a yearly timeline: applications through Cogent Skills in December, interviews in January, assessment centre in February, offers in March, start in July. No year is given."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Undergraduates on a course with an integrated year in industry, predicted a 2:1 or higher in a relevant science or engineering subject.",
+        "yearGroups": [],
+        "subjects": "Science or engineering",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Apply through Cogent Skills (December)",
+        "Interview (January)",
+        "Assessment centre (February)",
+        "Offer (March)"
+      ],
+      "applyUrl": "https://cogentskills.com/companies/lonza-undergraduates/",
+      "sourceUrl": "https://www.lonza.com/careers/industrial-placement-program",
+      "moreSources": [
+        "https://cogentskills.com/companies/lonza-undergraduates/"
+      ],
+      "lastVerified": "2026-12-11",
+      "notes": "Lab-based placements at Lonza's Slough biologics site in manufacturing science (MSAT), analytical services, process development and quality control. Cogent Skills runs recruitment and employs the students, who work at Lonza. On 11 December 2026 the Cogent Skills page had no live vacancies. A job board shows last year's round closed on 4 January 2026 with a 6 July 2026 start; that date is not on Lonza's own site.",
+      "careersHubUrl": "https://www.lonza.com/careers/job-search/students-graduates-apprentices",
+      "careersHubSource": "https://www.lonza.com/careers/job-search/students-graduates-apprentices"
+    },
+    {
+      "id": "almac-industrial-placement-2027",
+      "company": "Almac Group",
+      "companySlug": "almac",
+      "companySector": "CRO",
+      "programmeName": "Industrial Placement Programme 2027/28",
+      "type": "Year in industry",
+      "function": "Manufacturing & quality",
+      "duration": "12 months",
+      "startDate": "July 2027",
+      "locations": [
+        "Craigavon"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Second-year undergraduates on a degree that requires a year in industry.",
+        "yearGroups": [
+          "second"
+        ],
+        "subjects": "",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.almacgroup.com/careers/search",
+      "sourceUrl": "https://www.almacgroup.com/careers/almac-pathways/industrial-placements-at-almac",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "On 11 December 2026 Almac's page said \"Applications for Almac's 2027/28 Industrial Placement Programme are now closed!\" Placements are in project services, operations, quality, analytical chemistry, chemistry and engineering, and are advertised alongside Almac's other vacancies. Opening and closing dates were not published on Almac's site; job boards list 2027/28 adverts in Craigavon running July 2027 to July 2028, one of which closed on 1 November 2026.",
+      "careersHubUrl": "https://www.almacgroup.com/careers/almac-pathways/industrial-placements-at-almac",
+      "careersHubSource": "https://www.almacgroup.com/careers/almac-pathways/industrial-placements-at-almac"
     }
   ]
 }
