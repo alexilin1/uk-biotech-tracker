@@ -1079,5 +1079,251 @@
   "queries": [
    "Monument Therapeutics Manchester Jennifer Barnett"
   ]
+ },
+ "morf-bio": {
+  "queries": [
+   "Morf-Bio York strain checker Joyce Bennett"
+  ]
+ },
+ "multus-biotechnology": {
+  "queries": [
+   "Multus Biotechnology London cultivated meat growth media Cai Linton"
+  ],
+  "aliases": [
+   "Multus"
+  ]
+ },
+ "my-personal-therapeutics": {
+  "queries": [
+   "My Personal Therapeutics London Laura Towart"
+  ],
+  "note": "results only about psychotherapists; nothing on the company"
+ },
+ "nanoforge-biologics": {
+  "queries": [
+   "NanoForge Biologics Stevenage Lokesh Kumar"
+  ],
+  "note": "no results about the company"
+ },
+ "nascent-therapeutics": {
+  "queries": [
+   "Nascent Therapeutics Kristian Bowles UEA Medicines Discovery Catapult"
+  ]
+ },
+ "native-labs": {
+  "queries": [
+   "Native Labs London Arya Shabani"
+  ],
+  "note": "no results about the company (native.com is unrelated)"
+ },
+ "navigate-precision-biology": {
+  "queries": [
+   "Navigate Precision Biology Edinburgh Gary Evans"
+  ],
+  "note": "no results about the company"
+ },
+ "neo-fossil": {
+  "queries": [
+   "Neo-Fossil Bristol Bethany Eldridge carbon storage cells"
+  ]
+ },
+ "neurolane": {
+  "queries": [
+   "Neurolane London SWEATPATCH Ekaterina Plasek"
+  ],
+  "note": "no results about the company"
+ },
+ "neurone": {
+  "queries": [
+   "Neurone Ltd Calne cannabis pharmaceutical Christopher Hayes"
+  ],
+  "note": "no results about the company; Chris Hayes appears at Avata Biosciences, a different company"
+ },
+ "newrotex": {
+  "queries": [
+   "Newrotex Oxford silk nerve conduit James Mallinson"
+  ]
+ },
+ "nexokine-therapeutics": {
+  "queries": [
+   "Nexokine Therapeutics London Koorosh Ashrafi"
+  ],
+  "note": "no results about the company"
+ },
+ "nuclearmedix": {
+  "queries": [
+   "Nuclearmedix Eric Aboagye SSTR PET tracer Imperial spinout"
+  ],
+  "note": "no results about the company"
+ },
+ "occam-biosciences": {
+  "queries": [
+   "Occam Biosciences Dundee Gareth Sullivan"
+  ],
+  "note": "no results about the company"
+ },
+ "origin-peptides": {
+  "queries": [
+   "Origin Peptides Edinburgh environmental peptides"
+  ]
+ },
+ "outfox-bio": {
+  "queries": [
+   "Outfox Bio Harwell Pieter Cullis lipid nanoparticles"
+  ]
+ },
+ "ovo-biomanufacturing": {
+  "queries": [
+   "Ovo Biomanufacturing Coventry William Collier egg"
+  ]
+ },
+ "oxford-stemtech": {
+  "queries": [
+   "Oxford StemTech Mohammed Cader electrophysiology"
+  ],
+  "note": "the founder appears to be Zameel Cader (Oxford); no page links a company site"
+ },
+ "oxford-target-therapeutics": {
+  "queries": [
+   "Oxford Target Therapeutics Victor Bolanos-Garcia"
+  ],
+  "note": "results only about Oxford BioTherapeutics, a different company"
+ },
+ "pathfinder-bio": {
+  "queries": [
+   "Pathfinder Bio Nottingham John Heap Gareth Little"
+  ]
+ },
+ "pencil-biosciences": {
+  "queries": [
+   "Pencil Biosciences Alderley Park gene editing"
+  ]
+ },
+ "pfbio": {
+  "queries": [
+   "PfBio Norwich Jake Malone biostimulant",
+   "PfBio Ltd Norwich Pseudomonas fluorescens biostimulant spin-out"
+  ],
+  "aliases": [
+   "PfBIO"
+  ]
+ },
+ "phase-biolabs": {
+  "queries": [
+   "Phase Biolabs Nottingham David Ortega CO2 biomanufacturing"
+  ]
+ },
+ "phast": {
+  "queries": [
+   "PHAsT Sheffield PHA microplastic-free materials",
+   "PHAsT Ltd Ross McMaster Sheffield"
+  ],
+  "note": "searched, none found: no page about the company beyond the UKRI project"
+ },
+ "phytovenomics": {
+  "queries": [
+   "Phytovenomics Edinburgh antivenom monoclonal antibodies",
+   "Phytovenomics Tristan Farmer"
+  ],
+  "note": "searched, none found"
+ },
+ "plantsea": {
+  "queries": [
+   "PlantSea seaweed pods St Asaph Belinda Howell"
+  ]
+ },
+ "polymer-bionics": {
+  "queries": [
+   "Polymer Bionics Rylie Green BabEEG"
+  ]
+ },
+ "post-carbon-lab": {
+  "queries": [
+   "Post Carbon Lab London Dian-Jen Lin Hannes Hulstaert"
+  ]
+ },
+ "profionics": {
+  "queries": [
+   "Profionics Stevenage Lewis Evans medical device"
+  ],
+  "note": "searched, none found: only company-register mirrors (Stevenage Bioscience Catalyst address)"
+ },
+ "prometheus-regeneration-r-and-d": {
+  "queries": [
+   "Prometheus Regeneration Glasgow Frederic Picard",
+   "Prometheus Regeneration R&D Ltd Glasgow"
+  ],
+  "note": "searched, none found: only company-register mirrors"
+ },
+ "protalea-bio": {
+  "queries": [
+   "Protalea Bio Cambridge Elena Shatunova",
+   "\"Protalea\" biotech Cambridge"
+  ]
+ },
+ "proteotype-diagnostics": {
+  "queries": [
+   "Proteotype Diagnostics Cambridge Emma Yates"
+  ]
+ },
+ "prozymi-biolabs": {
+  "queries": [
+   "Prozymi Biolabs Edinburgh Andreas Andreou enzymes"
+  ]
+ },
+ "qv-bioelectronics": {
+  "queries": [
+   "QV Bioelectronics Alderley Park Christopher Bullock glioblastoma",
+   "QV Bioelectronics GRACE implant official site"
+  ]
+ },
+ "rapidx-bio": {
+  "queries": [
+   "Rapidx Bio Cambridge Nipun Sawhney nanorod"
+  ]
+ },
+ "relation-therapeutics": {
+  "queries": [
+   "Relation Therapeutics London David Roblin",
+   "Relation Therapeutics careers osteoporosis machine learning"
+  ]
+ },
+ "replica-biomaterials": {
+  "queries": [
+   "Replica Biomaterials Oxford spin-out"
+  ]
+ },
+ "respire-diagnostics": {
+  "queries": [
+   "Respire Diagnostics London Yu-Chih Chen"
+  ],
+  "aliases": [
+   "ReDi"
+  ]
+ },
+ "resurrect-bio": {
+  "queries": [
+   "Resurrect Bio Imperial crop disease resistance gene editing startup"
+  ]
+ },
+ "rhino-therapeutics": {
+  "queries": [
+   "Rhino Therapeutics Cheltenham Ltd",
+   "Rhino Therapeutics olfactory loss regenerative therapy Andrew Mulvaney"
+  ]
+ },
+ "rhizocore-technologies": {
+  "queries": [
+   "Rhizocore Technologies Edinburgh mycorrhizal fungi"
+  ],
+  "aliases": [
+   "Rhizocore"
+  ]
+ },
+ "ribogenyx": {
+  "queries": [
+   "Ribogenyx Cambridge RNA startup"
+  ],
+  "note": "searched, none found"
  }
 }

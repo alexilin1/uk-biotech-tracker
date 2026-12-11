@@ -1724,6 +1724,26 @@
   "interns": "",
   "confidence": "high"
  },
+ "morf-bio": {
+  "website": "https://morf-bio.com/",
+  "websiteSource": "https://www.bioindustry.org/member/morf-bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/morf-bio/",
+  "linkedinSource": "https://morf-bio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "multus-biotechnology": {
+  "website": "https://multus.bio/",
+  "websiteSource": "https://multus.bio/privacy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/mandi-ventures/",
+  "linkedinSource": "https://multus.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
  "nanosyrinx": {
   "website": "https://www.nanosyrinx.com/",
   "websiteSource": "https://www.nanosyrinx.com/",
@@ -1733,6 +1753,16 @@
   "linkedinSource": "",
   "interns": "",
   "confidence": "high"
+ },
+ "newrotex": {
+  "website": "https://newrotex.com/",
+  "websiteSource": "https://mtec-sc.org/members/newrotex-ltd",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
  },
  "nrg-therapeutics": {
   "website": "https://www.nrgtherapeutics.com/",
@@ -1764,11 +1794,61 @@
   "interns": "",
   "confidence": "high"
  },
+ "origin-peptides": {
+  "website": "https://originpeptides.com/",
+  "websiteSource": "https://rarerevolutionmagazine.com/dr-sara-ten-have-discusses-the-environmental-impact-of-peptides-in-drug-development",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/origin-peptides/",
+  "linkedinSource": "https://originpeptides.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "ovo-biomanufacturing": {
+  "website": "https://www.ovobiomanufacturing.com/",
+  "websiteSource": "https://www.ovobiomanufacturing.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/wix-com/",
+  "linkedinSource": "https://www.ovobiomanufacturing.com/",
+  "interns": "",
+  "confidence": "high"
+ },
  "oyster-therapeutics": {
   "website": "https://oyster-tx.com/",
   "websiteSource": "https://oyster-tx.com/privacy-policy",
   "careersUrl": "",
   "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "pathfinder-bio": {
+  "website": "https://pathfinderbio.co.uk/",
+  "websiteSource": "https://pathfinderbio.co.uk/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/pathfinder-bio/",
+  "linkedinSource": "https://pathfinderbio.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "pencil-biosciences": {
+  "website": "https://www.pencilbiosciences.com/",
+  "websiteSource": "https://www.pencilbiosciences.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/pencil-biosciences-limited/",
+  "linkedinSource": "https://www.pencilbiosciences.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "phase-biolabs": {
+  "website": "https://phasebiolabs.com/",
+  "websiteSource": "https://phasebiolabs.com/",
+  "careersUrl": "https://phasebiolabs.com/career",
+  "careersSource": "https://phasebiolabs.com/",
   "linkedin": "",
   "linkedinSource": "",
   "interns": "",
@@ -1784,6 +1864,46 @@
   "interns": "",
   "confidence": "high"
  },
+ "plantsea": {
+  "website": "https://plantsea.co.uk/",
+  "websiteSource": "https://plantsea.co.uk/",
+  "careersUrl": "https://plantsea.co.uk/careers/",
+  "careersSource": "https://plantsea.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/plantsea/",
+  "linkedinSource": "https://plantsea.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "polymer-bionics": {
+  "website": "https://polymerbionics.com/",
+  "websiteSource": "https://www.imperial.ac.uk/news/articles/admin-services/enterprise/2026/brain-monitoring-cap-for-newborns-promises-more-effective-detection-of-brain-seizures/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "post-carbon-lab": {
+  "website": "https://www.postcarbonlab.com/",
+  "websiteSource": "https://www.postcarbonlab.com/the-legal-bits",
+  "careersUrl": "https://www.postcarbonlab.com/wearehiring",
+  "careersSource": "https://www.postcarbonlab.com/",
+  "linkedin": "https://www.linkedin.com/company/37783320/",
+  "linkedinSource": "https://www.postcarbonlab.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "proteotype-diagnostics": {
+  "website": "https://proteotype.com/",
+  "websiteSource": "https://www.pathologyinpractice.com/story/46208/proteotype-wins-1-5m-grant-to-develop-enlighten-cancer-test",
+  "careersUrl": "https://proteotype.com/careers",
+  "careersSource": "https://proteotype.com/",
+  "linkedin": "https://www.linkedin.com/company/proteotype/",
+  "linkedinSource": "https://proteotype.com/",
+  "interns": "",
+  "confidence": "high"
+ },
  "prothea-technologies": {
   "website": "https://prothea.tech/",
   "websiteSource": "https://prothea.tech/",
@@ -1794,11 +1914,81 @@
   "interns": "",
   "confidence": "high"
  },
+ "prozymi-biolabs": {
+  "website": "https://www.prozymibiolabs.com/",
+  "websiteSource": "https://agfundernews.com/prozymi-biolabs-explores-how-bakers-could-have-their-cake-and-eat-it-too-with-gluten-safe-products",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "qv-bioelectronics": {
+  "website": "https://www.qvbio.co.uk/",
+  "websiteSource": "https://www.qvbio.co.uk/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/qvbio/",
+  "linkedinSource": "https://www.qvbio.co.uk/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "relation-therapeutics": {
+  "website": "https://www.relationrx.com/",
+  "websiteSource": "https://www.relationrx.com/privacy-policy",
+  "careersUrl": "https://www.relationrx.com/careers",
+  "careersSource": "https://www.relationrx.com/",
+  "linkedin": "https://www.linkedin.com/company/relation-therapeutics/",
+  "linkedinSource": "https://www.relationrx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "replica-biomaterials": {
+  "website": "https://www.replicabiomaterials.com/",
+  "websiteSource": "https://www.replicabiomaterials.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/93590894/",
+  "linkedinSource": "https://www.replicabiomaterials.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "respire-diagnostics": {
+  "website": "https://www.redi.bio/",
+  "websiteSource": "https://www.imperial.ac.uk/school-of-convergence-science/health-and-technology/impact/case-studies/digital-diagnostics-for-infection/spinouts/respire-diagnostics-/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/respire-diagnostics/",
+  "linkedinSource": "https://www.redi.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "resurrect-bio": {
+  "website": "https://www.resurrect.bio/",
+  "websiteSource": "https://agfundernews.com/resurrect-bio-lands-2m-from-agfunder-others-to-build-up-plants-immune-systems",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/resurrectbio/",
+  "linkedinSource": "https://www.resurrect.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
  "revolver-therapeutics": {
   "website": "https://www.revolvertherapeutics.com/",
   "websiteSource": "https://www.startupmag.co.uk/funding/revolver-therapeutics-2026-pre-seed-funding/",
   "careersUrl": "https://www.revolvertherapeutics.com/careers",
   "careersSource": "https://www.revolvertherapeutics.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "rhizocore-technologies": {
+  "website": "https://www.rhizocore.com/",
+  "websiteSource": "https://edinburgh-innovations.ed.ac.uk/case-studies/rhizocore",
+  "careersUrl": "",
+  "careersSource": "",
   "linkedin": "",
   "linkedinSource": "",
   "interns": "",

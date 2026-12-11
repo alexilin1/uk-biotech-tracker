@@ -1761,8 +1761,34 @@
   }
  },
  "monument-therapeutics": {},
- "morf-bio": {},
- "multus-biotechnology": {},
+ "morf-bio": {
+  "linkedin": {
+   "https://www.linkedin.com/company/morf-db/": [
+    "https://www.bioindustry.org/member/morf-bio/"
+   ]
+  },
+  "sites": {
+   "https://morf-bio.com/": [
+    "https://www.bioindustry.org/member/morf-bio/"
+   ]
+  }
+ },
+ "multus-biotechnology": {
+  "sites": {
+   "https://multus.media/": [
+    "https://indiebio.co/company/multus-media",
+    "https://www.imperial.ac.uk/news/242599/cultivated-meat-startup-multus-raises-79m/"
+   ],
+   "https://multus.bio/": [
+    "https://vegconomist.com/ingredients/multus-scalable-food-grade-basal-media-cultivated-meat/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/multus-media/": [
+    "https://indiebio.co/company/multus-media"
+   ]
+  }
+ },
  "my-personal-therapeutics": {},
  "nanoforge-biologics": {},
  "nanosyrinx": {
@@ -1790,7 +1816,19 @@
  "neo-fossil": {},
  "neurolane": {},
  "neurone": {},
- "newrotex": {},
+ "newrotex": {
+  "sites": {
+   "https://newrotex.com/": [
+    "https://mtec-sc.org/members/newrotex-ltd",
+    "https://www.biology.ox.ac.uk/article/silk-from-spiders-and-silkworms-found-to-be-a-promising-material-to-repair-injured-nerves"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/newrotex/": [
+    "https://mtec-sc.org/members/newrotex-ltd"
+   ]
+  }
+ },
  "nexokine-therapeutics": {},
  "nrg-therapeutics": {
   "linkedin": {
@@ -1832,9 +1870,21 @@
    ]
   }
  },
- "origin-peptides": {},
+ "origin-peptides": {
+  "sites": {
+   "https://originpeptides.com/": [
+    "https://rarerevolutionmagazine.com/dr-sara-ten-have-discusses-the-environmental-impact-of-peptides-in-drug-development"
+   ]
+  }
+ },
  "outfox-bio": {},
- "ovo-biomanufacturing": {},
+ "ovo-biomanufacturing": {
+  "sites": {
+   "https://ovobiomanufacturing.com/": [
+    "https://www.coventry.ac.uk/research/about-us/research-news/2020/funding-boost-to-improve-manufacturing-of-viral-vaccines/"
+   ]
+  }
+ },
  "oxford-stemtech": {},
  "oxford-target-therapeutics": {},
  "oyster-therapeutics": {
@@ -1851,10 +1901,29 @@
    ]
   }
  },
- "pathfinder-bio": {},
- "pencil-biosciences": {},
+ "pathfinder-bio": {
+  "sites": {
+   "https://pathfinderbio.co.uk/": [
+    "https://iuk-business-connect.org.uk/casestudy/pathfinder-bio-accelerating-sustainable-chemical-manufacturing/"
+   ]
+  }
+ },
+ "pencil-biosciences": {
+  "sites": {
+   "https://pencilbiosciences.com/": [
+    "https://www.biospace.com/uki2s-catapult-ventures-and-jonathan-milner-invest-500k-in-gene-modulation-newcomer-pencil-biosciences",
+    "https://www.northern-gritstone.com/news/northern-gritstone-invests-in-pencil-biosciences-developer-of-novel-gene-editing-and-modulation-technology"
+   ]
+  }
+ },
  "pfbio": {},
- "phase-biolabs": {},
+ "phase-biolabs": {
+  "sites": {
+   "https://phasebiolabs.com/": [
+    "https://sbrc-nottingham.ac.uk/industry/start-up-companies.aspx"
+   ]
+  }
+ },
  "phast": {},
  "pheno-therapeutics": {
   "linkedin": {
@@ -1869,13 +1938,39 @@
   }
  },
  "phytovenomics": {},
- "plantsea": {},
- "polymer-bionics": {},
- "post-carbon-lab": {},
+ "plantsea": {
+  "sites": {
+   "https://plantsea.co.uk/": [
+    "https://www.cambridgenetwork.co.uk/index.php/news/plastic-packaging-pollution-kelp-way"
+   ]
+  }
+ },
+ "polymer-bionics": {
+  "sites": {
+   "https://polymerbionics.com/": [
+    "https://www.imperial.ac.uk/news/articles/admin-services/enterprise/2026/brain-monitoring-cap-for-newborns-promises-more-effective-detection-of-brain-seizures/"
+   ]
+  }
+ },
+ "post-carbon-lab": {
+  "sites": {
+   "https://postcarbonlab.com/": [
+    "https://en.reset.org/post-carbon-lab-algae-coated-fashion-sucks-carbon-go-04012021/",
+    "https://litac.leeds.ac.uk/partners/post-carbon-lab"
+   ]
+  }
+ },
  "profionics": {},
  "prometheus-regeneration-r-and-d": {},
  "protalea-bio": {},
- "proteotype-diagnostics": {},
+ "proteotype-diagnostics": {
+  "sites": {
+   "https://proteotype.com/": [
+    "https://www.pathologyinpractice.com/story/46208/proteotype-wins-1-5m-grant-to-develop-enlighten-cancer-test",
+    "https://www.potterclarkson.com/news/proteotype-diagnostics-awarded-ps1-5-million-cancer-mission-grant-to-advance-early-cancer-detection-with-innovative-enlighten-tm-test"
+   ]
+  }
+ },
  "prothea-technologies": {
   "sites": {
    "https://prothea.tech/": [
@@ -1883,13 +1978,47 @@
    ]
   }
  },
- "prozymi-biolabs": {},
+ "prozymi-biolabs": {
+  "sites": {
+   "https://prozymibiolabs.com/": [
+    "https://agfundernews.com/prozymi-biolabs-explores-how-bakers-could-have-their-cake-and-eat-it-too-with-gluten-safe-products",
+    "https://edinburgh-innovations.ed.ac.uk/case-studies/prozymi-biolabs-the-best-thing-since-sliced-bread",
+    "https://hub.bayes.ed.ac.uk/case-study/prozymi-biolabs",
+    "https://www.midlothiansciencezone.com/news/prozymi-biolabs-enzyme-tech-could-enable-gluten-safe-products"
+   ]
+  }
+ },
  "qv-bioelectronics": {},
  "rapidx-bio": {},
- "relation-therapeutics": {},
- "replica-biomaterials": {},
- "respire-diagnostics": {},
- "resurrect-bio": {},
+ "relation-therapeutics": {
+  "sites": {
+   "https://relationrx.com/": [
+    "https://builtin.com/company/relation-therapeutics/jobs"
+   ]
+  }
+ },
+ "replica-biomaterials": {
+  "sites": {
+   "https://replicabiomaterials.com/": [
+    "https://www.sciencecreates.co.uk/companies/replica-biomaterials"
+   ]
+  }
+ },
+ "respire-diagnostics": {
+  "sites": {
+   "https://redi.bio/": [
+    "https://www.imperial.ac.uk/school-of-convergence-science/health-and-technology/impact/case-studies/digital-diagnostics-for-infection/spinouts/respire-diagnostics-/"
+   ]
+  }
+ },
+ "resurrect-bio": {
+  "sites": {
+   "https://resurrect.bio/": [
+    "https://agfundernews.com/resurrect-bio-lands-2m-from-agfunder-others-to-build-up-plants-immune-systems",
+    "https://agfundernews.com/resurrect-bio-raises-8-1m-to-unlock-plants-innate-disease-resistance-capabilities"
+   ]
+  }
+ },
  "revolver-therapeutics": {
   "sites": {
    "https://revolvertherapeutics.com/": [
@@ -1898,7 +2027,15 @@
   }
  },
  "rhino-therapeutics": {},
- "rhizocore-technologies": {},
+ "rhizocore-technologies": {
+  "sites": {
+   "https://rhizocore.com/": [
+    "https://edinburgh-innovations.ed.ac.uk/case-studies/rhizocore",
+    "https://edinburgh-innovations.ed.ac.uk/news/startup-rhizocore-raises-4-5m-for-tree-growth-fungi-pellets",
+    "https://www.gov.uk/government/case-studies/increasing-tree-establishment-and-resilience-through-mycorrhizal-fungi"
+   ]
+  }
+ },
  "ribogenyx": {},
  "ringlet-therapeutics": {},
  "rinri-therapeutics": {},

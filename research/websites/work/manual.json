@@ -228,5 +228,13 @@
   "notes": [
    "lirtx.com matches on content only; no independent page seen linking it, so it is in review"
   ]
+ },
+ "qv-bioelectronics": {
+  "signals": {
+   "https://www.qvbio.co.uk/": {
+    "S2": "linked from https://www.royce.ac.uk/?p=11113 (Henry Royce Institute case study on QV Bioelectronics)",
+    "S3": "names directors Carl Daintree (CEO) and Richard Fu; address 21 LGA, Alderley Park; GRACE brain tumour implant matches the record"
+   }
+  }
  }
 }

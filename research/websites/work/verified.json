@@ -4849,5 +4849,463 @@
    "final": "https://microfluidx.co.uk/",
    "confidence": "none"
   }
+ ],
+ "morf-bio": [
+  {
+   "url": "https://morf-bio.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/morf-bio/"
+   ],
+   "notes": [
+    "domain shown in search: \"Morf-Bio York strain checker Joyce Bennett\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://morf-bio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode YO10 5DD shown on https://morf-bio.com/",
+    "S2": "linked from https://www.bioindustry.org/member/morf-bio/",
+    "S3": "names gavin thomas, joyce bennett, vicki springthorpe"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/morf-bio/",
+    "source": "https://morf-bio.com/"
+   }
+  }
+ ],
+ "multus-biotechnology": [
+  {
+   "url": "https://multus.media/",
+   "independent": [
+    "https://indiebio.co/company/multus-media",
+    "https://www.imperial.ac.uk/news/242599/cultivated-meat-startup-multus-raises-79m/"
+   ],
+   "notes": [
+    "redirects to multus.bio",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/multus-media/"
+   ],
+   "status": 200,
+   "final": "https://multus.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12524885 shown on https://multus.bio/privacy",
+    "S2": "linked from https://indiebio.co/company/multus-media, https://www.imperial.ac.uk/news/242599/cultivated-meat-startup-multus-raises-79m/",
+    "S3": "names cai linton, kevin pan"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mandi-ventures/",
+    "source": "https://multus.bio/"
+   }
+  },
+  {
+   "url": "https://multus.bio/",
+   "independent": [
+    "https://vegconomist.com/ingredients/multus-scalable-food-grade-basal-media-cultivated-meat/"
+   ],
+   "notes": [
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/multus-media/"
+   ],
+   "status": 200,
+   "final": "https://multus.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12524885 shown on https://multus.bio/privacy",
+    "S2": "linked from https://vegconomist.com/ingredients/multus-scalable-food-grade-basal-media-cultivated-meat/",
+    "S3": "names cai linton, kevin pan"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mandi-ventures/",
+    "source": "https://multus.bio/"
+   }
+  }
+ ],
+ "newrotex": [
+  {
+   "url": "https://newrotex.com/",
+   "independent": [
+    "https://mtec-sc.org/members/newrotex-ltd",
+    "https://www.biology.ox.ac.uk/article/silk-from-spiders-and-silkworms-found-to-be-a-promising-material-to-repair-injured-nerves"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://newrotex.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://mtec-sc.org/members/newrotex-ltd, https://www.biology.ox.ac.uk/article/silk-from-spiders-and-silkworms-found-to-be-a-promising-material-to-repair-injured-nerves",
+    "S3": "names directors jones, james mallinson, lucy woods"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "origin-peptides": [
+  {
+   "url": "https://originpeptides.com/",
+   "independent": [
+    "https://rarerevolutionmagazine.com/dr-sara-ten-have-discusses-the-environmental-impact-of-peptides-in-drug-development"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://originpeptides.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://rarerevolutionmagazine.com/dr-sara-ten-have-discusses-the-environmental-impact-of-peptides-in-drug-development",
+    "S3": "same technology (peptide, production, project)"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/origin-peptides/",
+    "source": "https://originpeptides.com/"
+   }
+  }
+ ],
+ "ovo-biomanufacturing": [
+  {
+   "url": "https://ovobiomanufacturing.com/",
+   "independent": [
+    "https://www.coventry.ac.uk/research/about-us/research-news/2020/funding-boost-to-improve-manufacturing-of-viral-vaccines/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.ovobiomanufacturing.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12371825 shown on https://www.ovobiomanufacturing.com/",
+    "S2": "linked from https://www.coventry.ac.uk/research/about-us/research-news/2020/funding-boost-to-improve-manufacturing-of-viral-vaccines/"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/wix-com/",
+    "source": "https://www.ovobiomanufacturing.com/"
+   }
+  }
+ ],
+ "pathfinder-bio": [
+  {
+   "url": "https://pathfinderbio.co.uk/",
+   "independent": [
+    "https://iuk-business-connect.org.uk/casestudy/pathfinder-bio-accelerating-sustainable-chemical-manufacturing/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://pathfinderbio.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14541299 shown on https://pathfinderbio.co.uk/",
+    "S2": "linked from https://iuk-business-connect.org.uk/casestudy/pathfinder-bio-accelerating-sustainable-chemical-manufacturing/",
+    "S3": "same city (nottingham) and technology (chemical, manufacturing, sustainable)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/pathfinder-bio/",
+    "source": "https://pathfinderbio.co.uk/"
+   }
+  }
+ ],
+ "pencil-biosciences": [
+  {
+   "url": "https://pencilbiosciences.com/",
+   "independent": [
+    "https://www.biospace.com/uki2s-catapult-ventures-and-jonathan-milner-invest-500k-in-gene-modulation-newcomer-pencil-biosciences",
+    "https://www.northern-gritstone.com/news/northern-gritstone-invests-in-pencil-biosciences-developer-of-novel-gene-editing-and-modulation-technology"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.pencilbiosciences.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11660861 shown on https://www.pencilbiosciences.com/",
+    "S2": "linked from https://www.biospace.com/uki2s-catapult-ventures-and-jonathan-milner-invest-500k-in-gene-modulation-newcomer-pencil-biosciences, https://www.northern-gritstone.com/news/northern-gritstone-invests-in-pencil-biosciences-developer-of-novel-gene-editing-and-modulation-technology",
+    "S3": "names amanda smith, jonathan thon"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/pencil-biosciences-limited/",
+    "source": "https://www.pencilbiosciences.com/"
+   }
+  }
+ ],
+ "phase-biolabs": [
+  {
+   "url": "https://phasebiolabs.com/",
+   "independent": [
+    "https://sbrc-nottingham.ac.uk/industry/start-up-companies.aspx"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://phasebiolabs.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12602104 shown on https://phasebiolabs.com/",
+    "S2": "linked from https://sbrc-nottingham.ac.uk/industry/start-up-companies.aspx",
+    "S3": "same city (nottingham) and technology (chemicals, through)"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://phasebiolabs.com/career",
+    "source": "https://phasebiolabs.com/"
+   }
+  }
+ ],
+ "plantsea": [
+  {
+   "url": "https://plantsea.co.uk/",
+   "independent": [
+    "https://www.cambridgenetwork.co.uk/index.php/news/plastic-packaging-pollution-kelp-way"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://plantsea.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12551709 shown on https://plantsea.co.uk/",
+    "S2": "linked from https://www.cambridgenetwork.co.uk/index.php/news/plastic-packaging-pollution-kelp-way",
+    "S3": "names alex newnes, rhiannon rees"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://plantsea.co.uk/careers/",
+    "source": "https://plantsea.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/plantsea/",
+    "source": "https://plantsea.co.uk/"
+   }
+  }
+ ],
+ "polymer-bionics": [
+  {
+   "url": "https://polymerbionics.com/",
+   "independent": [
+    "https://www.imperial.ac.uk/news/articles/admin-services/enterprise/2026/brain-monitoring-cap-for-newborns-promises-more-effective-detection-of-brain-seizures/"
+   ],
+   "notes": [
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/polymer-bionics/"
+   ],
+   "rendered": true,
+   "status": 200,
+   "final": "https://polymerbionics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.imperial.ac.uk/news/articles/admin-services/enterprise/2026/brain-monitoring-cap-for-newborns-promises-more-effective-detection-of-brain-seizures/",
+    "S3": "names rylie green"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "post-carbon-lab": [
+  {
+   "url": "https://postcarbonlab.com/",
+   "independent": [
+    "https://en.reset.org/post-carbon-lab-algae-coated-fashion-sucks-carbon-go-04012021/",
+    "https://litac.leeds.ac.uk/partners/post-carbon-lab"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.postcarbonlab.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12629276 shown on https://www.postcarbonlab.com/the-legal-bits",
+    "S2": "linked from https://en.reset.org/post-carbon-lab-algae-coated-fashion-sucks-carbon-go-04012021/, https://litac.leeds.ac.uk/partners/post-carbon-lab",
+    "S3": "same city (london) and technology (colouration, finishing, microbial, performance)"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.postcarbonlab.com/wearehiring",
+    "source": "https://www.postcarbonlab.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/37783320/",
+    "source": "https://www.postcarbonlab.com/"
+   }
+  }
+ ],
+ "proteotype-diagnostics": [
+  {
+   "url": "https://proteotype.com/",
+   "independent": [
+    "https://www.pathologyinpractice.com/story/46208/proteotype-wins-1-5m-grant-to-develop-enlighten-cancer-test",
+    "https://www.potterclarkson.com/news/proteotype-diagnostics-awarded-ps1-5-million-cancer-mission-grant-to-advance-early-cancer-detection-with-innovative-enlighten-tm-test"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://proteotype.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB22 3AT shown on https://proteotype.com/contact",
+    "S2": "linked from https://www.pathologyinpractice.com/story/46208/proteotype-wins-1-5m-grant-to-develop-enlighten-cancer-test, https://www.potterclarkson.com/news/proteotype-diagnostics-awarded-ps1-5-million-cancer-mission-grant-to-advance-early-cancer-detection-with-innovative-enlighten-tm-test",
+    "S3": "names emma yates, wesley sukdao"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://proteotype.com/careers",
+    "source": "https://proteotype.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/proteotype/",
+    "source": "https://proteotype.com/"
+   }
+  }
+ ],
+ "prozymi-biolabs": [
+  {
+   "url": "https://prozymibiolabs.com/",
+   "independent": [
+    "https://agfundernews.com/prozymi-biolabs-explores-how-bakers-could-have-their-cake-and-eat-it-too-with-gluten-safe-products",
+    "https://edinburgh-innovations.ed.ac.uk/case-studies/prozymi-biolabs-the-best-thing-since-sliced-bread",
+    "https://hub.bayes.ed.ac.uk/case-study/prozymi-biolabs",
+    "https://www.midlothiansciencezone.com/news/prozymi-biolabs-enzyme-tech-could-enable-gluten-safe-products"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.prozymibiolabs.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://agfundernews.com/prozymi-biolabs-explores-how-bakers-could-have-their-cake-and-eat-it-too-with-gluten-safe-products, https://edinburgh-innovations.ed.ac.uk/case-studies/prozymi-biolabs-the-best-thing-since-sliced-bread, https://hub.bayes.ed.ac.uk/case-study/prozymi-biolabs",
+    "S3": "names ioannis stasinopoulos, niki christopoulou"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "replica-biomaterials": [
+  {
+   "url": "https://replicabiomaterials.com/",
+   "independent": [
+    "https://www.sciencecreates.co.uk/companies/replica-biomaterials"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.replicabiomaterials.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14835134 shown on https://www.replicabiomaterials.com/",
+    "S2": "linked from https://www.sciencecreates.co.uk/companies/replica-biomaterials",
+    "S3": "names ana silva, carla silva"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/93590894/",
+    "source": "https://www.replicabiomaterials.com/"
+   }
+  }
+ ],
+ "respire-diagnostics": [
+  {
+   "url": "https://redi.bio/",
+   "independent": [
+    "https://www.imperial.ac.uk/school-of-convergence-science/health-and-technology/impact/case-studies/digital-diagnostics-for-infection/spinouts/respire-diagnostics-/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.redi.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode WC1X 0BF shown on https://www.redi.bio/",
+    "S2": "linked from https://www.imperial.ac.uk/school-of-convergence-science/health-and-technology/impact/case-studies/digital-diagnostics-for-infection/spinouts/respire-diagnostics-/",
+    "S3": "names shaokai hong"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/respire-diagnostics/",
+    "source": "https://www.redi.bio/"
+   }
+  }
+ ],
+ "resurrect-bio": [
+  {
+   "url": "https://resurrect.bio/",
+   "independent": [
+    "https://agfundernews.com/resurrect-bio-lands-2m-from-agfunder-others-to-build-up-plants-immune-systems",
+    "https://agfundernews.com/resurrect-bio-raises-8-1m-to-unlock-plants-innate-disease-resistance-capabilities"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.resurrect.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode WC2H 9JQ shown on https://www.resurrect.bio/",
+    "S2": "linked from https://agfundernews.com/resurrect-bio-lands-2m-from-agfunder-others-to-build-up-plants-immune-systems, https://agfundernews.com/resurrect-bio-raises-8-1m-to-unlock-plants-innate-disease-resistance-capabilities",
+    "S3": "names cian duggan, sophien kamoun"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/resurrectbio/",
+    "source": "https://www.resurrect.bio/"
+   }
+  }
+ ],
+ "rhizocore-technologies": [
+  {
+   "url": "https://rhizocore.com/",
+   "independent": [
+    "https://edinburgh-innovations.ed.ac.uk/case-studies/rhizocore",
+    "https://edinburgh-innovations.ed.ac.uk/news/startup-rhizocore-raises-4-5m-for-tree-growth-fungi-pellets",
+    "https://www.gov.uk/government/case-studies/increasing-tree-establishment-and-resilience-through-mycorrhizal-fungi"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.rhizocore.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode EH25 9RG shown on https://www.rhizocore.com/contact-us",
+    "S2": "linked from https://edinburgh-innovations.ed.ac.uk/case-studies/rhizocore, https://edinburgh-innovations.ed.ac.uk/news/startup-rhizocore-raises-4-5m-for-tree-growth-fungi-pellets, https://www.gov.uk/government/case-studies/increasing-tree-establishment-and-resilience-through-mycorrhizal-fungi",
+    "S3": "names jack hooper, toby parkes"
+   },
+   "confidence": "high"
+  }
+ ],
+ "qv-bioelectronics": [
+  {
+   "url": "https://qvbio.co.uk/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"QV Bioelectronics GRACE implant official site\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.qvbio.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S3": "names carl daintree, richard fu"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/qvbio/",
+    "source": "https://www.qvbio.co.uk/"
+   }
+  }
+ ],
+ "relation-therapeutics": [
+  {
+   "url": "https://relationrx.com/",
+   "independent": [
+    "https://builtin.com/company/relation-therapeutics/jobs"
+   ],
+   "notes": [
+    "domain shown in search: \"Relation Therapeutics careers osteoporosis machine learning\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.relationrx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12305953 shown on https://www.relationrx.com/privacy-policy",
+    "S2": "linked from https://builtin.com/company/relation-therapeutics/jobs",
+    "S3": "names christine aylward, david roblin"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.relationrx.com/careers",
+    "source": "https://www.relationrx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/relation-therapeutics/",
+    "source": "https://www.relationrx.com/"
+   }
+  }
  ]
 }

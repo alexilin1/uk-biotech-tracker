@@ -158,5 +158,35 @@
     ]
    }
   ]
+ },
+ "morf-bio": {
+  "sites": [
+   {
+    "url": "https://morf-bio.com/",
+    "sources": [
+     "search: \"Morf-Bio York strain checker Joyce Bennett\""
+    ]
+   }
+  ]
+ },
+ "qv-bioelectronics": {
+  "sites": [
+   {
+    "url": "https://qvbio.co.uk/",
+    "sources": [
+     "search: \"QV Bioelectronics GRACE implant official site\""
+    ]
+   }
+  ]
+ },
+ "relation-therapeutics": {
+  "sites": [
+   {
+    "url": "https://relationrx.com/",
+    "sources": [
+     "search: \"Relation Therapeutics careers osteoporosis machine learning\""
+    ]
+   }
+  ]
  }
 }
