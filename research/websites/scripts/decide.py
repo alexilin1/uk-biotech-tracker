@@ -4,7 +4,8 @@ Inputs (research/websites/work/):
   companies.json  the companies, in data.js order (exported by export-companies.mjs)
   verified.json   per candidate site: signals found automatically (verify.py)
   manual.json     checks made by hand: extra signals read off a site or a
-                  search result, rejections, and notes (see README)
+                  search result, rejections, confirming pages that have moved,
+                  and notes (see README)
   searchlog.json  per company: the searches tried and what they turned up
 Outputs (research/websites/):
   progress.jsonl  one line per company checked so far, in data order
@@ -109,6 +110,9 @@ def main():
                 source = s1.rsplit(' on ', 1)[1] if ' on ' in s1 else next(iter(fix.get('sources', [])), best['final'])
             if source.startswith('research/raw/'):
                 source = DIRECTORY_URLS.get(os.path.basename(source), source)
+            # A confirming page that has since moved to a new address (checked by hand to
+            # still link to the site): manual.json "moved": {old: new}.
+            source = fix.get('moved', {}).get(source, source)
             row.update(website=best['final'], confidence=best['conf'], websiteSource=source,
                        signals='; '.join(f'{k}: {v}' for k, v in sorted(signals.items())))
             for n in result.get('notes', []):

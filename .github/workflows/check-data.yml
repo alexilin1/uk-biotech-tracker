@@ -1,7 +1,9 @@
-# Every Monday, check that the company data is still sound: required fields,
-# duplicates, links that no longer load and (with the secret set) Companies
-# House status. If anything needs fixing, open an issue with the report, or
-# add the report to the issue that's already open.
+# Every Monday, check that the company and programme data is still sound:
+# required fields, duplicates, and every link (dead links, parked domains,
+# adverts that say the job has gone, "page not found" pages and redirects to
+# another site), plus Companies House status with the secret set. If anything
+# needs fixing, open an issue with the report, or add the report to the issue
+# that's already open.
 #
 # The Companies House key is read from the repository secret
 # COMPANIES_HOUSE_API_KEY (Settings > Secrets and variables > Actions).

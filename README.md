@@ -63,8 +63,8 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
 - `programmes.js`: one object per programme (internships and placements). The field list is at the top of the file. `programmes-model.js` works out status badges, sorting, filters and the timeline; `applications.js` holds the application stages, the CSV and the `.ics` calendar; `programme-links.js` finds startups linked to an organisation; `app-programmes.js`, `views-programmes.js` and `views-guide.js` are the section's events and pages.
 - `fonts/`: Inter and Space Grotesk, served from the site itself (SIL Open Font License, `fonts/SPACE-GROTESK-OFL.txt`), and the Lucide icon licence.
 - `og-image.png`: the picture shown when the site is shared. `scripts/make-og-image.mjs` redraws it from the data.
-- `scripts/check-data.mjs`: the data check (below).
-- `tests/e2e.mjs`: browser tests (below).
+- `scripts/check-data.mjs`: the data check (below). `scripts/link-check.mjs` opens one link and says what it found; the check uses it for every link.
+- `tests/e2e.mjs`: browser tests (below). `tests/link-check.mjs`: tests for the link checker, against a local server.
 - `research/`: the research database and how it was built (see `research/README.md`). `.vercelignore` leaves the working files out of the deployed site.
 
 ## Run locally
@@ -112,10 +112,13 @@ node scripts/check-data.mjs
 It prints a report and exits with an error if anything needs fixing:
 
 - Every company has the required fields (`name`, `slug`, `description`, `field`, `stage`, `sourceUrl`, `lastVerified`, `dateAdded`) in the right format.
-- Every website, LinkedIn and careers link has a source.
-- No two companies share a slug, a name or a website domain.
-- Every source, website, LinkedIn and careers link still loads. Sites that refuse automated visits (LinkedIn does) are listed as "worth a look", not as failures.
-- Every programme has its required fields and allowed values, dates in the right format, a closing date that isn't before its opening date, a `lastVerified` within 60 days (a warning), a cycle that isn't over (a warning), and an `applyUrl` and `sourceUrl` that still load.
+- Every website, LinkedIn and careers link has a source, and every LinkedIn link is a LinkedIn company page.
+- No two companies share a slug, a name or a website domain (a shared domain usually means one was matched to the wrong site).
+- Every link still works: company `sourceUrl`, `moreSources`, `website`, `websiteSource`, `linkedinSource`, `careersUrl` and `careersSource`, and programme `applyUrl`, `sourceUrl`, `moreSources`, `careersHubUrl` and `careersHubSource`. Each is opened once with a plain GET (`scripts/link-check.mjs`), and the report groups what it finds:
+  - **Problems to fix**: dead links (4xx, 5xx, no answer), parked or for-sale domains, "page not found" pages, adverts that say the job has gone or now redirect to a job search, and websites that redirect to another site. A website redirect is fine if the company's `statusNote` names the new site (e.g. "…redirects to steadystate.bio").
+  - **Worth a look**: other links that redirect to another site, careers pages that say no jobs are open, adverts that say applications are closed while the site shows them as open, sites that refuse automated visits (403, 429 or a bot check), and adverts marked `sourceRemoved` that load again.
+  - LinkedIn refuses automated visits, so LinkedIn links get only the address-format check.
+- Every programme has its required fields and allowed values, dates in the right format, a closing date that isn't before its opening date, an early-careers page (`careersHubUrl`) with its source, a `lastVerified` within 60 days (a warning), and a cycle that isn't over (a warning).
 - If `COMPANIES_HOUSE_API_KEY` is set, every company with a Companies House number is still "active". Get a free key from the [Companies House developer hub](https://developer.company-information.service.gov.uk/).
 
 Options:
@@ -126,7 +129,7 @@ Options:
 
 ## The weekly check
 
-`.github/workflows/check-data.yml` runs the data check every Monday at 05:23 UTC. You can also run it from the repository's Actions tab with "Run workflow". If it finds problems, it opens an issue labelled `data-check` with the report. If one is already open, it adds the new report as a comment instead.
+`.github/workflows/check-data.yml` runs the data check, link check included, every Monday at 05:23 UTC. You can also run it from the repository's Actions tab with "Run workflow". If it finds problems, it opens an issue labelled `data-check` with the full report, including the "worth a look" list. If one is already open, it adds the new report as a comment instead.
 
 To include the Companies House check, add your key as a repository secret named `COMPANIES_HOUSE_API_KEY` (Settings → Secrets and variables → Actions). The key is only read from that secret; it is never in the code.
 
@@ -147,7 +150,13 @@ The tests serve the site themselves and run at 1440px and 390px, in light and da
 - internships & placements, with the clock fixed at 5 January 2027: status badges and their order, filters kept in a shared URL, the timeline, saved programmes with stage and note surviving a reload (without touching the startup tracker), the applications CSV, the `.ics` files (one programme and all saved), and the cross-links;
 - that no page logs a console error or scrolls sideways.
 
-To run them against another server, such as Python's:
+The link checker has its own tests, which need no browser or internet:
+
+```bash
+node tests/link-check.mjs
+```
+
+To run the browser tests against another server, such as Python's:
 
 ```bash
 python3 -m http.server 8000

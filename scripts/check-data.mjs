@@ -7,21 +7,38 @@
 //
 // Checks:
 //   1. Required fields are present and well-formed (dates, field and stage values, URLs).
-//   2. No two companies share a slug, a name or a website domain.
-//   3. Every sourceUrl, moreSources link, website, LinkedIn and careers link still loads.
-//   5. Programmes (programmes.js): required fields and allowed values, dates in the
-//      right format, closesDate not before opensDate, lastVerified within 60 days,
-//      the application cycle not already over, and applyUrl/sourceUrl still load
-//      (with the links in check 3; adverts marked sourceRemoved are known to be gone
-//      and aren't fetched again).
+//      Every website, LinkedIn and careers link has its source, and LinkedIn links are
+//      LinkedIn company pages.
+//   2. No two companies share a slug, a name or a website domain (a shared domain
+//      usually means one of them was matched to the wrong site).
+//   3. Links (scripts/link-check.mjs opens each one with a plain GET):
+//      - every company sourceUrl, moreSources, website, websiteSource, linkedinSource,
+//        careersUrl and careersSource, and every programme applyUrl, sourceUrl,
+//        moreSources, careersHubUrl and careersHubSource;
+//      - problems: dead links (4xx, 5xx, DNS failure), parked or for-sale domains,
+//        "page not found" pages, adverts that say the job has gone or that now
+//        redirect to a job search, and websites that redirect to another site
+//        (unless the company's statusNote names that site);
+//      - worth a look: other links that redirect to another site, careers pages
+//        that say no jobs are open, programme pages that say applications are
+//        closed while the site shows the programme as open, sites that refuse
+//        automated visits (403, 429, bot checks), and adverts marked sourceRemoved
+//        that load again.
+//      LinkedIn pages refuse automated visits, so only their address format is checked.
 //   4. With COMPANIES_HOUSE_API_KEY set, every company with a companyNumber is "active"
 //      on Companies House. The key is read from the environment only (a repository
 //      secret in the weekly GitHub Action) and never printed.
+//   5. Programmes (programmes.js): required fields and allowed values, dates in the
+//      right format, closesDate not before opensDate, lastVerified within 60 days,
+//      the application cycle not already over, and an early-careers page
+//      (careersHubUrl) with its source for every employer.
 
 import { writeFileSync } from 'node:fs';
 import { COMPANIES } from '../data.js';
 import { FIELDS } from '../model.js';
 import { PROGRAMMES, PROGRAMME_SECTORS, PROGRAMME_TYPES, PROGRAMME_FUNCTIONS } from '../programmes.js';
+import { programmeStatus } from '../programmes-model.js';
+import { inspectLink, isJobSystem, siteOf } from './link-check.mjs';
 
 const args = process.argv.slice(2);
 // --today YYYY-MM-DD checks dates as if it were that day (used by the tests).
@@ -34,13 +51,28 @@ const STAGES = ['Pre-seed', 'Seed', 'Series A', 'Grant', 'Early'];
 const REQUIRED = ['name', 'slug', 'description', 'field', 'stage', 'sourceUrl', 'lastVerified', 'dateAdded'];
 const LINK_FIELDS = ['sourceUrl', 'website', 'websiteSource', 'linkedin', 'linkedinSource', 'careersUrl', 'careersSource'];
 const TIMEOUT_MS = 20000;
-const CONCURRENCY = 8;
-const USER_AGENT = 'Mozilla/5.0 (compatible; uk-biotech-tracker-data-check/1.0)';
+const CONCURRENCY = 12;
+const PER_HOST = 2;
+const LINKEDIN_PAGE = /^https:\/\/(www\.|[a-z]{2}\.)?linkedin\.com\/(company|school|showcase)\/[^/?#]+\/?$/i;
+const isLinkedIn = url => /^https?:\/\/([a-z]{2,3}\.)?linkedin\.com\//i.test(url);
 
-const errors = [];    // Must be fixed: the check fails.
-const warnings = [];  // Worth a look: reported, but the check still passes.
-const error = (company, message) => errors.push(`**${company?.name ?? 'data.js'}**: ${message}`);
-const warn = (company, message) => warnings.push(`**${company?.name ?? 'data.js'}**: ${message}`);
+// Each problem goes under a heading in the report. Errors must be fixed (the check
+// fails); warnings are worth a look (reported, but the check still passes).
+const GROUPS = {
+  data: 'Data',
+  dead: 'Dead links (4xx, 5xx or no answer)',
+  parked: 'Parked or for-sale domains',
+  gone: 'Pages that say the page or job has gone',
+  redirect: 'Redirects to another site',
+  closed: 'Pages that say applications are closed',
+  refused: 'Refused automated visits',
+  back: 'Taken-down adverts that load again',
+};
+const errors = [];
+const warnings = [];
+const label = company => `**${company?.name ?? 'data.js'}**`;
+const error = (company, message, group = 'data') => errors.push({ group, text: `${label(company)}: ${message}` });
+const warn = (company, message, group = 'data') => warnings.push({ group, text: `${label(company)}: ${message}` });
 
 const isIsoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && !Number.isNaN(Date.parse(value));
 const isUrl = value => {
@@ -70,6 +102,8 @@ function checkFields(company) {
   for (const [link, source] of [['website', 'websiteSource'], ['linkedin', 'linkedinSource'], ['careersUrl', 'careersSource']]) {
     if (company[link] && !company[source]) error(company, `\`${link}\` needs \`${source}\`: every link needs a public source`);
   }
+  if (company.linkedin && !LINKEDIN_PAGE.test(company.linkedin)) error(company, '`linkedin` should be a LinkedIn company page (https://www.linkedin.com/company/…)');
+  if (company.website && isLinkedIn(company.website)) error(company, '`website` is a LinkedIn page: put it in `linkedin`');
   if (company.moreSources && !Array.isArray(company.moreSources)) error(company, '`moreSources` should be a list');
   if (isIsoDate(company.lastVerified)) {
     const ageDays = (Date.now() - Date.parse(company.lastVerified)) / 86400000;
@@ -98,7 +132,7 @@ function checkDuplicates(companies) {
     for (const [kind, key] of Object.entries(keys)) {
       if (!key) continue;
       const other = seen[kind].get(key);
-      if (other) error(company, `same ${kind} as ${other.name} (\`${key}\`)`);
+      if (other) error(company, `same ${kind} as ${other.name} (\`${key}\`)${kind === 'domain' ? ': one of them is probably the wrong match' : ''}`);
       else seen[kind].set(key, company);
     }
   }
@@ -106,77 +140,160 @@ function checkDuplicates(companies) {
 
 /* ---------- 3. Links ---------- */
 
-async function fetchStatus(url) {
-  for (const method of ['HEAD', 'GET']) {
-    try {
-      const response = await fetch(url, {
-        method,
-        redirect: 'follow',
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-        headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml,*/*' },
-      });
-      response.body?.cancel();
-      // Some servers refuse HEAD but answer GET.
-      if (method === 'HEAD' && [403, 405, 501].includes(response.status)) continue;
-      return { status: response.status };
-    } catch (problem) {
-      if (method === 'GET') return { status: 0, reason: problem.cause?.code || problem.name || 'network error' };
-    }
+const hostOf = url => {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return '';
   }
-  return { status: 0, reason: 'no answer' };
-}
+};
 
-// Runs fn over items, a few at a time.
-async function inBatches(items, fn, size = CONCURRENCY) {
-  const results = [];
-  let next = 0;
+// Runs fn over items, a few at a time and at most PER_HOST at once on any one site,
+// so a site with many links (a grant database, a job board) isn't hammered.
+async function inBatches(items, fn, size = CONCURRENCY, perHost = Infinity, hostKey = () => '') {
+  const results = new Array(items.length);
+  const waiting = items.map((item, index) => index);
+  const busy = new Map();
   await Promise.all(Array.from({ length: size }, async () => {
-    while (next < items.length) {
-      const index = next++;
-      results[index] = await fn(items[index]);
+    while (waiting.length) {
+      const at = waiting.findIndex(index => (busy.get(hostKey(items[index])) || 0) < perHost);
+      if (at === -1) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        continue;
+      }
+      const [index] = waiting.splice(at, 1);
+      const host = hostKey(items[index]);
+      busy.set(host, (busy.get(host) || 0) + 1);
+      try {
+        results[index] = await fn(items[index]);
+      } finally {
+        busy.set(host, busy.get(host) - 1);
+      }
     }
   }));
   return results;
 }
 
-async function checkAllLinks(companies, programmes) {
+// Every link worth opening, with what kind of link it is: that decides how it is judged.
+//   website   a company's own site          advert    a programme's live advert
+//   careers   a company's careers page      hub       an employer's early-careers page
+//   source    any page cited as a source    removed   an advert marked sourceRemoved
+function collectLinks(companies, programmes) {
   const links = [];
+  let linkedin = 0;
   for (const company of companies) {
-    for (const key of LINK_FIELDS) if (company[key]) links.push({ company, key, url: company[key] });
-    for (const url of company.moreSources || []) links.push({ company, key: 'moreSources', url });
+    for (const key of LINK_FIELDS) {
+      const url = company[key];
+      if (!url) continue;
+      // LinkedIn refuses automated visits (HTTP 999); its address format is checked above.
+      if (isLinkedIn(url)) {
+        linkedin += 1;
+        continue;
+      }
+      const kind = key === 'website' ? 'website' : key === 'careersUrl' ? 'careers' : 'source';
+      links.push({ owner: company, key, url, kind, note: company.statusNote || '' });
+    }
+    for (const url of company.moreSources || []) links.push({ owner: company, key: 'moreSources', url, kind: 'source' });
   }
   for (const programme of programmes) {
     const owner = { name: programmeName(programme) };
-    // An advert marked sourceRemoved is known to be gone: don't report it again.
-    for (const key of PROGRAMME_LINKS) {
-      if (programme[key] && !(programme.sourceRemoved && programme[key] === programme.sourceUrl)) links.push({ company: owner, key, url: programme[key] });
+    // A taken-down advert is opened only to see whether it has come back.
+    if (programme.sourceUrl) links.push({ owner, key: 'sourceUrl', url: programme.sourceUrl, kind: programme.sourceRemoved ? 'removed' : 'advert', programme });
+    // An applyUrl that differs from the advert is a careers page or application portal.
+    if (programme.applyUrl && programme.applyUrl !== programme.sourceUrl) links.push({ owner, key: 'applyUrl', url: programme.applyUrl, kind: 'source' });
+    for (const url of programme.moreSources || []) links.push({ owner, key: 'moreSources', url, kind: 'source' });
+    // One early-careers page serves every programme of an employer: report it once.
+    const employer = { name: `${programme.company} (early-careers page)` };
+    if (programme.careersHubUrl) links.push({ owner: employer, key: 'careersHubUrl', url: programme.careersHubUrl, kind: 'hub' });
+    if (programme.careersHubSource && programme.careersHubSource !== programme.careersHubUrl) {
+      links.push({ owner: employer, key: 'careersHubSource', url: programme.careersHubSource, kind: 'source' });
     }
-    for (const url of programme.moreSources || []) links.push({ company: owner, key: 'moreSources', url });
   }
-  // Each address is fetched once, however many companies share it.
-  const unique = [...new Set(links.map(link => link.url))];
-  const statuses = new Map(unique.map((url, i) => [url, i]));
-  const results = await inBatches(unique, fetchStatus);
-  let broken = 0;
-  for (const link of links) {
-    const { status, reason } = results[statuses.get(link.url)];
-    const where = `\`${link.key}\` ${link.url}`;
-    if (status >= 200 && status < 400) continue;
-    if ([401, 403, 429, 999].includes(status)) {
-      // Sites such as LinkedIn refuse automated visits: worth a manual look, not a failure.
-      warn(link.company, `${where} refused an automated visit (HTTP ${status})`);
+  return { links, linkedin };
+}
+
+// Turns what one link check found into report entries. Returns the problem found, if any.
+function judge(link, result) {
+  const where = `\`${link.key}\` ${link.url}`;
+  const { status } = result;
+  if (link.kind === 'removed') {
+    const fine = status >= 200 && status < 300 && !result.notFound && !result.jobGone && !result.movedAway && !result.blocked && !result.parked;
+    if (fine) warn(link.owner, `${where} was marked taken down on ${link.programme.sourceRemoved} but loads again: if the advert is back, remove \`sourceRemoved\``, 'back');
+    return fine ? 'back' : null;
+  }
+  if (status === 0) {
+    error(link.owner, `${where} does not load (${result.reason || 'no answer'})`, 'dead');
+    return 'dead';
+  }
+  if ([401, 403, 429, 999].includes(status) || result.blocked) {
+    warn(link.owner, `${where} refused an automated visit (${result.blocked ? 'a bot check' : `HTTP ${status}`}): check it by hand`, 'refused');
+    return 'refused';
+  }
+  if (status >= 400) {
+    error(link.owner, `${where} does not load (HTTP ${status})`, 'dead');
+    return 'dead';
+  }
+  if (result.parked) {
+    error(link.owner, `${where} looks like a parked or for-sale domain${result.finalUrl !== link.url ? ` (${result.finalUrl})` : ''}`, 'parked');
+    return 'parked';
+  }
+  if (result.notFound) {
+    error(link.owner, `${where} shows a "page not found" page${result.finalUrl !== link.url ? ` (${result.finalUrl})` : ''}`, 'gone');
+    return 'gone';
+  }
+  if (link.kind === 'advert' && result.jobGone) {
+    error(link.owner, `${where} says "${result.jobGone}": mark the record \`sourceRemoved\` (see README)`, 'gone');
+    return 'gone';
+  }
+  if (link.kind === 'advert' && result.movedAway && !result.crossSite) {
+    error(link.owner, `${where} now redirects to ${result.finalUrl}, so the advert has probably been taken down`, 'gone');
+    return 'gone';
+  }
+  if (link.kind === 'careers' && result.jobGone) warn(link.owner, `${where} says "${result.jobGone}"`, 'gone');
+  if (link.kind === 'advert' && result.closedText && link.programme.applicationState !== 'closed') {
+    const shown = programmeStatus(link.programme, TODAY);
+    if (shown.group === 'open' || shown.group === 'closing') {
+      warn(link.owner, `${where} says "${result.closedText}", but the site shows it as ${shown.label.toLowerCase()}: check \`applicationState\``, 'closed');
+    }
+  }
+  if (result.crossSite && !isJobSystem(result.finalUrl)) {
+    const target = siteOf(result.finalUrl);
+    // A statusNote that names the new site ("…redirects to steadystate.bio") explains it.
+    if (link.note && link.note.toLowerCase().includes(target)) return null;
+    if (link.kind === 'website') {
+      error(link.owner, `${where} redirects to another site, ${result.finalUrl}: renamed, acquired or the wrong match? Update \`website\` or explain it in \`statusNote\``, 'redirect');
     } else {
-      broken += 1;
-      error(link.company, `${where} does not load (${status ? `HTTP ${status}` : reason})`);
+      warn(link.owner, `${where} redirects to another site, ${result.finalUrl}`, 'redirect');
     }
+    return 'redirect';
   }
-  return { checked: unique.length, broken };
+  return null;
+}
+
+async function checkAllLinks(companies, programmes) {
+  const { links, linkedin } = collectLinks(companies, programmes);
+  // Each address is opened once, however many records share it.
+  const unique = [...new Set(links.map(link => link.url))];
+  const index = new Map(unique.map((url, i) => [url, i]));
+  const results = await inBatches(unique, inspectLink, CONCURRENCY, PER_HOST, hostOf);
+  const found = {};
+  const seen = new Set();
+  for (const link of links) {
+    // The same employer page under several programmes, or the same source under one
+    // company twice, is reported once.
+    const key = `${link.owner.name}|${link.key}|${link.url}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const problem = judge(link, results[index.get(link.url)]);
+    if (problem) found[problem] = (found[problem] || 0) + 1;
+  }
+  return { checked: unique.length, linkedin, found };
 }
 
 /* ---------- 5. Programmes ---------- */
 
 const PROGRAMME_REQUIRED = ['id', 'company', 'companySlug', 'companySector', 'programmeName', 'type', 'function', 'cycle', 'dateStatus', 'applyUrl', 'sourceUrl', 'lastVerified'];
-const PROGRAMME_LINKS = ['applyUrl', 'sourceUrl'];
+const PROGRAMME_LINKS = ['applyUrl', 'sourceUrl', 'careersHubUrl', 'careersHubSource'];
 const DATE_STATUSES = ['confirmed', 'expected', 'rolling', 'unknown'];
 const YEAR_GROUPS = ['first', 'second', 'penultimate', 'final', 'graduate'];
 const VERIFIED_MAX_DAYS = 60;
@@ -223,6 +340,8 @@ function checkProgramme(programme) {
   for (const key of PROGRAMME_LINKS) {
     if (programme[key] && !isUrl(programme[key])) error(owner, `\`${key}\` is not a web address`);
   }
+  if (!programme.careersHubUrl) warn(owner, `no early-careers page: add ${programme.companySlug || 'the employer'} to CAREERS_HUBS in programmes.js`);
+  else if (!programme.careersHubSource) error(owner, '`careersHubUrl` needs `careersHubSource`: every link needs a public source');
   for (const key of ['opensDate', 'closesDate']) {
     if (programme[key] && !isProgrammeDate(programme[key])) error(owner, `\`${key}\` should be YYYY-MM-DD or YYYY-MM, not \`${programme[key]}\``);
   }
@@ -258,7 +377,7 @@ function checkProgrammes(programmes) {
   }
 }
 
-/* ---------- 4. Companies House status ---------- */
+/* ---------- 4. Companies House ---------- */
 
 async function checkCompaniesHouse(companies, key) {
   const auth = `Basic ${Buffer.from(`${key}:`).toString('base64')}`;
@@ -293,7 +412,17 @@ async function checkCompaniesHouse(companies, key) {
 
 /* ---------- Report ---------- */
 
-const list = items => (items.length ? items.map(item => `- ${item}`).join('\n') : '- None');
+// One section per group, in the order of GROUPS, each with its own count.
+function grouped(items) {
+  if (!items.length) return '- None';
+  return Object.entries(GROUPS)
+    .map(([group, heading]) => {
+      const entries = items.filter(item => item.group === group);
+      return entries.length ? `### ${heading} (${entries.length})\n\n${entries.map(item => `- ${item.text}`).join('\n')}` : '';
+    })
+    .filter(Boolean)
+    .join('\n\n');
+}
 
 async function main() {
   const started = TODAY;
@@ -303,8 +432,11 @@ async function main() {
   checkProgrammes(PROGRAMMES);
 
   if (checkLinks) {
-    const { checked, broken } = await checkAllLinks(COMPANIES, PROGRAMMES);
-    summary.push(`Links checked: ${checked} (${broken} broken)`);
+    const { checked, linkedin, found } = await checkAllLinks(COMPANIES, PROGRAMMES);
+    const counts = [['dead', 'dead'], ['parked', 'parked'], ['gone', 'gone'], ['redirect', 'redirecting to another site'], ['refused', 'refused'], ['back', 'taken-down adverts back online']]
+      .map(([key, words]) => `${found[key] || 0} ${words}`).join(', ');
+    summary.push(`Links checked: ${checked} (${counts})`);
+    summary.push(`LinkedIn pages: ${linkedin}, address format checked only (LinkedIn refuses automated visits)`);
   } else {
     summary.push('Links: skipped (--no-links)');
   }
@@ -315,7 +447,7 @@ async function main() {
       const { checked, inactive } = await checkCompaniesHouse(COMPANIES, key);
       summary.push(`Companies House: ${checked} checked (${inactive} not active)`);
     } catch (problem) {
-      errors.push(`**Companies House**: ${problem.message}`);
+      error({ name: 'Companies House' }, problem.message);
     }
   } else {
     summary.push('Companies House: skipped (set COMPANIES_HOUSE_API_KEY to check)');
@@ -327,11 +459,11 @@ ${summary.map(line => `- ${line}`).join('\n')}
 
 ## Problems to fix (${errors.length})
 
-${list(errors)}
+${grouped(errors)}
 
 ## Worth a look (${warnings.length})
 
-${list(warnings)}
+${grouped(warnings)}
 `;
   console.log(report);
   // GitHub issues hold at most 65,536 characters.

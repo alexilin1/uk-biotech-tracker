@@ -275,5 +275,21 @@
   "notes": [
    "Registered-office postcode SG1 2FX is the shared Stevenage Bioscience Catalyst campus; no independent page linking the domain was found."
   ]
+ },
+ "neobe-therapeutics": {
+  "moved": {
+   "https://london.lafrenchtech.com/startupcohort2021/project-one-3hg7a-e3pjh-rlhn8-96kyl-j9zsb": "https://frenchtechlondon.com/startupcohort2021/project-one-3hg7a-e3pjh-rlhn8-96kyl-j9zsb"
+  },
+  "notes": [
+   "11 Dec 2026 link check: the La French Tech London cohort page moved to frenchtechlondon.com and still links to neobetherapeutics.com"
+  ]
+ },
+ "vitarka-therapeutics": {
+  "moved": {
+   "https://indiebio.co/company/vitarka": "https://sosv.com/company/vitarka-therapeutics/"
+  },
+  "notes": [
+   "11 Dec 2026 link check: the IndieBio portfolio page now redirects to SOSV (IndieBio's parent), whose page links to vitarka.co.uk"
+  ]
  }
 }
