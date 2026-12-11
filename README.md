@@ -24,6 +24,13 @@ Company data comes from public funding announcements, university and incubator p
   - Star a company to track it from "Not contacted" to "Emailed", "Replied", "Call / interview", "Offer" or "No", with the date of the last change and a note.
   - A "Follow up" badge appears when a company has been "Emailed" for 7+ days with no change.
   - "Export my list" and "Import" move the list between browsers as CSV.
+- **Internships & placements** (`#/programmes`): a separate section for structured programmes at established companies and institutes (summer internships, years in industry, spring weeks, insight days), for UCL students first and UK life science students in general.
+  - The deadline badge comes first on every row, worked out from today's date: "Closing in X days", "Open", "Opens soon", "Expected (not confirmed)", "Rolling", "Dates not published" or "Closed". The default order is closing soon, open, opening soon or expected, no dates, then closed (greyed out, kept for next year).
+  - Filters for type, kind of work, sector, location, year of study, "Paid (published)", "International students eligible (stated)" and "Confirmed dates only", plus search. All kept in the URL (`#/programmes?type=Year+in+industry&confirmed=1`).
+  - A timeline view (`#/programmes?view=timeline`): one row per programme across 12 months, with expected windows drawn dashed.
+  - Programme pages (`#/programmes/<id>`) and company pages (`#/programmes/company/<slug>`). A company page lists startups only where `data.js` already names that organisation as an investor or origin.
+  - A short guide (`#/programmes/guide`): how a year in industry works, UCL routes, month by month, application stages and right to work. Every claim is cited.
+  - "Add to my applications" saves a programme to the second tab of My list (`#/tracker/programmes`), with stages from Interested to Offer or Rejected, the date of the last change and a note. Export as CSV, or download an `.ics` calendar of confirmed opening and closing dates (for one programme or all saved ones).
 - **Investors** (`#/investors`): every investor named in the companies' latest rounds, with the companies it backed and a count. "Show in list" filters the list to that investor.
 - **Fields** (`#/fields`): how the companies split by field and stage.
 - **Method** (`#/method`):
@@ -46,10 +53,12 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
 - `storage.js`: what's kept in localStorage.
   - `bt-stars`: the shortlist.
   - `bt-tracker`: status, date and note per company. It is filled in from `bt-stars` on first load, so older shortlists carry over.
+  - `bt-applications`: saved programmes, with stage, date and note. Separate from the startup tracker.
   - `bt-me`: email details.
   - `bt-theme` and `bt-density`: display choices.
 - `theme.js`: applies a saved light or dark theme before the page draws.
 - `data.js`: one object per company. The field list is at the top of the file. Every value needs a public source; leave a field empty rather than guess.
+- `programmes.js`: one object per programme (internships and placements). The field list is at the top of the file. `programmes-model.js` works out status badges, sorting, filters and the timeline; `applications.js` holds the application stages, the CSV and the `.ics` calendar; `programme-links.js` finds startups linked to an organisation; `app-programmes.js`, `views-programmes.js` and `views-guide.js` are the section's events and pages.
 - `fonts/`: Inter and Space Grotesk, served from the site itself (SIL Open Font License, `fonts/SPACE-GROTESK-OFL.txt`), and the Lucide icon licence.
 - `og-image.png`: the picture shown when the site is shared. `scripts/make-og-image.mjs` redraws it from the data.
 - `scripts/check-data.mjs`: the data check (below).
@@ -64,6 +73,30 @@ It's a static site with no build step. Serve the folder with any local web serve
 python3 -m http.server
 ```
 
+## Add or update a programme
+
+Every programme needs a public source, ideally the company's own careers page. Job boards are fine for finding programmes; confirm each one on the company's site before adding it. Never guess dates, pay or eligibility: leave a field empty or `not stated`.
+
+1. Add or edit the object in `programmes.js`. The field list is at the top of the file. Give it a lower-case `id` that includes the cycle (e.g. `gsk-chemistry-placement-2028`).
+2. Set `cycle` to the application cycle the record is for, e.g. `Summer 2028` or `Placement 2028–29`.
+3. Dates:
+   - `dateStatus: 'confirmed'` only when the date is on the official page for that cycle. Use `YYYY-MM-DD`, or `YYYY-MM` when the page gives only the month.
+   - `'expected'` when you only know last year's timing: leave `opensDate` and `closesDate` empty and fill in `expectedWindow: { opens: 'YYYY-MM', closes: 'YYYY-MM', basis: 'what the page says' }`. The site labels it "Expected: usually opens …".
+   - `'rolling'` when the company reviews applications as they come in; `'unknown'` when nothing is published.
+   - If the company says it may close early or "when filled", put its words in `closesEarly`.
+4. Set `lastVerified` to today's date.
+5. Run `node scripts/check-data.mjs --no-links`, then `node scripts/export-programmes.mjs` to refresh `research/programmes/programmes.json` and `summary.md`.
+
+### Refreshing for a new cycle
+
+The data check warns when a record's cycle is over (after 30 September of its last year) or when it hasn't been checked for 60 days. Each autumn:
+
+1. For each programme, open its company page. If the new cycle's advert is up, change `id`, `cycle`, the dates (with `dateStatus: 'confirmed'`), `applyUrl` and `sourceUrl`.
+2. If the new advert isn't up yet, move last cycle's dates into `expectedWindow` with `dateStatus: 'expected'` and a `basis` such as "2027 intake: opened 12 September, closed 6 October 2026". Don't copy them in as confirmed.
+3. If the company no longer runs the programme, remove it and note it in `research/programmes/coverage_log.md`.
+
+Saved applications are keyed by `id`. If you change an id, the old entry stays in people's browsers but no longer matches a programme, so it drops out of their list. Give a new cycle a new id, but don't rename a record mid-cycle.
+
 ## Check the data
 
 ```bash
@@ -76,12 +109,14 @@ It prints a report and exits with an error if anything needs fixing:
 - Every website, LinkedIn and careers link has a source.
 - No two companies share a slug, a name or a website domain.
 - Every source, website, LinkedIn and careers link still loads. Sites that refuse automated visits (LinkedIn does) are listed as "worth a look", not as failures.
+- Every programme has its required fields and allowed values, dates in the right format, a closing date that isn't before its opening date, a `lastVerified` within 60 days (a warning), a cycle that isn't over (a warning), and an `applyUrl` and `sourceUrl` that still load.
 - If `COMPANIES_HOUSE_API_KEY` is set, every company with a Companies House number is still "active". Get a free key from the [Companies House developer hub](https://developer.company-information.service.gov.uk/).
 
 Options:
 
 - `--no-links` skips the network checks.
 - `--report report.md` also writes the report to a file.
+- `--today YYYY-MM-DD` checks dates as if it were that day.
 
 ## The weekly check
 
@@ -103,7 +138,18 @@ The tests serve the site themselves and run at 1440px and 390px, in light and da
 - the CSV export and import round trip;
 - that a shared filtered URL shows the same list;
 - the pre-filled GitHub issue;
-- that no page logs a console error.
+- internships & placements, with the clock fixed at 5 January 2027: status badges and their order, filters kept in a shared URL, the timeline, saved programmes with stage and note surviving a reload (without touching the startup tracker), the applications CSV, the `.ics` files (one programme and all saved), and the cross-links;
+- that no page logs a console error or scrolls sideways.
+
+To run them against another server, such as Python's:
+
+```bash
+python3 -m http.server 8000
+```
+
+```bash
+E2E_BASE=http://localhost:8000/ node tests/e2e.mjs
+```
 
 ## Deploy
 
