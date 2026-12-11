@@ -120,5 +120,50 @@
  },
  "4d-medicine": {
   "statusNote": "Trades as 4D Biomaterials (company name 4D Medicine Ltd); its site is 4dmedicine.co.uk."
+ },
+ "biozeroc": {
+  "signals": {
+   "https://biozeroc.com/": {
+    "redirect_ok": "steadystate.bio shows Biozeroc's company number 13734605 and its FAQ says 'Biozeroc is now Steadystate Bio. We changed our trading name and logo in 2026'"
+   }
+  },
+  "statusNote": "Now trades as Steadystate Bio (renamed in 2026, same company number); biozeroc.com redirects to steadystate.bio. It now builds continuous processing equipment for industrial enzymes."
+ },
+ "cellestial-health": {
+  "signals": {
+   "https://cellestialhealth.com/": {
+    "S3": "About page quotes 'Dr Nat Hastings, Chief Executive Officer' (Companies House director Dr Nataly Hastings) and describes astrocyte-targeting brain therapies, matching the record (neurology)"
+   }
+  },
+  "notes": [
+   "home page says 'Important changes are coming... updated strategy will be announced soon' (seen 2026-12-11)"
+  ]
+ },
+ "biocortex": {
+  "notes": [
+   "biocortex.com is linked from three independent pages (Draper VC portfolio, Bouncewatch, Startupmag) and says it is in London's Knowledge Quarter, but it names no one and our record has no description to compare: kept for review"
+  ]
+ },
+ "biotech-research-park": {
+  "notes": [
+   "opencell.bio (Open Cell, shipping-container labs in London) names both Companies House directors, Helene Steiner and Thomas Meany, but never the company name Biotech Research Park and shows no company number; no independent page found linking the two: kept for review"
+  ]
+ },
+ "change-bio": {
+  "signals": {
+   "https://changebio.uk/": {
+    "redirect_ok": "nfin.bio privacy policy: 'We are Change Bio Ltd, trading as nfin ... Our company registration number is 15099930'"
+   }
+  },
+  "statusNote": "Trades as nfin (company name Change Bio Ltd, same company number); changebio.uk redirects to nfin.bio. It makes custom proteins for protein designers."
+ },
+ "corryn-biotechnologies": {
+  "signals": {
+   "https://corryn.co.uk/": {
+    "redirect_ok": "dermaweave.co.uk calls DermaWeave 'technology from Corryn Biotechnologies Ltd'",
+    "S3": "handheld applicator that spins a resorbable microfibre layer onto skin, matching the record's spun-fibre wound dressing"
+   }
+  },
+  "statusNote": "corryn.co.uk redirects to dermaweave.co.uk, the site for its DermaWeave product (made by Corryn Biotechnologies Ltd)."
  }
 }

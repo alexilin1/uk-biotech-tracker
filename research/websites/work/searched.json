@@ -48,5 +48,65 @@
     ]
    }
   ]
+ },
+ "biocortex": {
+  "sites": [
+   {
+    "url": "https://biocortex.com/",
+    "sources": [
+     "search: \"BioCortex London Nikhil Sharma biotech\""
+    ]
+   }
+  ]
+ },
+ "biotech-research-park": {
+  "sites": [
+   {
+    "url": "https://opencell.bio/",
+    "sources": [
+     "search: \"Biotech Research Park OpenCell London Thomas Meany Helene Steiner\""
+    ]
+   }
+  ]
+ },
+ "cdotbio": {
+  "sites": [
+   {
+    "url": "https://cdotbio.co.uk/",
+    "sources": [
+     "search: \"\"CDotBio\" company website RNA biopesticide\""
+    ]
+   }
+  ]
+ },
+ "cammed-therapeutics": {
+  "sites": [
+   {
+    "url": "https://cammed.co.uk/",
+    "sources": [
+     "search: \"\"CamMed Therapeutics\" Sanfilippo RNA\""
+    ]
+   }
+  ]
+ },
+ "cfdx": {
+  "sites": [
+   {
+    "url": "https://cfdx.io/",
+    "sources": [
+     "search: \"CFDX Ltd cystic fibrosis diagnostics sponsor\""
+    ]
+   }
+  ]
+ },
+ "cytospire-therapeutics": {
+  "sites": [
+   {
+    "url": "https://www.cytospire.com/",
+    "sources": [
+     "search: \"Cytospire Therapeutics official website gamma delta\""
+    ]
+   }
+  ]
  }
 }

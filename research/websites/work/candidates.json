@@ -745,12 +745,58 @@
   }
  },
  "biocera-medical": {},
- "biocortex": {},
- "biofidelity": {},
- "biohabit": {},
- "biomara": {},
- "biomavericks": {},
- "biomex": {},
+ "biocortex": {
+  "sites": {
+   "https://biocortex.com/": [
+    "https://bouncewatch.com/company/biocortex",
+    "https://draper.vc/portfolio/biocortex",
+    "https://www.startupmag.co.uk/funding/biocortex-raised-5000000/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/biocortex/": [
+    "https://bouncewatch.com/company/biocortex"
+   ]
+  }
+ },
+ "biofidelity": {
+  "sites": {
+   "https://biofidelity.com/": [
+    "https://hitconsultant.net/2020/08/20/uk-cancer-diagnostics-startup-biofidelity-funding",
+    "https://www.biospace.com/biofidelity-awarded-innovate-uk-grant-to-develop-non-invasive-tests-to-enable-precision-medicine",
+    "https://www.biospace.com/next-gen-molecular-assay-play-biofidelity-secures-seed-financing-and-appoints-dr-heiner-dreismann-as-senior-advisor"
+   ]
+  }
+ },
+ "biohabit": {
+  "sites": {
+   "https://biohabit.co.uk/": [
+    "https://firmbase.co/resources/industry-lists/biotech-companies-in-the-uk-liverpool"
+   ]
+  }
+ },
+ "biomara": {
+  "sites": {
+   "https://biomara.tech/": [
+    "https://thefishsite.com/articles/creating-a-viable-seaweed-sector-in-the-west-jay-dignan-biomara",
+    "https://www.aber.ac.uk/en/news/archive/2026/03/title-286022-en.html"
+   ]
+  }
+ },
+ "biomavericks": {
+  "sites": {
+   "https://biomavericks.com/": [
+    "https://www.jbs.cam.ac.uk/ventures/biomavericks"
+   ]
+  }
+ },
+ "biomex": {
+  "sites": {
+   "https://biomexlabs.co.uk/": [
+    "https://www.imperial.ac.uk/people/lance.rane14"
+   ]
+  }
+ },
  "bioorbit": {
   "linkedin": {
    "https://www.linkedin.com/company/bioorbit/": [
@@ -766,7 +812,22 @@
  "biotech-research-park": {},
  "biotica-chemicals": {},
  "biotip": {},
- "biozeroc": {},
+ "biozeroc": {
+  "sites": {
+   "https://biozeroc.com/": [
+    "https://bouncewatch.com/company/biozeroc",
+    "https://www.cartierwomensinitiative.com/fellow/liv-andersson"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/biozeroc/": [
+    "https://bouncewatch.com/company/biozeroc"
+   ],
+   "https://www.linkedin.com/company/BioZeroc/": [
+    "https://www.cartierwomensinitiative.com/fellow/liv-andersson"
+   ]
+  }
+ },
  "bitrobius-genetics": {
   "sites": {
    "https://bitrobius.com/": [
@@ -775,7 +836,14 @@
   }
  },
  "blue-beagle-bio": {},
- "boobybiome": {},
+ "boobybiome": {
+  "sites": {
+   "https://boobybiome.com/": [
+    "https://femtechinsider.com/boobybiome-raises-2-5m-to-preserve-breast-milks-hidden-microbiome/",
+    "https://www.mewburn.com/forward/boobybiome-replicating-the-breast-milk-microbiome"
+   ]
+  }
+ },
  "bright-biotech": {
   "linkedin": {
    "https://www.linkedin.com/company/brightbiotech/": [
@@ -788,24 +856,94 @@
    ]
   }
  },
- "brigid-bio": {},
- "broken-string-biosciences": {},
- "bugbiome": {},
- "cambridge-rna-technologies": {},
- "cammed-therapeutics": {},
- "carcinotech": {},
- "cc-biotech": {},
- "cci-photonics": {},
- "cdotbio": {},
- "cellestial-health": {
-  "sites": {
-   "https://cellestialhealth.com/": [
-    "https://www.bioindustry.org/member/cellestial-health-ltd/"
+ "brigid-bio": {
+  "linkedin": {
+   "https://www.linkedin.com/company/brigid-bio/": [
+    "https://www.abdn.ac.uk/people/c.a.munro"
    ]
   }
  },
- "cellexcel": {},
- "cellinta": {},
+ "broken-string-biosciences": {
+  "sites": {
+   "https://brokenstringbio.com/": [
+    "https://www.maddyness.com/uk/entreprise/broken-string-biosciences/"
+   ]
+  }
+ },
+ "bugbiome": {
+  "sites": {
+   "https://bugbiome.com/": [
+    "https://iuk-business-connect.org.uk/casestudy/bugbiome-unlocking-natures-hidden-defences-to-transform-crop-protection/"
+   ]
+  }
+ },
+ "cambridge-rna-technologies": {},
+ "cammed-therapeutics": {},
+ "carcinotech": {
+  "sites": {
+   "https://carcinotech.co.uk/": [
+    "https://3dprintingindustry.com/news/new-carcinotech-funding-to-expand-tumor-3d-printing-commercialization-227955/",
+    "https://builtin.com/company/carcinotech"
+   ]
+  }
+ },
+ "cc-biotech": {},
+ "cci-photonics": {
+  "sites": {
+   "https://cciphotonics.com/": [
+    "https://www.lancaster.ac.uk/business-and-innovation/case-studies/cci-photonics-ltd"
+   ]
+  }
+ },
+ "cdotbio": {
+  "sites": {
+   "https://cdotbio.co.uk/": [
+    "https://bouncewatch.com/company/cdotbio",
+    "https://www.freshplaza.com/europe/article/9744483/nanodots-enable-rna-biopesticides-for-crops"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/cdotbio/": [
+    "https://bouncewatch.com/company/cdotbio"
+   ]
+  }
+ },
+ "cellestial-health": {
+  "sites": {
+   "https://cellestialhealth.com/": [
+    "https://onenucleus.com/directory/company/236409",
+    "https://startupintros.com/orgs/cellestial-health",
+    "https://www.bioindustry.org/member/cellestial-health-ltd/",
+    "https://www.enterprise.cam.ac.uk/case-studies/cellestial-health-pioneering-astrocyte-targeting-therapeutics-for-parkinsons-and-beyond/",
+    "https://www.jbs.cam.ac.uk/2024/cellestial-health-announces-investment-from-zinc-vc/",
+    "https://www.zinc.vc/blog/introducing-cellestial-health-pioneering-novel-therapeutics-for-brain-disorders/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/cellestial-health/": [
+    "https://startupintros.com/orgs/cellestial-health"
+   ]
+  }
+ },
+ "cellexcel": {
+  "sites": {
+   "https://cellexcel.co.uk/": [
+    "https://cambridgenetwork.co.uk/directories/companies/176595"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/cellexcel/": [
+    "https://cambridgenetwork.co.uk/directories/companies/176595"
+   ]
+  }
+ },
+ "cellinta": {
+  "sites": {
+   "https://cellinta.com/": [
+    "https://svhealthinvestors.com/news/sv-health-investors-announces-launch-of-biotech-portfolio-company-cellinta-and-the-companys-appointment-of-dr-soraya-bekkali-as-ceo"
+   ]
+  }
+ },
  "cellsway": {},
  "cellular-origins": {
   "linkedin": {
@@ -820,7 +958,13 @@
   }
  },
  "cfdx": {},
- "change-bio": {},
+ "change-bio": {
+  "sites": {
+   "https://changebio.uk/": [
+    "https://www.imperial.ac.uk/chemical-engineering/enterprise/portfolio/student-and-staff-startups/changebio/"
+   ]
+  }
+ },
  "chestnut-bio-polymers": {},
  "clean-food-group": {
   "sites": {
@@ -832,7 +976,13 @@
    ]
   }
  },
- "coding-bio": {},
+ "coding-bio": {
+  "sites": {
+   "https://coding.bio/": [
+    "https://builtin.com/company/codingbio"
+   ]
+  }
+ },
  "combinate-therapeutics": {},
  "concert-bio": {
   "linkedin": {
@@ -870,14 +1020,49 @@
    ]
   }
  },
- "copner-biotech": {},
- "corryn-biotechnologies": {},
+ "copner-biotech": {
+  "sites": {
+   "https://copnerbiotech.com/": [
+    "https://www.tctmagazine.com/through-the-doors-inside-copner-biotechs-market-leading-biofab-tech/"
+   ]
+  }
+ },
+ "corryn-biotechnologies": {
+  "sites": {
+   "https://corryn.co.uk/": [
+    "https://mtec-sc.org/life-sciences/corryn-biotechnologies"
+   ]
+  }
+ },
  "cosyne-therapeutics": {},
  "crane-biosciences": {},
- "creasallis": {},
+ "creasallis": {
+  "sites": {
+   "https://creasallis.com/": [
+    "https://jobs.blueyard.com/companies/creasallis",
+    "https://onenucleus.com/directory/company/228782",
+    "https://www.integra-biosciences.com/china/en/stories/start-competition-winners-develop-innovative-tumor-antibody-penetration-technology"
+   ]
+  }
+ },
  "cresco-biotech": {},
- "crobio": {},
- "crucible-therapeutics": {},
+ "crobio": {
+  "sites": {
+   "https://crobio.ag/": [
+    "https://macclesfield.nub.news/news/local-news/over-a-million-secured-for-innovative-macclesfield-firm-tackling-climate-changes-impact-on-crops-228912"
+   ],
+   "https://crobio.com/": [
+    "https://www.york.ac.uk/environment-geography/about/news/2025/crobiototacklesoildegradation/"
+   ]
+  }
+ },
+ "crucible-therapeutics": {
+  "sites": {
+   "https://crucible-tx.com/": [
+    "https://sheffield.ac.uk/commercialisation/news/crucible-therapeutics-appoints-new-chief-executive-officer"
+   ]
+  }
+ },
  "curve-therapeutics": {
   "sites": {
    "https://curvetx.com/": [
@@ -885,9 +1070,21 @@
    ]
   }
  },
- "cyclana-bio": {},
+ "cyclana-bio": {
+  "sites": {
+   "https://cyclanabio.com/": [
+    "https://nfx.com/post/cyclana-bio"
+   ]
+  }
+ },
  "cytecom": {},
- "cytospire-therapeutics": {},
+ "cytospire-therapeutics": {
+  "sites": {
+   "https://cytospire.com/": [
+    "https://www.mondaq.com/pressrelease/195384/goodwin-guides-cytospire-therapeutics-on-oversubscribed-%2483-million-series-a-financing"
+   ]
+  }
+ },
  "daltontx": {
   "sites": {
    "https://daltontx.com/": [

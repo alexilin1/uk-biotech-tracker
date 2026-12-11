@@ -397,5 +397,234 @@
    "BioCera Medical resorbable magnesium implants Cambridge",
    "\"BioCera Medical\" Ltd magnesium coating"
   ]
+ },
+ "biocortex": {
+  "queries": [
+   "BioCortex London Nikhil Sharma biotech"
+  ]
+ },
+ "biofidelity": {
+  "queries": [
+   "Biofidelity Cambridge PPL chemistry cancer testing"
+  ]
+ },
+ "biohabit": {
+  "queries": [
+   "Biohabit Liverpool John Hung Vladislav Miscianinov",
+   "\"Biohabit\" Ltd Liverpool biotech"
+  ],
+  "note": "registry pages only; latest accounts listed are micro accounts for 2022"
+ },
+ "biomara": {
+  "queries": [
+   "BioMara seaweed extraction Edinburgh James Dignan"
+  ]
+ },
+ "biomavericks": {
+  "queries": [
+   "Biomavericks pancreatic cancer early detection London"
+  ]
+ },
+ "biomex": {
+  "queries": [
+   "Biomex Imperial Anthony Bull knee osteoarthritis ZAPPT",
+   "\"Biomex\" Lance Rane knee"
+  ]
+ },
+ "biotech-research-park": {
+  "queries": [
+   "Biotech Research Park OpenCell London Thomas Meany Helene Steiner"
+  ],
+  "note": "Biotech Research Park Ltd appears to trade as Open Cell (same directors Thomas Meany and Helene Steiner)"
+ },
+ "biotica-chemicals": {
+  "queries": [
+   "Biotica Chemicals Wolverhampton biodegradable Sameh Ibrahim"
+  ]
+ },
+ "biotip": {
+  "queries": [
+   "Biotip Despoina Moschou A-ROAD",
+   "\"Biotip\" Ltd lab-on-PCB diagnostics Moschou Bath"
+  ]
+ },
+ "biozeroc": {
+  "queries": [
+   "Biozeroc BioConcrete Cambridge"
+  ]
+ },
+ "blue-beagle-bio": {
+  "queries": [
+   "Blue Beagle Bio gene synthesis London",
+   "\"Blue Beagle Bio\" Ali Diaz"
+  ]
+ },
+ "boobybiome": {
+  "queries": [
+   "Boobybiome breast milk microbiome"
+  ]
+ },
+ "brigid-bio": {
+  "queries": [
+   "Brigid Bio Aberdeen antifungal Carol Munro",
+   "\"Brigid Bio\" website antifungal antibodies"
+  ]
+ },
+ "broken-string-biosciences": {
+  "queries": [
+   "Broken String Biosciences Cambridge INDUCE-seq"
+  ]
+ },
+ "bugbiome": {
+  "queries": [
+   "BugBiome Norwich microbial insecticides"
+  ]
+ },
+ "cambridge-rna-technologies": {
+  "queries": [
+   "Cambridge RNA Technologies Adam Sidaway long lasting RNA"
+  ]
+ },
+ "cammed-therapeutics": {
+  "queries": [
+   "CamMed Therapeutics Stevenage pre-seed",
+   "\"CamMed Therapeutics\" Sanfilippo RNA"
+  ]
+ },
+ "carcinotech": {
+  "queries": [
+   "Carcinotech Edinburgh 3D printed cancer models"
+  ]
+ },
+ "cc-biotech": {
+  "queries": [
+   "CC Biotech Cambridge David Corcoran Matthew Cummings",
+   "\"CC Bio\" phage lysin bacterial vaginosis acquired 2024"
+  ],
+  "note": "NBIC annual report 2025 says CC Bio was acquired by Precisio Biotix Therapeutics in 2024 (single source)"
+ },
+ "cci-photonics": {
+  "queries": [
+   "CCI Photonics Daresbury Raman 15 minutes"
+  ]
+ },
+ "cdotbio": {
+  "queries": [
+   "CDotBio Bristol crop plants carbon dots",
+   "\"CDotBio\" company website RNA biopesticide"
+  ]
+ },
+ "cellestial-health": {
+  "queries": [
+   "Cellestial Health Cambridge biotech"
+  ]
+ },
+ "cellexcel": {
+  "queries": [
+   "CellExcel Norwich UEA plant-based composites Richard Stephenson"
+  ]
+ },
+ "cellinta": {
+  "queries": [
+   "Cellinta Edinburgh SV Health Investors Soraya Bekkali"
+  ],
+  "note": "cellinta.com is linked from SV Health Investors' launch news but does not load (proxy 502, tried twice)"
+ },
+ "cellsway": {
+  "queries": [
+   "Cellsway liquid biopsy circulating tumour cells"
+  ],
+  "note": "Forbes Turkey lists HQ at Alderley Park"
+ },
+ "cfdx": {
+  "queries": [
+   "CFDX Ltd cystic fibrosis diagnostics sponsor"
+  ],
+  "note": "cfdx.io appears in an HRA research summary contact address, but its HTTPS certificate is not valid for cfdx.io, so the site does not load"
+ },
+ "change-bio": {
+  "queries": [
+   "ChangeBio Imperial College startup"
+  ]
+ },
+ "chestnut-bio-polymers": {
+  "queries": [
+   "Chestnut Bio Newcastle biopolymer forestry plastic",
+   "Chestnut Bio Ltd Lisa McGeary biodegradable tree guard website"
+  ]
+ },
+ "coding-bio": {
+  "queries": [
+   "Coding Bio company Bristol"
+  ]
+ },
+ "combinate-therapeutics": {
+  "queries": [
+   "Combinate Therapeutics UK biotech",
+   "\"Combinate Therapeutics\" Elisabeth Koers"
+  ],
+  "note": "only results for Combined Therapeutics (Boston mRNA), a different company"
+ },
+ "copner-biotech": {
+  "queries": [
+   "Copner Biotech Ebbw Vale bioprinter"
+  ]
+ },
+ "corryn-biotechnologies": {
+  "queries": [
+   "Corryn Biotechnologies Luke Burke wound dressing"
+  ]
+ },
+ "cosyne-therapeutics": {
+  "queries": [
+   "CoSyne Therapeutics synthetic lethality",
+   "CoSyne Therapeutics London synthetic lethality Yara Alenazi"
+  ],
+  "note": "possible name clash: profiles describe a London AI brain-disease company (CEO Louwai Muhammed); none name the Companies House directors"
+ },
+ "crane-biosciences": {
+  "queries": [
+   "Crane Biosciences Ltd"
+  ],
+  "note": "only a UKRI GtR organisation page found"
+ },
+ "creasallis": {
+  "queries": [
+   "Creasallis antibody tumour penetration",
+   "\"Creasallis\" Ltd Cambridge"
+  ]
+ },
+ "cresco-biotech": {
+  "queries": [
+   "Cresco Biotech UK"
+  ],
+  "note": "only PitchBook found"
+ },
+ "crobio": {
+  "queries": [
+   "Crobio Alderley Park enhanced microbes agriculture"
+  ]
+ },
+ "crucible-therapeutics": {
+  "queries": [
+   "Crucible Therapeutics Sheffield genetic neurological"
+  ]
+ },
+ "cyclana-bio": {
+  "queries": [
+   "Cyclana Bio Kevin Chalut Cambridge"
+  ]
+ },
+ "cytecom": {
+  "queries": [
+   "Cytecom Coventry One Health rapid test Magdalena Karlikowska",
+   "Cytecom Ltd Warwick spinout live bacterial counter website"
+  ]
+ },
+ "cytospire-therapeutics": {
+  "queries": [
+   "Cytospire Therapeutics T-cell engagers",
+   "Cytospire Therapeutics official website gamma delta"
+  ]
  }
 }

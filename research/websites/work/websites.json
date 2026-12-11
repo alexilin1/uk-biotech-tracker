@@ -770,6 +770,56 @@
   "interns": "",
   "confidence": "high"
  },
+ "biofidelity": {
+  "website": "https://biofidelity.com/",
+  "websiteSource": "https://hitconsultant.net/2020/08/20/uk-cancer-diagnostics-startup-biofidelity-funding",
+  "careersUrl": "https://biofidelity.com/careers/",
+  "careersSource": "https://biofidelity.com/",
+  "linkedin": "https://www.linkedin.com/company/biofidelity/",
+  "linkedinSource": "https://biofidelity.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "biohabit": {
+  "website": "https://biohabit.co.uk/",
+  "websiteSource": "https://firmbase.co/resources/industry-lists/biotech-companies-in-the-uk-liverpool",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "biomara": {
+  "website": "https://www.biomara.tech/",
+  "websiteSource": "https://thefishsite.com/articles/creating-a-viable-seaweed-sector-in-the-west-jay-dignan-biomara",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/biomara/",
+  "linkedinSource": "https://www.biomara.tech/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "biomavericks": {
+  "website": "https://www.biomavericks.com/",
+  "websiteSource": "https://www.jbs.cam.ac.uk/ventures/biomavericks",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/biomavericks/",
+  "linkedinSource": "https://www.biomavericks.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "biomex": {
+  "website": "https://www.biomexlabs.co.uk/",
+  "websiteSource": "https://www.imperial.ac.uk/people/lance.rane14",
+  "careersUrl": "https://www.biomexlabs.co.uk/jobs.html",
+  "careersSource": "https://www.biomexlabs.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/biomex-ltd/",
+  "linkedinSource": "https://www.biomexlabs.co.uk/",
+  "interns": "",
+  "confidence": "medium"
+ },
  "bioorbit": {
   "website": "https://www.bioorbit.com/",
   "websiteSource": "https://www.bioorbit.com/terms-of-use/",
@@ -780,6 +830,17 @@
   "interns": "",
   "confidence": "high"
  },
+ "biozeroc": {
+  "website": "https://www.steadystate.bio/",
+  "websiteSource": "https://www.steadystate.bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/biozeroc/",
+  "linkedinSource": "https://www.steadystate.bio/",
+  "interns": "",
+  "confidence": "high",
+  "statusNote": "Now trades as Steadystate Bio (renamed in 2026, same company number); biozeroc.com redirects to steadystate.bio. It now builds continuous processing equipment for industrial enzymes."
+ },
  "bitrobius-genetics": {
   "website": "https://bitrobius.com/",
   "websiteSource": "https://www.bioindustry.org/member/bitrobius-genetics-ltd/",
@@ -787,6 +848,16 @@
   "careersSource": "",
   "linkedin": "https://www.linkedin.com/company/bitrobius-genetics/",
   "linkedinSource": "https://bitrobius.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "boobybiome": {
+  "website": "https://boobybiome.com/",
+  "websiteSource": "https://femtechinsider.com/boobybiome-raises-2-5m-to-preserve-breast-milks-hidden-microbiome/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/boobybiome/",
+  "linkedinSource": "https://boobybiome.com/",
   "interns": "",
   "confidence": "high"
  },
@@ -800,6 +871,86 @@
   "interns": "",
   "confidence": "high"
  },
+ "broken-string-biosciences": {
+  "website": "https://www.brokenstringbio.com/",
+  "websiteSource": "https://www.brokenstringbio.com/sales-terms-conditions",
+  "careersUrl": "https://www.brokenstringbio.com/careers",
+  "careersSource": "https://www.brokenstringbio.com/",
+  "linkedin": "https://www.linkedin.com/company/broken-string-biosciences-ltd/",
+  "linkedinSource": "https://www.brokenstringbio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "bugbiome": {
+  "website": "https://www.bugbiome.com/",
+  "websiteSource": "https://iuk-business-connect.org.uk/casestudy/bugbiome-unlocking-natures-hidden-defences-to-transform-crop-protection/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/bugbiome/",
+  "linkedinSource": "https://www.bugbiome.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "cammed-therapeutics": {
+  "website": "https://www.cammed.co.uk/",
+  "websiteSource": "https://www.cammed.co.uk/",
+  "careersUrl": "https://www.cammed.co.uk/jobs",
+  "careersSource": "https://www.cammed.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/cambridge-medixine-ltd/",
+  "linkedinSource": "https://www.cammed.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "carcinotech": {
+  "website": "https://www.carcinotech.com/",
+  "websiteSource": "https://3dprintingindustry.com/news/new-carcinotech-funding-to-expand-tumor-3d-printing-commercialization-227955/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "cci-photonics": {
+  "website": "https://cciphotonics.com/",
+  "websiteSource": "https://www.lancaster.ac.uk/business-and-innovation/case-studies/cci-photonics-ltd",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/cci-photonics/",
+  "linkedinSource": "https://cciphotonics.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "cdotbio": {
+  "website": "https://www.cdotbio.co.uk/",
+  "websiteSource": "https://bouncewatch.com/company/cdotbio",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/cdotbio/",
+  "linkedinSource": "https://www.cdotbio.co.uk/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "cellestial-health": {
+  "website": "https://cellestialhealth.com/",
+  "websiteSource": "https://onenucleus.com/directory/company/236409",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "cellexcel": {
+  "website": "https://cellexcel.co.uk/",
+  "websiteSource": "https://cellexcel.co.uk/terms-conditions-of-website-use/",
+  "careersUrl": "https://cellexcel.co.uk/work-with-us/",
+  "careersSource": "https://cellexcel.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/cellexcel/",
+  "linkedinSource": "https://cellexcel.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
  "cellular-origins": {
   "website": "https://cellularorigins.com/",
   "websiteSource": "https://www.bioindustry.org/member/cellular-origins/",
@@ -810,6 +961,17 @@
   "interns": "",
   "confidence": "high"
  },
+ "change-bio": {
+  "website": "https://nfin.bio/",
+  "websiteSource": "https://nfin.bio/privacy-policy",
+  "careersUrl": "https://nfin.bio/careers",
+  "careersSource": "https://nfin.bio/?from=changebio",
+  "linkedin": "https://www.linkedin.com/company/change-bio/",
+  "linkedinSource": "https://nfin.bio/?from=changebio",
+  "interns": "",
+  "confidence": "high",
+  "statusNote": "Trades as nfin (company name Change Bio Ltd, same company number); changebio.uk redirects to nfin.bio. It makes custom proteins for protein designers."
+ },
  "clean-food-group": {
   "website": "https://www.cleangrowthfund.com/",
   "websiteSource": "https://vegconomist.com/investments-finance/clean-food-group-raises-4-5m-bring-worlds-largest-yeast-oil-facility-full-capacity/",
@@ -819,6 +981,16 @@
   "linkedinSource": "https://www.cleangrowthfund.com/",
   "interns": "",
   "confidence": "medium"
+ },
+ "coding-bio": {
+  "website": "https://www.coding.bio/",
+  "websiteSource": "https://www.coding.bio/privacy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/coding-bio/",
+  "linkedinSource": "https://www.coding.bio/",
+  "interns": "",
+  "confidence": "high"
  },
  "concert-bio": {
   "website": "https://www.concert.bio/",
@@ -850,6 +1022,57 @@
   "interns": "",
   "confidence": "high"
  },
+ "copner-biotech": {
+  "website": "https://www.copnerbiotech.com/",
+  "websiteSource": "https://www.tctmagazine.com/through-the-doors-inside-copner-biotechs-market-leading-biofab-tech/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/copner-biotech-ltd/",
+  "linkedinSource": "https://www.copnerbiotech.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "corryn-biotechnologies": {
+  "website": "https://www.dermaweave.co.uk/",
+  "websiteSource": "https://mtec-sc.org/life-sciences/corryn-biotechnologies",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium",
+  "statusNote": "corryn.co.uk redirects to dermaweave.co.uk, the site for its DermaWeave product (made by Corryn Biotechnologies Ltd)."
+ },
+ "creasallis": {
+  "website": "https://creasallis.com/",
+  "websiteSource": "https://jobs.blueyard.com/companies/creasallis",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "crobio": {
+  "website": "https://www.crobio.com/",
+  "websiteSource": "https://macclesfield.nub.news/news/local-news/over-a-million-secured-for-innovative-macclesfield-firm-tackling-climate-changes-impact-on-crops-228912",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/crobio/",
+  "linkedinSource": "https://www.crobio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "crucible-therapeutics": {
+  "website": "https://crucible-tx.com/",
+  "websiteSource": "https://sheffield.ac.uk/commercialisation/news/crucible-therapeutics-appoints-new-chief-executive-officer",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
  "curve-therapeutics": {
   "website": "https://www.curvetx.com/",
   "websiteSource": "https://www.southampton.ac.uk/chemistry/news/2024/02/27-university-spinout-curve-therapeutics-to-turbocharge-discovery-platform.page",
@@ -857,6 +1080,26 @@
   "careersSource": "https://www.curvetx.com/",
   "linkedin": "https://www.linkedin.com/company/curve-therapeutics-limited/",
   "linkedinSource": "https://www.curvetx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "cyclana-bio": {
+  "website": "https://www.cyclanabio.com/",
+  "websiteSource": "https://nfx.com/post/cyclana-bio",
+  "careersUrl": "https://www.cyclanabio.com/join-us",
+  "careersSource": "https://www.cyclanabio.com/",
+  "linkedin": "https://www.linkedin.com/company/cycle-therapeutics/",
+  "linkedinSource": "https://www.cyclanabio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "cytospire-therapeutics": {
+  "website": "https://www.cytospire.com/",
+  "websiteSource": "https://www.cytospire.com/cookie-policy/",
+  "careersUrl": "https://www.cytospire.com/careers/",
+  "careersSource": "https://www.cytospire.com/",
+  "linkedin": "",
+  "linkedinSource": "",
   "interns": "",
   "confidence": "high"
  },

@@ -625,22 +625,6 @@
    "confidence": "high"
   }
  ],
- "cellestial-health": [
-  {
-   "url": "https://cellestialhealth.com/",
-   "independent": [
-    "https://www.bioindustry.org/member/cellestial-health-ltd/"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://cellestialhealth.com/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.bioindustry.org/member/cellestial-health-ltd/"
-   },
-   "confidence": "low"
-  }
- ],
  "houdini-bio": [
   {
    "url": "https://houdinibio.com/",
@@ -3276,6 +3260,678 @@
    "linkedin": {
     "url": "https://www.linkedin.com/company/bactobio/",
     "source": "https://www.bacto.bio/"
+   }
+  }
+ ],
+ "biocortex": [
+  {
+   "url": "https://biocortex.com/",
+   "independent": [
+    "https://bouncewatch.com/company/biocortex",
+    "https://draper.vc/portfolio/biocortex",
+    "https://www.startupmag.co.uk/funding/biocortex-raised-5000000/"
+   ],
+   "notes": [
+    "domain shown in search: \"BioCortex London Nikhil Sharma biotech\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://biocortex.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://bouncewatch.com/company/biocortex, https://draper.vc/portfolio/biocortex, https://www.startupmag.co.uk/funding/biocortex-raised-5000000/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "biofidelity": [
+  {
+   "url": "https://biofidelity.com/",
+   "independent": [
+    "https://hitconsultant.net/2020/08/20/uk-cancer-diagnostics-startup-biofidelity-funding",
+    "https://www.biospace.com/biofidelity-awarded-innovate-uk-grant-to-develop-non-invasive-tests-to-enable-precision-medicine",
+    "https://www.biospace.com/next-gen-molecular-assay-play-biofidelity-secures-seed-financing-and-appoints-dr-heiner-dreismann-as-senior-advisor"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://biofidelity.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB4 0WN shown on https://biofidelity.com/contact/",
+    "S2": "linked from https://hitconsultant.net/2020/08/20/uk-cancer-diagnostics-startup-biofidelity-funding, https://www.biospace.com/biofidelity-awarded-innovate-uk-grant-to-develop-non-invasive-tests-to-enable-precision-medicine, https://www.biospace.com/next-gen-molecular-assay-play-biofidelity-secures-seed-financing-and-appoints-dr-heiner-dreismann-as-senior-advisor",
+    "S3": "names barnaby balmforth, directors balmforth, matthew frohn"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://biofidelity.com/careers/",
+    "source": "https://biofidelity.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biofidelity/",
+    "source": "https://biofidelity.com/"
+   }
+  }
+ ],
+ "biomara": [
+  {
+   "url": "https://biomara.tech/",
+   "independent": [
+    "https://thefishsite.com/articles/creating-a-viable-seaweed-sector-in-the-west-jay-dignan-biomara",
+    "https://www.aber.ac.uk/en/news/archive/2026/03/title-286022-en.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.biomara.tech/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://thefishsite.com/articles/creating-a-viable-seaweed-sector-in-the-west-jay-dignan-biomara, https://www.aber.ac.uk/en/news/archive/2026/03/title-286022-en.html",
+    "S3": "same city (edinburgh) and technology (application, extraction, innovative, project)"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biomara/",
+    "source": "https://www.biomara.tech/"
+   }
+  }
+ ],
+ "biomavericks": [
+  {
+   "url": "https://biomavericks.com/",
+   "independent": [
+    "https://www.jbs.cam.ac.uk/ventures/biomavericks"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.biomavericks.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode N1 7SR shown on https://www.biomavericks.com/",
+    "S2": "linked from https://www.jbs.cam.ac.uk/ventures/biomavericks",
+    "S3": "same city (london) and technology (profiles, through)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biomavericks/",
+    "source": "https://www.biomavericks.com/"
+   }
+  }
+ ],
+ "biotech-research-park": [
+  {
+   "url": "https://opencell.bio/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Biotech Research Park OpenCell London Thomas Meany Helene Steiner\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.opencell.bio/",
+   "name_on_site": false,
+   "signals": {
+    "S3": "names helene steiner, thomas meany"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/opencelllondon/",
+    "source": "https://www.opencell.bio/"
+   }
+  }
+ ],
+ "biozeroc": [
+  {
+   "url": "https://biozeroc.com/",
+   "independent": [
+    "https://bouncewatch.com/company/biozeroc",
+    "https://www.cartierwomensinitiative.com/fellow/liv-andersson"
+   ],
+   "notes": [
+    "redirects to steadystate.bio",
+    "redirect target does not carry the company name: check for an acquisition"
+   ],
+   "status": 200,
+   "final": "https://www.steadystate.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13734605 shown on https://www.steadystate.bio/",
+    "S2": "linked from https://bouncewatch.com/company/biozeroc, https://www.cartierwomensinitiative.com/fellow/liv-andersson",
+    "S3": "names christian gonzalez, davor ivankovic, liv andersson"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biozeroc/",
+    "source": "https://www.steadystate.bio/"
+   }
+  }
+ ],
+ "boobybiome": [
+  {
+   "url": "https://boobybiome.com/",
+   "independent": [
+    "https://femtechinsider.com/boobybiome-raises-2-5m-to-preserve-breast-milks-hidden-microbiome/",
+    "https://www.mewburn.com/forward/boobybiome-replicating-the-breast-milk-microbiome"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://boobybiome.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode N13 4FG shown on https://boobybiome.com/",
+    "S2": "linked from https://femtechinsider.com/boobybiome-raises-2-5m-to-preserve-breast-milks-hidden-microbiome/, https://www.mewburn.com/forward/boobybiome-replicating-the-breast-milk-microbiome",
+    "S3": "names lydia mapstone, sioned jones"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/boobybiome/",
+    "source": "https://boobybiome.com/"
+   }
+  }
+ ],
+ "broken-string-biosciences": [
+  {
+   "url": "https://brokenstringbio.com/",
+   "independent": [
+    "https://www.maddyness.com/uk/entreprise/broken-string-biosciences/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.brokenstringbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12420619 shown on https://www.brokenstringbio.com/sales-terms-conditions",
+    "S2": "linked from https://www.maddyness.com/uk/entreprise/broken-string-biosciences/"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.brokenstringbio.com/careers",
+    "source": "https://www.brokenstringbio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/broken-string-biosciences-ltd/",
+    "source": "https://www.brokenstringbio.com/"
+   }
+  }
+ ],
+ "bugbiome": [
+  {
+   "url": "https://bugbiome.com/",
+   "independent": [
+    "https://iuk-business-connect.org.uk/casestudy/bugbiome-unlocking-natures-hidden-defences-to-transform-crop-protection/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.bugbiome.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://iuk-business-connect.org.uk/casestudy/bugbiome-unlocking-natures-hidden-defences-to-transform-crop-protection/",
+    "S3": "names alicia showering"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/bugbiome/",
+    "source": "https://www.bugbiome.com/"
+   }
+  }
+ ],
+ "carcinotech": [
+  {
+   "url": "https://carcinotech.co.uk/",
+   "independent": [
+    "https://3dprintingindustry.com/news/new-carcinotech-funding-to-expand-tumor-3d-printing-commercialization-227955/",
+    "https://builtin.com/company/carcinotech"
+   ],
+   "notes": [
+    "redirects to carcinotech.com",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/carcinotech-ltd/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/carcinotech-ltd/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/carcinotech-ltd/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/carcinotech-ltd/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/carcinotech-ltd/"
+   ],
+   "status": 200,
+   "final": "https://www.carcinotech.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://3dprintingindustry.com/news/new-carcinotech-funding-to-expand-tumor-3d-printing-commercialization-227955/, https://builtin.com/company/carcinotech",
+    "S3": "names albert nicholl, ian waddell, nikki march"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "cci-photonics": [
+  {
+   "url": "https://cciphotonics.com/",
+   "independent": [
+    "https://www.lancaster.ac.uk/business-and-innovation/case-studies/cci-photonics-ltd"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cciphotonics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.lancaster.ac.uk/business-and-innovation/case-studies/cci-photonics-ltd",
+    "S3": "names carlos ramirez, craig williams, georgina pope"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cci-photonics/",
+    "source": "https://cciphotonics.com/"
+   }
+  }
+ ],
+ "cellestial-health": [
+  {
+   "url": "https://cellestialhealth.com/",
+   "independent": [
+    "https://onenucleus.com/directory/company/236409",
+    "https://startupintros.com/orgs/cellestial-health",
+    "https://www.bioindustry.org/member/cellestial-health-ltd/",
+    "https://www.enterprise.cam.ac.uk/case-studies/cellestial-health-pioneering-astrocyte-targeting-therapeutics-for-parkinsons-and-beyond/",
+    "https://www.jbs.cam.ac.uk/2024/cellestial-health-announces-investment-from-zinc-vc/",
+    "https://www.zinc.vc/blog/introducing-cellestial-health-pioneering-novel-therapeutics-for-brain-disorders/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cellestialhealth.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://onenucleus.com/directory/company/236409, https://startupintros.com/orgs/cellestial-health, https://www.bioindustry.org/member/cellestial-health-ltd/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "biohabit": [
+  {
+   "url": "https://biohabit.co.uk/",
+   "independent": [
+    "https://firmbase.co/resources/industry-lists/biotech-companies-in-the-uk-liverpool"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://biohabit.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode L25 5PX shown on https://biohabit.co.uk/terms-of-use",
+    "S2": "linked from https://firmbase.co/resources/industry-lists/biotech-companies-in-the-uk-liverpool",
+    "S3": "names john hung"
+   },
+   "confidence": "high"
+  }
+ ],
+ "biomex": [
+  {
+   "url": "https://biomexlabs.co.uk/",
+   "independent": [
+    "https://www.imperial.ac.uk/people/lance.rane14"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.biomexlabs.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.imperial.ac.uk/people/lance.rane14",
+    "S3": "names anthony bull, lance rane"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.biomexlabs.co.uk/jobs.html",
+    "source": "https://www.biomexlabs.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biomex-ltd/",
+    "source": "https://www.biomexlabs.co.uk/"
+   }
+  }
+ ],
+ "cammed-therapeutics": [
+  {
+   "url": "https://cammed.co.uk/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"\"CamMed Therapeutics\" Sanfilippo RNA\"; not counted as an independent link"
+   ],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.cammed.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14592661 shown on https://www.cammed.co.uk/",
+    "S3": "names simone fantaccini"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.cammed.co.uk/jobs",
+    "source": "https://www.cammed.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cambridge-medixine-ltd/",
+    "source": "https://www.cammed.co.uk/"
+   }
+  }
+ ],
+ "cdotbio": [
+  {
+   "url": "https://cdotbio.co.uk/",
+   "independent": [
+    "https://bouncewatch.com/company/cdotbio",
+    "https://www.freshplaza.com/europe/article/9744483/nanodots-enable-rna-biopesticides-for-crops"
+   ],
+   "notes": [
+    "domain shown in search: \"\"CDotBio\" company website RNA biopesticide\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.cdotbio.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode BS34 8RB shown on https://www.cdotbio.co.uk/",
+    "S2": "linked from https://bouncewatch.com/company/cdotbio, https://www.freshplaza.com/europe/article/9744483/nanodots-enable-rna-biopesticides-for-crops"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cdotbio/",
+    "source": "https://www.cdotbio.co.uk/"
+   }
+  }
+ ],
+ "cellexcel": [
+  {
+   "url": "https://cellexcel.co.uk/",
+   "independent": [
+    "https://cambridgenetwork.co.uk/directories/companies/176595"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cellexcel.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13550753 shown on https://cellexcel.co.uk/terms-conditions-of-website-use/",
+    "S2": "linked from https://cambridgenetwork.co.uk/directories/companies/176595",
+    "S3": "names robert gunn"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://cellexcel.co.uk/work-with-us/",
+    "source": "https://cellexcel.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cellexcel/",
+    "source": "https://cellexcel.co.uk/"
+   }
+  }
+ ],
+ "coding-bio": [
+  {
+   "url": "https://coding.bio/",
+   "independent": [
+    "https://builtin.com/company/codingbio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.coding.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13043546 shown on https://www.coding.bio/privacy",
+    "S2": "linked from https://builtin.com/company/codingbio",
+    "S3": "names simon bornschein"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/coding-bio/",
+    "source": "https://www.coding.bio/"
+   }
+  }
+ ],
+ "copner-biotech": [
+  {
+   "url": "https://copnerbiotech.com/",
+   "independent": [
+    "https://www.tctmagazine.com/through-the-doors-inside-copner-biotechs-market-leading-biofab-tech/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.copnerbiotech.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.tctmagazine.com/through-the-doors-inside-copner-biotechs-market-leading-biofab-tech/",
+    "S3": "names alan copner, elizabeth copner, jordan copner"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/copner-biotech-ltd/",
+    "source": "https://www.copnerbiotech.com/"
+   }
+  }
+ ],
+ "creasallis": [
+  {
+   "url": "https://creasallis.com/",
+   "independent": [
+    "https://jobs.blueyard.com/companies/creasallis",
+    "https://onenucleus.com/directory/company/228782",
+    "https://www.integra-biosciences.com/china/en/stories/start-competition-winners-develop-innovative-tumor-antibody-penetration-technology"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://creasallis.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://jobs.blueyard.com/companies/creasallis, https://onenucleus.com/directory/company/228782, https://www.integra-biosciences.com/china/en/stories/start-competition-winners-develop-innovative-tumor-antibody-penetration-technology",
+    "S3": "same city (cambridge) and technology (antibody, creatap, penetration, project)"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "crobio": [
+  {
+   "url": "https://crobio.ag/",
+   "independent": [
+    "https://macclesfield.nub.news/news/local-news/over-a-million-secured-for-innovative-macclesfield-firm-tackling-climate-changes-impact-on-crops-228912"
+   ],
+   "notes": [
+    "redirects to crobio.com"
+   ],
+   "status": 200,
+   "final": "https://www.crobio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SK10 4TG shown on https://www.crobio.com/contact",
+    "S2": "linked from https://macclesfield.nub.news/news/local-news/over-a-million-secured-for-innovative-macclesfield-firm-tackling-climate-changes-impact-on-crops-228912",
+    "S3": "names richard broglie, ross mulhall, wayne mulhall"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/crobio/",
+    "source": "https://www.crobio.com/"
+   }
+  },
+  {
+   "url": "https://crobio.com/",
+   "independent": [
+    "https://www.york.ac.uk/environment-geography/about/news/2025/crobiototacklesoildegradation/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.crobio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SK10 4TG shown on https://www.crobio.com/contact",
+    "S2": "linked from https://www.york.ac.uk/environment-geography/about/news/2025/crobiototacklesoildegradation/",
+    "S3": "names richard broglie, ross mulhall, wayne mulhall"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/crobio/",
+    "source": "https://www.crobio.com/"
+   }
+  }
+ ],
+ "crucible-therapeutics": [
+  {
+   "url": "https://crucible-tx.com/",
+   "independent": [
+    "https://sheffield.ac.uk/commercialisation/news/crucible-therapeutics-appoints-new-chief-executive-officer"
+   ],
+   "notes": [
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/crucible-therapeutics/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/crucible-therapeutics/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/crucible-therapeutics/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/crucible-therapeutics/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/crucible-therapeutics/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/crucible-therapeutics/",
+    "site links a LinkedIn page that does not load (404): https://www.linkedin.com/company/crucible-therapeutics/"
+   ],
+   "status": 200,
+   "final": "https://crucible-tx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode S1 4DP shown on https://crucible-tx.com/",
+    "S2": "linked from https://sheffield.ac.uk/commercialisation/news/crucible-therapeutics-appoints-new-chief-executive-officer",
+    "S3": "names guillaume hautbergue, james gibbons, jonathan foley"
+   },
+   "confidence": "high"
+  }
+ ],
+ "cyclana-bio": [
+  {
+   "url": "https://cyclanabio.com/",
+   "independent": [
+    "https://nfx.com/post/cyclana-bio"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.cyclanabio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB22 3AT shown on https://www.cyclanabio.com/team-4",
+    "S2": "linked from https://nfx.com/post/cyclana-bio",
+    "S3": "names kevin chalut"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.cyclanabio.com/join-us",
+    "source": "https://www.cyclanabio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cycle-therapeutics/",
+    "source": "https://www.cyclanabio.com/"
+   }
+  }
+ ],
+ "change-bio": [
+  {
+   "url": "https://changebio.uk/",
+   "independent": [
+    "https://www.imperial.ac.uk/chemical-engineering/enterprise/portfolio/student-and-staff-startups/changebio/"
+   ],
+   "notes": [
+    "redirects to nfin.bio",
+    "redirect target does not carry the company name: check for an acquisition"
+   ],
+   "status": 200,
+   "final": "https://nfin.bio/?from=changebio",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15099930 shown on https://nfin.bio/privacy-policy",
+    "S2": "linked from https://www.imperial.ac.uk/chemical-engineering/enterprise/portfolio/student-and-staff-startups/changebio/",
+    "S3": "names john heap, noah sprent, zoe woods"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://nfin.bio/careers",
+    "source": "https://nfin.bio/?from=changebio"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/change-bio/",
+    "source": "https://nfin.bio/?from=changebio"
+   }
+  }
+ ],
+ "corryn-biotechnologies": [
+  {
+   "url": "https://corryn.co.uk/",
+   "independent": [
+    "https://mtec-sc.org/life-sciences/corryn-biotechnologies"
+   ],
+   "notes": [
+    "redirects to dermaweave.co.uk",
+    "redirect target does not carry the company name: check for an acquisition"
+   ],
+   "status": 200,
+   "final": "https://www.dermaweave.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://mtec-sc.org/life-sciences/corryn-biotechnologies"
+   },
+   "confidence": "low"
+  }
+ ],
+ "cellinta": [
+  {
+   "url": "https://cellinta.com/",
+   "independent": [
+    "https://svhealthinvestors.com/news/sv-health-investors-announces-launch-of-biotech-portfolio-company-cellinta-and-the-companys-appointment-of-dr-soraya-bekkali-as-ceo"
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>)"
+   ],
+   "status": 0,
+   "final": "https://cellinta.com/",
+   "confidence": "none"
+  }
+ ],
+ "cfdx": [
+  {
+   "url": "https://cfdx.io/",
+   "independent": [
+    "search: \"CFDX Ltd cystic fibrosis diagnostics sponsor\""
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'cfdx.io'. (_ssl.c:1035)>)"
+   ],
+   "status": 0,
+   "final": "https://cfdx.io/",
+   "confidence": "none"
+  }
+ ],
+ "cytospire-therapeutics": [
+  {
+   "url": "https://cytospire.com/",
+   "independent": [
+    "https://www.mondaq.com/pressrelease/195384/goodwin-guides-cytospire-therapeutics-on-oversubscribed-%2483-million-series-a-financing"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.cytospire.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14688240 shown on https://www.cytospire.com/cookie-policy/",
+    "S2": "linked from https://www.mondaq.com/pressrelease/195384/goodwin-guides-cytospire-therapeutics-on-oversubscribed-%2483-million-series-a-financing",
+    "S3": "names alexis vandier, carmine circelli, casper breum"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.cytospire.com/careers/",
+    "source": "https://www.cytospire.com/"
+   }
+  },
+  {
+   "url": "https://www.cytospire.com/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Cytospire Therapeutics official website gamma delta\"; not counted as an independent link"
+   ],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.cytospire.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14688240 shown on https://www.cytospire.com/cookie-policy/",
+    "S3": "names alexis vandier, carmine circelli, casper breum"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.cytospire.com/careers/",
+    "source": "https://www.cytospire.com/"
    }
   }
  ]

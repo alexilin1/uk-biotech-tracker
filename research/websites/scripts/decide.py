@@ -53,7 +53,8 @@ def confidence(signals, name_on_site=True, blocked=False):
         return 'low'
     if signals.get('S1', '').startswith('Companies House number'):
         return 'high'
-    return 'high' if len(signals) >= 3 else 'medium' if len(signals) == 2 else 'low'
+    count = len([k for k in signals if k in ('S1', 'S2', 'S3', 'S4')])  # Notes such as redirect_ok are not signals.
+    return 'high' if count >= 3 else 'medium' if count == 2 else 'low'
 
 
 def main():
