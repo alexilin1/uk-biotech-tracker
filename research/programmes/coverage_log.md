@@ -234,3 +234,22 @@ Each company's own careers site was opened first. Job boards (Bright Network, Ta
 | Cargill | Out of scope | 0 | Its university page offers a 13-month UK engineering placement programme. A board lists a 2027 R&D placement, not found on Cargill's site. |
 | Kerry | Not confirmed | 0 | Its UK early-careers page mentions work placements; no UK science placement found in its job search. |
 | Mondelez, Danone/Nutricia, AB Mauri / British Sugar, Quorn, Tate & Lyle, Diageo, BASF, Ecolab, Lubrizol, Novonesis, dsm-firmenich | Not found | 0 | No placement-year text on their careers pages; Diageo offers graduate schemes only. |
+
+## Government bodies and research institutes (11 December 2026)
+
+| Organisation | Status | Records | Notes and problems |
+|---|---|---|---|
+| Earlham Institute | Found | 1 | Year in Industry: applications 1–31 Oct 2026, start 8 Sept 2027, stipend £20,434 (2026/27), up to 2 places, UK students only. |
+| The Pirbright Institute | Found | 1 | 11-month undergraduate internships (Sept–Aug); "next internship opportunities will be advertised in January 2027". |
+| LifeArc | Found (no dates) | 1 | Page still shows the Sept 2026 intake (£26,000 + £1,300) as closed; no 2027 dates. |
+| STFC (ISIS) | Found (no dates) | 1 | Yearly pattern: projects announced in September, applications in autumn, interviews Dec–Jan. Mostly physics, engineering and computing; some chemistry and biology roles. |
+| Dstl | Previous cycle only | 1 | GOV.UK page says placement roles were added 23 Mar 2026 and expired 13 Apr 2026. Recorded as expected for the same months in 2027. |
+| NPL | Out of scope | 0 | Its job site lists finance and economics sandwich placements; no science placement found. |
+| Cefas | Out of scope | 0 | Placements are for college students, advertised during British Science Week. |
+| Quadram Institute | Not found | 0 | Says it hosts "internships, placements and undergraduate students", but no placement-year scheme or adverts. |
+| CRUK Scotland Institute | Out of scope | 0 | 8-week In2research summer placements only. |
+| Rosalind Franklin Institute | Out of scope | 0 | School work-experience weeks only. |
+| Rothamsted | Not found | 0 | "We're not accepting work experience placements currently." |
+| Fera | Not checked | 0 | Site returned 429 (too many requests). |
+| Diamond Light Source | Not checked | 0 | Site returned 403. |
+| APHA, UKHSA, MHRA/NIBSC, Sanger, Genomics England, CRUK Manchester Institute, NIAB, James Hutton, Moredun | Not found | 0 | No undergraduate placement-year text on their careers pages. |

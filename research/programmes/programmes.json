@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-11",
-  "count": 84,
+  "count": 89,
   "programmes": [
     {
       "id": "gsk-global-health-placement-2027",
@@ -3675,6 +3675,218 @@
       "notes": "Lab placement in consumer health and personal care R&D (Batiste, Nair, Femfresh): stability and compatibility testing, preparing solutions, pilot manufacturing and line trials. The careers page says placements last 12 months, start in June/July and are \"competitively paid\". Posted 2 October 2026 with no closing date given; the company advertises \"usually in Winter each year\". Other 2027 internships (supply chain, consumer relations, import/export compliance) are business roles and were not added.",
       "careersHubUrl": "https://www.churchdwight.co.uk/careers/internships.aspx",
       "careersHubSource": "https://www.churchdwight.co.uk/careers/internships.aspx"
+    },
+    {
+      "id": "earlham-year-in-industry-2027",
+      "company": "Earlham Institute",
+      "companySlug": "earlham-institute",
+      "companySector": "Institute",
+      "programmeName": "Year in Industry Programme",
+      "type": "Year in industry",
+      "function": "Data & computational",
+      "duration": "12 months (September to July)",
+      "startDate": "8 September 2027",
+      "locations": [
+        "Norwich Research Park"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-10-01",
+      "closesDate": "2026-10-31",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "UK undergraduates on a degree with a placement year in biological sciences, natural sciences, biochemistry, computer science, maths or physics. Not open to first- or final-year students.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Biological sciences, natural sciences, biochemistry, computer science, mathematics, physics",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "UK undergraduate students only.",
+      "internationalEligible": "no",
+      "pay": "Stipend £20,434 a year (2026/27 rate; the 2027/28 rate is confirmed to successful students)",
+      "places": "Up to 2",
+      "applicationSteps": [
+        "Online application form, 1–31 October 2026"
+      ],
+      "applyUrl": "https://www.earlham.ac.uk/year-industry",
+      "sourceUrl": "https://www.earlham.ac.uk/year-industry",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Genomics, engineering biology and data science research; projects range from machine learning and HPC to combined computational and lab work. \"Applications for September 2027 intake will be open 1-31 October 2026\"; late applications are not accepted. The page says it runs every year with applications open 1–31 October.",
+      "careersHubUrl": "https://www.earlham.ac.uk/internships",
+      "careersHubSource": "https://www.earlham.ac.uk/internships"
+    },
+    {
+      "id": "pirbright-undergraduate-internship-2027",
+      "company": "The Pirbright Institute",
+      "companySlug": "pirbright-institute",
+      "companySector": "Institute",
+      "programmeName": "Undergraduate internships (placement year)",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "11 months (September to August)",
+      "startDate": "September 2027",
+      "locations": [
+        "Pirbright, Surrey"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2027-01",
+      "closesDate": "",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Students on a relevant undergraduate science degree with an optional professional training year at a UK university.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.pirbright.ac.uk/careers-and-learning/education-programme/internships",
+      "sourceUrl": "https://www.pirbright.ac.uk/careers-and-learning/education-programme/internships",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Lab placements studying viral diseases of livestock. The page says: \"Our next internship opportunities will be advertised in January 2027.\" No pay or places published. Pirbright does not offer short work experience because of the security vetting and biosafety training its labs require.",
+      "careersHubUrl": "https://www.pirbright.ac.uk/careers-and-learning/education-programme",
+      "careersHubSource": "https://www.pirbright.ac.uk/careers-and-learning/education-programme"
+    },
+    {
+      "id": "dstl-industrial-placement",
+      "company": "Dstl",
+      "companySlug": "dstl",
+      "companySector": "Institute",
+      "programmeName": "Undergraduate industrial placement (1 year)",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "1 year",
+      "startDate": "",
+      "locations": [
+        "Porton Down, Salisbury",
+        "Portsdown West, Fareham"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2027-03",
+        "closes": "2027-04",
+        "basis": "The page history shows the last placement roles were added on 23 March 2026 and expired on 13 April 2026."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "STEM undergraduates.",
+        "yearGroups": [],
+        "subjects": "STEM",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Salaried (amount not published)",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.civilservicejobs.service.gov.uk/",
+      "sourceUrl": "https://www.gov.uk/guidance/become-a-dstl-graduate-or-student",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Defence science lab. Dstl \"occasionally\" offers a summer scheme or 1-year industrial placement; work can be lab-based, supporting trials or IT, with at least 70% of time on site. Roles are advertised on Civil Service Jobs. Earlier rounds were advertised in September–October (2023, for 2024–25 placements), so timing varies.",
+      "careersHubUrl": "https://www.gov.uk/guidance/become-a-dstl-graduate-or-student",
+      "careersHubSource": "https://www.gov.uk/guidance/become-a-dstl-graduate-or-student"
+    },
+    {
+      "id": "lifearc-industrial-placement",
+      "company": "LifeArc",
+      "companySlug": "lifearc",
+      "companySector": "Institute",
+      "programmeName": "Industrial placement programme",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "September",
+      "locations": [
+        "Stevenage"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "First-degree undergraduates in 2nd, 3rd or 4th year (integrated MSc accepted) on a university-approved placement, on track for a 2:1. Biology, chemistry or data science disciplines.",
+        "yearGroups": [
+          "second",
+          "penultimate"
+        ],
+        "subjects": "Biological and biomedical sciences, biochemistry, natural sciences, microbiology, molecular biology, pharmacology, immunology, chemistry, medicinal chemistry, bioinformatics",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Right to work in the UK needed.",
+      "internationalEligible": "not stated",
+      "pay": "£26,000 plus £1,300 allowance (2026 intake)",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.lifearc.org/careers/early-careers/industrial-placements/",
+      "sourceUrl": "https://www.lifearc.org/careers/early-careers/industrial-placements/",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Medical research charity doing antibody and small-molecule drug discovery. On 11 December 2026 the page still described the September 2026 intake and said \"Applications are now closed\". No 2027 dates had been published. Functions: biological sciences, chemistry and bioinformatics.",
+      "careersHubUrl": "https://www.lifearc.org/careers/early-careers/",
+      "careersHubSource": "https://www.lifearc.org/careers/early-careers/"
+    },
+    {
+      "id": "stfc-isis-industrial-placements",
+      "company": "STFC (ISIS Neutron and Muon Source)",
+      "companySlug": "stfc",
+      "companySector": "Institute",
+      "programmeName": "Industrial placements",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "",
+      "locations": [
+        "Rutherford Appleton Laboratory, Harwell"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "expected",
+      "expectedWindow": {
+        "opens": "2026-09",
+        "closes": "",
+        "basis": "The ISIS page says projects are announced in September the year before the placement, applications are taken in the autumn and interviews are held in December and January. No year given."
+      },
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Undergraduates on a sandwich degree who will return to their studies afterwards.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://careers.ukri.org/",
+      "sourceUrl": "https://www.isis.stfc.ac.uk/careers/early-careers/",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Most ISIS and STFC placements are in physics, engineering, computing and communications. Some suit chemists and biologists, for example the deuteration lab (job boards list a biodeuteration scientist placement). Roles are posted on the UKRI careers site. The UKRI job search builds its results with JavaScript and was not searched for this check.",
+      "careersHubUrl": "https://www.isis.stfc.ac.uk/careers/early-careers/",
+      "careersHubSource": "https://www.isis.stfc.ac.uk/careers/early-careers/"
     }
   ]
 }
