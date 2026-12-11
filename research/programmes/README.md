@@ -9,6 +9,7 @@ Summer internships, years in industry, spring weeks and insight days at establis
 | `coverage_log.md` | Every company and source checked, found or not found, and problems |
 | `universities.md` | UCL degree routes onto placements and years abroad, UCL Careers schemes, other universities, and the visa rules for placements, all cited |
 | `work/notes.md` | Raw notes taken while checking each company (not deployed) |
+| `work/link-check-2026-12-11.md` | The link check of every programme link on 11 December 2026: what changed, and the search for replacement adverts |
 
 Rebuild `programmes.json` and `summary.md` after editing `programmes.js`:
 

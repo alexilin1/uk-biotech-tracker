@@ -46,7 +46,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "The advert gives 9 December 2026 as the expected closing date."
+      "notes": "The advert gives 9 December 2026 as the expected closing date.",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-data-science-placement-2027",
@@ -92,7 +94,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-analytical-synthetic-chemistry-placement-2027",
@@ -138,7 +142,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "GSK plans to move its Stevenage R&D teams to a new Cambridge site in phases by 2029."
+      "notes": "GSK plans to move its Stevenage R&D teams to a new Cambridge site in phases by 2029.",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-chemistry-placement-2027",
@@ -184,7 +190,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-engineering-placement-2027",
@@ -232,7 +240,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Two copies of this advert gave different closing dates (22 October and 6 October 2026). The later one is shown."
+      "notes": "Two copies of this advert gave different closing dates (22 October and 6 October 2026). The later one is shown.",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-biological-biomedical-placement-2027",
@@ -278,7 +288,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "We could not read this advert's closing date. GSK's other 2027 science placements closed in October 2026, so check the advert before you spend time on an application."
+      "notes": "We could not read this advert's closing date. GSK's other 2027 science placements closed in October 2026, so check the advert before you spend time on an application.",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-clinical-operations-placement-2027",
@@ -325,7 +337,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-pharmaceutical-science-placement-2027",
@@ -372,7 +386,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "gsk-data-generation-scicomms-placement-2027",
@@ -418,7 +434,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "A science communication route inside a pharma company."
+      "notes": "A science communication route inside a pharma company.",
+      "careersHubUrl": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+      "careersHubSource": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
     },
     {
       "id": "astrazeneca-biosciences-uips-2027",
@@ -439,7 +457,7 @@
       "dateStatus": "confirmed",
       "expectedWindow": null,
       "closesEarly": "",
-      "applicationState": "",
+      "applicationState": "closed",
       "eligibility": {
         "summary": "Studying an undergraduate or integrated master's degree in a biological discipline, with the chance to spend a year in industry from September 2027.",
         "yearGroups": [],
@@ -457,8 +475,10 @@
       "moreSources": [
         "https://careers.astrazeneca.com/r-d-uips"
       ],
-      "lastVerified": "2026-12-10",
-      "notes": ""
+      "lastVerified": "2026-12-11",
+      "notes": "",
+      "careersHubUrl": "https://careers.astrazeneca.com/early-talent",
+      "careersHubSource": "https://careers.astrazeneca.com/early-careers-internships"
     },
     {
       "id": "astrazeneca-rd-uips-2027",
@@ -498,7 +518,9 @@
       "sourceUrl": "https://careers.astrazeneca.com/r-d-uips",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "The programme page marks the Oncology R&D placements as closed."
+      "notes": "The programme page marks the Oncology R&D placements as closed.",
+      "careersHubUrl": "https://careers.astrazeneca.com/early-talent",
+      "careersHubSource": "https://careers.astrazeneca.com/early-careers-internships"
     },
     {
       "id": "astrazeneca-ptd-placement-2027",
@@ -537,7 +559,9 @@
         "https://careers.astrazeneca.com/pharmaceutical-development-12-month-industrial-placement"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "AstraZeneca's early talent page says the 2027 application links for this programme open on 18 February 2027. No closing date yet."
+      "notes": "AstraZeneca's early talent page says the 2027 application links for this programme open on 18 February 2027. No closing date yet.",
+      "careersHubUrl": "https://careers.astrazeneca.com/early-talent",
+      "careersHubSource": "https://careers.astrazeneca.com/early-careers-internships"
     },
     {
       "id": "astrazeneca-uk-summer-internships-2027",
@@ -582,7 +606,9 @@
       "sourceUrl": "https://careers.astrazeneca.com/early-careers-internships",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://careers.astrazeneca.com/early-talent",
+      "careersHubSource": "https://careers.astrazeneca.com/early-careers-internships"
     },
     {
       "id": "pfizer-undergraduate-placements-2027",
@@ -621,14 +647,15 @@
         "Download the Pfizer 2027/28 Placement Application Form (Word)",
         "Upload it in the CV section of the Workday application (CVs and cover letters are not considered)"
       ],
-      "applyUrl": "https://www.pfizer.co.uk/careers/undergraduate-placements",
+      "applyUrl": "https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies",
       "sourceUrl": "https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies",
-      "sourceRemoved": "2026-12-11",
       "moreSources": [
         "https://www.pfizer.co.uk/careers/undergraduate-placements"
       ],
-      "lastVerified": "2026-12-10",
-      "notes": "Finance placements start on 12 July 2027 instead, to overlap with the outgoing students."
+      "lastVerified": "2026-12-11",
+      "notes": "Finance placements start on 12 July 2027 instead, to overlap with the outgoing students.",
+      "careersHubUrl": "https://www.pfizer.co.uk/careers",
+      "careersHubSource": "https://www.pfizer.co.uk/careers"
     },
     {
       "id": "pfizer-clinical-development-scientist-2027",
@@ -667,7 +694,9 @@
       "sourceUrl": "https://www.pfizer.com/about/careers/job/4965618",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.pfizer.co.uk/careers",
+      "careersHubSource": "https://www.pfizer.co.uk/careers"
     },
     {
       "id": "pfizer-public-private-partnerships-2027",
@@ -706,7 +735,9 @@
       "sourceUrl": "https://www.pfizer.com/about/careers/job/4964743",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.pfizer.co.uk/careers",
+      "careersHubSource": "https://www.pfizer.co.uk/careers"
     },
     {
       "id": "pfizer-summer-student-2027",
@@ -744,12 +775,13 @@
       "pay": "",
       "places": "",
       "applicationSteps": [],
-      "applyUrl": "https://www.pfizer.co.uk/careers",
+      "applyUrl": "https://www.pfizer.co.uk/careers/summer-student-programme",
       "sourceUrl": "https://www.pfizer.co.uk/careers/summer-student-programme",
-      "sourceRemoved": "2026-12-11",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "The page says applications open in mid-March 2027. Summer students are employed through Guidant Global as contractors."
+      "lastVerified": "2026-12-11",
+      "notes": "The page says applications for the 2026 programme are closed and the 2027 programme opens to applications in mid-March 2027. Summer students are employed through Guidant Global as contractors.",
+      "careersHubUrl": "https://www.pfizer.co.uk/careers",
+      "careersHubSource": "https://www.pfizer.co.uk/careers"
     },
     {
       "id": "roche-bioanalysis-placement-2027",
@@ -793,7 +825,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Part of Roche Pharma Research and Early Development (pRED)."
+      "notes": "Part of Roche Pharma Research and Early Development (pRED).",
+      "careersHubUrl": "https://careers.roche.com/global/en/early-careers-uk-generationext",
+      "careersHubSource": "https://careers.roche.com/global/en/early-careers-uk-generationext"
     },
     {
       "id": "roche-data-science-placement-2027",
@@ -831,7 +865,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Advert posted in September 2026. We could not read its dates or requirements."
+      "notes": "Advert posted in September 2026. We could not read its dates or requirements.",
+      "careersHubUrl": "https://careers.roche.com/global/en/early-careers-uk-generationext",
+      "careersHubSource": "https://careers.roche.com/global/en/early-careers-uk-generationext"
     },
     {
       "id": "sanofi-regulatory-affairs-placement-2027",
@@ -874,7 +910,9 @@
         "https://jobs.sanofi.com/en/early-careers-uk"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "Assessment days are in December 2026, so applications have probably closed."
+      "notes": "Assessment days are in December 2026, so applications have probably closed.",
+      "careersHubUrl": "https://jobs.sanofi.com/en/early-careers-uk",
+      "careersHubSource": "https://jobs.sanofi.com/en/early-careers-uk"
     },
     {
       "id": "sanofi-pharmacovigilance-placement-2027",
@@ -912,7 +950,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://jobs.sanofi.com/en/early-careers-uk",
+      "careersHubSource": "https://jobs.sanofi.com/en/early-careers-uk"
     },
     {
       "id": "sanofi-clinical-project-assistant-2027",
@@ -953,7 +993,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://jobs.sanofi.com/en/early-careers-uk",
+      "careersHubSource": "https://jobs.sanofi.com/en/early-careers-uk"
     },
     {
       "id": "sanofi-supply-chain-placement-2027",
@@ -991,7 +1033,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://jobs.sanofi.com/en/early-careers-uk",
+      "careersHubSource": "https://jobs.sanofi.com/en/early-careers-uk"
     },
     {
       "id": "msd-clinical-research-placement-2027",
@@ -1035,7 +1079,9 @@
         "https://jobs.msd.com/gb/en/student-opportunities-uk-english-"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "A trainee clinical trial coordinator role. MSD says its student roles usually open in October."
+      "notes": "A trainee clinical trial coordinator role. MSD says its student roles usually open in October.",
+      "careersHubUrl": "https://jobs.msd.com/gb/en/student-opportunities-uk-english-",
+      "careersHubSource": "https://jobs.msd.com/gb/en/student-opportunities-uk-english-"
     },
     {
       "id": "msd-corporate-affairs-placement-2027",
@@ -1077,7 +1123,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Healthcare policy, communications and stakeholder work."
+      "notes": "Healthcare policy, communications and stakeholder work.",
+      "careersHubUrl": "https://jobs.msd.com/gb/en/student-opportunities-uk-english-",
+      "careersHubSource": "https://jobs.msd.com/gb/en/student-opportunities-uk-english-"
     },
     {
       "id": "lilly-uk-student-placements",
@@ -1121,7 +1169,9 @@
         "https://www.lilly.com/uk/careers/mba-student-opportunities/ITs"
       ],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.lilly.com/uk/about/careers/mba-student-opportunities",
+      "careersHubSource": "https://www.lilly.com/uk/about/careers/mba-student-opportunities"
     },
     {
       "id": "jnj-clinical-trial-assistant-placement-2027",
@@ -1163,7 +1213,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Posted October 2026. Hybrid working. J&J is moving its High Wycombe and Wokingham offices to Maidenhead."
+      "notes": "Posted October 2026. Hybrid working. J&J is moving its High Wycombe and Wokingham offices to Maidenhead.",
+      "careersHubUrl": "https://www.careers.jnj.com/en/locations/emea/uk/",
+      "careersHubSource": "https://www.careers.jnj.com/en/locations/emea/uk/"
     },
     {
       "id": "bayer-year-in-industry-2027",
@@ -1202,7 +1254,9 @@
       "sourceUrl": "https://www.bayer.co.uk/en-gb/careers/year-in-industry",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "For the 2027/28 intake, Bayer asks students to register their interest. It says programmes may change from year to year."
+      "notes": "For the 2027/28 intake, Bayer asks students to register their interest. It says programmes may change from year to year.",
+      "careersHubUrl": "https://www.bayer.co.uk/en-gb/careers",
+      "careersHubSource": "https://www.bayer.co.uk/en-gb/careers/year-in-industry"
     },
     {
       "id": "boehringer-supply-chain-intern-2027",
@@ -1240,7 +1294,9 @@
       "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Supply-Chain-Unit/1444603933/",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Another copy of this advert gives 17 November 2026 as the closing date."
+      "notes": "Another copy of this advert gives 17 November 2026 as the closing date.",
+      "careersHubUrl": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers",
+      "careersHubSource": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers"
     },
     {
       "id": "boehringer-regulatory-affairs-intern-2027",
@@ -1278,7 +1334,9 @@
       "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Regulatory-Affairs-UK,-Ireland-and-Malta-Unit/1444608133/",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Boehringer's other 2027 university internships closed on 26 October 2026."
+      "notes": "Boehringer's other 2027 university internships closed on 26 October 2026.",
+      "careersHubUrl": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers",
+      "careersHubSource": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers"
     },
     {
       "id": "boehringer-real-world-evidence-intern-2027",
@@ -1316,7 +1374,9 @@
       "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Real-World-Evidence-%28RWE%29-Unit/1444599833/",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers",
+      "careersHubSource": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers"
     },
     {
       "id": "boehringer-trial-engagement-intern-2027",
@@ -1354,7 +1414,9 @@
       "sourceUrl": "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Trial-Patient-and-Site-Engagement-Feasibility-Unit/1444604733/",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers",
+      "careersHubSource": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers"
     },
     {
       "id": "takeda-uk-sandwich-placement",
@@ -1394,7 +1456,9 @@
       "sourceUrl": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Placements in marketing, regulatory affairs and corporate affairs. The page gives no dates, so check Takeda Jobs for a current advert."
+      "notes": "Placements in marketing, regulatory affairs and corporate affairs. The page gives no dates, so check Takeda Jobs for a current advert.",
+      "careersHubUrl": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
+      "careersHubSource": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/"
     },
     {
       "id": "haleon-product-development-placement-2027",
@@ -1439,7 +1503,9 @@
       "sourceUrl": "https://careers.haleon.com/careers/job/563705892697099",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Oral health category. A job board listed a 22 October 2026 deadline; Haleon's own page doesn't show one."
+      "notes": "Oral health category. A job board listed a 22 October 2026 deadline; Haleon's own page doesn't show one.",
+      "careersHubUrl": "https://www.haleon.com/careers/build-your-future-at-haleon",
+      "careersHubSource": "https://www.haleon.com/careers/build-your-future-at-haleon"
     },
     {
       "id": "haleon-medical-scientific-affairs-placement-2027",
@@ -1484,7 +1550,9 @@
       "sourceUrl": "https://careers.haleon.com/careers/job/563705892697084",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "The advert says it is no longer accepting applications."
+      "notes": "The advert says it is no longer accepting applications.",
+      "careersHubUrl": "https://www.haleon.com/careers/build-your-future-at-haleon",
+      "careersHubSource": "https://www.haleon.com/careers/build-your-future-at-haleon"
     },
     {
       "id": "haleon-commercial-marketing-placement-2027",
@@ -1531,7 +1599,9 @@
         "https://careers.haleon.com/careers/job/563705890209177"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "Haleon also has a register-your-interest page for its 2027 UK early talent roles."
+      "notes": "Haleon also has a register-your-interest page for its 2027 UK early talent roles.",
+      "careersHubUrl": "https://www.haleon.com/careers/build-your-future-at-haleon",
+      "careersHubSource": "https://www.haleon.com/careers/build-your-future-at-haleon"
     },
     {
       "id": "oxford-nanopore-intern-programme-2027",
@@ -1570,7 +1640,9 @@
         "https://nanoporetech.com/api/assets/f/196663/x/f2c39e4e59/oxford-nanopore-sustainability-report-2025.pdf"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "The page says applications open in December 2026. Watch it closely: last year's window was only two weeks."
+      "notes": "The page says applications open in December 2026. Watch it closely: last year's window was only two weeks.",
+      "careersHubUrl": "https://nanoporetech.com/about/careers/early-careers",
+      "careersHubSource": "https://nanoporetech.com/about/careers/early-careers"
     },
     {
       "id": "siemens-healthineers-industrial-placements",
@@ -1608,7 +1680,9 @@
       "sourceUrl": "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "The first three months include a handover with the previous placement student. No 2027–28 adverts were found yet."
+      "notes": "The first three months include a handover with the previous placement student. No 2027–28 adverts were found yet.",
+      "careersHubUrl": "https://www.siemens-healthineers.com/en-uk/careers",
+      "careersHubSource": "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements"
     },
     {
       "id": "smith-nephew-year-in-industry",
@@ -1643,9 +1717,12 @@
       "applicationSteps": [],
       "applyUrl": "https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns",
       "sourceUrl": "https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns",
+      "sourceRemoved": "2026-12-11",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": ""
+      "lastVerified": "2026-12-11",
+      "notes": "The Smith+Nephew page this record came from redirected to a \"page not found\" page on 11 December 2026. Its UK careers page still describes internships, but no longer mentions Year in Industry placements in Hull.",
+      "careersHubUrl": "https://www.smith-nephew.com/en-gb/careers",
+      "careersHubSource": "https://www.smith-nephew.com/en-gb/careers"
     },
     {
       "id": "agilent-student-internships",
@@ -1688,7 +1765,9 @@
         "https://careers.agilent.com/locations/europe/united-kingdom/"
       ],
       "lastVerified": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "careersHubUrl": "https://careers.agilent.com/graduates-students/",
+      "careersHubSource": "https://careers.agilent.com/graduates-students/"
     },
     {
       "id": "unilever-rd-industrial-placement-2027",
@@ -1728,7 +1807,9 @@
       "sourceUrl": "https://careers.unilever.com/en/uk-and-ireland-early-careers-industrial-placement-Research-and-Development",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Hybrid, with at least three days a week on site."
+      "notes": "Hybrid, with at least three days a week on site.",
+      "careersHubUrl": "https://careers.unilever.com/en/early-careers",
+      "careersHubSource": "https://careers.unilever.com/en/uk-and-ireland-early-careers-industrial-placement-Research-and-Development"
     },
     {
       "id": "pg-rd-placement-bsc-2027",
@@ -1773,7 +1854,9 @@
       "sourceRemoved": "2026-12-11",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Fabric and home care products. Not a medical company, but lab R&D that suits chemistry and biology students."
+      "notes": "Fabric and home care products. Not a medical company, but lab R&D that suits chemistry and biology students.",
+      "careersHubUrl": "https://www.pgcareers.com/global/en/locations/united-kingdom",
+      "careersHubSource": "https://www.pgcareers.com/global/en/locations/united-kingdom"
     },
     {
       "id": "reckitt-year-in-industry-2027",
@@ -1812,9 +1895,12 @@
       "applicationSteps": [],
       "applyUrl": "https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/",
       "sourceUrl": "https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/",
+      "sourceRemoved": "2026-12-11",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "This is last year's advert. No 2027 advert was found; if the timing repeats, the 2027 round closed in early September 2026."
+      "lastVerified": "2026-12-11",
+      "notes": "This is last year's advert (June 2026 start). On 11 December 2026 it said \"Sorry, this position has been filled.\" No 2027 advert was found; if the timing repeats, the 2027 round closed in early September 2026.",
+      "careersHubUrl": "https://careers.reckitt.com/go/Graduates-&-Interns_gb/3895301/",
+      "careersHubSource": "https://careers.reckitt.com/go/Graduates-&-Interns_gb/3895301/"
     },
     {
       "id": "croda-industrial-placements",
@@ -1854,7 +1940,9 @@
         "https://croda.com/en-gb/careers/our-locations/europe-and-eemea/united-kingdom"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "Croda says it offers industrial placements every year. No dates were published."
+      "notes": "Croda says it offers industrial placements every year. No dates were published.",
+      "careersHubUrl": "https://www.croda.com/en-gb/careers",
+      "careersHubSource": "https://www.croda.com/en-gb/media-hub/life-at-croda/industrial-placements-at-croda"
     },
     {
       "id": "syngenta-uk-student-placements",
@@ -1893,7 +1981,9 @@
         "https://www.syngenta.co.uk/work-experience"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "Syngenta UK lists student placements (industrial placement and summer harvest work) and work experience at Jealott's Hill for university students, without dates."
+      "notes": "Syngenta UK lists student placements (industrial placement and summer harvest work) and work experience at Jealott's Hill for university students, without dates.",
+      "careersHubUrl": "https://www.syngenta.co.uk/careers",
+      "careersHubSource": "https://www.syngenta.co.uk/careers"
     },
     {
       "id": "crick-sandwich-students-2027",
@@ -1910,11 +2000,11 @@
       ],
       "cycle": "Placement 2027–28",
       "opensDate": "",
-      "closesDate": "2026-11-30",
+      "closesDate": "2026-10-06",
       "dateStatus": "confirmed",
       "expectedWindow": null,
       "closesEarly": "",
-      "applicationState": "",
+      "applicationState": "closed",
       "eligibility": {
         "summary": "In the second year of an undergraduate degree at a university in England, Wales or Northern Ireland, or the third year at a university in Scotland.",
         "yearGroups": [
@@ -1929,17 +2019,21 @@
       "pay": "",
       "places": "",
       "applicationSteps": [
-        "Application (closed Monday 30 November 2026)",
-        "Interview",
-        "Outcome by Wednesday 23 December 2026"
+        "Application with one reference (deadline 12 noon BST, Tuesday 6 October 2026)",
+        "Reference by Tuesday 13 October 2026",
+        "Told whether you have an interview by Tuesday 17 November 2026",
+        "Interview day at the Crick on Monday 30 November 2026",
+        "Final outcome by Wednesday 23 December 2026"
       ],
       "applyUrl": "https://www.crick.ac.uk/careers-and-study/students/sandwich-students/for-applicants-sandwich-student-programme",
       "sourceUrl": "https://www.crick.ac.uk/careers-and-study/students/sandwich-students/for-applicants-sandwich-student-programme",
       "moreSources": [
         "https://www.crick.ac.uk/careers-and-study/students/sandwich-students"
       ],
-      "lastVerified": "2026-12-10",
-      "notes": ""
+      "lastVerified": "2026-12-11",
+      "notes": "",
+      "careersHubUrl": "https://www.crick.ac.uk/careers-and-study/students",
+      "careersHubSource": "https://www.crick.ac.uk/careers-and-study/students/sandwich-students"
     },
     {
       "id": "crick-summer-students-2027",
@@ -1980,7 +2074,9 @@
       "sourceUrl": "https://www.crick.ac.uk/careers-and-study/students/summer-students",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Operational and science-platform summer roles at the Crick are filled through the 10,000 Interns Foundation instead."
+      "notes": "Operational and science-platform summer roles at the Crick are filled through the 10,000 Interns Foundation instead.",
+      "careersHubUrl": "https://www.crick.ac.uk/careers-and-study/students",
+      "careersHubSource": "https://www.crick.ac.uk/careers-and-study/students/sandwich-students"
     },
     {
       "id": "jic-undergraduate-summer-school-2027",
@@ -2022,7 +2118,9 @@
       "sourceUrl": "https://jic.ac.uk/training-careers/summer-schools/international-undergraduate/",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Residential research projects at the John Innes Centre, the Sainsbury Laboratory or the Earlham Institute."
+      "notes": "Residential research projects at the John Innes Centre, the Sainsbury Laboratory or the Earlham Institute.",
+      "careersHubUrl": "https://jic.ac.uk/training-careers/",
+      "careersHubSource": "https://jic.ac.uk/training-careers/year-in-industry/"
     },
     {
       "id": "jic-year-in-industry-2027",
@@ -2065,7 +2163,9 @@
         "https://www.jic.ac.uk/blog/a-year-in-industry-a-world-of-opportunities/"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "The page still describes the 2026 intake. No 2027–28 dates were published."
+      "notes": "The page still describes the 2026 intake. No 2027–28 dates were published.",
+      "careersHubUrl": "https://jic.ac.uk/training-careers/",
+      "careersHubSource": "https://jic.ac.uk/training-careers/year-in-industry/"
     },
     {
       "id": "babraham-research-access-programme",
@@ -2109,7 +2209,9 @@
         "https://www.babraham.ac.uk/work-and-study/short-term-opportunities"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "The Institute also accepts ad hoc expressions of interest for summer placements funded by bursary schemes."
+      "notes": "The Institute also accepts ad hoc expressions of interest for summer placements funded by bursary schemes.",
+      "careersHubUrl": "https://www.babraham.ac.uk/work-and-study/short-term-opportunities",
+      "careersHubSource": "https://www.babraham.ac.uk/work-and-study/short-term-opportunities"
     },
     {
       "id": "nhs-scientist-training-programme-2027",
@@ -2155,7 +2257,9 @@
         "https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities/nhs-scientist-training-programme"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "Not an internship: listed because it is the main NHS route for life science graduates, and final-year students apply in January."
+      "notes": "Not an internship: listed because it is the main NHS route for life science graduates, and final-year students apply in January.",
+      "careersHubUrl": "https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities",
+      "careersHubSource": "https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities/nhs-scientist-training-programme"
     },
     {
       "id": "clearview-summer-internship-london",
@@ -2196,7 +2300,9 @@
       "sourceUrl": "https://clearviewhcp.com/careers/explore-opportunities/opportunities-for-undergraduate-students/",
       "moreSources": [],
       "lastVerified": "2026-12-10",
-      "notes": "Life sciences strategy consulting. A job board listed this internship as 12 July to 10 September 2027; ClearView's own page doesn't give 2027 dates."
+      "notes": "Life sciences strategy consulting. A job board listed this internship as 12 July to 10 September 2027; ClearView's own page doesn't give 2027 dates.",
+      "careersHubUrl": "https://clearviewhcp.com/careers/",
+      "careersHubSource": "https://clearviewhcp.com/careers/explore-opportunities/opportunities-for-undergraduate-students/"
     },
     {
       "id": "zs-strategy-insights-intern-london-2027",
@@ -2238,7 +2344,9 @@
         "https://www.zs.com/careers/find-your-path/internships"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "ZS is a consulting firm that works mostly with pharma and life sciences companies."
+      "notes": "ZS is a consulting firm that works mostly with pharma and life sciences companies.",
+      "careersHubUrl": "https://www.zs.com/careers/find-your-path/internships",
+      "careersHubSource": "https://www.zs.com/careers/find-your-path/internships"
     },
     {
       "id": "carpmaels-spring-open-day-2027",
@@ -2281,7 +2389,9 @@
         "https://recruitment.carpmaels.com/graduate-careers/open-days/"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "Patent attorney work suits life science students who like reading and writing about new science. The firm's key dates page gives months, not days."
+      "notes": "Patent attorney work suits life science students who like reading and writing about new science. The firm's key dates page gives months, not days.",
+      "careersHubUrl": "https://recruitment.carpmaels.com/graduate-careers",
+      "careersHubSource": "https://recruitment.carpmaels.com/key-dates/"
     },
     {
       "id": "dehns-summer-placement-scheme",
@@ -2315,8 +2425,10 @@
       "applyUrl": "https://www.dehns.com/summer-placement-scheme/",
       "sourceUrl": "https://www.dehns.com/summer-placement-scheme/",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "No 2027 dates were published when we checked."
+      "lastVerified": "2026-12-11",
+      "notes": "The 2026 scheme ran from 22 June to 3 July 2026 and its applications are closed. No 2027 dates were published when we checked on 11 December 2026.",
+      "careersHubUrl": "https://www.dehns.com/graduates-and-students/",
+      "careersHubSource": "https://www.dehns.com/summer-placement-scheme/"
     }
   ]
 }

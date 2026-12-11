@@ -45,10 +45,18 @@
 // applyUrl         Where to apply (often the same as sourceUrl)
 // sourceUrl        Where the facts come from
 // sourceRemoved    YYYY-MM-DD: the day we found the advert at sourceUrl taken down
-//                  (404 or 410). Keep sourceUrl as the record of where the facts came
-//                  from; point applyUrl at a live careers page if there is one, else
-//                  leave it equal to sourceUrl and the page shows no Apply button.
+//                  (404 or 410, a "page not found" page, or a notice that the job is
+//                  filled or no longer available). Keep sourceUrl as the record of where
+//                  the facts came from; point applyUrl at a live careers page if there
+//                  is one, else leave it equal to sourceUrl and the page links to the
+//                  employer's careersHubUrl instead.
 // moreSources      Further sources
+// careersHubUrl    The employer's stable early-careers page (its students and graduates
+//                  hub, or its UK careers page if it has no such hub). Set once per
+//                  employer in CAREERS_HUBS below and copied onto each of its records.
+//                  The programme page links to it when the advert has been taken down.
+// careersHubSource Where the hub was found: the hub itself when it is on the employer's
+//                  own site, or the employer's page that links to it
 // lastVerified     YYYY-MM-DD; scripts/check-data.mjs flags records older than 60 days
 // notes            Anything a reader should know first
 
@@ -57,6 +65,44 @@ const VERIFIED = '2026-12-10';
 export const PROGRAMME_SECTORS = ['Pharma', 'Tools & Dx', 'CRO', 'Consumer & agri', 'Institute', 'Adjacent'];
 export const PROGRAMME_TYPES = ['Summer internship', 'Year in industry', 'Spring week', 'Insight day', 'Other'];
 export const PROGRAMME_FUNCTIONS = ['R&D lab', 'Data & computational', 'Clinical', 'Manufacturing & quality', 'Regulatory', 'Commercial & business', 'Other'];
+
+// Each employer's early-careers page (see careersHubUrl above), checked on 11 December 2026.
+// Keyed by companySlug; every programme gets its employer's two fields.
+const CAREERS_HUBS = {
+  gsk: ['https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/'],
+  astrazeneca: ['https://careers.astrazeneca.com/early-talent', 'https://careers.astrazeneca.com/early-careers-internships'],
+  pfizer: ['https://www.pfizer.co.uk/careers'],
+  roche: ['https://careers.roche.com/global/en/early-careers-uk-generationext'],
+  sanofi: ['https://jobs.sanofi.com/en/early-careers-uk'],
+  msd: ['https://jobs.msd.com/gb/en/student-opportunities-uk-english-'],
+  'eli-lilly': ['https://www.lilly.com/uk/about/careers/mba-student-opportunities'],
+  'johnson-johnson': ['https://www.careers.jnj.com/en/locations/emea/uk/'],
+  bayer: ['https://www.bayer.co.uk/en-gb/careers', 'https://www.bayer.co.uk/en-gb/careers/year-in-industry'],
+  'boehringer-ingelheim': ['https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers'],
+  takeda: ['https://www.takeda.com/en-gb/careers/graduate-internship-programmes/'],
+  haleon: ['https://www.haleon.com/careers/build-your-future-at-haleon'],
+  'oxford-nanopore': ['https://nanoporetech.com/about/careers/early-careers'],
+  'siemens-healthineers': ['https://www.siemens-healthineers.com/en-uk/careers', 'https://www.siemens-healthineers.com/en-uk/careers/industrial-placements'],
+  'smith-nephew': ['https://www.smith-nephew.com/en-gb/careers'],
+  agilent: ['https://careers.agilent.com/graduates-students/'],
+  unilever: ['https://careers.unilever.com/en/early-careers', 'https://careers.unilever.com/en/uk-and-ireland-early-careers-industrial-placement-Research-and-Development'],
+  'procter-gamble': ['https://www.pgcareers.com/global/en/locations/united-kingdom'],
+  reckitt: ['https://careers.reckitt.com/go/Graduates-&-Interns_gb/3895301/'],
+  croda: ['https://www.croda.com/en-gb/careers', 'https://www.croda.com/en-gb/media-hub/life-at-croda/industrial-placements-at-croda'],
+  syngenta: ['https://www.syngenta.co.uk/careers'],
+  'francis-crick-institute': ['https://www.crick.ac.uk/careers-and-study/students', 'https://www.crick.ac.uk/careers-and-study/students/sandwich-students'],
+  'john-innes-centre': ['https://jic.ac.uk/training-careers/', 'https://jic.ac.uk/training-careers/year-in-industry/'],
+  'babraham-institute': ['https://www.babraham.ac.uk/work-and-study/short-term-opportunities'],
+  'nhs-healthcare-science': ['https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities', 'https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities/nhs-scientist-training-programme'],
+  'clearview-healthcare-partners': ['https://clearviewhcp.com/careers/', 'https://clearviewhcp.com/careers/explore-opportunities/opportunities-for-undergraduate-students/'],
+  zs: ['https://www.zs.com/careers/find-your-path/internships'],
+  'carpmaels-ransford': ['https://recruitment.carpmaels.com/graduate-careers', 'https://recruitment.carpmaels.com/key-dates/'],
+  dehns: ['https://www.dehns.com/graduates-and-students/', 'https://www.dehns.com/summer-placement-scheme/'],
+};
+const withCareersHub = programme => {
+  const [careersHubUrl = '', careersHubSource = careersHubUrl] = CAREERS_HUBS[programme.companySlug] || [];
+  return { ...programme, careersHubUrl, careersHubSource };
+};
 
 const GSK_ELIGIBILITY = {
   summary: 'Studying an undergraduate degree in a relevant subject, with at least two years completed and not yet graduated at the start. Enrolled at a UK or Republic of Ireland university for the whole placement. Not open to people who already hold a bachelor\'s and are on a master\'s.',
@@ -259,14 +305,14 @@ export const PROGRAMMES = [
     locations: ['Cambridge'],
     cycle: 'Placement 2027–28',
     opensDate: '2026-09-04', closesDate: '2026-10-02', dateStatus: 'confirmed', expectedWindow: null,
-    closesEarly: '', applicationState: '',
+    closesEarly: '', applicationState: 'closed',
     eligibility: { summary: 'Studying an undergraduate or integrated master\'s degree in a biological discipline, with the chance to spend a year in industry from September 2027.', yearGroups: [], subjects: 'Biological sciences', placementDegree: 'required' },
     rightToWork: 'Not stated in the advert', internationalEligible: 'not stated',
     pay: '£28,000', places: '',
     applicationSteps: [],
     applyUrl: 'https://careers.astrazeneca.com/r-d-uips',
     sourceUrl: 'https://careers.astrazeneca.com/job/cambridge/12-month-university-industrial-placement-student-biosciences/7684/100146604272', sourceRemoved: '2026-12-11',
-    moreSources: ['https://careers.astrazeneca.com/r-d-uips'], lastVerified: VERIFIED, notes: '',
+    moreSources: ['https://careers.astrazeneca.com/r-d-uips'], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'astrazeneca-rd-uips-2027',
@@ -339,9 +385,9 @@ export const PROGRAMMES = [
     rightToWork: 'Not stated on the vacancies page', internationalEligible: 'not stated',
     pay: '', places: '',
     applicationSteps: ['Download the Pfizer 2027/28 Placement Application Form (Word)', 'Upload it in the CV section of the Workday application (CVs and cover letters are not considered)'],
-    applyUrl: 'https://www.pfizer.co.uk/careers/undergraduate-placements',
-    sourceUrl: 'https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies', sourceRemoved: '2026-12-11',
-    moreSources: ['https://www.pfizer.co.uk/careers/undergraduate-placements'], lastVerified: VERIFIED,
+    applyUrl: 'https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies',
+    sourceUrl: 'https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies',
+    moreSources: ['https://www.pfizer.co.uk/careers/undergraduate-placements'], lastVerified: '2026-12-11',
     notes: 'Finance placements start on 12 July 2027 instead, to overlap with the outgoing students.',
   },
   {
@@ -394,10 +440,10 @@ export const PROGRAMMES = [
     rightToWork: 'Must be legally authorised to work in the UK.', internationalEligible: 'not stated',
     pay: '', places: '',
     applicationSteps: [],
-    applyUrl: 'https://www.pfizer.co.uk/careers',
-    sourceUrl: 'https://www.pfizer.co.uk/careers/summer-student-programme', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
-    notes: 'The page says applications open in mid-March 2027. Summer students are employed through Guidant Global as contractors.',
+    applyUrl: 'https://www.pfizer.co.uk/careers/summer-student-programme',
+    sourceUrl: 'https://www.pfizer.co.uk/careers/summer-student-programme',
+    moreSources: [], lastVerified: '2026-12-11',
+    notes: 'The page says applications for the 2026 programme are closed and the 2027 programme opens to applications in mid-March 2027. Summer students are employed through Guidant Global as contractors.',
   },
   {
     id: 'roche-bioanalysis-placement-2027',
@@ -810,8 +856,9 @@ export const PROGRAMMES = [
     pay: 'Paid (amount not published)', places: '',
     applicationSteps: [],
     applyUrl: 'https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns',
-    sourceUrl: 'https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    sourceUrl: 'https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns', sourceRemoved: '2026-12-11',
+    moreSources: [], lastVerified: '2026-12-11',
+    notes: 'The Smith+Nephew page this record came from redirected to a "page not found" page on 11 December 2026. Its UK careers page still describes internships, but no longer mentions Year in Industry placements in Hull.',
   },
   {
     id: 'agilent-student-internships',
@@ -887,9 +934,9 @@ export const PROGRAMMES = [
     pay: '', places: '',
     applicationSteps: [],
     applyUrl: 'https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/',
-    sourceUrl: 'https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/',
-    moreSources: [], lastVerified: VERIFIED,
-    notes: 'This is last year\'s advert. No 2027 advert was found; if the timing repeats, the 2027 round closed in early September 2026.',
+    sourceUrl: 'https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/', sourceRemoved: '2026-12-11',
+    moreSources: [], lastVerified: '2026-12-11',
+    notes: 'This is last year\'s advert (June 2026 start). On 11 December 2026 it said "Sorry, this position has been filled." No 2027 advert was found; if the timing repeats, the 2027 round closed in early September 2026.',
   },
   {
     id: 'croda-industrial-placements',
@@ -939,15 +986,15 @@ export const PROGRAMMES = [
     duration: '12 months', startDate: 'Friday 2 July 2027',
     locations: ['London (King\'s Cross)'],
     cycle: 'Placement 2027–28',
-    opensDate: '', closesDate: '2026-11-30', dateStatus: 'confirmed', expectedWindow: null,
-    closesEarly: '', applicationState: '',
+    opensDate: '', closesDate: '2026-10-06', dateStatus: 'confirmed', expectedWindow: null,
+    closesEarly: '', applicationState: 'closed',
     eligibility: { summary: 'In the second year of an undergraduate degree at a university in England, Wales or Northern Ireland, or the third year at a university in Scotland.', yearGroups: ['second', 'penultimate'], subjects: 'Life sciences', placementDegree: 'not stated' },
     rightToWork: 'Not stated', internationalEligible: 'not stated',
     pay: '', places: '',
-    applicationSteps: ['Application (closed Monday 30 November 2026)', 'Interview', 'Outcome by Wednesday 23 December 2026'],
+    applicationSteps: ['Application with one reference (deadline 12 noon BST, Tuesday 6 October 2026)', 'Reference by Tuesday 13 October 2026', 'Told whether you have an interview by Tuesday 17 November 2026', 'Interview day at the Crick on Monday 30 November 2026', 'Final outcome by Wednesday 23 December 2026'],
     applyUrl: 'https://www.crick.ac.uk/careers-and-study/students/sandwich-students/for-applicants-sandwich-student-programme',
     sourceUrl: 'https://www.crick.ac.uk/careers-and-study/students/sandwich-students/for-applicants-sandwich-student-programme',
-    moreSources: ['https://www.crick.ac.uk/careers-and-study/students/sandwich-students'], lastVerified: VERIFIED, notes: '',
+    moreSources: ['https://www.crick.ac.uk/careers-and-study/students/sandwich-students'], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'crick-summer-students-2027',
@@ -1123,7 +1170,7 @@ export const PROGRAMMES = [
     applicationSteps: [],
     applyUrl: 'https://www.dehns.com/summer-placement-scheme/',
     sourceUrl: 'https://www.dehns.com/summer-placement-scheme/',
-    moreSources: [], lastVerified: VERIFIED,
-    notes: 'No 2027 dates were published when we checked.',
+    moreSources: [], lastVerified: '2026-12-11',
+    notes: 'The 2026 scheme ran from 22 June to 3 July 2026 and its applications are closed. No 2027 dates were published when we checked on 11 December 2026.',
   },
-];
+].map(withCareersHub);
