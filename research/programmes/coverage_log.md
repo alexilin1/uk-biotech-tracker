@@ -253,3 +253,53 @@ Each company's own careers site was opened first. Job boards (Bright Network, Ta
 | Fera | Not checked | 0 | Site returned 429 (too many requests). |
 | Diamond Light Source | Not checked | 0 | Site returned 403. |
 | APHA, UKHSA, MHRA/NIBSC, Sanger, Genomics England, CRUK Manchester Institute, NIAB, James Hutton, Moredun | Not found | 0 | No undergraduate placement-year text on their careers pages. |
+
+## Adjacent roles (11 December 2026)
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Amgen (Cambridge, Uxbridge) | Not confirmed | 0 | Higherin and Bright Network list "register your interest" 2027–28 placements in clinical operations, pharmacovigilance and biostatistics (start 26 June 2027). Amgen's Workday site had no UK placements and amgen.co.uk has no placement page. |
+| Fortrea (Leeds) | Found | 4 | Business development, proposals and pricing placements for July 2027 that ask for life science students. A contracts placement (business, finance or law) was left out. Found via the Leeds list. |
+| Inizio, L.E.K., Clarivate | Not found | 0 | No placement-year text on their careers pages. |
+| IQVIA | Not checked | 0 | jobs.iqvia.com returned 403. |
+| Avalere | Not found | 0 | |
+| Patent firms (Mewburn Ellis, Carpmaels, Mathys & Squire, Reddie & Grose, Kilburn & Strode, HLK) | Out of scope | 0 | Graduate trainee roles only; no undergraduate placement year. Dehns and Carpmaels already have records. |
+
+## University placement lists used
+
+Public pages only; most university placement portals need a student login.
+
+| University | Page | What it gave |
+|---|---|---|
+| Leeds (Faculty of Biological Sciences) | fbsplacements.leeds.ac.uk/placement-locations-2027-28/ | Employers expected to recruit for 2027–28. New leads: Church & Dwight (added), Fortrea (added), Labcorp (no UK placements on its Workday site), L'Oréal (site 404), STFC (added). Also confirms Almac, Bayer, Haleon, J&J, MSD, Sanofi, P&G and Unilever, which are already covered. |
+| Manchester (Biosciences) | bmh.manchester.ac.uk/study/biosciences/options/industrial-experience/ | Past hosts: AstraZeneca, GSK, Pfizer, Unilever, Eurofins Agroscience, CRUK Manchester (Paterson) Institute. No new employers. |
+| Newcastle (Biomedical Sciences) | ncl.ac.uk/bns/.../bbs-placements | Past hosts: AstraZeneca, GSK, Pfizer, L'Oréal, Reckitt, J&J. No new employers. |
+| Queen's University Belfast (Biological Sciences) | qub.ac.uk/schools/SchoolofBiologicalSciences/... | Past hosts include Almac, AFBI and GSK. New: AFBI (added, unpaid). |
+| Sheffield (Biosciences) | sheffield.ac.uk/biosciences/news/spending-year-industry-2019-placements | 2019 list (RB, AstraZeneca, GSK). Too old to use. |
+| Nottingham (Biosciences) | Year in industry FAQ (PDF) | Says company lists exist per subject area, but they are not public. |
+| Bath, Surrey, Kent, Reading, Cardiff, Birmingham, Loughborough, UCL | Not found | No public employer list found (pages 404 or behind a login). |
+| Aston | Not checked | Returned a bot check (403). |
+
+## Professional bodies and schemes
+
+| Source | What it gave |
+|---|---|
+| ABPI recruiter pages | Leads only: Napp, UCB and Pharmaron list sandwich placements. Pharmaron confirmed; Napp and UCB not. |
+| Cogent Skills | Runs Lonza's Slough placements (no live vacancies on 11 Dec 2026). Its job board lists only apprenticeships. |
+| In2research | 8-week summer research placements (e.g. CRUK Scotland Institute): not placement years. |
+| RSB job board | Returned 403. |
+| Biochemical Society, SCI, EDT Year in Industry | Their careers pages moved (404); not used. |
+
+## Job boards (discovery only)
+
+Leads from these boards were checked on the employer's own site, and only confirmed ones were added.
+
+| Board | Useful hits | Confirmed on employer site |
+|---|---|---|
+| Bright Network | Vertex, Pharmaron, Revvity, Immunocore, Amgen, Thermo Fisher (Oxoid), Nestlé, Malvern Panalytical, Evotec (old) | Vertex, Pharmaron, Revvity, Immunocore |
+| TargetJobs | Almac 2027/28 placements, Pharmaron, Quotient (old), Zoetis, LGC | Almac (programme page), Pharmaron |
+| Higherin / RateMyPlacement | Amgen, MSD (register interest), Kyowa Kirin, LGC, STFC | STFC (programme page only) |
+| StudentJob / YoungCapital | Immunocore year-in-industry adverts | Immunocore |
+| Gradcracker | PepsiCo (supply chain), Cambridge Consultants, patent firms | None in scope |
+| Cogent Skills vacancies | Lonza (last cycle), Jazz (2025) | Lonza (programme page) |
+| Investor job boards (RA Capital, DCVC) | Alchemab (Sept 2026 start) | None (careers page shows no open roles) |
