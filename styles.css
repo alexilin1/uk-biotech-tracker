@@ -56,51 +56,88 @@
 :root {
   color-scheme: light dark;
 
-  /* Surfaces: a tinted page, with white cards on it; a deep green-black in dark mode. */
-  --colour-page: light-dark(#f3f6f4, #0b1513);
-  --colour-surface: light-dark(#ffffff, #111e1b);
-  --colour-subtle: light-dark(#eaf0ec, #172824);
-  --colour-rule: light-dark(#dce4df, #213530);
-  --colour-rule-strong: light-dark(#c2cec8, #314a43);
+  /* "Bioluminescent lab": a calm, faintly violet page with white cards; deep ink
+     (#0b1220) for the header, the hero and dark mode. */
+  --colour-page: light-dark(#f6f6fb, #0b1220);
+  --colour-surface: light-dark(#ffffff, #111a2e);
+  --colour-subtle: light-dark(#eeeef8, #18233b);
+  --colour-rule: light-dark(#e2e2ee, #222e48);
+  --colour-rule-strong: light-dark(#c9c9db, #33415f);
 
   /* Text */
-  --colour-ink: light-dark(#0f1f1b, #e6efec);
-  --colour-ink-2: light-dark(#3c4d48, #b4c4be);
-  --colour-ink-3: light-dark(#56665f, #8fa19a);
+  --colour-ink: light-dark(#0e1424, #eef1fb);
+  --colour-ink-2: light-dark(#3b4258, #b9c0d6);
+  --colour-ink-3: light-dark(#5a6178, #8e97b0);
 
-  /* Brand: one teal-green, for actions, the current selection and the internship bar. */
-  --colour-brand: light-dark(#08735f, #45d3b2);
-  --colour-brand-strong: light-dark(#065c4c, #74e0c6);
-  --colour-brand-subtle: light-dark(#dcf1ea, #123a31);
-  --colour-on-brand: light-dark(#ffffff, #04211b);
-  /* A fresh lime, used only in the logo and the hero. */
-  --colour-highlight: #b9ec4a;
+  /* Brand: violet on the light page, cyan on ink, for links, focus and selection. */
+  --colour-brand: light-dark(#6d28d9, #67e8f9);
+  --colour-brand-strong: light-dark(#5b21b6, #a5f3fc);
+  --colour-brand-subtle: light-dark(#efe9fe, #0f3039);
+  --colour-on-brand: light-dark(#ffffff, #04121a);
+  /* The glowing cyan of the logo's nucleus. */
+  --colour-highlight: #22d3ee;
 
-  /* Data */
-  --colour-data: light-dark(#53645e, #9fb2ab);
-  --colour-data-track: light-dark(#e3eae6, #22352f);
-  --colour-data-range: light-dark(#bccac4, #3d5650);
-  --colour-tooltip: light-dark(#0f1f1b, #e6efec);
-  --colour-on-tooltip: light-dark(#eef4f1, #0f1f1b);
+  /* The ink band (header, hero, Fields chart): dark in both modes. */
+  --colour-band: #0b1220;
+  --colour-band-2: #141f3a;
+  --colour-on-band: #eef1fb;
+  --colour-on-band-2: #aab3cc;
 
-  /* Fields: a colour each (dots, bars, the hero), and a darker or lighter ink for text.
-     Text pairs pass WCAG AA on the page, on cards and on their own tint. */
-  --field-ther: light-dark(#7048e8, #a78bfa);
-  --field-ther-ink: light-dark(#5530c4, #c4b5fd);
-  --field-gene: light-dark(#d6336c, #f06595);
-  --field-gene-ink: light-dark(#a61e4d, #faa2c1);
-  --field-ai: light-dark(#1c7ed6, #4dabf7);
-  --field-ai-ink: light-dark(#1864ab, #a5d8ff);
-  --field-dx: light-dark(#f08c00, #ffa94d);
-  --field-dx-ink: light-dark(#a5520a, #ffd8a8);
-  --field-micro: light-dark(#2f9e44, #51cf66);
-  --field-micro-ink: light-dark(#237032, #b2f2bb);
-  --field-ind: light-dark(#74b816, #a9e34b);
-  --field-ind-ink: light-dark(#4b7a0f, #d8f5a2);
-  --field-tools: light-dark(#1098ad, #3bc9db);
-  --field-tools-ink: light-dark(#0b6b7a, #99e9f2);
-  --field-other: light-dark(#7b8590, #a1aab3);
-  --field-other-ink: light-dark(#545d66, #ced4da);
+  /* The signature gradient, used sparingly: logo, hero highlight, primary buttons,
+     internship figures and bars. "Signal" is bright, for ink; "deep" keeps white
+     text and light pages at WCAG AA (white on each stop: 5.4, 7.1, 6.0). */
+  --gradient-signal: linear-gradient(100deg, #22d3ee, #a78bfa 52%, #f472b6);
+  --gradient-deep: linear-gradient(100deg, #0e7490, #6d28d9 55%, #be185d);
+  --gradient-figure: var(--gradient-deep);
+
+  /* Data: internship uses the gradient; potential and confidence their own colours. */
+  --colour-data: light-dark(#5a6178, #8e97b0);
+  --colour-data-track: light-dark(#e6e6f2, #222e48);
+  --colour-data-range: light-dark(#c9c9db, #3a4766);
+  --colour-potential: light-dark(#c2410c, #fb923c);
+  --colour-confidence: light-dark(#2563eb, #60a5fa);
+  --colour-tooltip: light-dark(#0e1424, #eef1fb);
+  --colour-on-tooltip: light-dark(#eef1fb, #0e1424);
+
+  /* Fields, as fluorescent stains. Each has: the stain (dots, bars, glows), an ink
+     for text (AA on the page, cards and its own tint), a tint for chips, and a solid
+     for monograms (white initials at AA). */
+  --field-ther: light-dark(#8b5cf6, #a78bfa);
+  --field-ther-ink: light-dark(#6d28d9, #c4b5fd);
+  --field-ther-tint: light-dark(#efe9fe, #2a1f4d);
+  --field-ther-solid: #7c3aed;
+  --field-gene: light-dark(#ec4899, #f472b6);
+  --field-gene-ink: light-dark(#be185d, #f9a8d4);
+  --field-gene-tint: light-dark(#fde7f1, #3d1630);
+  --field-gene-solid: #db2777;
+  --field-ai: light-dark(#3b82f6, #60a5fa);
+  --field-ai-ink: light-dark(#1d4ed8, #93c5fd);
+  --field-ai-tint: light-dark(#e6eefe, #162a4f);
+  --field-ai-solid: #2563eb;
+  --field-dx: light-dark(#f97316, #fb923c);
+  --field-dx-ink: light-dark(#b93d0b, #fdba74);
+  --field-dx-tint: light-dark(#fdece3, #3b2018);
+  --field-dx-solid: #c2410c;
+  --field-micro: light-dark(#eab308, #facc15);
+  --field-micro-ink: light-dark(#8a5a00, #fde047);
+  --field-micro-tint: light-dark(#fdf4d6, #352c12);
+  --field-micro-solid: #a16207;
+  --field-ind: light-dark(#84cc16, #a3e635);
+  --field-ind-ink: light-dark(#47720d, #bef264);
+  --field-ind-tint: light-dark(#eef8dc, #23300f);
+  --field-ind-solid: #4d7c0f;
+  --field-tools: light-dark(#06b6d4, #22d3ee);
+  --field-tools-ink: light-dark(#0e7490, #67e8f9);
+  --field-tools-tint: light-dark(#e1f5f9, #0f3039);
+  --field-tools-solid: #0e7490;
+  --field-other: light-dark(#94a3b8, #94a3b8);
+  --field-other-ink: light-dark(#525b6e, #cbd5e1);
+  --field-other-tint: light-dark(#edeff3, #232a38);
+  --field-other-solid: #64748b;
+
+  /* Depth: soft coloured glows rather than grey drop shadows. */
+  --shadow-card: 0 1px 2px light-dark(#0e14240a, #0006);
+  --glow-brand: 0 10px 30px -12px light-dark(#6d28d966, #22d3ee55);
 
   /* Urgent: only for deadlines that are days away. */
   --colour-urgent: light-dark(#c92a2a, #ff8787);
@@ -117,8 +154,8 @@
   --space-8: 64px;
 
   /* Radius: controls, cards, and pills for chips. */
-  --radius-control: 8px;
-  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-card: 20px;
   --radius-pill: 999px;
 
   /* Type: Inter for reading and numbers in tables, Space Grotesk for headings and big figures. */
@@ -131,7 +168,7 @@
   --text-xl: 24px;
   --text-2xl: 32px;
   --text-3xl: 44px;
-  --text-hero: clamp(36px, 5.2vw, 60px);
+  --text-hero: clamp(40px, 5.6vw, 72px);
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -141,10 +178,11 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --fast: 150ms;
   --medium: 220ms;
+  --slow: 300ms;
 
   --container: 1200px;
-  --control-height: 38px;
-  --header-height: 60px;
+  --control-height: 40px;
+  --header-height: 64px;
 }
 
 :root[data-theme="light"] {
@@ -153,6 +191,14 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --gradient-figure: var(--gradient-signal);
+}
+
+/* Gradients can't use light-dark(), so dark mode swaps the figure gradient here. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --gradient-figure: var(--gradient-signal);
+  }
 }
 
 /* ---------- Base ---------- */
@@ -742,14 +788,14 @@ select.input {
 
 /* ---------- Field chip, dot and monogram ---------- */
 
-.field-ther { --field: var(--field-ther); --field-ink: var(--field-ther-ink); }
-.field-gene { --field: var(--field-gene); --field-ink: var(--field-gene-ink); }
-.field-ai { --field: var(--field-ai); --field-ink: var(--field-ai-ink); }
-.field-dx { --field: var(--field-dx); --field-ink: var(--field-dx-ink); }
-.field-micro { --field: var(--field-micro); --field-ink: var(--field-micro-ink); }
-.field-ind { --field: var(--field-ind); --field-ink: var(--field-ind-ink); }
-.field-tools { --field: var(--field-tools); --field-ink: var(--field-tools-ink); }
-.field-other { --field: var(--field-other); --field-ink: var(--field-other-ink); }
+.field-ther { --field: var(--field-ther); --field-ink: var(--field-ther-ink); --field-tint: var(--field-ther-tint); --field-solid: var(--field-ther-solid); }
+.field-gene { --field: var(--field-gene); --field-ink: var(--field-gene-ink); --field-tint: var(--field-gene-tint); --field-solid: var(--field-gene-solid); }
+.field-ai { --field: var(--field-ai); --field-ink: var(--field-ai-ink); --field-tint: var(--field-ai-tint); --field-solid: var(--field-ai-solid); }
+.field-dx { --field: var(--field-dx); --field-ink: var(--field-dx-ink); --field-tint: var(--field-dx-tint); --field-solid: var(--field-dx-solid); }
+.field-micro { --field: var(--field-micro); --field-ink: var(--field-micro-ink); --field-tint: var(--field-micro-tint); --field-solid: var(--field-micro-solid); }
+.field-ind { --field: var(--field-ind); --field-ink: var(--field-ind-ink); --field-tint: var(--field-ind-tint); --field-solid: var(--field-ind-solid); }
+.field-tools { --field: var(--field-tools); --field-ink: var(--field-tools-ink); --field-tint: var(--field-tools-tint); --field-solid: var(--field-tools-solid); }
+.field-other { --field: var(--field-other); --field-ink: var(--field-other-ink); --field-tint: var(--field-other-tint); --field-solid: var(--field-other-solid); }
 
 .dot {
   display: inline-block;
@@ -758,6 +804,7 @@ select.input {
   height: 8px;
   border-radius: var(--radius-pill);
   background: var(--field, var(--colour-ink-3));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--field, transparent) 70%, transparent);
 }
 
 .field-chip {
@@ -768,7 +815,7 @@ select.input {
   padding: 2px var(--space-2) 2px 7px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--field) 14%, var(--colour-surface));
+  background: var(--field-tint);
   color: var(--field-ink);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
@@ -778,11 +825,25 @@ select.input {
 
 button.field-chip {
   padding-block: var(--space-1);
-  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  transition: box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
 }
 
 button.field-chip:hover {
-  background: color-mix(in srgb, var(--field) 24%, var(--colour-surface));
+  box-shadow: 0 0 0 1px var(--field), 0 4px 14px color-mix(in srgb, var(--field) 30%, transparent);
+}
+
+button.field-chip:active {
+  transform: scale(0.96);
+}
+
+button.field-chip[aria-pressed="true"] {
+  background: var(--field-solid);
+  color: #ffffff;
+}
+
+button.field-chip[aria-pressed="true"] .dot {
+  background: #ffffff;
+  box-shadow: none;
 }
 
 .chip-count {
@@ -797,8 +858,10 @@ button.field-chip:hover {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--field) 16%, var(--colour-surface));
-  color: var(--field-ink);
+  /* Solid field colour, lit from the top left; white initials pass AA on every solid. */
+  background: linear-gradient(140deg, color-mix(in srgb, var(--field-solid) 72%, #ffffff) -30%, var(--field-solid) 62%);
+  box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--field) 45%, transparent);
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: var(--text-s);
   font-weight: var(--weight-bold);
@@ -808,9 +871,8 @@ button.field-chip:hover {
 .monogram.large {
   width: 72px;
   height: 72px;
-  border-radius: var(--radius-card);
-  background: var(--field);
-  color: light-dark(#ffffff, #0b1513);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--field) 60%, transparent);
   font-size: var(--text-2xl);
 }
 
@@ -2862,7 +2924,7 @@ button.field-chip:hover {
 .field-group-head .count {
   padding: 0 var(--space-2);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--field) 14%, var(--colour-surface));
+  background: var(--field-tint);
   color: var(--field-ink);
   font-size: var(--text-s);
   font-weight: var(--weight-semibold);
