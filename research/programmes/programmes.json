@@ -19,7 +19,11 @@
       "opensDate": "",
       "closesDate": "2026-12-09",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-12",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 9 Dec 2026 on the employer's site."
+      },
       "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
       "applicationState": "",
       "eligibility": {
@@ -67,7 +71,11 @@
       "opensDate": "",
       "closesDate": "2026-10-22",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 22 Oct 2026 on the employer's site."
+      },
       "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
       "applicationState": "",
       "eligibility": {
@@ -115,7 +123,11 @@
       "opensDate": "",
       "closesDate": "2026-10-06",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 6 Oct 2026 on the employer's site."
+      },
       "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
       "applicationState": "",
       "eligibility": {
@@ -163,7 +175,11 @@
       "opensDate": "",
       "closesDate": "2026-10-13",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 13 Oct 2026 on the employer's site."
+      },
       "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
       "applicationState": "",
       "eligibility": {
@@ -213,7 +229,11 @@
       "opensDate": "",
       "closesDate": "2026-10-22",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 22 Oct 2026 on the employer's site."
+      },
       "closesEarly": "Every advert says it \"may close at any point\" and candidates are reviewed regularly. Apply to no more than three GSK adverts.",
       "applicationState": "",
       "eligibility": {
@@ -455,7 +475,11 @@
       "opensDate": "2026-09-04",
       "closesDate": "2026-10-02",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-09",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 4 Sept 2026 and closed 2 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -539,7 +563,11 @@
       "opensDate": "2027-02-18",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2028-02",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 18 Feb 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -674,7 +702,11 @@
       "opensDate": "2026-11-23",
       "closesDate": "2026-12-13",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-11",
+        "closes": "2027-12",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 23 Nov 2026 and closes 13 Dec 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -718,7 +750,11 @@
       "opensDate": "",
       "closesDate": "2026-11-01",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-11",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 1 Nov 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -759,7 +795,11 @@
       "opensDate": "",
       "closesDate": "2026-10-25",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 25 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -844,7 +884,11 @@
       "opensDate": "",
       "closesDate": "2026-10-30",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 30 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -1098,7 +1142,11 @@
       "opensDate": "",
       "closesDate": "2026-10-13",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 13 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -1144,7 +1192,11 @@
       "opensDate": "",
       "closesDate": "2026-10-13",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 13 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -1320,7 +1372,11 @@
       "opensDate": "",
       "closesDate": "2026-10-26",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 26 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -1831,7 +1887,11 @@
       "opensDate": "2026-10-12",
       "closesDate": "",
       "dateStatus": "rolling",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 12 Oct 2026 on the employer's site."
+      },
       "closesEarly": "Rolling deadline: Unilever advises applying early.",
       "applicationState": "",
       "eligibility": {
@@ -1872,7 +1932,11 @@
       "opensDate": "",
       "closesDate": "2026-11-13",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-11",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 13 Nov 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -2046,7 +2110,11 @@
       "opensDate": "",
       "closesDate": "2026-10-06",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closed 6 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -2492,7 +2560,11 @@
       "opensDate": "2026-10",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -2625,7 +2697,11 @@
       "opensDate": "2026-09-01",
       "closesDate": "2026-10-16",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-09",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 1 Sept 2026 and closed 16 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -2669,7 +2745,11 @@
       "opensDate": "2026-09-01",
       "closesDate": "2026-10-16",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-09",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 1 Sept 2026 and closed 16 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -2713,7 +2793,11 @@
       "opensDate": "2026-09-01",
       "closesDate": "2026-10-16",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-09",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 1 Sept 2026 and closed 16 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -2757,7 +2841,11 @@
       "opensDate": "2026-10-28",
       "closesDate": "2026-11-27",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "2027-11",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 28 Oct 2026 and closed 27 Nov 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -2801,7 +2889,11 @@
       "opensDate": "2026-09-08",
       "closesDate": "2026-10-30",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-09",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 8 Sept 2026 and closed 30 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -2842,7 +2934,11 @@
       "opensDate": "2026-10-08",
       "closesDate": "2026-10-30",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 8 Oct 2026 and closed 30 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "closed",
       "eligibility": {
@@ -2996,7 +3092,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3039,7 +3139,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3082,7 +3186,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3125,7 +3233,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3168,7 +3280,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3213,7 +3329,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3256,7 +3376,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3299,7 +3423,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3342,7 +3470,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3387,7 +3519,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3430,7 +3566,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3473,7 +3613,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3518,7 +3662,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3561,7 +3709,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3604,7 +3756,11 @@
       "opensDate": "",
       "closesDate": "2027-01-11",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "",
+        "closes": "2028-01",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) closes 11 Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3649,7 +3805,11 @@
       "opensDate": "2026-10-02",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 2 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3693,7 +3853,11 @@
       "opensDate": "2026-10-01",
       "closesDate": "2026-10-31",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "2027-10",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 1 Oct 2026 and closed 31 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3737,7 +3901,11 @@
       "opensDate": "2027-01",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2028-01",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opens Jan 2027 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3880,11 +4048,11 @@
       "pay": "",
       "places": "",
       "applicationSteps": [],
-      "applyUrl": "https://careers.ukri.org/",
+      "applyUrl": "https://www.isis.stfc.ac.uk/careers/early-careers/",
       "sourceUrl": "https://www.isis.stfc.ac.uk/careers/early-careers/",
       "moreSources": [],
       "lastVerified": "2026-12-11",
-      "notes": "Most ISIS and STFC placements are in physics, engineering, computing and communications. Some suit chemists and biologists, for example the deuteration lab (job boards list a biodeuteration scientist placement). Roles are posted on the UKRI careers site. The UKRI job search builds its results with JavaScript and was not searched for this check.",
+      "notes": "Most ISIS and STFC placements are in physics, engineering, computing and communications. Some suit chemists and biologists, for example the deuteration lab (job boards list a biodeuteration scientist placement). The ISIS page points to STFC's placements page for current roles. The UKRI job search builds its results with JavaScript and was not searched for this check.",
       "careersHubUrl": "https://www.isis.stfc.ac.uk/careers/early-careers/",
       "careersHubSource": "https://www.isis.stfc.ac.uk/careers/early-careers/"
     },
@@ -3905,7 +4073,11 @@
       "opensDate": "2026-10-27",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 27 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3944,7 +4116,11 @@
       "opensDate": "2026-10-12",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 12 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -3984,7 +4160,11 @@
       "opensDate": "2026-10-14",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-10",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 14 Oct 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {
@@ -4024,7 +4204,11 @@
       "opensDate": "2026-11-03",
       "closesDate": "",
       "dateStatus": "confirmed",
-      "expectedWindow": null,
+      "expectedWindow": {
+        "opens": "2027-11",
+        "closes": "",
+        "basis": "Next round (2028–29), assuming the same months a year on. This round (2027–28) opened 3 Nov 2026 on the employer's site."
+      },
       "closesEarly": "",
       "applicationState": "",
       "eligibility": {

@@ -86,6 +86,7 @@ Every programme needs a public source, ideally the company's own careers page. J
 3. Dates:
    - `dateStatus: 'confirmed'` only when the date is on the official page for that cycle. Use `YYYY-MM-DD`, or `YYYY-MM` when the page gives only the month.
    - `'expected'` when you only know last year's timing: leave `opensDate` and `closesDate` empty and fill in `expectedWindow: { opens: 'YYYY-MM', closes: 'YYYY-MM', basis: 'what the page says' }`. The site labels it "Expected: usually opens …".
+   - On any other programme, `expectedWindow` is the likely window of the **next** round (for example 2028–29), worked out from this round's real dates: same months, one year on, with a `basis` that says so. The programme page shows it as "Next round". `check-data.mjs` checks the format and that it comes after this round's dates.
    - `'rolling'` when the company reviews applications as they come in; `'unknown'` when nothing is published.
    - If the company says it may close early or "when filled", put its words in `closesEarly`.
 4. Set `lastVerified` to today's date.

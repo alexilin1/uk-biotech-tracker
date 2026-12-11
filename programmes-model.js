@@ -55,6 +55,26 @@ export function expectedLabel(programme) {
   return parts.length ? `Expected: usually ${parts.join(', ')}` : 'Expected';
 }
 
+// For a programme with its own dates (anything but "expected"), expectedWindow holds the
+// likely window of the NEXT round (for example 2028–29), worked out from this round's real dates.
+// For an "expected" programme it is this round's window, so there is no next-round window.
+export function nextRoundWindow(programme) {
+  if (programme.dateStatus === 'expected') return null;
+  const window = programme.expectedWindow;
+  return window && (window.opens || window.closes) ? window : null;
+}
+
+// "opens Sept 2027, closes Oct 2027"; '' when there is no next-round window.
+export function nextRoundLabel(programme) {
+  const window = nextRoundWindow(programme);
+  if (!window) return '';
+  const when = value => `${monthName(value)} ${value.slice(0, 4)}`;
+  const parts = [];
+  if (window.opens) parts.push(`opens ${when(window.opens)}`);
+  if (window.closes) parts.push(`closes ${when(window.closes)}`);
+  return parts.join(', ');
+}
+
 // Each status has a badge label, a group for the default sort and a colour key
 // (styles.css: .deadline-<tone>).
 export const STATUS_GROUPS = {

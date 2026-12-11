@@ -350,11 +350,20 @@ function checkProgramme(programme) {
   if (programme.dateStatus === 'confirmed' && !programme.opensDate && !programme.closesDate && programme.applicationState !== 'closed') {
     error(owner, '`dateStatus` is confirmed but there is no opensDate or closesDate');
   }
+  // expectedWindow: this round's window for an "expected" programme, otherwise the next round's.
+  const window = programme.expectedWindow;
   if (programme.dateStatus === 'expected') {
-    const window = programme.expectedWindow;
     if (!window || (!window.opens && !window.closes) || !window.basis) error(owner, 'expected dates need `expectedWindow` with opens or closes, and a basis');
-    else for (const key of ['opens', 'closes']) if (window[key] && !isMonth(window[key])) error(owner, `\`expectedWindow.${key}\` should be YYYY-MM`);
     if (programme.opensDate || programme.closesDate) error(owner, 'expected programmes keep their dates in `expectedWindow`, not opensDate/closesDate');
+  } else if (window && ((!window.opens && !window.closes) || !window.basis)) {
+    error(owner, 'a next-round `expectedWindow` needs opens or closes, and a basis');
+  }
+  if (window) {
+    for (const key of ['opens', 'closes']) if (window[key] && !isMonth(window[key])) error(owner, `\`expectedWindow.${key}\` should be YYYY-MM`);
+    if (window.opens && window.closes && window.opens > window.closes) error(owner, '`expectedWindow` opens after it closes');
+    const own = programme.dateStatus === 'expected' ? null : (programme.opensDate || programme.closesDate);
+    const next = window.opens || window.closes;
+    if (own && next && next <= own.slice(0, 7)) error(owner, 'a next-round `expectedWindow` should come after this round\'s dates');
   }
   const opens = dateEdge(programme.opensDate, 'start');
   const closes = dateEdge(programme.closesDate, 'end');

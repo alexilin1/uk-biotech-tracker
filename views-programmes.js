@@ -6,7 +6,7 @@ import { icon } from './icons.js';
 import { formatDay } from './tracker.js';
 import {
   STATUS_GROUPS, YEAR_GROUPS, programmeStatus, formatProgrammeDate, expectedLabel, applicationWindow,
-  parseProgrammeDate, timelineMonths, monthKey, isMonthOnly, applyTarget,
+  parseProgrammeDate, timelineMonths, monthKey, isMonthOnly, applyTarget, nextRoundLabel,
 } from './programmes-model.js';
 import { STAGES, STAGE_LABELS, changedText, calendarNote, hasCalendarDates } from './applications.js';
 
@@ -185,7 +185,17 @@ function fact(label, value, extra = '') {
   return `<div class="fact"><dt>${label}</dt><dd>${value || '<span class="not-found">Not published</span>'}${extra}</dd></div>`;
 }
 
+function nextRoundFact(programme) {
+  const label = nextRoundLabel(programme);
+  if (!label) return '';
+  return fact('Next round', `<span class="expected-text">Expected: ${escapeHtml(label)}</span>`, `<p class="fact-note">Not confirmed. ${escapeHtml(programme.expectedWindow.basis)}</p>`);
+}
+
 function dateFacts(programme, status) {
+  return currentDateFacts(programme, status) + nextRoundFact(programme);
+}
+
+function currentDateFacts(programme, status) {
   if (programme.dateStatus === 'expected') {
     return fact('Dates', `<span class="expected-text">${escapeHtml(expectedLabel(programme))}</span>`, `<p class="fact-note">Not confirmed for this cycle. ${escapeHtml(programme.expectedWindow.basis)}</p>`);
   }

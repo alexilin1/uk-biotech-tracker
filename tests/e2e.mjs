@@ -214,7 +214,9 @@ async function programmeChecks(context, page, tag, width, scheme) {
   const badge = id => page.textContent(`[data-programme-row="${id}"] .deadline`);
   await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
   const first = await page.getAttribute('.programme-row', 'data-programme-row');
-  check(`${tag}: programme badges follow today's date`, first === JIC
+  // Immunocore's placements close on 11 Jan 2027, before the JIC summer school (15 Jan).
+  check(`${tag}: programme badges follow today's date`, first.startsWith('immunocore-yii-')
+    && (await badge(first)) === 'Closing in 6 days'
     && (await badge(JIC)) === 'Closing in 10 days'
     && (await badge('carpmaels-spring-open-day-2027')) === 'Opens Jan 2027'
     && (await badge('crick-sandwich-students-2027')) === 'Closed'
@@ -237,6 +239,12 @@ async function programmeChecks(context, page, tag, width, scheme) {
     check(`${tag}: taken-down adverts have no dead Apply link`,
       sanofi.length === 1 && sanofi[0] === 'https://jobs.sanofi.com/en/early-careers-uk'
       && gsk.length === 1 && gsk[0] === gskHub && hubNote.includes(gskHub), `${sanofi} | ${gsk} | ${hubNote}`);
+    // A closed round shows the expected next round, worked out from its real dates.
+    await page.goto(`${base}#/programmes/pharmaron-synthetic-chemistry-placement-2027`, { waitUntil: 'networkidle' });
+    const facts = await page.$$eval('.fact', items => items.map(item => item.textContent.replace(/\s+/g, ' ').trim()));
+    const next = facts.find(text => text.startsWith('Next round')) || '';
+    check(`${tag}: closed programmes show the expected next round`,
+      next.includes('Expected: opens Sept 2027, closes Oct 2027') && next.includes('Not confirmed'), next);
     await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
   }
   check(`${tag}: closed programmes come last`, await page.evaluate(() => {
