@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-11",
-  "count": 59,
+  "count": 67,
   "programmes": [
     {
       "id": "gsk-global-health-placement-2027",
@@ -2607,6 +2607,338 @@
       "notes": "On 11 December 2026 Almac's page said \"Applications for Almac's 2027/28 Industrial Placement Programme are now closed!\" Placements are in project services, operations, quality, analytical chemistry, chemistry and engineering, and are advertised alongside Almac's other vacancies. Opening and closing dates were not published on Almac's site; job boards list 2027/28 adverts in Craigavon running July 2027 to July 2028, one of which closed on 1 November 2026.",
       "careersHubUrl": "https://www.almacgroup.com/careers/almac-pathways/industrial-placements-at-almac",
       "careersHubSource": "https://www.almacgroup.com/careers/almac-pathways/industrial-placements-at-almac"
+    },
+    {
+      "id": "pharmaron-analytical-chemistry-placement-2027",
+      "company": "Pharmaron",
+      "companySlug": "pharmaron",
+      "companySector": "CRO",
+      "programmeName": "Undergraduate Industrial Placement Student, Analytical Chemistry",
+      "type": "Year in industry",
+      "function": "Manufacturing & quality",
+      "duration": "12 months",
+      "startDate": "Summer 2027",
+      "locations": [
+        "Hoddesdon"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-09-01",
+      "closesDate": "2026-10-16",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Undergraduates who will be in the penultimate or final year of a chemistry-based degree in 2027–28, predicted a 1st or 2:1.",
+        "yearGroups": [
+          "penultimate",
+          "final"
+        ],
+        "subjects": "Chemistry",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Competitive (amount not published)",
+      "places": "",
+      "applicationSteps": [
+        "CV and covering letter"
+      ],
+      "applyUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Analytical-Chemistry/738",
+      "sourceUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Analytical-Chemistry/738",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Two 12-month placements in Analytical Chemistry (one in Material Sciences), starting summer 2027. The advert gives a closing date of 16 October 2026 in its text. CV with modules and predicted grade plus a covering letter, uploaded as one document. Salary \"competitive\". Opening date is the date the advert was posted.",
+      "careersHubUrl": "https://careerssearch.pharmaron.com/jobs/",
+      "careersHubSource": "https://careerssearch.pharmaron.com/jobs/"
+    },
+    {
+      "id": "pharmaron-synthetic-chemistry-placement-2027",
+      "company": "Pharmaron",
+      "companySlug": "pharmaron",
+      "companySector": "CRO",
+      "programmeName": "Undergraduate Industrial Placement Student, Synthetic Chemistry",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "Summer 2027",
+      "locations": [
+        "Hoddesdon"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-09-01",
+      "closesDate": "2026-10-16",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Undergraduates who will be in the penultimate or final year of a chemistry-based degree in 2027–28, predicted a 1st or 2:1.",
+        "yearGroups": [
+          "penultimate",
+          "final"
+        ],
+        "subjects": "Chemistry",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Competitive (amount not published)",
+      "places": "",
+      "applicationSteps": [
+        "CV and covering letter"
+      ],
+      "applyUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Synthetic-Chemistry/739",
+      "sourceUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Synthetic-Chemistry/739",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Process chemistry placement making active pharmaceutical ingredients at scale. Needs a degree with significant organic chemistry. Covering letter required; you can apply to only one Pharmaron placement. Salary \"competitive\". Opening date is the date the advert was posted.",
+      "careersHubUrl": "https://careerssearch.pharmaron.com/jobs/",
+      "careersHubSource": "https://careerssearch.pharmaron.com/jobs/"
+    },
+    {
+      "id": "pharmaron-automation-chemistry-placement-2027",
+      "company": "Pharmaron",
+      "companySlug": "pharmaron",
+      "companySector": "CRO",
+      "programmeName": "Undergraduate Industrial Placement Student, Automation in Chemistry",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "Summer 2027",
+      "locations": [
+        "Hoddesdon"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-09-01",
+      "closesDate": "2026-10-16",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Undergraduates who will be in the penultimate or final year of a chemistry-based degree in 2027–28, predicted a 1st or 2:1.",
+        "yearGroups": [
+          "penultimate",
+          "final"
+        ],
+        "subjects": "Chemistry or chemical engineering",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Competitive (amount not published)",
+      "places": "",
+      "applicationSteps": [
+        "CV and covering letter"
+      ],
+      "applyUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Automation-in-Chemistry/740",
+      "sourceUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Automation-in-Chemistry/740",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "High-throughput experimentation, photo- and flow chemistry in the process chemistry team. Covering letter required; you can apply to only one Pharmaron placement. Salary \"competitive\". Opening date is the date the advert was posted.",
+      "careersHubUrl": "https://careerssearch.pharmaron.com/jobs/",
+      "careersHubSource": "https://careerssearch.pharmaron.com/jobs/"
+    },
+    {
+      "id": "pharmaron-analytical-product-development-placement-2027",
+      "company": "Pharmaron",
+      "companySlug": "pharmaron",
+      "companySector": "CRO",
+      "programmeName": "Undergraduate Industrial Placement Student, Analytical Chemistry (Product Development)",
+      "type": "Year in industry",
+      "function": "Manufacturing & quality",
+      "duration": "12 months",
+      "startDate": "Summer 2027",
+      "locations": [
+        "Hoddesdon"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-10-28",
+      "closesDate": "2026-11-27",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Undergraduates who will be in the penultimate or final year of a chemistry-based degree in 2027–28, predicted a 1st or 2:1.",
+        "yearGroups": [
+          "penultimate",
+          "final"
+        ],
+        "subjects": "Chemistry",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Competitive (amount not published)",
+      "places": "",
+      "applicationSteps": [
+        "CV and covering letter"
+      ],
+      "applyUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Analytical-Chemistry-Product-Development/788",
+      "sourceUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Analytical-Chemistry-Product-Development/788",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "One 12-month placement starting summer 2027. The advert said \"The application deadline for this job has now passed\" on 11 December 2026. Salary \"competitive\". Opening date is the date the advert was posted.",
+      "careersHubUrl": "https://careerssearch.pharmaron.com/jobs/",
+      "careersHubSource": "https://careerssearch.pharmaron.com/jobs/"
+    },
+    {
+      "id": "pharmaron-dmpk-placement-2027",
+      "company": "Pharmaron",
+      "companySlug": "pharmaron",
+      "companySector": "CRO",
+      "programmeName": "Undergraduate Industrial Placement Student - Drug metabolism and pharmacokinetics (DMPK)",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "Summer 2027",
+      "locations": [
+        "Hoddesdon"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-09-08",
+      "closesDate": "2026-10-30",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Undergraduates studying chemistry, biology or pharmacology, predicted a 1st or 2:1.",
+        "yearGroups": [],
+        "subjects": "Chemistry, biology, pharmacology",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Competitive (amount not published)",
+      "places": "",
+      "applicationSteps": [
+        "CV and covering letter"
+      ],
+      "applyUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Drug-metabolism-and-pharmacokinetics-DMPK/744",
+      "sourceUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Drug-metabolism-and-pharmacokinetics-DMPK/744",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Two 12-month placements in bioanalysis and in vitro DMPK, starting summer 2027. Closing date 30 October 2026 is given in the advert text. Salary \"competitive\". Opening date is the date the advert was posted.",
+      "careersHubUrl": "https://careerssearch.pharmaron.com/jobs/",
+      "careersHubSource": "https://careerssearch.pharmaron.com/jobs/"
+    },
+    {
+      "id": "pharmaron-metabolism-rushden-placement-2027",
+      "company": "Pharmaron",
+      "companySlug": "pharmaron",
+      "companySector": "CRO",
+      "programmeName": "Undergraduate Industrial Placement Student - Metabolism",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "12 months",
+      "startDate": "July 2027",
+      "locations": [
+        "Rushden"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-10-08",
+      "closesDate": "2026-10-30",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "closed",
+      "eligibility": {
+        "summary": "Undergraduates studying chemistry, biochemistry, pharmacology or a related chemistry-based subject, predicted a 1st or 2:1.",
+        "yearGroups": [],
+        "subjects": "Chemistry, biochemistry, pharmacology",
+        "placementDegree": "yes"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "Competitive (amount not published)",
+      "places": "",
+      "applicationSteps": [
+        "CV and covering letter"
+      ],
+      "applyUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Metabolism/774",
+      "sourceUrl": "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Metabolism/774",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "A 12-month placement in drug metabolism (Met-ID, ADME), start July 2027. Closing date 30 October 2026 is given in the advert text. Salary \"competitive\". Opening date is the date the advert was posted.",
+      "careersHubUrl": "https://careerssearch.pharmaron.com/jobs/",
+      "careersHubSource": "https://careerssearch.pharmaron.com/jobs/"
+    },
+    {
+      "id": "concept-life-sciences-year-in-industry",
+      "company": "Concept Life Sciences",
+      "companySlug": "concept-life-sciences",
+      "companySector": "CRO",
+      "programmeName": "Year in Industry placements",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "",
+      "startDate": "",
+      "locations": [],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Students looking for a year in industry; no other criteria published.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.conceptlifesciences.com/careers",
+      "sourceUrl": "https://www.conceptlifesciences.com/careers",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "Concept Life Sciences says: \"Our 'Year in Industry' placements offer students hands on experience, working on meaningful projects alongside our expert teams.\" No adverts, dates, sites or pay were published on 11 December 2026.",
+      "careersHubUrl": "https://www.conceptlifesciences.com/careers",
+      "careersHubSource": "https://www.conceptlifesciences.com/careers"
+    },
+    {
+      "id": "lgc-year-in-industry-placements",
+      "company": "LGC",
+      "companySlug": "lgc",
+      "companySector": "CRO",
+      "programmeName": "Year-in-industry placements",
+      "type": "Year in industry",
+      "function": "R&D lab",
+      "duration": "",
+      "startDate": "",
+      "locations": [],
+      "cycle": "Placement 2027–28",
+      "opensDate": "",
+      "closesDate": "",
+      "dateStatus": "unknown",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Not published.",
+        "yearGroups": [],
+        "subjects": "",
+        "placementDegree": "not stated"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [],
+      "applyUrl": "https://www.lgcgroup.com/careers/careers-at-lgc/",
+      "sourceUrl": "https://www.lgcgroup.com/careers/careers-at-lgc/",
+      "moreSources": [],
+      "lastVerified": "2026-12-11",
+      "notes": "LGC's careers page says \"We also provide year-in-industry placements and apprenticeships\", tailored to each site. No adverts were found on 11 December 2026. Job boards show earlier placements in analytical chemistry at Guildford (National Laboratories) and in anti-doping and drug testing at Fordham, Cambridgeshire.",
+      "careersHubUrl": "https://www.lgcgroup.com/careers/careers-at-lgc/",
+      "careersHubSource": "https://www.lgcgroup.com/careers/careers-at-lgc/"
     }
   ]
 }
