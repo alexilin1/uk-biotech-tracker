@@ -211,3 +211,15 @@ Each company's own careers site was opened first. Job boards (Bright Network, Ta
 | Bio-Techne | Out of scope | 0 | Only an 8–12 week customer experience summer internship at Abingdon. |
 | Sartorius, Bruker, Illumina | Not found | 0 | No UK student roles on their job sites. |
 | Promega UK, NEB UK, Horizon (Revvity), Cellular Highways, Genedrive, Abcam | Not found | 0 | No placement adverts. NEB Abingdon has taken placement students before (a Surrey graduate profile), but nothing is advertised. |
+
+## Scale-ups and startups (11 December 2026)
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Immunocore | Found | 15 | 23 year-in-industry adverts on its own Salesforce job site, all closing 11 Jan 2027 (assessment centres 22–25 Feb 2027, start 6 Sept 2027, Abingdon). The 15 that take science students were added. The 8 business-only ones (communications, finance, HR, two IT, legal, market access, marketing) were left out. |
+| Alchemab | Previous cycle only | 0 | Investor job boards list 9–12 month placements for a Sept 2026 start (posted Apr 2026). Its careers page says "We currently have no open positions." |
+| Isomorphic Labs | Not offered | 0 | Its FAQ answers "Not at the moment" to internships and placements. |
+| Bicycle, bit.bio, Recursion (Exscientia), Mogrify, Achilles, Abcam | Not found | 0 | No placement text on their careers pages. |
+| Autolus | Not checked | 0 | Site returned 403. |
+| Verona Pharma | Not found | 0 | Now part of Merck & Co. (the site redirects to merck.com); see MSD. |
+| 250 startups in data.js | Not found | 0 | A crawler opened each startup's home page and careers links and searched for placement text. None advertise an undergraduate placement year; APIS Assay Technologies offers PhD internships only. |
