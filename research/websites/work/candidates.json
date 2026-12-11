@@ -1431,7 +1431,15 @@
    ]
   }
  },
- "ignota-labs": {},
+ "ignota-labs": {
+  "sites": {
+   "https://ignotalabs.ai/": [
+    "https://alumni.ch.cam.ac.uk/cambridge-chemistry-ai-driven-drug-innovation-journey-dr-layla-hosseini-gerami",
+    "https://builtin.com/company/ignota-labs",
+    "https://natlawreview.com/press-releases/ignota-labs-raises-usd-69m-seed-funding-turn-around-failed-drugs"
+   ]
+  }
+ },
  "ikarovec": {
   "linkedin": {
    "https://www.linkedin.com/company/ikarovec/": [
@@ -1497,7 +1505,14 @@
  },
  "intelligent-bio": {},
  "iona-therapeutics": {},
- "isoform-oncology": {},
+ "isoform-oncology": {
+  "sites": {
+   "https://isoformoncology.com/": [
+    "https://www.stevenagecatalyst.com/business/isoform-oncology/",
+    "https://www.zinc.vc/blog/investing-in-isoform-oncology-on-a-mission-to-treat-the-untreatable/"
+   ]
+  }
+ },
  "isogenix": {
   "sites": {
    "https://isogenixtx.com/": [
@@ -1512,17 +1527,72 @@
  },
  "jantomarna-therapeutics": {},
  "janus-biosciences": {},
- "kahu-siliconbio": {},
- "kairos-biotech": {},
- "kalium-health": {},
+ "kahu-siliconbio": {
+  "sites": {
+   "https://kahu.bio/": [
+    "https://www.bioindustry.org/member/khu-siliconbio/",
+    "https://www.sciencecreates.co.uk/companies/kahu-siliconbio"
+   ]
+  }
+ },
+ "kairos-biotech": {
+  "sites": {
+   "https://kairosbiotech.com/": [
+    "https://www.ukspa.org.uk/kairos-biotech-ltd-receives-follow-on-investment-of-e1m-for-transplant-theranostics/"
+   ]
+  }
+ },
+ "kalium-health": {
+  "sites": {
+   "https://kaliumhealth.com/": [
+    "https://enterprisehub.raeng.org.uk/members/tom-collings/",
+    "https://www.cambridgenetwork.co.uk/news/cambridge-spin-out-kalium-health-secures-ps950k-investment",
+    "https://www.enterprise.cam.ac.uk/news/university-spin-out-kalium-health-secures-950k-investment/",
+    "https://www.jbs.cam.ac.uk/ventures/kalium-health"
+   ]
+  }
+ },
  "kargenera": {},
  "katana-bioworks": {},
- "keltic-pharma": {},
+ "keltic-pharma": {
+  "sites": {
+   "https://keltic-pharma.com/": [
+    "https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/kelticpharmatherapeutics",
+    "https://www.gla.ac.uk/news/archiveofnews/2024/december/headline_1136504_en.html"
+   ]
+  }
+ },
  "khott-biotech": {},
- "kindling-bio": {},
- "kinva-bio": {},
+ "kindling-bio": {
+  "sites": {
+   "https://kindlingbio.com/": [
+    "https://deepscienceventures.com/articles/deeptech-from-scratch-3-redirecting-immunity-against-childhood-cancers",
+    "https://jobs.deepscienceventures.com/companies/kindling-bio"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/kindling-bio/": [
+    "https://deepscienceventures.com/articles/deeptech-from-scratch-3-redirecting-immunity-against-childhood-cancers"
+   ]
+  }
+ },
+ "kinva-bio": {
+  "sites": {
+   "https://kinva.bio/": [
+    "https://nordic9.com/companies/kinva-bio/"
+   ]
+  }
+ },
  "kleis-therapeutics": {},
- "laverock-therapeutics": {},
+ "laverock-therapeutics": {
+  "sites": {
+   "https://laverocktx.com/": [
+    "https://mtec-sc.org/life-sciences/laverock-therapeutics",
+    "https://www.bionity.com/en/companies/1047574/laverock-therapeutics.html",
+    "https://www.cambridgenetwork.co.uk/news/laverock-therapeutics-announces-vivo-programmes-oncology-and-genetic-medicine"
+   ]
+  }
+ },
  "linkgevity": {
   "linkedin": {
    "https://www.linkedin.com/company/linkgevity/": [
@@ -1579,7 +1649,17 @@
    ]
   }
  },
- "mana-biosystems": {},
+ "mana-biosystems": {
+  "sites": {
+   "https://flybox.bio/": [
+    "https://granthaminstitute.com/2023/08/10/taking-a-hands-on-approach-to-insect-farming",
+    "https://pressreleases.responsesource.com/newsroom/Flybox/release/103912"
+   ],
+   "https://manabiosystems.com/": [
+    "https://iuk-business-connect.org.uk/casestudy/creating-sustainable-animal-feed-using-insects-and-food-waste/"
+   ]
+  }
+ },
  "mariposa-therapeutics": {},
  "marrabio": {},
  "matchbio": {
@@ -1602,14 +1682,21 @@
   },
   "sites": {
    "https://mechanome.bio/": [
-    "https://www.bioindustry.org/member/mechanome-bio/"
+    "https://www.bioindustry.org/member/mechanome-bio/",
+    "https://www.sciencecreates.co.uk/companies/mechanome-bio"
    ]
   }
  },
  "medinect-bioservices": {},
  "medusa-pharmaceuticals": {},
  "meomics-precision-medicine": {},
- "mesenbio": {},
+ "mesenbio": {
+  "sites": {
+   "https://mesenbio.net/": [
+    "https://maddyness.com/uk/entreprise/mesenbio"
+   ]
+  }
+ },
  "mestag-therapeutics": {
   "linkedin": {
    "https://www.linkedin.com/company/mestag-therapeutics/": [
@@ -1623,7 +1710,14 @@
   }
  },
  "metaguidex": {},
- "microfluidx": {},
+ "microfluidx": {
+  "sites": {
+   "https://microfluidx.co.uk/": [
+    "https://ct.catapult.org.uk/news/press-release-cpi-the-cell-and-gene-therapy-catapult-and-microfluidx-announce-development-of-technology-to-rapidly-scale-up-cell-and-gene-therapy-manufacture",
+    "https://entrepreneurship.blog.jbs.cam.ac.uk/2021/03/02/ignite-innovators-cesare-cejas/"
+   ]
+  }
+ },
  "migration-biotherapeutics": {},
  "mintech-bio": {},
  "mitorx-therapeutics": {
@@ -1639,9 +1733,33 @@
   }
  },
  "mitotype-precision-labs": {},
- "mitra-bio": {},
- "modern-synthesis": {},
- "momentous-therapeutics": {},
+ "mitra-bio": {
+  "sites": {
+   "https://mitrabio.tech/": [
+    "https://www.maddyness.com/uk/2022/10/22/want-to-know-if-your-skincare-is-really-working-meet-mitra-bio/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/mitra-bio/": [
+    "https://www.maddyness.com/uk/2022/10/22/want-to-know-if-your-skincare-is-really-working-meet-mitra-bio/"
+   ]
+  }
+ },
+ "modern-synthesis": {
+  "sites": {
+   "https://modernsynthesis.com/": [
+    "https://www.dezeen.com/2023/04/03/modern-synthesis-bacteria-biomaterial-fabric/",
+    "https://www.imperial.ac.uk/news/252494/plasticfree-vegan-leather-that-dyes-itself/"
+   ]
+  }
+ },
+ "momentous-therapeutics": {
+  "sites": {
+   "https://momentous-therapeutics.com/": [
+    "https://jobs.blueyard.com/companies/momentous-therapeutics"
+   ]
+  }
+ },
  "monument-therapeutics": {},
  "morf-bio": {},
  "multus-biotechnology": {},

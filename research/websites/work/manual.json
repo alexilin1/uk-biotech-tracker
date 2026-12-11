@@ -200,5 +200,33 @@
   "notes": [
    "glycosbiomedical.co.uk is an empty placeholder (About Us and Contact only, copyright 2021); not counted"
   ]
+ },
+ "mana-biosystems": {
+  "reject": {
+   "https://manabiosystems.com/": "domain is parked and for sale on GoDaddy Auctions; the company now trades as Flybox"
+  },
+  "statusNote": "Now trades as Flybox (formerly Mana Biosystems); its site is flybox.bio. It builds containerised insect farms that turn food waste into animal feed."
+ },
+ "mechanome-bio": {
+  "signals": {
+   "https://mechanome.bio/": {
+    "S3": "site is 'Mechanome Bio Ltd', Cambridge UK, a mechanobiology drug discovery platform, matching the record's city and focus"
+   }
+  }
+ },
+ "momentous-therapeutics": {
+  "notes": [
+   "momentous-therapeutics.com is a one-line placeholder (email and a Harston Mill, Cambridge address); only one signal, not confirmed"
+  ]
+ },
+ "lir-therapeutics": {
+  "signals": {
+   "https://www.lirtx.com/": {
+    "S3": "site describes AI-redesigned AAV viral vectors for gene therapy, matching the Cell and Gene Therapy Catapult announcement"
+   }
+  },
+  "notes": [
+   "lirtx.com matches on content only; no independent page seen linking it, so it is in review"
+  ]
  }
 }

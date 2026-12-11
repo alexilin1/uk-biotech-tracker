@@ -1443,6 +1443,16 @@
   "interns": "",
   "confidence": "high"
  },
+ "ignota-labs": {
+  "website": "https://www.ignotalabs.ai/",
+  "websiteSource": "https://alumni.ch.cam.ac.uk/cambridge-chemistry-ai-driven-drug-innovation-journey-dr-layla-hosseini-gerami",
+  "careersUrl": "https://apply.workable.com/ignota-labs/",
+  "careersSource": "https://www.ignotalabs.ai/",
+  "linkedin": "https://www.linkedin.com/company/ignotalabs/",
+  "linkedinSource": "https://www.ignotalabs.ai/",
+  "interns": "",
+  "confidence": "high"
+ },
  "ikarovec": {
   "website": "https://ikarovec.com/",
   "websiteSource": "https://www.bioindustry.org/member/ikarovec-limited/",
@@ -1493,6 +1503,16 @@
   "interns": "",
   "confidence": "high"
  },
+ "isoform-oncology": {
+  "website": "https://www.isoformoncology.com/",
+  "websiteSource": "https://www.isoformoncology.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
  "isogenix": {
   "website": "https://isogenixtx.com/",
   "websiteSource": "https://isogenixtx.com/",
@@ -1500,6 +1520,86 @@
   "careersSource": "",
   "linkedin": "https://www.linkedin.com/company/isogenixtx-limited/",
   "linkedinSource": "https://isogenixtx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "jantomarna-therapeutics": {
+  "website": "https://www.jantomarna.co.uk/",
+  "websiteSource": "https://www.jantomarna.co.uk/legal-notice/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "kahu-siliconbio": {
+  "website": "https://kahu.bio/",
+  "websiteSource": "https://www.bioindustry.org/member/khu-siliconbio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/kahu-silicon-bio/",
+  "linkedinSource": "https://kahu.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "kairos-biotech": {
+  "website": "https://kairosbiotech.com/",
+  "websiteSource": "https://kairosbiotech.com/contact.html",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "kalium-health": {
+  "website": "https://www.kaliumhealth.com/",
+  "websiteSource": "https://www.kaliumhealth.com/privacy-policy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/kaliumhealth/",
+  "linkedinSource": "https://www.kaliumhealth.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "keltic-pharma": {
+  "website": "https://keltic-pharma.com/",
+  "websiteSource": "https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/kelticpharmatherapeutics",
+  "careersUrl": "https://keltic-pharma.com/careers-2/",
+  "careersSource": "https://keltic-pharma.com/",
+  "linkedin": "https://www.linkedin.com/company/keltic-pharma-therapeutics/",
+  "linkedinSource": "https://keltic-pharma.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "kindling-bio": {
+  "website": "https://www.kindlingbio.com/",
+  "websiteSource": "https://deepscienceventures.com/articles/deeptech-from-scratch-3-redirecting-immunity-against-childhood-cancers",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/kindling-bio/",
+  "linkedinSource": "https://www.kindlingbio.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "kinva-bio": {
+  "website": "https://kinva.bio/",
+  "websiteSource": "https://kinva.bio/",
+  "careersUrl": "https://kinva.bio/jobs",
+  "careersSource": "https://kinva.bio/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "laverock-therapeutics": {
+  "website": "https://www.laverocktx.com/",
+  "websiteSource": "https://www.laverocktx.com/terms-conditions",
+  "careersUrl": "https://www.laverocktx.com/careers",
+  "careersSource": "https://www.laverocktx.com/",
+  "linkedin": "https://www.linkedin.com/company/laverock-tx/",
+  "linkedinSource": "https://www.laverocktx.com/",
   "interns": "",
   "confidence": "high"
  },
@@ -1543,6 +1643,17 @@
   "interns": "",
   "confidence": "high"
  },
+ "mana-biosystems": {
+  "website": "https://flybox.bio/",
+  "websiteSource": "https://granthaminstitute.com/2023/08/10/taking-a-hands-on-approach-to-insect-farming",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/flyboxuk/",
+  "linkedinSource": "https://flybox.bio/",
+  "interns": "",
+  "confidence": "high",
+  "statusNote": "Now trades as Flybox (formerly Mana Biosystems); its site is flybox.bio. It builds containerised insect farms that turn food waste into animal feed."
+ },
  "matchbio": {
   "website": "https://www.matchbiotx.com/",
   "websiteSource": "https://www.oxfordscienceenterprises.com/portfolio/matchbio",
@@ -1552,6 +1663,26 @@
   "linkedinSource": "",
   "interns": "",
   "confidence": "high"
+ },
+ "mechanome-bio": {
+  "website": "https://www.mechanome.bio/",
+  "websiteSource": "https://www.bioindustry.org/member/mechanome-bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/mechanomebio/",
+  "linkedinSource": "https://www.mechanome.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "mesenbio": {
+  "website": "https://www.mesenbio.net/",
+  "websiteSource": "https://maddyness.com/uk/entreprise/mesenbio",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/mesenbio/",
+  "linkedinSource": "https://www.mesenbio.net/",
+  "interns": "",
+  "confidence": "medium"
  },
  "mestag-therapeutics": {
   "website": "https://www.mestagtherapeutics.com/",
@@ -1570,6 +1701,26 @@
   "careersSource": "https://mitorxtherapeutics.com/",
   "linkedin": "https://www.linkedin.com/company/mitorx-therapeutics/",
   "linkedinSource": "https://mitorxtherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "mitra-bio": {
+  "website": "https://mitra.bio/",
+  "websiteSource": "https://mitra.bio/terms-and-conditions",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/mitra-bio/",
+  "linkedinSource": "https://mitra.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "modern-synthesis": {
+  "website": "https://www.modernsynthesis.com/",
+  "websiteSource": "https://www.modernsynthesis.com/legal",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/mod-synth/",
+  "linkedinSource": "https://www.modernsynthesis.com/",
   "interns": "",
   "confidence": "high"
  },

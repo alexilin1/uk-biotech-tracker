@@ -18,6 +18,12 @@
   "final": "https://alderleypark.co.uk/news/2024/5/1/crobio-secures-155-million-to-enhance-agricultural-drought-resilience-with-soil-microbes-producing-sponge-like-biomaterials",
   "fetched": "2026-12-11"
  },
+ "https://alliancerm.org/?p=11651": {
+  "url": "https://alliancerm.org/?p=11651",
+  "status": 404,
+  "final": "https://alliancerm.org/?p=11651",
+  "fetched": "2026-12-11"
+ },
  "https://asbp.org.uk/member/biozeroc-ltd": {
   "url": "https://asbp.org.uk/member/biozeroc-ltd",
   "status": 404,
@@ -28,6 +34,12 @@
   "url": "https://bayes-centre.ed.ac.uk/accelerating-entrepreneurship/ai-accelerator/ai-accelerator-alumni/the-edinburgh-ai-accelerator-cohort/carcinotech",
   "status": 404,
   "final": "https://bayes-centre.ed.ac.uk/accelerating-entrepreneurship/ai-accelerator/ai-accelerator-alumni/the-edinburgh-ai-accelerator-cohort/carcinotech",
+  "fetched": "2026-12-11"
+ },
+ "https://bif.bio.org/speakers/jenny-barnett": {
+  "url": "https://bif.bio.org/speakers/jenny-barnett",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
   "fetched": "2026-12-11"
  },
  "https://bif.bio.org/speakers/soumya-palliyil": {
@@ -50,6 +62,13 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://blogs.cardiff.ac.uk/medicentre/?p=64": {
+  "url": "https://blogs.cardiff.ac.uk/medicentre/?p=64",
+  "status": 403,
+  "final": "https://blogs.cardiff.ac.uk/medicentre/?p=64",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://bpjw.bio.org/participating-companies/pharmenable-tx": {
   "url": "https://bpjw.bio.org/participating-companies/pharmenable-tx",
   "status": 404,
@@ -67,6 +86,13 @@
   "url": "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech",
   "status": 429,
   "final": "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://businessweekly.co.uk/posts/kalium-health-recruits-first-clinical-study-patients-as-it-eyes-100bn-a-year-us-kidney": {
+  "url": "https://businessweekly.co.uk/posts/kalium-health-recruits-first-clinical-study-patients-as-it-eyes-100bn-a-year-us-kidney",
+  "status": 429,
+  "final": "https://businessweekly.co.uk/posts/kalium-health-recruits-first-clinical-study-patients-as-it-eyes-100bn-a-year-us-kidney",
   "via": "curl",
   "fetched": "2026-12-11"
  },
@@ -95,6 +121,12 @@
   "final": "https://convention.bio.org/exhibitors/cytospire-therapeutics",
   "fetched": "2026-12-11"
  },
+ "https://convention.bio.org/exhibitors/medinect-ophtho": {
+  "url": "https://convention.bio.org/exhibitors/medinect-ophtho",
+  "status": 404,
+  "final": "https://convention.bio.org/exhibitors/medinect-ophtho",
+  "fetched": "2026-12-11"
+ },
  "https://convention.bio.org/exhibitors/orfonyx": {
   "url": "https://convention.bio.org/exhibitors/orfonyx",
   "status": 404,
@@ -105,6 +137,12 @@
   "url": "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix",
   "status": 404,
   "final": "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix",
+  "fetched": "2026-12-11"
+ },
+ "https://edu.rsc.org/job-profiles/co-founder-and-machine-learning-lead-of-tech-startup-ignota-labs/4017178.article": {
+  "url": "https://edu.rsc.org/job-profiles/co-founder-and-machine-learning-lead-of-tech-startup-ignota-labs/4017178.article",
+  "status": 405,
+  "final": "https://edu.rsc.org/job-profiles/co-founder-and-machine-learning-lead-of-tech-startup-ignota-labs/4017178.article",
   "fetched": "2026-12-11"
  },
  "https://funding.tech.eu/companies/6D1A9401-19D0-4DE3-916E-489B8985FF8B": {
@@ -144,6 +182,12 @@
   "url": "https://lboro.ac.uk/departments/chemistry/staff/mark-platt/",
   "status": 404,
   "final": "https://www.lboro.ac.uk/departments/chemistry/staff/mark-platt/",
+  "fetched": "2026-12-11"
+ },
+ "https://longevity.technology/news/advanced-aesthetics-trailblazer-focus-mitrabio/": {
+  "url": "https://longevity.technology/news/advanced-aesthetics-trailblazer-focus-mitrabio/",
+  "status": 502,
+  "final": "https://longevity.technology/news/advanced-aesthetics-trailblazer-focus-mitrabio/",
   "fetched": "2026-12-11"
  },
  "https://longevity.technology/news/gene-therapy-startup-targets-aging-itself-to-combat-blinding-disease/": {
@@ -594,6 +638,20 @@
   "final": "https://www.cancer.ox.ac.uk/news/new-oxford-spin-out-singula-bio-launches",
   "fetched": "2026-12-11"
  },
+ "https://www.cardiff.ac.uk/news/view/2585201-scientists-develop-single-blood-test-to-measure-t-cell-and-antibody-response-to-sars-cov-2": {
+  "url": "https://www.cardiff.ac.uk/news/view/2585201-scientists-develop-single-blood-test-to-measure-t-cell-and-antibody-response-to-sars-cov-2",
+  "status": 403,
+  "final": "https://www.cardiff.ac.uk/news/view/2585201-scientists-develop-single-blood-test-to-measure-t-cell-and-antibody-response-to-sars-cov-2",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.cardiff.ac.uk/news/view/2823307-immunoserv-join-cardiff-medicentre": {
+  "url": "https://www.cardiff.ac.uk/news/view/2823307-immunoserv-join-cardiff-medicentre",
+  "status": 403,
+  "final": "https://www.cardiff.ac.uk/news/view/2823307-immunoserv-join-cardiff-medicentre",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.clarehall.cam.ac.uk/news/biotryp-therapeutics-co-founded-by-dr-jehangir-cama-secures-funding-to-advance-novel-biofilm-inhibiting-technology/": {
   "url": "https://www.clarehall.cam.ac.uk/news/biotryp-therapeutics-co-founded-by-dr-jehangir-cama-secures-funding-to-advance-novel-biofilm-inhibiting-technology/",
   "status": 404,
@@ -617,6 +675,13 @@
   "url": "https://www.eurekamagazine.co.uk/content/technology/the-ocean-sensing-plastic-that-only-degrades-in-the-sea-by-eva-biosystems",
   "status": 403,
   "final": "https://www.eurekamagazine.co.uk/content/technology/the-ocean-sensing-plastic-that-only-degrades-in-the-sea-by-eva-biosystems",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.fastcompany.com/90876377/these-textiles-were-grown-by-bacteria": {
+  "url": "https://www.fastcompany.com/90876377/these-textiles-were-grown-by-bacteria",
+  "status": 403,
+  "final": "https://www.fastcompany.com/90876377/these-textiles-were-grown-by-bacteria",
   "via": "curl",
   "fetched": "2026-12-11"
  },
@@ -664,6 +729,13 @@
   "url": "https://www.kcl.ac.uk/people/professor-maya-thanou",
   "status": 404,
   "final": "https://www.kcl.ac.uk/people/professor-maya-thanou",
+  "fetched": "2026-12-11"
+ },
+ "https://www.labiotech.eu/gene-cell-therapy/microfluidx-cell-therapy-microfluidics/": {
+  "url": "https://www.labiotech.eu/gene-cell-therapy/microfluidx-cell-therapy-microfluidics/",
+  "status": 403,
+  "final": "https://www.labiotech.eu/gene-cell-therapy/microfluidx-cell-therapy-microfluidics/",
+  "via": "curl",
   "fetched": "2026-12-11"
  },
  "https://www.labiotech.eu/in-depth/carcinotech-drug-discovery-3d-printed-tumors/": {
@@ -715,6 +787,12 @@
   "url": "https://www.ncl.ac.uk/press/articles/latest/2019/08/atelerixfunding",
   "status": 404,
   "final": "https://www.ncl.ac.uk/press/articles/latest/2019/08/atelerixfunding",
+  "fetched": "2026-12-11"
+ },
+ "https://www.outsourcedpharma.com/doc/vectorbuilder-and-lir-therapeutics-partner-to-advance-aav-capsids-designed-for-clinical-success-0001": {
+  "url": "https://www.outsourcedpharma.com/doc/vectorbuilder-and-lir-therapeutics-partner-to-advance-aav-capsids-designed-for-clinical-success-0001",
+  "status": 410,
+  "final": "https://www.outsourcedpharma.com/doc/vectorbuilder-and-lir-therapeutics-partner-to-advance-aav-capsids-designed-for-clinical-success-0001",
   "fetched": "2026-12-11"
  },
  "https://www.ox.ac.uk/news/2021-02-25-singula-bio-new-oxford-spin-out-company-cancer-need-not-be-fatal-0": {
@@ -774,6 +852,13 @@
   "url": "https://www.reinforcedplastics.com/content/news/plant-based-composites",
   "status": 404,
   "final": "https://www.reinforcedplastics.com/content/news/plant-based-composites",
+  "fetched": "2026-12-11"
+ },
+ "https://www.southwales.ac.uk/business/success-stories/meomics/": {
+  "url": "https://www.southwales.ac.uk/business/success-stories/meomics/",
+  "status": 403,
+  "final": "https://www.southwales.ac.uk/business/success-stories/meomics/",
+  "via": "curl",
   "fetched": "2026-12-11"
  },
  "https://www.startuphub.ai/startups/biocortex.md": {

@@ -128,5 +128,35 @@
     ]
    }
   ]
+ },
+ "jantomarna-therapeutics": {
+  "sites": [
+   {
+    "url": "https://jantomarna.co.uk/",
+    "sources": [
+     "search: \"Jantomarna Therapeutics Leicester\""
+    ]
+   }
+  ]
+ },
+ "kahu-siliconbio": {
+  "sites": [
+   {
+    "url": "https://kahu.bio/",
+    "sources": [
+     "search: \"Kahu SiliconBio Edinburgh Teuta Pilizota James Flewellen\""
+    ]
+   }
+  ]
+ },
+ "lir-therapeutics": {
+  "sites": [
+   {
+    "url": "https://www.lirtx.com/",
+    "sources": [
+     "search: \"Lir Therapeutics nAAVigator AAV capsid website\""
+    ]
+   }
+  ]
  }
 }

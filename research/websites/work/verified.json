@@ -2142,26 +2142,6 @@
    }
   }
  ],
- "mechanome-bio": [
-  {
-   "url": "https://mechanome.bio/",
-   "independent": [
-    "https://www.bioindustry.org/member/mechanome-bio/"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://www.mechanome.bio/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.bioindustry.org/member/mechanome-bio/"
-   },
-   "confidence": "low",
-   "linkedin": {
-    "url": "https://www.linkedin.com/company/mechanomebio/",
-    "source": "https://www.mechanome.bio/"
-   }
-  }
- ],
  "mestag-therapeutics": [
   {
    "url": "https://mestagtherapeutics.com/",
@@ -4464,6 +4444,410 @@
     "url": "https://www.linkedin.com/company/93135518/",
     "source": "https://ifastdiagnostics.com/"
    }
+  }
+ ],
+ "ignota-labs": [
+  {
+   "url": "https://ignotalabs.ai/",
+   "independent": [
+    "https://alumni.ch.cam.ac.uk/cambridge-chemistry-ai-driven-drug-innovation-journey-dr-layla-hosseini-gerami",
+    "https://builtin.com/company/ignota-labs",
+    "https://natlawreview.com/press-releases/ignota-labs-raises-usd-69m-seed-funding-turn-around-failed-drugs"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.ignotalabs.ai/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB4 0WS shown on https://www.ignotalabs.ai/",
+    "S2": "linked from https://alumni.ch.cam.ac.uk/cambridge-chemistry-ai-driven-drug-innovation-journey-dr-layla-hosseini-gerami, https://builtin.com/company/ignota-labs, https://natlawreview.com/press-releases/ignota-labs-raises-usd-69m-seed-funding-turn-around-failed-drugs",
+    "S3": "names didier landais, joanna smart, jordan lane"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://apply.workable.com/ignota-labs/",
+    "source": "https://www.ignotalabs.ai/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/ignotalabs/",
+    "source": "https://www.ignotalabs.ai/"
+   }
+  }
+ ],
+ "isoform-oncology": [
+  {
+   "url": "https://isoformoncology.com/",
+   "independent": [
+    "https://www.stevenagecatalyst.com/business/isoform-oncology/",
+    "https://www.zinc.vc/blog/investing-in-isoform-oncology-on-a-mission-to-treat-the-untreatable/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.isoformoncology.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 16014187 shown on https://www.isoformoncology.com/",
+    "S2": "linked from https://www.stevenagecatalyst.com/business/isoform-oncology/, https://www.zinc.vc/blog/investing-in-isoform-oncology-on-a-mission-to-treat-the-untreatable/",
+    "S3": "names emilie syed, lee larcombe, sarah morgan"
+   },
+   "confidence": "high"
+  }
+ ],
+ "jantomarna-therapeutics": [
+  {
+   "url": "https://jantomarna.co.uk/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Jantomarna Therapeutics Leicester\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.jantomarna.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 16717863 shown on https://www.jantomarna.co.uk/legal-notice/",
+    "S3": "names anne willis, james thaventhiran, tobias haar"
+   },
+   "confidence": "high"
+  }
+ ],
+ "kahu-siliconbio": [
+  {
+   "url": "https://kahu.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/khu-siliconbio/",
+    "https://www.sciencecreates.co.uk/companies/kahu-siliconbio"
+   ],
+   "notes": [
+    "domain shown in search: \"Kahu SiliconBio Edinburgh Teuta Pilizota James Flewellen\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://kahu.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/khu-siliconbio/, https://www.sciencecreates.co.uk/companies/kahu-siliconbio",
+    "S3": "names james flewellen, teuta pilizota"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/kahu-silicon-bio/",
+    "source": "https://kahu.bio/"
+   }
+  }
+ ],
+ "kairos-biotech": [
+  {
+   "url": "https://kairosbiotech.com/",
+   "independent": [
+    "https://www.ukspa.org.uk/kairos-biotech-ltd-receives-follow-on-investment-of-e1m-for-transplant-theranostics/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://kairosbiotech.com/index.html",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12188499 shown on https://kairosbiotech.com/contact.html",
+    "S2": "linked from https://www.ukspa.org.uk/kairos-biotech-ltd-receives-follow-on-investment-of-e1m-for-transplant-theranostics/"
+   },
+   "confidence": "high"
+  }
+ ],
+ "kalium-health": [
+  {
+   "url": "https://kaliumhealth.com/",
+   "independent": [
+    "https://enterprisehub.raeng.org.uk/members/tom-collings/",
+    "https://www.cambridgenetwork.co.uk/news/cambridge-spin-out-kalium-health-secures-ps950k-investment",
+    "https://www.enterprise.cam.ac.uk/news/university-spin-out-kalium-health-secures-950k-investment/",
+    "https://www.jbs.cam.ac.uk/ventures/kalium-health"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.kaliumhealth.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11534901 shown on https://www.kaliumhealth.com/privacy-policy",
+    "S2": "linked from https://enterprisehub.raeng.org.uk/members/tom-collings/, https://www.cambridgenetwork.co.uk/news/cambridge-spin-out-kalium-health-secures-ps950k-investment, https://www.enterprise.cam.ac.uk/news/university-spin-out-kalium-health-secures-950k-investment/",
+    "S3": "names fiona karet"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/kaliumhealth/",
+    "source": "https://www.kaliumhealth.com/"
+   }
+  }
+ ],
+ "keltic-pharma": [
+  {
+   "url": "https://keltic-pharma.com/",
+   "independent": [
+    "https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/kelticpharmatherapeutics",
+    "https://www.gla.ac.uk/news/archiveofnews/2024/december/headline_1136504_en.html"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://keltic-pharma.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode G11 6EW shown on https://keltic-pharma.com/",
+    "S2": "linked from https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/kelticpharmatherapeutics, https://www.gla.ac.uk/news/archiveofnews/2024/december/headline_1136504_en.html",
+    "S3": "names andrew tobin, graeme milligan"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://keltic-pharma.com/careers-2/",
+    "source": "https://keltic-pharma.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/keltic-pharma-therapeutics/",
+    "source": "https://keltic-pharma.com/"
+   }
+  }
+ ],
+ "kindling-bio": [
+  {
+   "url": "https://kindlingbio.com/",
+   "independent": [
+    "https://deepscienceventures.com/articles/deeptech-from-scratch-3-redirecting-immunity-against-childhood-cancers",
+    "https://jobs.deepscienceventures.com/companies/kindling-bio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.kindlingbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://deepscienceventures.com/articles/deeptech-from-scratch-3-redirecting-immunity-against-childhood-cancers, https://jobs.deepscienceventures.com/companies/kindling-bio",
+    "S3": "names aleck jones, deep ventures"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/kindling-bio/",
+    "source": "https://www.kindlingbio.com/"
+   }
+  }
+ ],
+ "kinva-bio": [
+  {
+   "url": "https://kinva.bio/",
+   "independent": [
+    "https://nordic9.com/companies/kinva-bio/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://kinva.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 16229422 shown on https://kinva.bio/",
+    "S2": "linked from https://nordic9.com/companies/kinva-bio/",
+    "S3": "same technology (process, production, project)"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://kinva.bio/jobs",
+    "source": "https://kinva.bio/"
+   }
+  }
+ ],
+ "laverock-therapeutics": [
+  {
+   "url": "https://laverocktx.com/",
+   "independent": [
+    "https://mtec-sc.org/life-sciences/laverock-therapeutics",
+    "https://www.bionity.com/en/companies/1047574/laverock-therapeutics.html",
+    "https://www.cambridgenetwork.co.uk/news/laverock-therapeutics-announces-vivo-programmes-oncology-and-genetic-medicine"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.laverocktx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13508159 shown on https://www.laverocktx.com/terms-conditions",
+    "S2": "linked from https://mtec-sc.org/life-sciences/laverock-therapeutics, https://www.bionity.com/en/companies/1047574/laverock-therapeutics.html, https://www.cambridgenetwork.co.uk/news/laverock-therapeutics-announces-vivo-programmes-oncology-and-genetic-medicine",
+    "S3": "names david venables, gilad gershon, lisa deschamps"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.laverocktx.com/careers",
+    "source": "https://www.laverocktx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/laverock-tx/",
+    "source": "https://www.laverocktx.com/"
+   }
+  }
+ ],
+ "mechanome-bio": [
+  {
+   "url": "https://mechanome.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/mechanome-bio/",
+    "https://www.sciencecreates.co.uk/companies/mechanome-bio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.mechanome.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/mechanome-bio/, https://www.sciencecreates.co.uk/companies/mechanome-bio"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mechanomebio/",
+    "source": "https://www.mechanome.bio/"
+   }
+  }
+ ],
+ "mesenbio": [
+  {
+   "url": "https://mesenbio.net/",
+   "independent": [
+    "https://maddyness.com/uk/entreprise/mesenbio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.mesenbio.net/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://maddyness.com/uk/entreprise/mesenbio",
+    "S3": "names david kuntin, david simpson, jason goldstein"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mesenbio/",
+    "source": "https://www.mesenbio.net/"
+   }
+  }
+ ],
+ "mitra-bio": [
+  {
+   "url": "https://mitrabio.tech/",
+   "independent": [
+    "https://www.maddyness.com/uk/2022/10/22/want-to-know-if-your-skincare-is-really-working-meet-mitra-bio/"
+   ],
+   "notes": [
+    "redirects to mitra.bio"
+   ],
+   "status": 200,
+   "final": "https://mitra.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12542435 shown on https://mitra.bio/terms-and-conditions",
+    "S2": "linked from https://www.maddyness.com/uk/2022/10/22/want-to-know-if-your-skincare-is-really-working-meet-mitra-bio/",
+    "S3": "names shakiba kaveh"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mitra-bio/",
+    "source": "https://mitra.bio/"
+   }
+  }
+ ],
+ "modern-synthesis": [
+  {
+   "url": "https://modernsynthesis.com/",
+   "independent": [
+    "https://www.dezeen.com/2023/04/03/modern-synthesis-bacteria-biomaterial-fabric/",
+    "https://www.imperial.ac.uk/news/252494/plasticfree-vegan-leather-that-dyes-itself/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.modernsynthesis.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12085226 shown on https://www.modernsynthesis.com/legal",
+    "S2": "linked from https://www.dezeen.com/2023/04/03/modern-synthesis-bacteria-biomaterial-fabric/, https://www.imperial.ac.uk/news/252494/plasticfree-vegan-leather-that-dyes-itself/",
+    "S3": "same city (london) and technology (leather, material, performance, project)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/mod-synth/",
+    "source": "https://www.modernsynthesis.com/"
+   }
+  }
+ ],
+ "momentous-therapeutics": [
+  {
+   "url": "https://momentous-therapeutics.com/",
+   "independent": [
+    "https://jobs.blueyard.com/companies/momentous-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://momentous-therapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://jobs.blueyard.com/companies/momentous-therapeutics"
+   },
+   "confidence": "low"
+  }
+ ],
+ "lir-therapeutics": [
+  {
+   "url": "https://www.lirtx.com/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Lir Therapeutics nAAVigator AAV capsid website\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.lirtx.com/",
+   "name_on_site": true,
+   "signals": {},
+   "confidence": "low"
+  }
+ ],
+ "mana-biosystems": [
+  {
+   "url": "https://flybox.bio/",
+   "independent": [
+    "https://granthaminstitute.com/2023/08/10/taking-a-hands-on-approach-to-insect-farming",
+    "https://pressreleases.responsesource.com/newsroom/Flybox/release/103912"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://flybox.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode W1S 4BS shown on https://flybox.bio/contact",
+    "S2": "linked from https://granthaminstitute.com/2023/08/10/taking-a-hands-on-approach-to-insect-farming, https://pressreleases.responsesource.com/newsroom/Flybox/release/103912",
+    "S3": "names philip simpson, thomas stringer"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/flyboxuk/",
+    "source": "https://flybox.bio/"
+   }
+  },
+  {
+   "url": "https://manabiosystems.com/",
+   "independent": [
+    "https://iuk-business-connect.org.uk/casestudy/creating-sustainable-animal-feed-using-insects-and-food-waste/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://manabiosystems.com/lander",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://iuk-business-connect.org.uk/casestudy/creating-sustainable-animal-feed-using-insects-and-food-waste/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "microfluidx": [
+  {
+   "url": "https://microfluidx.co.uk/",
+   "independent": [
+    "https://ct.catapult.org.uk/news/press-release-cpi-the-cell-and-gene-therapy-catapult-and-microfluidx-announce-development-of-technology-to-rapidly-scale-up-cell-and-gene-therapy-manufacture",
+    "https://entrepreneurship.blog.jbs.cam.ac.uk/2021/03/02/ignite-innovators-cesare-cejas/"
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error [Errno 104] Connection reset by peer>)"
+   ],
+   "status": 0,
+   "final": "https://microfluidx.co.uk/",
+   "confidence": "none"
   }
  ]
 }

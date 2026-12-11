@@ -860,5 +860,224 @@
   "queries": [
    "iFAST Diagnostics Whiteley Southampton antibiotic susceptibility"
   ]
+ },
+ "ignota-labs": {
+  "queries": [
+   "Ignota Labs Cambridge drug toxicity Layla Hosseini-Gerami"
+  ]
+ },
+ "immunoserv": {
+  "queries": [
+   "ImmunoServ Cardiff Andrew Godkin T cell assay"
+  ]
+ },
+ "intelligent-bio": {
+  "queries": [
+   "Intelligent Bio London Vasanth Balla Paracelsus"
+  ],
+  "note": "no results about the company"
+ },
+ "iona-therapeutics": {
+  "queries": [
+   "Iona Therapeutics Amrita Ahluwalia nitrate"
+  ],
+  "note": "results only about Prof Ahluwalia's research"
+ },
+ "isoform-oncology": {
+  "queries": [
+   "Isoform Oncology Stevenage Lee Larcombe"
+  ]
+ },
+ "jantomarna-therapeutics": {
+  "queries": [
+   "Jantomarna Therapeutics Leicester"
+  ],
+  "note": "a CB Insights result shows jantomarna.co.uk and gives Rugby as the base"
+ },
+ "janus-biosciences": {
+  "queries": [
+   "Janus Biosciences London Ramneek Johal 3D scaffold"
+  ]
+ },
+ "kahu-siliconbio": {
+  "queries": [
+   "Kahu SiliconBio Edinburgh Teuta Pilizota James Flewellen"
+  ],
+  "aliases": [
+   "Kahu Bio",
+   "K\u0101hu"
+  ]
+ },
+ "kairos-biotech": {
+  "queries": [
+   "Kairos Biotech St Asaph epitope mimics immunosuppression"
+  ]
+ },
+ "kalium-health": {
+  "queries": [
+   "Kalium Health Cambridge Fiona Karet potassium"
+  ]
+ },
+ "kargenera": {
+  "queries": [
+   "Kargenera Salim Khakoo natural killer cell",
+   "\"Kargenera\" Southampton NK cell therapy company"
+  ],
+  "note": "only a CB Insights profile"
+ },
+ "katana-bioworks": {
+  "queries": [
+   "Katana Bioworks Edinburgh phage discovery cell-free",
+   "\"Katana Bioworks\" phage"
+  ],
+  "note": "no results about the company"
+ },
+ "keltic-pharma": {
+  "queries": [
+   "Keltic Pharma Glasgow Poonam Malik Graeme Milligan"
+  ],
+  "aliases": [
+   "Keltic Pharma Therapeutics"
+  ]
+ },
+ "khott-biotech": {
+  "queries": [
+   "Khott Biotech Bradford Mohammed Khot PDPatch"
+  ],
+  "note": "no results about the company"
+ },
+ "kindling-bio": {
+  "queries": [
+   "Kindling Bio London Jeffrey Drew Aleck Jones Deep Science Ventures"
+  ]
+ },
+ "kinva-bio": {
+  "queries": [
+   "Kinva Bio Cambridge James Dunce"
+  ]
+ },
+ "kleis-therapeutics": {
+  "queries": [
+   "Kleis Therapeutics Birmingham Martin Griffin transglutaminase"
+  ],
+  "note": "results only about Isterian Biotech, another company founded on Prof Griffin's research"
+ },
+ "laverock-therapeutics": {
+  "queries": [
+   "Laverock Therapeutics gene control Chandler's Ford"
+  ]
+ },
+ "lir-therapeutics": {
+  "queries": [
+   "Lir Therapeutics Killian Hanlon",
+   "Lir Therapeutics nAAVigator AAV capsid website"
+  ]
+ },
+ "luna-therapeutics": {
+  "queries": [
+   "Luna Therapeutics Cambridge edible microcarriers cultivated meat Richard Day",
+   "\"Luna Therapeutics\" Cambridge Stephen France"
+  ],
+  "note": "no results about the company"
+ },
+ "mana-biosystems": {
+  "queries": [
+   "Mana Biosystems London FlySpy insect farming AI",
+   "Flybox insect farm containers London Nairobi"
+  ],
+  "aliases": [
+   "Flybox"
+  ],
+  "note": "trades as Flybox (formerly Mana Biosystems) per an Innovate UK case study"
+ },
+ "mariposa-therapeutics": {
+  "queries": [
+   "Mariposa Therapeutics Cardiff rare skin disease"
+  ]
+ },
+ "marrabio": {
+  "queries": [
+   "Marrabio Newcastle Jeremy Lakey spinout"
+  ]
+ },
+ "mechanome-bio": {
+  "queries": [
+   "Mechanome Bio Cambridge Agata Nyga fibrosis"
+  ]
+ },
+ "medinect-bioservices": {
+  "queries": [
+   "Medinect Bioservices Belfast"
+  ],
+  "aliases": [
+   "MediNect"
+  ],
+  "note": "a BIO exhibitor listing for MediNect Ophtho links medinect.co.uk"
+ },
+ "medusa-pharmaceuticals": {
+  "queries": [
+   "Medusa Pharmaceuticals London James Duboff Peter Sarkies"
+  ]
+ },
+ "meomics-precision-medicine": {
+  "queries": [
+   "Meomics Precision Medicine Cardiff Jeremy Hall"
+  ],
+  "aliases": [
+   "MeOmics"
+  ]
+ },
+ "mesenbio": {
+  "queries": [
+   "Mesenbio York Paul Genever extracellular vesicle"
+  ]
+ },
+ "metaguidex": {
+  "queries": [
+   "MetaguideX Ryan Pink molecularly imprinted polymers"
+  ],
+  "note": "no results about the company"
+ },
+ "microfluidx": {
+  "queries": [
+   "MicrofluidX Stevenage Antoine Espinet cell therapy bioprocessing",
+   "MicrofluidX microfluidx.co.uk"
+  ]
+ },
+ "migration-biotherapeutics": {
+  "queries": [
+   "Migration Biotherapeutics Cardiff Davide Danovi"
+  ]
+ },
+ "mintech-bio": {
+  "queries": [
+   "Mintech-Bio Cardiff SMILER Alvaro Chavarria"
+  ],
+  "note": "no results about the company"
+ },
+ "mitotype-precision-labs": {
+  "queries": [
+   "Mitotype Precision Labs Sheffield Heather Mortiboys"
+  ]
+ },
+ "mitra-bio": {
+  "queries": [
+   "Mitra Bio London Shakiba Kaveh skin diagnostics"
+  ]
+ },
+ "modern-synthesis": {
+  "queries": [
+   "Modern Synthesis London Jen Keane bacterial cellulose textiles"
+  ]
+ },
+ "momentous-therapeutics": {
+  "queries": [
+   "Momentous Therapeutics Cambridge Hartmut Ehrlich"
+  ]
+ },
+ "monument-therapeutics": {
+  "queries": [
+   "Monument Therapeutics Manchester Jennifer Barnett"
+  ]
  }
 }
