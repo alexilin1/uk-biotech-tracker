@@ -113,8 +113,13 @@ function renderList() {
   byId('company-list').innerHTML = renderCompanyList(list, shortlist, { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker });
 }
 
-// The hero, its dot field and "Recently funded" don't change with filters: drawn once.
+// The hero, its dot field and "Recently funded" don't change with filters: drawn
+// once, the first time the home page is shown.
+let homeDrawn = false;
+
 function renderHome() {
+  if (homeDrawn) return;
+  homeDrawn = true;
   byId('dot-field').innerHTML = renderDotField(companies);
   byId('field-legend').innerHTML = renderFieldLegend(companies);
   byId('recent-cards').innerHTML = renderRecentCards(companies);
@@ -173,6 +178,7 @@ function renderCompanyView(slug) {
 // Each view renders itself and returns its page title.
 const VIEWS = {
   list: () => {
+    renderHome();
     if (renderedListKey !== listKey()) renderList();
     return '';
   },
@@ -700,7 +706,6 @@ fillFilterOptions();
 setupProgrammes(companies);
 showShortlistCount();
 updateSuggestionLink();
-renderHome();
 showDensity(loadDensity());
 countUp(byId('hero-count'), companies.length);
 window.addEventListener('hashchange', route);

@@ -3326,8 +3326,15 @@ button.field-chip:hover {
   background: color-mix(in srgb, var(--colour-brand) 5%, var(--colour-surface));
 }
 
-.programme-row.tone-closed .programme-main {
-  opacity: 0.62;
+.programme-row.tone-closed .programme-open,
+.programme-row.tone-closed .programme-company {
+  color: var(--colour-ink-2);
+}
+
+.programme-row.tone-closed .monogram,
+.programme-row.tone-closed .type-chip {
+  --field: var(--field-other);
+  --field-ink: var(--field-other-ink);
 }
 
 .programme-deadline {
@@ -3582,8 +3589,10 @@ button.field-chip:hover {
 
 .tl-cell {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   height: 100%;
   min-height: 44px;
   border-left: 1px solid var(--colour-rule);
@@ -3616,15 +3625,6 @@ button.field-chip:hover {
   width: 12px;
   height: 12px;
   border-radius: var(--radius-pill);
-}
-
-.tl-cell .tl-mark + .tl-mark {
-  margin-left: 2px;
-}
-
-.tl-cell:has(.tl-mark + .tl-mark) {
-  grid-auto-flow: column;
-  justify-content: center;
 }
 
 .tl-open {
@@ -4054,7 +4054,7 @@ button.field-chip:hover {
   color: var(--colour-brand);
 }
 
-.guide-body h3 {
+.guide-body h2 {
   margin-top: var(--space-6);
   font-family: var(--font-display);
   font-size: var(--text-l);

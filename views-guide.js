@@ -53,11 +53,11 @@ function placementsSection() {
     .map(id => PROGRAMMES.find(programme => programme.id === id)).filter(Boolean);
   return `<p>A year in industry (also called an industrial or professional placement, or a sandwich year) is 9 to 12 months of paid work, usually between your second and final year. On most UK degrees you transfer onto a "with a year in industry" or "with professional placement" version of your course once you have secured a placement, then come back to finish.</p>
     <p>${cite(['https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/biochemistry-bsc', 'UCL Biochemistry with Placement Year'], ['https://www.bath.ac.uk/courses/undergraduate-2027/biosciences/bsc-biology-with-professional-placement/', 'Bath Biology with professional placement'], ['https://www.bmh.manchester.ac.uk/study/biosciences/options/industrial-experience/', 'Manchester industrial experience'])}</p>
-    <h3>When to apply: the autumn of your second year</h3>
+    <h2>When to apply: the autumn of your second year</h2>
     <p>Big companies recruit a year ahead. For placements starting in summer 2027, the closing dates we could confirm on company pages fell like this:</p>
     <ul class="guide-list">${rows}</ul>
     <p>That is ${plural(closings.length, 'placement')} with a confirmed closing date. The earliest was ${earliest ? `${programmeLink(earliest)}, which closed ${formatProgrammeDate(earliest.closesDate)}` : 'not known'}. Many others say they close early once they have enough applicants, so aim to apply in September and October of your second year.</p>
-    <h3>Summer internships</h3>
+    <h2>Summer internships</h2>
     <p>Summer internships are usually 8 to 12 weeks. Fewer big life science companies run them than placements, and several open in the new year: ${summer.map(programme => `${programmeLink(programme)} (${escapeHtml(expectedOrDate(programme))}, ${link(programme.sourceUrl, 'source')})`).join('; ')}.</p>
     <p class="guide-note">${icon('clock')}These are this site's records for the current cycle. Dates move every year: always check the company's page.</p>`;
 }
@@ -72,7 +72,7 @@ function uclSection() {
       <div><dt>Biomedical Sciences, Biological Sciences, Neuroscience</dt><dd>We found no placement year on the current course pages. Ask your department before applying: most company placements require the year to be part of your degree. Summer internships don't. ${cite(['https://www.ucl.ac.uk/prospective-students/undergraduate/degrees/biomedical-sciences-bsc-2026', 'Biomedical Sciences BSc'], ['https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/neuroscience-bsc', 'Neuroscience BSc'])}</dd></div>
       <div><dt>Medical students: intercalated iBSc</dt><dd>An extra year of science between medical years. External applications open 22 February 2027. ${cite(['https://www.ucl.ac.uk/medical-sciences/study/undergraduate-degrees/intercalated-ibsc-degrees/applying-ibsc', 'Applying for an iBSc'])}</dd></div>
     </dl>
-    <h3>UCL Careers and funded summer schemes</h3>
+    <h2>UCL Careers and funded summer schemes</h2>
     <ul class="guide-list">
       <li><strong>myUCLcareers</strong>: UCL's jobs board. Filter by "summer internship". ${cite(['https://www.ucl.ac.uk/study/careers/ucl-careers/about-us/myuclcareers', 'myUCLcareers'])}</li>
       <li><strong>Careers fairs</strong>: sector fairs in Term 1 (the 2026 Life & Health Sciences fair ran with Imperial and King's in October) and a Jobs Market for summer internships in Term 3. ${cite(['https://www.ucl.ac.uk/study/careers/ucl-careers/resources-and-services/come-event/careers-fairs', 'Careers fairs'])}</li>
@@ -81,7 +81,7 @@ function uclSection() {
       <li><strong>UCL East</strong>: a paid 6-week internship for up to four undergraduates between second and third year. ${cite(['https://www.ucl.ac.uk/ucl-east/home/ucl-east-london-undergraduate-internship-programme', 'UCL East programme'])}</li>
       <li><strong>Internships guide</strong>: UCL Careers' advice on finding and making the most of placements. ${cite(['https://www.ucl.ac.uk/careers/opportunities/jobs/internships-and-placements', 'Internships and placements'])}</li>
     </ul>
-    <h3>At other universities</h3>
+    <h2>At other universities</h2>
     <p>Bath, Surrey, Loughborough, Manchester and Imperial offer life science degrees with a built-in placement year. At King's you apply in second year for an extra-mural year between second and third year.</p>
     <p>${cite(['https://www.bath.ac.uk/courses/undergraduate-2027/biosciences/bsc-biochemistry-with-professional-placement/', 'Bath'], ['https://www.surrey.ac.uk/undergraduate/biological-sciences', 'Surrey'], ['https://www.lboro.ac.uk/study/undergraduate/courses/biological-sciences-bsc/', 'Loughborough'], ['https://www.bmh.manchester.ac.uk/study/biosciences/options/industrial-experience/', 'Manchester'], ['https://www.kcl.ac.uk/study/undergraduate/courses/biomedical-science-bsc', "King's"], ['https://www.imperial.ac.uk/study/ug/courses/life-sciences-department/biological-sciences-with-industry-research-bsc/', 'Imperial'])}</p>`;
 }
@@ -119,6 +119,7 @@ function timelineSection() {
       <li><strong>March to May</strong>: summer schemes at institutes, smaller companies and UCL departments. UCL's Jobs Market runs in Term 3.</li>
     </ul>
     <p>${cite(['https://www.ucl.ac.uk/study/careers/ucl-careers/resources-and-services/come-event/careers-fairs', 'UCL careers fairs'])} The months below come from this site's records: confirmed dates from company pages, and expected dates (from last year's timing) marked as such.</p>
+    <h2>Dates in this cycle</h2>
     <ol class="guide-months">${items}</ol>
     <p><a class="button" href="#/programmes?view=timeline">${icon('calendar')}See the timeline view</a></p>`;
 }
@@ -137,14 +138,14 @@ function stagesSection() {
       <li><strong>Assessment centre</strong>: a half or full day of group tasks, a presentation and interviews.</li>
       <li><strong>Offer</strong>: usually conditional on your university approving the placement and your right to work.</li>
     </ol>
-    <h3>Real examples from this cycle</h3>
+    <h2>Real examples from this cycle</h2>
     <ul class="guide-list">${examples}</ul>
     <p>Track each stage with "Add to my applications" on any programme. Your list stays in this browser.</p>`;
 }
 
 function visasSection() {
   return `<p>Every company sets its own right-to-work rules, and each programme page here says what the company states. Several say they can't sponsor visas, so check before you apply.</p>
-    <h3>On a Student visa</h3>
+    <h2>On a Student visa</h2>
     <ul class="guide-list">
       <li>A work placement must be an <strong>integral and assessed part of your course</strong>. It can be no longer than one third of the course, or 50% for degree courses at universities with a track record of compliance. ${cite(['https://www.gov.uk/guidance/immigration-rules/appendix-student', 'Immigration Rules: Appendix Student'])}</li>
       <li>Hours on an integral, assessed placement don't count towards your term-time work limit. A placement that isn't part of your course must fit inside your normal work restrictions. ${cite(['https://www.ukcisa.org.uk/student-advice/working/student-work/', 'UKCISA: working as a student'])}</li>
