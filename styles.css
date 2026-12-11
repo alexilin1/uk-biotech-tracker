@@ -567,11 +567,14 @@ button {
   }
 }
 
-@media (max-width: 389px) {
+@media (max-width: 419px) {
   .site-nav a {
     padding-inline: 6px;
     font-size: var(--text-xs);
   }
+}
+
+@media (max-width: 389px) {
 
   .logo {
     width: 28px;
@@ -4007,6 +4010,14 @@ button.field-chip:hover {
   grid-template-columns: 220px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
+}
+
+.guide-layout > * {
+  min-width: 0;
+}
+
+.guide-body {
+  overflow-wrap: break-word;
 }
 
 .guide-nav {

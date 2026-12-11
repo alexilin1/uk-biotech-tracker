@@ -74,9 +74,9 @@ function confirmedStatus(programme, today) {
     return { key: 'closed', label: 'Closed', tone: 'closed', group: 'closed', sortTime: closes };
   }
   // A month-only opening date ("2026-12") stays "Opens Dec 2026" until the month ends,
-  // because the page hasn't said which day it opens.
+  // because the page hasn't said which day it opens (even if a closing month is given).
   const opensMonthEnd = isMonthOnly(programme.opensDate) ? parseProgrammeDate(programme.opensDate, 'end') : null;
-  if (opensMonthEnd != null && opens <= today && today <= opensMonthEnd && closes == null) {
+  if (opensMonthEnd != null && opens <= today && today <= opensMonthEnd) {
     return { key: 'opens-soon', label: `Opens ${formatProgrammeDate(programme.opensDate)}`, tone: 'upcoming', group: 'upcoming', sortTime: opens, days: 0 };
   }
   if (opens != null && opens > today) {
