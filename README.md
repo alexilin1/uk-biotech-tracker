@@ -95,6 +95,8 @@ The data check warns when a record's cycle is over (after 30 September of its la
 2. If the new advert isn't up yet, move last cycle's dates into `expectedWindow` with `dateStatus: 'expected'` and a `basis` such as "2027 intake: opened 12 September, closed 6 October 2026". Don't copy them in as confirmed.
 3. If the company no longer runs the programme, remove it and note it in `research/programmes/coverage_log.md`.
 
+When a link check finds an advert gone (404 or 410), don't delete the record or its `sourceUrl`: add `sourceRemoved: 'YYYY-MM-DD'`. The badge then reads "Advert taken down" (unless the record's own dates already say closed or opening later) and the check stops fetching that link. Point `applyUrl` at the company's live careers page if you've confirmed one; if you leave it equal to `sourceUrl`, the page shows no Apply button.
+
 Saved applications are keyed by `id`. If you change an id, the old entry stays in people's browsers but no longer matches a programme, so it drops out of their list. Give a new cycle a new id, but don't rename a record mid-cycle.
 
 ## Check the data

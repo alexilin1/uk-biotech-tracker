@@ -164,8 +164,23 @@ async function programmeChecks(context, page, tag, width, scheme) {
     && (await badge('carpmaels-spring-open-day-2027')) === 'Opens Jan 2027'
     && (await badge('crick-sandwich-students-2027')) === 'Closed'
     && (await badge('astrazeneca-uk-summer-internships-2027')) === 'Expected (not confirmed)'
-    && (await badge('sanofi-supply-chain-placement-2027')) === 'Dates not published',
+    && (await badge('bayer-year-in-industry-2027')) === 'Dates not published'
+    && (await badge('sanofi-supply-chain-placement-2027')) === 'Advert taken down'
+    && (await badge('pfizer-summer-student-2027')) === 'Opens soon',
   `first row ${first}, JIC "${await badge(JIC)}"`);
+  // A taken-down advert never gets a dead Apply link: it points at a live careers
+  // page when we have one, and has no Apply button when we don't.
+  if (width === 1440 && scheme === 'light') {
+    const applyLinks = async id => {
+      await page.goto(`${base}#/programmes/${id}`, { waitUntil: 'networkidle' });
+      return page.$$eval('.programme-actions a.button', links => links.map(link => link.href));
+    };
+    const sanofi = await applyLinks('sanofi-supply-chain-placement-2027');
+    const gsk = await applyLinks('gsk-clinical-operations-placement-2027');
+    check(`${tag}: taken-down adverts have no dead Apply link`,
+      sanofi.length === 1 && sanofi[0] === 'https://jobs.sanofi.com/en/early-careers-uk' && gsk.length === 0, `${sanofi} | ${gsk}`);
+    await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
+  }
   check(`${tag}: closed programmes come last`, await page.evaluate(() => {
     const rows = [...document.querySelectorAll('.programme-row')];
     const firstClosed = rows.findIndex(row => row.classList.contains('tone-closed'));

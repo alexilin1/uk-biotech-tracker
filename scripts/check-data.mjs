@@ -12,7 +12,8 @@
 //   5. Programmes (programmes.js): required fields and allowed values, dates in the
 //      right format, closesDate not before opensDate, lastVerified within 60 days,
 //      the application cycle not already over, and applyUrl/sourceUrl still load
-//      (with the links in check 3).
+//      (with the links in check 3; adverts marked sourceRemoved are known to be gone
+//      and aren't fetched again).
 //   4. With COMPANIES_HOUSE_API_KEY set, every company with a companyNumber is "active"
 //      on Companies House. The key is read from the environment only (a repository
 //      secret in the weekly GitHub Action) and never printed.
@@ -146,7 +147,10 @@ async function checkAllLinks(companies, programmes) {
   }
   for (const programme of programmes) {
     const owner = { name: programmeName(programme) };
-    for (const key of PROGRAMME_LINKS) if (programme[key]) links.push({ company: owner, key, url: programme[key] });
+    // An advert marked sourceRemoved is known to be gone: don't report it again.
+    for (const key of PROGRAMME_LINKS) {
+      if (programme[key] && !(programme.sourceRemoved && programme[key] === programme.sourceUrl)) links.push({ company: owner, key, url: programme[key] });
+    }
     for (const url of programme.moreSources || []) links.push({ company: owner, key: 'moreSources', url });
   }
   // Each address is fetched once, however many companies share it.
@@ -235,6 +239,7 @@ function checkProgramme(programme) {
   const opens = dateEdge(programme.opensDate, 'start');
   const closes = dateEdge(programme.closesDate, 'end');
   if (opens != null && closes != null && closes < opens) error(owner, `closesDate ${programme.closesDate} is before opensDate ${programme.opensDate}`);
+  if (programme.sourceRemoved && !isIsoDate(programme.sourceRemoved)) error(owner, '`sourceRemoved` should be YYYY-MM-DD');
   if (programme.lastVerified && !isIsoDate(programme.lastVerified)) error(owner, `\`lastVerified\` should be YYYY-MM-DD`);
   else if (programme.lastVerified) {
     const age = Math.floor((TODAY - Date.parse(`${programme.lastVerified}T00:00:00Z`)) / 86400000);

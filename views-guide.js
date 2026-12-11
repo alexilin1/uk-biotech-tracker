@@ -58,7 +58,7 @@ function placementsSection() {
     <ul class="guide-list">${rows}</ul>
     <p>That is ${plural(closings.length, 'placement')} with a confirmed closing date. The earliest was ${earliest ? `${programmeLink(earliest)}, which closed ${formatProgrammeDate(earliest.closesDate)}` : 'not known'}. Many others say they close early once they have enough applicants, so aim to apply in September and October of your second year.</p>
     <h2>Summer internships</h2>
-    <p>Summer internships are usually 8 to 12 weeks. Fewer big life science companies run them than placements, and several open in the new year: ${summer.map(programme => `${programmeLink(programme)} (${escapeHtml(expectedOrDate(programme))}, ${link(programme.sourceUrl, 'source')})`).join('; ')}.</p>
+    <p>Summer internships are usually 8 to 12 weeks. Fewer big life science companies run them than placements, and several open in the new year: ${summer.map(programme => `${programmeLink(programme)} (${escapeHtml(expectedOrDate(programme))}${programme.sourceRemoved ? '' : `, ${link(programme.sourceUrl, 'source')}`})`).join('; ')}.</p>
     <p class="guide-note">${icon('clock')}These are this site's records for the current cycle. Dates move every year: always check the company's page.</p>`;
 }
 
@@ -128,7 +128,7 @@ function stagesSection() {
   const example = id => PROGRAMMES.find(programme => programme.id === id);
   const examples = ['gsk-data-science-placement-2027', 'haleon-product-development-placement-2027', 'msd-clinical-research-placement-2027', 'pfizer-undergraduate-placements-2027']
     .map(example).filter(Boolean)
-    .map(programme => `<li>${programmeLink(programme)}: ${programme.applicationSteps.map(escapeHtml).join(' → ')}. ${link(programme.sourceUrl, 'Source')}</li>`).join('');
+    .map(programme => `<li>${programmeLink(programme)}: ${programme.applicationSteps.map(escapeHtml).join(' → ')}.${programme.sourceRemoved ? '' : ` ${link(programme.sourceUrl, 'Source')}`}</li>`).join('');
   return `<p>Big companies run applications in stages, and each one cuts the field. The order varies; here is what each stage usually involves.</p>
     <ol class="guide-stages">
       <li><strong>Online application</strong>: eligibility questions, your grades and sometimes motivation questions. Some companies use their own form instead of a CV.</li>

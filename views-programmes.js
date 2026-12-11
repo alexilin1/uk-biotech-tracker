@@ -39,6 +39,7 @@ export function renderDeadlineBadge(status, size = '') {
 // The one line under the badge that says which date matters.
 export function keyDateText(programme, status) {
   if (programme.applicationState === 'closed') return 'The company\'s page says applications are closed';
+  if (status.key === 'removed') return `The advert was gone when we checked on ${formatProgrammeDate(programme.sourceRemoved)}, so applications have probably closed`;
   if (programme.dateStatus === 'expected') return status.key === 'expected-closed' ? `${expectedLabel(programme)}, so this year's round has probably passed` : expectedLabel(programme);
   if (programme.dateStatus === 'rolling') return programme.opensDate ? `Opened ${formatProgrammeDate(programme.opensDate)} · no fixed deadline` : 'No fixed deadline: apply early';
   if (programme.dateStatus === 'unknown') return 'Dates not published: check the advert';
@@ -258,6 +259,17 @@ function renderStartupLinks(company, links) {
   </section>`;
 }
 
+// The main action. When the advert has gone, link to the company's live careers page
+// if we have one; otherwise show no Apply button rather than a dead link.
+function applyLink(programme) {
+  const host = escapeHtml(sourceHost(programme.applyUrl));
+  if (!programme.sourceRemoved) {
+    return `<a class="button primary" href="${escapeHtml(programme.applyUrl)}" target="_blank" rel="noopener">Apply on ${host}${icon('external-link')}</a>`;
+  }
+  if (programme.applyUrl === programme.sourceUrl) return '';
+  return `<a class="button primary" href="${escapeHtml(programme.applyUrl)}" target="_blank" rel="noopener">${escapeHtml(programme.company)} careers on ${host}${icon('external-link')}</a>`;
+}
+
 export function renderProgrammePage(programme, { entry, now = new Date(), siblings = [], startupLinks = [] }) {
   const status = programmeStatus(programme, now);
   const calendar = hasCalendarDates(programme)
@@ -282,7 +294,7 @@ export function renderProgrammePage(programme, { entry, now = new Date(), siblin
         ${programme.closesEarly ? `<p class="deadline-panel-early">${icon('clock')}${escapeHtml(programme.closesEarly)}</p>` : ''}
       </div>
       <div class="programme-actions">
-        <a class="button primary" href="${escapeHtml(programme.applyUrl)}" target="_blank" rel="noopener">Apply on ${escapeHtml(sourceHost(programme.applyUrl))}${icon('external-link')}</a>
+        ${applyLink(programme)}
         ${renderSaveButton(programme, Boolean(entry), true)}
         ${calendar}
       </div>
@@ -310,6 +322,7 @@ export function renderProgrammePage(programme, { entry, now = new Date(), siblin
     <section class="detail-section" aria-labelledby="source-title">
       <h2 class="detail-title" id="source-title">${icon('file-text')}Source</h2>
       <p class="source-line"><a href="${escapeHtml(programme.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(sourceHost(programme.sourceUrl))}${icon('external-link')}</a>${programme.moreSources.map(url => ` · <a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(sourceHost(url))}</a>`).join('')}</p>
+      ${programme.sourceRemoved ? `<p class="detail-note">${icon('clock')}The source page above was gone when we checked on ${formatDay(programme.sourceRemoved)}. The facts here come from it while it was live.</p>` : ''}
       <p class="detail-note">${icon('clock')}Checked ${formatDay(programme.lastVerified)}. Dates change every year: confirm on the company's page before you apply. No acceptance rates are shown because companies don't publish them.</p>
       ${others}
     </section>

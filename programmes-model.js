@@ -112,7 +112,16 @@ export function programmeStatus(programme, now = new Date()) {
   if (programme.applicationState === 'closed') {
     return { key: 'closed', label: 'Closed', tone: 'closed', group: 'closed', sortTime: -Infinity };
   }
-  if (programme.dateStatus === 'confirmed') return confirmedStatus(programme, today);
+  if (programme.dateStatus === 'confirmed') {
+    const status = confirmedStatus(programme, today);
+    // A confirmed future opening stands: a moved page doesn't cancel the programme.
+    if (status.key === 'closed' || status.key === 'opens-soon' || !programme.sourceRemoved) return status;
+  }
+  // The advert has gone (404 or 410). Usually that means the company has stopped taking
+  // applications, but it hasn't said so, so the badge states only what we saw.
+  if (programme.sourceRemoved) {
+    return { key: 'removed', label: 'Advert taken down', tone: 'closed', group: 'closed', sortTime: parseProgrammeDate(programme.sourceRemoved) };
+  }
   if (programme.dateStatus === 'expected') return expectedStatus(programme, today);
   if (programme.dateStatus === 'rolling') {
     const opens = parseProgrammeDate(programme.opensDate, 'start');
