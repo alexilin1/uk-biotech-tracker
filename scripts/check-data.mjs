@@ -337,6 +337,7 @@ function checkProgramme(programme) {
   if (!Array.isArray(programme.moreSources)) error(owner, '`moreSources` should be a list');
   const years = programme.eligibility?.yearGroups;
   if (!Array.isArray(years) || years.some(year => !YEAR_GROUPS.includes(year))) error(owner, `\`eligibility.yearGroups\` should use ${YEAR_GROUPS.join(', ')}`);
+  if (!['required', 'not required', 'not stated'].includes(programme.eligibility?.placementDegree)) error(owner, '`eligibility.placementDegree` should be required, not required or not stated');
   if (!['yes', 'no', 'not stated'].includes(programme.internationalEligible)) error(owner, '`internationalEligible` should be yes, no or not stated');
   for (const key of PROGRAMME_LINKS) {
     if (programme[key] && !isUrl(programme[key])) error(owner, `\`${key}\` is not a web address`);

@@ -2571,7 +2571,7 @@
         "summary": "Must be enrolled at a university on a qualification that allows a year in industry.",
         "yearGroups": [],
         "subjects": "",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2617,7 +2617,7 @@
         "summary": "Undergraduates on a course with an integrated year in industry, predicted a 2:1 or higher in a relevant science or engineering subject.",
         "yearGroups": [],
         "subjects": "Science or engineering",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2665,7 +2665,7 @@
           "second"
         ],
         "subjects": "",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2711,7 +2711,7 @@
           "final"
         ],
         "subjects": "Chemistry",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2759,7 +2759,7 @@
           "final"
         ],
         "subjects": "Chemistry",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2807,7 +2807,7 @@
           "final"
         ],
         "subjects": "Chemistry or chemical engineering",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2855,7 +2855,7 @@
           "final"
         ],
         "subjects": "Chemistry",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2900,7 +2900,7 @@
         "summary": "Undergraduates studying chemistry, biology or pharmacology, predicted a 1st or 2:1.",
         "yearGroups": [],
         "subjects": "Chemistry, biology, pharmacology",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -2945,7 +2945,7 @@
         "summary": "Undergraduates studying chemistry, biochemistry, pharmacology or a related chemistry-based subject, predicted a 1st or 2:1.",
         "yearGroups": [],
         "subjects": "Chemistry, biochemistry, pharmacology",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3103,7 +3103,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Bioinformatics, computational biology, data science, computer science, statistics, biochemistry, biotechnology, analytical chemistry, pharmaceutical science or biochemical engineering.",
         "yearGroups": [],
         "subjects": "Bioinformatics, computational biology, data science, computer science, statistics, biochemistry, biotechnology, analytical chemistry, pharmaceutical science or biochemical engineering",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3150,7 +3150,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Biology, biochemistry, pharmacology or related.",
         "yearGroups": [],
         "subjects": "Biology, biochemistry, pharmacology or related",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3197,7 +3197,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Biotechnology, biochemistry, biological sciences, chemical engineering or related.",
         "yearGroups": [],
         "subjects": "Biotechnology, biochemistry, biological sciences, chemical engineering or related",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3244,7 +3244,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Biochemistry, chemistry, pharmaceutical sciences, biotechnology or related.",
         "yearGroups": [],
         "subjects": "Biochemistry, chemistry, pharmaceutical sciences, biotechnology or related",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3293,7 +3293,7 @@
           "second"
         ],
         "subjects": "Biological or biomedical sciences with an immunology component",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3340,7 +3340,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Biological sciences or related.",
         "yearGroups": [],
         "subjects": "Biological sciences or related",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3387,7 +3387,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Biochemistry, biotechnology, biological sciences or related.",
         "yearGroups": [],
         "subjects": "Biochemistry, biotechnology, biological sciences or related",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3434,7 +3434,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Biomedical sciences, molecular biology, biochemistry, virology, immunology or another life science.",
         "yearGroups": [],
         "subjects": "Biomedical sciences, molecular biology, biochemistry, virology, immunology or another life science",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3483,7 +3483,7 @@
           "second"
         ],
         "subjects": "Biological sciences, biomedical sciences, biochemistry or related, with an interest in immunology",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3530,7 +3530,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Biological sciences, biomedicine, immunology, biotechnology, (bio)chemistry or related.",
         "yearGroups": [],
         "subjects": "Biological sciences, biomedicine, immunology, biotechnology, (bio)chemistry or related",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3577,7 +3577,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Computer science, bioinformatics, machine learning, data science or another quantitative subject.",
         "yearGroups": [],
         "subjects": "Computer science, bioinformatics, machine learning, data science or another quantitative subject",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3626,7 +3626,7 @@
           "second"
         ],
         "subjects": "Biological sciences, biomedical sciences or computational science",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3673,7 +3673,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: Data science, computer science, maths, statistics, engineering, or a science with strong data analysis.",
         "yearGroups": [],
         "subjects": "Data science, computer science, maths, statistics, engineering, or a science with strong data analysis",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3720,7 +3720,7 @@
         "summary": "Undergraduates on a degree with a placement year. Subjects: A science subject (applies scientific knowledge outside the lab).",
         "yearGroups": [],
         "subjects": "A science subject (applies scientific knowledge outside the lab)",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3769,7 +3769,7 @@
           "penultimate"
         ],
         "subjects": "A science subject, or data science, maths, computing, engineering or business",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3867,7 +3867,7 @@
           "penultimate"
         ],
         "subjects": "Biological sciences, natural sciences, biochemistry, computer science, mathematics, physics",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "UK undergraduate students only.",
       "internationalEligible": "no",
@@ -3912,7 +3912,7 @@
         "summary": "Students on a relevant undergraduate science degree with an optional professional training year at a UK university.",
         "yearGroups": [],
         "subjects": "",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -3998,7 +3998,7 @@
           "penultimate"
         ],
         "subjects": "Biological and biomedical sciences, biochemistry, natural sciences, microbiology, molecular biology, pharmacology, immunology, chemistry, medicinal chemistry, bioinformatics",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Right to work in the UK needed.",
       "internationalEligible": "not stated",
@@ -4041,7 +4041,7 @@
         "summary": "Undergraduates on a sandwich degree who will return to their studies afterwards.",
         "yearGroups": [],
         "subjects": "",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
@@ -4254,7 +4254,7 @@
         "summary": "Undergraduates; one-year placements are for students whose degree requires a placement year.",
         "yearGroups": [],
         "subjects": "",
-        "placementDegree": "yes"
+        "placementDegree": "required"
       },
       "rightToWork": "Not stated",
       "internationalEligible": "not stated",
