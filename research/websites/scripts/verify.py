@@ -136,7 +136,8 @@ def check_site(company, root, sources, harvested_sources=()):
     if PLACEHOLDER.search(home_text) and len(home_text) < 2500:
         out['notes'].append('placeholder page ("coming soon")')
     name_n = norm(company['name'])
-    out['name_on_site'] = name_n in norm(alltext) or any(t in norm(alltext).replace(' ', '') for t in tokens(company['name']) if len(t) >= 6)
+    names = [company['name']] + company.get('aliases', [])
+    out['name_on_site'] = any(norm(n) in norm(alltext) for n in names) or any(t in norm(alltext).replace(' ', '') for n in names for t in tokens(n) if len(t) >= 6)
 
     signals = {}
     number = company.get('companyNumber', '')
@@ -236,6 +237,10 @@ def check_site(company, root, sources, harvested_sources=()):
 
 def main():
     companies = {c['slug']: c for c in json.load(open(sys.argv[1]))}
+    log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work', 'searchlog.json')
+    for slug, entry in (json.load(open(log_path)) if os.path.exists(log_path) else {}).items():
+        if slug in companies and entry.get('aliases'):
+            companies[slug]['aliases'] = entry['aliases']
     candidates = json.load(open(os.path.join(WORK, 'candidates.json')))
     searched_path = os.path.join(WORK, 'searched.json')
     searched = json.load(open(searched_path)) if os.path.exists(searched_path) else {}

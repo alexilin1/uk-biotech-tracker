@@ -108,5 +108,25 @@
     ]
    }
   ]
+ },
+ "deep-blue-biotech": {
+  "sites": [
+   {
+    "url": "https://deepbluebiotech.com/",
+    "sources": [
+     "search: \"Deep Blue Biotech Stowmarket hyaluronic acid\""
+    ]
+   }
+  ]
+ },
+ "evolutor": {
+  "sites": [
+   {
+    "url": "https://evolutor.bio/",
+    "sources": [
+     "search: \"\"Evolutor\" adaptive laboratory evolution company Joseph Price CEO\""
+    ]
+   }
+  ]
  }
 }

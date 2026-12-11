@@ -16,6 +16,10 @@ for slug, item in json.load(sys.stdin).items():
     for q in ([item['q']] if isinstance(item.get('q'), str) else item.get('q', [])):
         if q not in entry['queries']:
             entry['queries'].append(q)
+    for alias in item.get('aliases', []):  # Trading names shown in sources.
+        entry.setdefault('aliases', [])
+        if alias not in entry['aliases']:
+            entry['aliases'].append(alias)
     if item.get('note'):
         entry['note'] = item['note']
     pages[slug] = sorted(set(pages.get(slug, [])) | set(item.get('pages', [])))

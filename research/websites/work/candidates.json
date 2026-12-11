@@ -1096,10 +1096,45 @@
  },
  "dart-biosciences": {},
  "deep-blue-biotech": {},
- "deliver-biosciences": {},
- "demeter-bio": {},
- "dia-beta-labs": {},
- "dimension-biotechnologies": {},
+ "deliver-biosciences": {
+  "sites": {
+   "https://deliverbio.com/": [
+    "https://f4.fund/startups/deliverbio"
+   ]
+  }
+ },
+ "demeter-bio": {
+  "sites": {
+   "https://demeter-bio.com/": [
+    "https://changemakers.rsc.org/rsc-site/content/Ventures/Venture-list/PFAS/Demeter-Bio.aspx",
+    "https://iuk-business-connect.org.uk/projects/women-in-innovation/adelya-khayrova/",
+    "https://www.innovationnewsnetwork.com/demeter-bio-unveils-pfas-free-coating/73285/",
+    "https://www.packagingeurope.com/demeter-bio-develops-bio-based-non-toxic-pfas-replacement-coating/",
+    "https://www.syndicateroom.com/articles/demeter-bio-natures-answer-to-chemical-pollution-"
+   ]
+  }
+ },
+ "dia-beta-labs": {
+  "sites": {
+   "https://diabetalabs.com/": [
+    "https://mtec-sc.org/life-sciences/dia-beta-labs",
+    "https://www.qubis.co.uk/portfolio/dia-beta-labs"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/dia-beta-labs-ltd/": [
+    "https://mtec-sc.org/life-sciences/dia-beta-labs"
+   ]
+  }
+ },
+ "dimension-biotechnologies": {
+  "sites": {
+   "https://dimensionbio.tech/": [
+    "https://www.bristol.ac.uk/news/2026/september/bristol-spinout-launches-to-deliver-blood-test-for-hidden-vascular-disease.html",
+    "https://www.sciencecreates.co.uk/companies/dimension-biotechnologies"
+   ]
+  }
+ },
  "disyn-biotec": {},
  "draig-therapeutics": {
   "linkedin": {
@@ -1114,7 +1149,13 @@
   }
  },
  "drishti-discoveries": {},
- "e-v-a-biosystems": {},
+ "e-v-a-biosystems": {
+  "sites": {
+   "https://evabiosystems.com/": [
+    "https://www.hub.bayes.ed.ac.uk/case-study/e-v-a-biosystems"
+   ]
+  }
+ },
  "econic-biosciences": {
   "linkedin": {
    "https://www.linkedin.com/company/econicbio/": [
@@ -1127,8 +1168,23 @@
    ]
   }
  },
- "elastin-biosciences": {},
- "empyrean-therapeutics": {},
+ "elastin-biosciences": {
+  "sites": {
+   "https://elastin-biosciences.com/": [
+    "https://www.lifespan.io/organizations/elastin-biosciences"
+   ],
+   "https://elastin.bio/": [
+    "https://www.milner.cam.ac.uk/?p=25897"
+   ]
+  }
+ },
+ "empyrean-therapeutics": {
+  "sites": {
+   "https://empyreantx.com/": [
+    "https://onenucleus.com/directory/company/141843"
+   ]
+  }
+ },
  "ena-biologics": {
   "linkedin": {
    "https://www.linkedin.com/company/ena-biologics/": [
@@ -1141,7 +1197,16 @@
    ]
   }
  },
- "ensilicated-technologies": {},
+ "ensilicated-technologies": {
+  "sites": {
+   "https://ensilitech.com/": [
+    "https://tech.eu/2025/08/28/ensilitech-raises-ps45m-to-advance-medicine-formulation/",
+    "https://www.bath.ac.uk/announcements/bath-biotechnology-startup-ensilitech-raises-4-5-million/",
+    "https://www.bath.ac.uk/announcements/new-company-sets-out-to-solve-the-problem-of-vaccines-disintegrating-at-room-temperature/",
+    "https://www.bristol247.com/business/news-business/bristol-biotech-firm-receives-double-recognition/"
+   ]
+  }
+ },
  "epiome-ai": {},
  "epitopea": {
   "sites": {
@@ -1194,7 +1259,13 @@
    ]
   }
  },
- "evolutor": {},
+ "evolutor": {
+  "sites": {
+   "https://evolutor.bio/": [
+    "https://enterprisehub.raeng.org.uk/members/joe-price/"
+   ]
+  }
+ },
  "evoralis": {
   "sites": {
    "https://evoralis.com/": [
@@ -1202,7 +1273,18 @@
    ]
   }
  },
- "excellio-labs": {},
+ "excellio-labs": {
+  "linkedin": {
+   "https://www.linkedin.com/company/excellio-labs/": [
+    "https://bayes-centre.ed.ac.uk/accelerating-entrepreneurship/vbi/cohorts/vbi-cohort-4/excellio-labs"
+   ]
+  },
+  "sites": {
+   "https://excelliolabs.com/": [
+    "https://www.sciencecreates.co.uk/companies/excellio-labs"
+   ]
+  }
+ },
  "exogene": {},
  "expressionedits": {
   "linkedin": {
@@ -1216,7 +1298,14 @@
    ]
   }
  },
- "extracellular": {},
+ "extracellular": {
+  "sites": {
+   "https://extracellular.com/": [
+    "https://ecosystem.gfi.org/?p=2300",
+    "https://vegconomist.com/?p=105030"
+   ]
+  }
+ },
  "fabricnano": {
   "sites": {
    "https://fabricnano.com/": [
@@ -1224,12 +1313,29 @@
    ]
   }
  },
- "fermentation-technologies": {},
+ "fermentation-technologies": {
+  "sites": {
+   "https://fermtech.co.uk/": [
+    "https://ecosystem.gfi.org/?p=2333"
+   ]
+  }
+ },
  "field-foundry": {},
- "figura-analytics": {},
+ "figura-analytics": {
+  "sites": {
+   "https://figura-analytics.co.uk/": [
+    "https://lboro.ac.uk/news-events/news/2023/january/figura-analytics-closes-seed-investment-round/",
+    "https://www.lboro.ac.uk/news-events/news/2021/may/university-nanotechnology-spinout-raises-%C2%A3180%2C000/"
+   ],
+   "https://figuradrinks.com/": [
+    "https://lboro.ac.uk/news-events/news/2023/january/figura-analytics-closes-seed-investment-round/"
+   ]
+  }
+ },
  "finaldose": {
   "sites": {
    "https://finaldose.ai/": [
+    "https://healthcarediscovery.ai/companies/finaldose/",
     "https://www.ycombinator.com/companies/finaldose"
    ]
   },
@@ -1239,14 +1345,47 @@
    ]
   }
  },
- "flowbio": {},
- "forth-therapeutics": {},
+ "flowbio": {
+  "sites": {
+   "https://flowbio.com/": [
+    "https://insider.fitt.co/?p=2783"
+   ]
+  }
+ },
+ "forth-therapeutics": {
+  "sites": {
+   "https://forthtx.com/": [
+    "https://regeneration-repair.ed.ac.uk/launch-of-biotech-company-forth-tx-to-transform-fibrosis-treatments",
+    "https://www.biospace.com/press-releases/forth-tx-launches-with-backing-from-sofinnova-partners-to-revolutionize-fibrosis-treatments",
+    "https://www.cambridgenetwork.co.uk/news/forth-therapeutics-livelabs-their-own-space-babraham"
+   ]
+  }
+ },
  "fuse-diagnostics": {},
  "genenet-technology-uk": {},
- "genome-diagnostics": {},
+ "genome-diagnostics": {
+  "sites": {
+   "https://genomediagnostics.co.uk/": [
+    "https://www.maddyness.com/uk/entreprise/genome-diagnostics/"
+   ]
+  }
+ },
  "genomic-labs": {},
- "glycos-biomedical": {},
- "gran-lab": {},
+ "glycos-biomedical": {
+  "sites": {
+   "https://glycosbiomedical.co.uk/": [
+    "https://mtec-sc.org/members/glycos-biomedical"
+   ]
+  }
+ },
+ "gran-lab": {
+  "sites": {
+   "https://granlab.co/": [
+    "https://wearecatalyst.org/blog/spotlighting-dr-pragya-sharma-building-biotech-with-heart-at-bedford-street/",
+    "https://www.qubis.co.uk/portfolio/gran-lab-ltd"
+   ]
+  }
+ },
  "gutsee-health": {},
  "harness-therapeutics": {
   "linkedin": {
@@ -1262,11 +1401,36 @@
  },
  "hawkhill-therapeutics": {},
  "hck-bioscience": {},
- "herlab": {},
- "horizon-bioreactors": {},
- "hothouse-therapeutics": {},
+ "herlab": {
+  "sites": {
+   "https://herlab.bio/": [
+    "https://iuk-business-connect.org.uk/projects/women-in-innovation/deimena-drasutyte/"
+   ]
+  }
+ },
+ "horizon-bioreactors": {
+  "sites": {
+   "https://horizonbioreactor.com/": [
+    "https://www.innovationnewsnetwork.com/a-horizontal-shift-in-precision-fermentation-the-horizon-bioreactor/62482/"
+   ]
+  }
+ },
+ "hothouse-therapeutics": {
+  "sites": {
+   "https://hothousetx.com/": [
+    "https://www.jic.ac.uk/research-impact/our-research-programmes/molecules-from-nature/impact/plants-as-factories"
+   ]
+  }
+ },
  "ibiotech": {},
- "ifast-diagnostics": {},
+ "ifast-diagnostics": {
+  "sites": {
+   "https://ifastdiagnostics.com/": [
+    "https://www.southampton.ac.uk/life-sciences/news/2026/02/ifast-diagnostics-achieves-ukca-certification-for-rapid-infection-testing.page",
+    "https://www.southampton.ac.uk/news/2023/03/ifast-funding.page"
+   ]
+  }
+ },
  "ignota-labs": {},
  "ikarovec": {
   "linkedin": {

@@ -212,26 +212,6 @@
    "confidence": "high"
   }
  ],
- "finaldose": [
-  {
-   "url": "https://finaldose.ai/",
-   "independent": [
-    "https://www.ycombinator.com/companies/finaldose"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://www.finaldose.ai/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.ycombinator.com/companies/finaldose"
-   },
-   "confidence": "low",
-   "careers": {
-    "url": "https://www.finaldose.ai/careers/",
-    "source": "https://www.finaldose.ai/"
-   }
-  }
- ],
  "lypo": [
   {
    "url": "https://lypo.info/",
@@ -3932,6 +3912,557 @@
    "careers": {
     "url": "https://www.cytospire.com/careers/",
     "source": "https://www.cytospire.com/"
+   }
+  }
+ ],
+ "deep-blue-biotech": [
+  {
+   "url": "https://deepbluebiotech.com/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Deep Blue Biotech Stowmarket hyaluronic acid\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://deepbluebiotech.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode IP14 1JA shown on https://deepbluebiotech.com/cookie-policy-uk/",
+    "S3": "names manuel krauss"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/deepbluebiotech/",
+    "source": "https://deepbluebiotech.com/"
+   }
+  }
+ ],
+ "deliver-biosciences": [
+  {
+   "url": "https://deliverbio.com/",
+   "independent": [
+    "https://f4.fund/startups/deliverbio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://deliverbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://f4.fund/startups/deliverbio",
+    "S3": "names george tetley"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://deliverbio.com/career/",
+    "source": "https://deliverbio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/deliverbio/",
+    "source": "https://deliverbio.com/"
+   }
+  }
+ ],
+ "demeter-bio": [
+  {
+   "url": "https://demeter-bio.com/",
+   "independent": [
+    "https://changemakers.rsc.org/rsc-site/content/Ventures/Venture-list/PFAS/Demeter-Bio.aspx",
+    "https://iuk-business-connect.org.uk/projects/women-in-innovation/adelya-khayrova/",
+    "https://www.innovationnewsnetwork.com/demeter-bio-unveils-pfas-free-coating/73285/",
+    "https://www.packagingeurope.com/demeter-bio-develops-bio-based-non-toxic-pfas-replacement-coating/",
+    "https://www.syndicateroom.com/articles/demeter-bio-natures-answer-to-chemical-pollution-"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://demeter-bio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://changemakers.rsc.org/rsc-site/content/Ventures/Venture-list/PFAS/Demeter-Bio.aspx, https://iuk-business-connect.org.uk/projects/women-in-innovation/adelya-khayrova/, https://www.innovationnewsnetwork.com/demeter-bio-unveils-pfas-free-coating/73285/",
+    "S3": "same city (london) and technology (alternative, applications, coating)"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "dia-beta-labs": [
+  {
+   "url": "https://diabetalabs.com/",
+   "independent": [
+    "https://mtec-sc.org/life-sciences/dia-beta-labs",
+    "https://www.qubis.co.uk/portfolio/dia-beta-labs"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://diabetalabs.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode BT1 6DN shown on https://diabetalabs.com/contact/",
+    "S2": "linked from https://mtec-sc.org/life-sciences/dia-beta-labs, https://www.qubis.co.uk/portfolio/dia-beta-labs",
+    "S3": "names nigel irwin, peter simpson, ryan lafferty"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/dia-beta-labs-ltd/",
+    "source": "https://diabetalabs.com/"
+   }
+  }
+ ],
+ "dimension-biotechnologies": [
+  {
+   "url": "https://dimensionbio.tech/",
+   "independent": [
+    "https://www.bristol.ac.uk/news/2026/september/bristol-spinout-launches-to-deliver-blood-test-for-hidden-vascular-disease.html",
+    "https://www.sciencecreates.co.uk/companies/dimension-biotechnologies"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.dimensionbio.tech/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode BS2 0XJ shown on https://www.dimensionbio.tech/contact",
+    "S2": "linked from https://www.bristol.ac.uk/news/2026/september/bristol-spinout-launches-to-deliver-blood-test-for-hidden-vascular-disease.html, https://www.sciencecreates.co.uk/companies/dimension-biotechnologies",
+    "S3": "names matthew butler, simon satchell"
+   },
+   "confidence": "high"
+  }
+ ],
+ "e-v-a-biosystems": [
+  {
+   "url": "https://evabiosystems.com/",
+   "independent": [
+    "https://www.hub.bayes.ed.ac.uk/case-study/e-v-a-biosystems"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://evabiosystems.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.hub.bayes.ed.ac.uk/case-study/e-v-a-biosystems",
+    "S3": "names alexander speakman"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/e-v-a-biosystems/",
+    "source": "https://evabiosystems.com/"
+   }
+  }
+ ],
+ "elastin-biosciences": [
+  {
+   "url": "https://elastin-biosciences.com/",
+   "independent": [
+    "https://www.lifespan.io/organizations/elastin-biosciences"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://elastin-biosciences.com/",
+   "name_on_site": false,
+   "signals": {
+    "S2": "linked from https://www.lifespan.io/organizations/elastin-biosciences"
+   },
+   "confidence": "low"
+  },
+  {
+   "url": "https://elastin.bio/",
+   "independent": [
+    "https://www.milner.cam.ac.uk/?p=25897"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.elastin.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15031113 shown on https://www.elastin.bio/",
+    "S2": "linked from https://www.milner.cam.ac.uk/?p=25897",
+    "S3": "same city (london) and technology (elastic, funded, pathology, restoration)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/elastin-biosciences-ltd/",
+    "source": "https://www.elastin.bio/"
+   }
+  }
+ ],
+ "excellio-labs": [
+  {
+   "url": "https://excelliolabs.com/",
+   "independent": [
+    "https://www.sciencecreates.co.uk/companies/excellio-labs"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.excelliolabs.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.sciencecreates.co.uk/companies/excellio-labs",
+    "S3": "same city (edinburgh) and technology (exosomes, specific, tissue)"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "empyrean-therapeutics": [
+  {
+   "url": "https://empyreantx.com/",
+   "independent": [
+    "https://onenucleus.com/directory/company/141843"
+   ],
+   "notes": [
+    "redirects to empyrean.bio"
+   ],
+   "status": 200,
+   "final": "https://empyrean.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://onenucleus.com/directory/company/141843"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://empyrean.bio/careers/",
+    "source": "https://empyrean.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/empyrean-neuroscience/",
+    "source": "https://empyrean.bio/"
+   }
+  }
+ ],
+ "evolutor": [
+  {
+   "url": "https://evolutor.bio/",
+   "independent": [
+    "https://enterprisehub.raeng.org.uk/members/joe-price/"
+   ],
+   "notes": [
+    "domain shown in search: \"\"Evolutor\" adaptive laboratory evolution company Joseph Price CEO\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://evolutor.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://enterprisehub.raeng.org.uk/members/joe-price/",
+    "S3": "names kang tee, tuck wong"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/80336060/",
+    "source": "https://evolutor.bio/"
+   }
+  }
+ ],
+ "ensilicated-technologies": [
+  {
+   "url": "https://ensilitech.com/",
+   "independent": [
+    "https://tech.eu/2025/08/28/ensilitech-raises-ps45m-to-advance-medicine-formulation/",
+    "https://www.bath.ac.uk/announcements/bath-biotechnology-startup-ensilitech-raises-4-5-million/",
+    "https://www.bath.ac.uk/announcements/new-company-sets-out-to-solve-the-problem-of-vaccines-disintegrating-at-room-temperature/",
+    "https://www.bristol247.com/business/news-business/bristol-biotech-firm-receives-double-recognition/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.ensilitech.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13537400 shown on https://www.ensilitech.com/",
+    "S2": "linked from https://tech.eu/2025/08/28/ensilitech-raises-ps45m-to-advance-medicine-formulation/, https://www.bath.ac.uk/announcements/bath-biotechnology-startup-ensilitech-raises-4-5-million/, https://www.bath.ac.uk/announcements/new-company-sets-out-to-solve-the-problem-of-vaccines-disintegrating-at-room-temperature/",
+    "S3": "names asel sartbaeva, aswin doekhie, richard haycock"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.ensilitech.com/join-us",
+    "source": "https://www.ensilitech.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/ensilitech/",
+    "source": "https://www.ensilitech.com/"
+   }
+  }
+ ],
+ "extracellular": [
+  {
+   "url": "https://extracellular.com/",
+   "independent": [
+    "https://ecosystem.gfi.org/?p=2300",
+    "https://vegconomist.com/?p=105030"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://extracellular.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13964988 shown on https://extracellular.com/privacy",
+    "S2": "linked from https://ecosystem.gfi.org/?p=2300, https://vegconomist.com/?p=105030",
+    "S3": "same city (bristol) and technology (innovation, project)"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://extracellular.bamboohr.com/careers",
+    "source": "https://extracellular.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/extracellular/",
+    "source": "https://extracellular.com/"
+   }
+  }
+ ],
+ "fermentation-technologies": [
+  {
+   "url": "https://fermtech.co.uk/",
+   "independent": [
+    "https://ecosystem.gfi.org/?p=2333"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://fermtech.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14357455 shown on https://fermtech.co.uk/privacy-policy/",
+    "S2": "linked from https://ecosystem.gfi.org/?p=2333",
+    "S3": "same city (oxford) and technology (bakery, carbon, innovation)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/fermtech/",
+    "source": "https://fermtech.co.uk/"
+   }
+  }
+ ],
+ "figura-analytics": [
+  {
+   "url": "https://figura-analytics.co.uk/",
+   "independent": [
+    "https://lboro.ac.uk/news-events/news/2023/january/figura-analytics-closes-seed-investment-round/",
+    "https://www.lboro.ac.uk/news-events/news/2021/may/university-nanotechnology-spinout-raises-%C2%A3180%2C000/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://figura-analytics.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode LE11 3QF shown on https://figura-analytics.co.uk/",
+    "S2": "linked from https://lboro.ac.uk/news-events/news/2023/january/figura-analytics-closes-seed-investment-round/, https://www.lboro.ac.uk/news-events/news/2021/may/university-nanotechnology-spinout-raises-%C2%A3180%2C000/",
+    "S3": "names mark platt, nick whitehurst"
+   },
+   "confidence": "high"
+  },
+  {
+   "url": "https://figuradrinks.com/",
+   "independent": [
+    "https://lboro.ac.uk/news-events/news/2023/january/figura-analytics-closes-seed-investment-round/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://figuradrinks.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode LE11 3QF shown on https://figuradrinks.com/",
+    "S2": "linked from https://lboro.ac.uk/news-events/news/2023/january/figura-analytics-closes-seed-investment-round/",
+    "S3": "names mark platt, nick whitehurst"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/figura-analytics-limited/",
+    "source": "https://figuradrinks.com/"
+   }
+  }
+ ],
+ "finaldose": [
+  {
+   "url": "https://finaldose.ai/",
+   "independent": [
+    "https://healthcarediscovery.ai/companies/finaldose/",
+    "https://www.ycombinator.com/companies/finaldose"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.finaldose.ai/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://healthcarediscovery.ai/companies/finaldose/, https://www.ycombinator.com/companies/finaldose"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://www.finaldose.ai/careers/",
+    "source": "https://www.finaldose.ai/"
+   }
+  }
+ ],
+ "flowbio": [
+  {
+   "url": "https://flowbio.com/",
+   "independent": [
+    "https://insider.fitt.co/?p=2783"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://flowbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12590933 shown on https://flowbio.com/policies/privacy-policy",
+    "S2": "linked from https://insider.fitt.co/?p=2783"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/flowbio/",
+    "source": "https://flowbio.com/"
+   }
+  }
+ ],
+ "forth-therapeutics": [
+  {
+   "url": "https://forthtx.com/",
+   "independent": [
+    "https://regeneration-repair.ed.ac.uk/launch-of-biotech-company-forth-tx-to-transform-fibrosis-treatments",
+    "https://www.biospace.com/press-releases/forth-tx-launches-with-backing-from-sofinnova-partners-to-revolutionize-fibrosis-treatments",
+    "https://www.cambridgenetwork.co.uk/news/forth-therapeutics-livelabs-their-own-space-babraham"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://forthtx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 15702694 shown on https://forthtx.com/",
+    "S2": "linked from https://regeneration-repair.ed.ac.uk/launch-of-biotech-company-forth-tx-to-transform-fibrosis-treatments, https://www.biospace.com/press-releases/forth-tx-launches-with-backing-from-sofinnova-partners-to-revolutionize-fibrosis-treatments, https://www.cambridgenetwork.co.uk/news/forth-therapeutics-livelabs-their-own-space-babraham"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://forthtx.bamboohr.com/careers/32",
+    "source": "https://forthtx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/forth-therapeutics/",
+    "source": "https://forthtx.com/"
+   }
+  }
+ ],
+ "genome-diagnostics": [
+  {
+   "url": "https://genomediagnostics.co.uk/",
+   "independent": [
+    "https://www.maddyness.com/uk/entreprise/genome-diagnostics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://genomediagnostics.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.maddyness.com/uk/entreprise/genome-diagnostics/",
+    "S3": "names paul mullan"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "glycos-biomedical": [
+  {
+   "url": "https://glycosbiomedical.co.uk/",
+   "independent": [
+    "https://mtec-sc.org/members/glycos-biomedical"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://glycosbiomedical.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://mtec-sc.org/members/glycos-biomedical"
+   },
+   "confidence": "low"
+  }
+ ],
+ "gran-lab": [
+  {
+   "url": "https://granlab.co/",
+   "independent": [
+    "https://wearecatalyst.org/blog/spotlighting-dr-pragya-sharma-building-biotech-with-heart-at-bedford-street/",
+    "https://www.qubis.co.uk/portfolio/gran-lab-ltd"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.granlab.co/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://wearecatalyst.org/blog/spotlighting-dr-pragya-sharma-building-biotech-with-heart-at-bedford-street/, https://www.qubis.co.uk/portfolio/gran-lab-ltd",
+    "S3": "names pragya sharma"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "herlab": [
+  {
+   "url": "https://herlab.bio/",
+   "independent": [
+    "https://iuk-business-connect.org.uk/projects/women-in-innovation/deimena-drasutyte/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.herlab.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14332533 shown on https://www.herlab.bio/",
+    "S2": "linked from https://iuk-business-connect.org.uk/projects/women-in-innovation/deimena-drasutyte/",
+    "S3": "same technology (animal, expression, production, protein, systems)"
+   },
+   "confidence": "high"
+  }
+ ],
+ "horizon-bioreactors": [
+  {
+   "url": "https://horizonbioreactor.com/",
+   "independent": [
+    "https://www.innovationnewsnetwork.com/a-horizontal-shift-in-precision-fermentation-the-horizon-bioreactor/62482/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://horizonbioreactor.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.innovationnewsnetwork.com/a-horizontal-shift-in-precision-fermentation-the-horizon-bioreactor/62482/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "hothouse-therapeutics": [
+  {
+   "url": "https://hothousetx.com/",
+   "independent": [
+    "https://www.jic.ac.uk/research-impact/our-research-programmes/molecules-from-nature/impact/plants-as-factories"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://hothousetx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.jic.ac.uk/research-impact/our-research-programmes/molecules-from-nature/impact/plants-as-factories",
+    "S3": "names anne osbourn, david sheppard"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/hothousetx/",
+    "source": "https://hothousetx.com/"
+   }
+  }
+ ],
+ "ifast-diagnostics": [
+  {
+   "url": "https://ifastdiagnostics.com/",
+   "independent": [
+    "https://www.southampton.ac.uk/life-sciences/news/2026/02/ifast-diagnostics-achieves-ukca-certification-for-rapid-infection-testing.page",
+    "https://www.southampton.ac.uk/news/2023/03/ifast-funding.page"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://ifastdiagnostics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode PO15 7AF shown on https://ifastdiagnostics.com/",
+    "S2": "linked from https://www.southampton.ac.uk/life-sciences/news/2026/02/ifast-diagnostics-achieves-ukca-certification-for-rapid-infection-testing.page, https://www.southampton.ac.uk/news/2023/03/ifast-funding.page",
+    "S3": "names hywel morgan, toby king"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/93135518/",
+    "source": "https://ifastdiagnostics.com/"
    }
   }
  ]

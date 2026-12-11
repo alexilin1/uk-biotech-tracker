@@ -1113,6 +1113,56 @@
   "interns": "",
   "confidence": "high"
  },
+ "deep-blue-biotech": {
+  "website": "https://deepbluebiotech.com/",
+  "websiteSource": "https://deepbluebiotech.com/cookie-policy-uk/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/deepbluebiotech/",
+  "linkedinSource": "https://deepbluebiotech.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "deliver-biosciences": {
+  "website": "https://deliverbio.com/",
+  "websiteSource": "https://f4.fund/startups/deliverbio",
+  "careersUrl": "https://deliverbio.com/career/",
+  "careersSource": "https://deliverbio.com/",
+  "linkedin": "https://www.linkedin.com/company/deliverbio/",
+  "linkedinSource": "https://deliverbio.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "demeter-bio": {
+  "website": "https://demeter-bio.com/",
+  "websiteSource": "https://changemakers.rsc.org/rsc-site/content/Ventures/Venture-list/PFAS/Demeter-Bio.aspx",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "dia-beta-labs": {
+  "website": "https://diabetalabs.com/",
+  "websiteSource": "https://mtec-sc.org/life-sciences/dia-beta-labs",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/dia-beta-labs-ltd/",
+  "linkedinSource": "https://diabetalabs.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "dimension-biotechnologies": {
+  "website": "https://www.dimensionbio.tech/",
+  "websiteSource": "https://www.bristol.ac.uk/news/2026/september/bristol-spinout-launches-to-deliver-blood-test-for-hidden-vascular-disease.html",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
  "draig-therapeutics": {
   "website": "https://draigtherapeutics.com/",
   "websiteSource": "https://draigtherapeutics.com/privacy-policy",
@@ -1123,6 +1173,16 @@
   "interns": "",
   "confidence": "high"
  },
+ "e-v-a-biosystems": {
+  "website": "https://evabiosystems.com/",
+  "websiteSource": "https://www.hub.bayes.ed.ac.uk/case-study/e-v-a-biosystems",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/e-v-a-biosystems/",
+  "linkedinSource": "https://evabiosystems.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
  "econic-biosciences": {
   "website": "https://www.econicbio.com/",
   "websiteSource": "https://www.bioindustry.org/member/econic-biosciences-limited/",
@@ -1130,6 +1190,16 @@
   "careersSource": "",
   "linkedin": "https://www.linkedin.com/company/econicbio/",
   "linkedinSource": "https://www.econicbio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "elastin-biosciences": {
+  "website": "https://www.elastin.bio/",
+  "websiteSource": "https://www.elastin.bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/elastin-biosciences-ltd/",
+  "linkedinSource": "https://www.elastin.bio/",
   "interns": "",
   "confidence": "high"
  },
@@ -1142,6 +1212,16 @@
   "linkedinSource": "https://www.enabiologics.com/",
   "interns": "",
   "confidence": "medium"
+ },
+ "ensilicated-technologies": {
+  "website": "https://www.ensilitech.com/",
+  "websiteSource": "https://www.ensilitech.com/",
+  "careersUrl": "https://www.ensilitech.com/join-us",
+  "careersSource": "https://www.ensilitech.com/",
+  "linkedin": "https://www.linkedin.com/company/ensilitech/",
+  "linkedinSource": "https://www.ensilitech.com/",
+  "interns": "",
+  "confidence": "high"
  },
  "epitopea": {
   "website": "https://www.epitopea.com/",
@@ -1183,6 +1263,16 @@
   "interns": "",
   "confidence": "medium"
  },
+ "evolutor": {
+  "website": "https://evolutor.bio/",
+  "websiteSource": "https://enterprisehub.raeng.org.uk/members/joe-price/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/80336060/",
+  "linkedinSource": "https://evolutor.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
  "evoralis": {
   "website": "https://www.evoralis.com/",
   "websiteSource": "https://www.enterprise.cam.ac.uk/news/cambridge-spinout-evoralis-secures-2-5m-to-solve-enzymatic-recycling-for-textiles",
@@ -1190,6 +1280,16 @@
   "careersSource": "https://www.evoralis.com/",
   "linkedin": "https://www.linkedin.com/company/evoralis/",
   "linkedinSource": "https://www.evoralis.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "excellio-labs": {
+  "website": "https://www.excelliolabs.com/",
+  "websiteSource": "https://www.sciencecreates.co.uk/companies/excellio-labs",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
   "interns": "",
   "confidence": "medium"
  },
@@ -1203,6 +1303,16 @@
   "interns": "",
   "confidence": "high"
  },
+ "extracellular": {
+  "website": "https://extracellular.com/",
+  "websiteSource": "https://extracellular.com/privacy",
+  "careersUrl": "https://extracellular.bamboohr.com/careers",
+  "careersSource": "https://extracellular.com/",
+  "linkedin": "https://www.linkedin.com/company/extracellular/",
+  "linkedinSource": "https://extracellular.com/",
+  "interns": "",
+  "confidence": "high"
+ },
  "fabricnano": {
   "website": "https://fabricnano.com/",
   "websiteSource": "https://fabricnano.com/privacy-policy/",
@@ -1213,6 +1323,76 @@
   "interns": "",
   "confidence": "high"
  },
+ "fermentation-technologies": {
+  "website": "https://fermtech.co.uk/",
+  "websiteSource": "https://fermtech.co.uk/privacy-policy/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/fermtech/",
+  "linkedinSource": "https://fermtech.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "figura-analytics": {
+  "website": "https://figura-analytics.co.uk/",
+  "websiteSource": "https://lboro.ac.uk/news-events/news/2023/january/figura-analytics-closes-seed-investment-round/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "finaldose": {
+  "website": "https://www.finaldose.ai/",
+  "websiteSource": "https://healthcarediscovery.ai/companies/finaldose/",
+  "careersUrl": "https://www.finaldose.ai/careers/",
+  "careersSource": "https://www.finaldose.ai/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "flowbio": {
+  "website": "https://flowbio.com/",
+  "websiteSource": "https://flowbio.com/policies/privacy-policy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/flowbio/",
+  "linkedinSource": "https://flowbio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "forth-therapeutics": {
+  "website": "https://forthtx.com/",
+  "websiteSource": "https://forthtx.com/",
+  "careersUrl": "https://forthtx.bamboohr.com/careers/32",
+  "careersSource": "https://forthtx.com/",
+  "linkedin": "https://www.linkedin.com/company/forth-therapeutics/",
+  "linkedinSource": "https://forthtx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "genome-diagnostics": {
+  "website": "https://genomediagnostics.co.uk/",
+  "websiteSource": "https://www.maddyness.com/uk/entreprise/genome-diagnostics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "gran-lab": {
+  "website": "https://www.granlab.co/",
+  "websiteSource": "https://wearecatalyst.org/blog/spotlighting-dr-pragya-sharma-building-biotech-with-heart-at-bedford-street/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
  "harness-therapeutics": {
   "website": "https://www.harnesstx.com/",
   "websiteSource": "https://www.harnesstx.com/",
@@ -1220,6 +1400,46 @@
   "careersSource": "https://www.harnesstx.com/",
   "linkedin": "https://www.linkedin.com/company/harness-therapeutics/",
   "linkedinSource": "https://www.harnesstx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "herlab": {
+  "website": "https://www.herlab.bio/",
+  "websiteSource": "https://www.herlab.bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "horizon-bioreactors": {
+  "website": "https://horizonbioreactor.com/",
+  "websiteSource": "https://www.innovationnewsnetwork.com/a-horizontal-shift-in-precision-fermentation-the-horizon-bioreactor/62482/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "hothouse-therapeutics": {
+  "website": "https://hothousetx.com/",
+  "websiteSource": "https://www.jic.ac.uk/research-impact/our-research-programmes/molecules-from-nature/impact/plants-as-factories",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/hothousetx/",
+  "linkedinSource": "https://hothousetx.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "ifast-diagnostics": {
+  "website": "https://ifastdiagnostics.com/",
+  "websiteSource": "https://www.southampton.ac.uk/life-sciences/news/2026/02/ifast-diagnostics-achieves-ukca-certification-for-rapid-infection-testing.page",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/93135518/",
+  "linkedinSource": "https://ifastdiagnostics.com/",
   "interns": "",
   "confidence": "high"
  },

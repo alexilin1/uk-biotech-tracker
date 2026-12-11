@@ -545,12 +545,18 @@
  "change-bio": {
   "queries": [
    "ChangeBio Imperial College startup"
+  ],
+  "aliases": [
+   "ChangeBio"
   ]
  },
  "chestnut-bio-polymers": {
   "queries": [
    "Chestnut Bio Newcastle biopolymer forestry plastic",
    "Chestnut Bio Ltd Lisa McGeary biodegradable tree guard website"
+  ],
+  "aliases": [
+   "Chestnut Bio"
   ]
  },
  "coding-bio": {
@@ -625,6 +631,234 @@
   "queries": [
    "Cytospire Therapeutics T-cell engagers",
    "Cytospire Therapeutics official website gamma delta"
+  ]
+ },
+ "dart-biosciences": {
+  "queries": [
+   "Dart Biosciences London Max Doody engineered cells",
+   "\"Dart Biosciences\" Alon Galor"
+  ],
+  "note": "only a thin Crunchbase profile"
+ },
+ "deep-blue-biotech": {
+  "queries": [
+   "Deep Blue Biotech Stowmarket hyaluronic acid"
+  ]
+ },
+ "deliver-biosciences": {
+  "queries": [
+   "Deliver Biosciences Truro in-body cell therapy Bakul Gupta"
+  ],
+  "note": "formerly ImmTune Therapies"
+ },
+ "demeter-bio": {
+  "queries": [
+   "Demeter Bio MelioShield PFAS alternative London"
+  ]
+ },
+ "dia-beta-labs": {
+  "queries": [
+   "Dia Beta Labs Belfast Nigel Irwin spinout"
+  ]
+ },
+ "dimension-biotechnologies": {
+  "queries": [
+   "Dimension Biotechnologies Bristol Steven Harper"
+  ]
+ },
+ "disyn-biotec": {
+  "queries": [
+   "Disyn Biotec biocatalysis William Finnigan Warrington"
+  ],
+  "note": "results only cover William Finnigan's academic work"
+ },
+ "drishti-discoveries": {
+  "queries": [
+   "Drishti Discoveries Cambridge retinitis pigmentosa gene therapy Sapan Gandhi"
+  ],
+  "note": "only an insider-data aggregator names the company"
+ },
+ "e-v-a-biosystems": {
+  "queries": [
+   "E.V.A Biosystems Edinburgh bioplastic Alexander Speakman"
+  ]
+ },
+ "elastin-biosciences": {
+  "queries": [
+   "Elastin Biosciences London Okechukwu Nzelu"
+  ]
+ },
+ "empyrean-therapeutics": {
+  "queries": [
+   "Empyrean Therapeutics Cambridge Thomas Henley"
+  ],
+  "note": "Empyrean Neuroscience (New York) is a different company also linked to Tom Henley"
+ },
+ "ensilicated-technologies": {
+  "queries": [
+   "EnsiliTech Ensilicated Technologies Bristol vaccines without refrigeration Asel Sartbaeva",
+   "EnsiliTech company website ensilication thermostable vaccines",
+   "EnsiliTech Ltd Bristol Science Creates Sartbaeva funding 2025"
+  ],
+  "note": "trades as EnsiliTech; results are research papers and Bath news",
+  "aliases": [
+   "EnsiliTech"
+  ]
+ },
+ "epiome-ai": {
+  "queries": [
+   "Epiome AI London brain engineering biology Yihan Li"
+  ],
+  "note": "only a Dealroom profile (stealth company)"
+ },
+ "erebagen": {
+  "queries": [
+   "Erebagen Oxford Gregory Challis natural products genetics",
+   "\"Erebagen\" Ltd"
+  ]
+ },
+ "evolutor": {
+  "queries": [
+   "Evolutor Sheffield fermentation directed evolution Ross McMaster",
+   "\"Evolutor\" adaptive laboratory evolution company Joseph Price CEO"
+  ]
+ },
+ "excellio-labs": {
+  "queries": [
+   "Excellio Labs Edinburgh miRNA extracellular vesicles"
+  ]
+ },
+ "exogene": {
+  "queries": [
+   "Exogene London Andrea Mambrini Federico Paoletti"
+  ],
+  "note": "aggregators place Exogene in Oxford; no independent page links a site"
+ },
+ "extracellular": {
+  "queries": [
+   "Extracellular Bristol Catherine Fletcher cultivated meat media"
+  ]
+ },
+ "fermentation-technologies": {
+  "queries": [
+   "Fermentation Technologies Ltd Oxford Kees Aarts"
+  ],
+  "aliases": [
+   "Fermtech"
+  ],
+  "note": "GFI lists an Oxford precision fermentation company called Fermtech; no page ties it to the directors"
+ },
+ "field-foundry": {
+  "queries": [
+   "Field Foundry London Joseph Meyerowitz",
+   "\"Field Foundry\" biotech UKRI"
+  ],
+  "note": "no results about the company"
+ },
+ "figura-analytics": {
+  "queries": [
+   "Figura Analytics Loughborough Mark Platt nanopore"
+  ]
+ },
+ "finaldose": {
+  "queries": [
+   "FinalDose programmable drugs London Shang-Kuan Lin"
+  ]
+ },
+ "flowbio": {
+  "queries": [
+   "Flowbio London Stefan van der Fluit"
+  ],
+  "note": "FLOWBIO makes a sweat-sensing wearable (S1 hydration sensor); the record's UKRI project is on catalysis"
+ },
+ "forth-therapeutics": {
+  "queries": [
+   "Forth Therapeutics Neil Henderson fibrosis"
+  ],
+  "aliases": [
+   "Forth Tx"
+  ]
+ },
+ "fuse-diagnostics": {
+  "queries": [
+   "Fuse Diagnostics St Ives Henry Lamble"
+  ]
+ },
+ "genenet-technology-uk": {
+  "queries": [
+   "Genenet Technology UK Chi-U Seak"
+  ],
+  "aliases": [
+   "GeneNet"
+  ]
+ },
+ "genome-diagnostics": {
+  "queries": [
+   "GenoME Diagnostics Belfast Shannon Beattie"
+  ]
+ },
+ "genomic-labs": {
+  "queries": [
+   "Genomic Labs Bristol Christopher Heys"
+  ],
+  "note": "results only about university and NHS genomics labs"
+ },
+ "glycos-biomedical": {
+  "queries": [
+   "Glycos Biomedical London Pervinder Bhogal"
+  ]
+ },
+ "gran-lab": {
+  "queries": [
+   "Gran Lab Belfast Pragya Sharma mineral bioactive"
+  ],
+  "aliases": [
+   "Granlab"
+  ]
+ },
+ "gutsee-health": {
+  "queries": [
+   "Gutsee Health Daresbury Joanna Wiecek",
+   "\"Gutsee\" health startup gut"
+  ],
+  "aliases": [
+   "GutSee"
+  ]
+ },
+ "hawkhill-therapeutics": {
+  "queries": [
+   "Hawkhill Therapeutics Dundee"
+  ]
+ },
+ "hck-bioscience": {
+  "queries": [
+   "HCK Bioscience Oxford Zhanfeng Cui Wei Huang"
+  ],
+  "note": "results only cover the directors' other companies"
+ },
+ "herlab": {
+  "queries": [
+   "HERlab Saltash Deimena Drasutyte"
+  ]
+ },
+ "horizon-bioreactors": {
+  "queries": [
+   "Horizon Bioreactors St Austell Stephen Skill microalgae"
+  ]
+ },
+ "hothouse-therapeutics": {
+  "queries": [
+   "Hothouse Therapeutics Norwich Paul Freemont plant natural products"
+  ]
+ },
+ "ibiotech": {
+  "queries": [
+   "iBiotech Wolverhampton Gurinder Cheema Brian Johnston"
+  ]
+ },
+ "ifast-diagnostics": {
+  "queries": [
+   "iFAST Diagnostics Whiteley Southampton antibiotic susceptibility"
   ]
  }
 }

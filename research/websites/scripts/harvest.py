@@ -183,6 +183,9 @@ def main():
     # Pages found by searching for a company (add_search.py): read for that company only.
     search_path = os.path.join(WORK, 'search_pages.json')
     search_pages = json.load(open(search_path)) if os.path.exists(search_path) else {}
+    # Trading names found in sources (searchlog "aliases") match links as the company name does.
+    log_path = os.path.join(WORK, 'searchlog.json')
+    aliases = {k: v.get('aliases', []) for k, v in (json.load(open(log_path)) if os.path.exists(log_path) else {}).items()}
     seen |= {u for urls in search_pages.values() for u in urls}
     print('fetching', len(seen), 'cited and searched pages', file=sys.stderr)
     cited = {}
@@ -203,7 +206,8 @@ def main():
 
     result = {}
     for company in companies:
-        toks = tokens(company['name'])
+        names = [company['name']] + aliases.get(company['slug'], [])
+        toks = set().union(*(tokens(n) for n in names))
         name_n = norm(company['name'])
         found = {}  # root url -> {pages, linkedin}
 
@@ -222,12 +226,12 @@ def main():
             label = domain_label(host).replace('-', '')
             anchor_n = norm(anchor)
             by_domain = any(t in label for t in toks)
-            by_anchor = anchor_n == name_n or (name_n and anchor_n.startswith(name_n))
+            by_anchor = any(anchor_n == norm(n) or anchor_n.startswith(norm(n)) for n in names)
             # The page's own internal links (a profile page on the directory)
             # never count: the domain must carry a distinctive word of the name.
             if host == page_host:
                 return
-            ok = by_domain and (name_n in context or by_anchor or not directory)
+            ok = by_domain and (any(norm(n) in context for n in names) or by_anchor or not directory)
             if ok:
                 found.setdefault('sites', {}).setdefault(f'https://{host}/', set()).add(page)
 

@@ -165,5 +165,40 @@
    }
   },
   "statusNote": "corryn.co.uk redirects to dermaweave.co.uk, the site for its DermaWeave product (made by Corryn Biotechnologies Ltd)."
+ },
+ "empyrean-therapeutics": {
+  "reject": {
+   "https://empyreantx.com/": "OneNucleus links empyreantx.com for Empyrean Therapeutics Ltd (cell therapy, Babraham), but it now redirects to empyrean.bio, the site of Empyrean Neuroscience (genetically engineered fungal and plant compounds for neuropsychiatric disease), a different company with the same founder"
+  },
+  "notes": [
+   "empyreantx.com redirects to Empyrean Neuroscience (empyrean.bio); same founder (Tom Henley), but no page links the two companies"
+  ]
+ },
+ "figura-analytics": {
+  "reject": {
+   "https://figuradrinks.com/": "second site of the same company (same registered office postcode); figura-analytics.co.uk carries the company name and is the one Loughborough links as the company site"
+  },
+  "notes": [
+   "also runs figuradrinks.com (same registered office)"
+  ]
+ },
+ "horizon-bioreactors": {
+  "signals": {
+   "https://horizonbioreactor.com/": {
+    "S3": "footer: 'Horizon Bioreactors Ltd, St Austell, Cornwall'; designs and builds photobioreactors, matching the record's city"
+   }
+  }
+ },
+ "finaldose": {
+  "signals": {
+   "https://finaldose.ai/": {
+    "S3": "site describes a DNA-addressed programmable cancer therapy, matching the record ('Programmable drugs') and its Y Combinator listing"
+   }
+  }
+ },
+ "glycos-biomedical": {
+  "notes": [
+   "glycosbiomedical.co.uk is an empty placeholder (About Us and Contact only, copyright 2021); not counted"
+  ]
  }
 }
