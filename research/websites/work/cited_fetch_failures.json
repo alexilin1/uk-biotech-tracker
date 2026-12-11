@@ -189,6 +189,12 @@
   "final": "https://convention.bio.org/exhibitors/thirtyfivebio",
   "fetched": "2026-12-11"
  },
+ "https://convention.bio.org/exhibitors/valink-therapeutics": {
+  "url": "https://convention.bio.org/exhibitors/valink-therapeutics",
+  "status": 404,
+  "final": "https://convention.bio.org/exhibitors/valink-therapeutics",
+  "fetched": "2026-12-11"
+ },
  "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix": {
   "url": "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix",
   "status": 404,
@@ -199,6 +205,13 @@
   "url": "https://edu.rsc.org/job-profiles/co-founder-and-machine-learning-lead-of-tech-startup-ignota-labs/4017178.article",
   "status": 405,
   "final": "https://edu.rsc.org/job-profiles/co-founder-and-machine-learning-lead-of-tech-startup-ignota-labs/4017178.article",
+  "fetched": "2026-12-11"
+ },
+ "https://emag.medicalexpo.com/groundbreaking-home-test-for-vitamin-deficiencies-in-babies": {
+  "url": "https://emag.medicalexpo.com/groundbreaking-home-test-for-vitamin-deficiencies-in-babies",
+  "status": 403,
+  "final": "https://emag.medicalexpo.com/groundbreaking-home-test-for-vitamin-deficiencies-in-babies",
+  "via": "curl",
   "fetched": "2026-12-11"
  },
  "https://funding.tech.eu/companies/6D1A9401-19D0-4DE3-916E-489B8985FF8B": {
@@ -307,6 +320,12 @@
   "final": "https://www.nepic.co.uk/company-profile/2656",
   "fetched": "2026-12-11"
  },
+ "https://new.htworld.co.uk/?p=24532": {
+  "url": "https://new.htworld.co.uk/?p=24532",
+  "status": 404,
+  "final": "https://new.htworld.co.uk/?p=24532",
+  "fetched": "2026-12-11"
+ },
  "https://newsite.cipa.org.uk/?p=63072": {
   "url": "https://newsite.cipa.org.uk/?p=63072",
   "status": 403,
@@ -331,6 +350,12 @@
   "url": "https://outsourcing-pharma.com/Article/2023/09/21/smi-system-s-single-molecule-imaging-technology-patented",
   "status": 404,
   "final": "https://outsourcing-pharma.com/Article/2023/09/21/smi-system-s-single-molecule-imaging-technology-patented",
+  "fetched": "2026-12-11"
+ },
+ "https://pharmiweb.com/press-release/2023-04-06/uk-biotech-start-up-secures-127m-to-revolutionise-intracellular-drug-delivery-through-tumour-targeted-technology": {
+  "url": "https://pharmiweb.com/press-release/2023-04-06/uk-biotech-start-up-secures-127m-to-revolutionise-intracellular-drug-delivery-through-tumour-targeted-technology",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
   "fetched": "2026-12-11"
  },
  "https://pharmiweb.com/press-release/2023-05-02/tay-therapeutics-announces-licensing-to-vyne-therapeutics-of-oral-bet-inhibitor-for-immuno-inflammatory-and-fibrotic-disorders": {
@@ -436,6 +461,12 @@
   "url": "https://synbiobeta.com/open-cell-is-transforming-shipping-containers-into-lab-space-in-london",
   "status": 404,
   "final": "https://www.synbiobeta.com/open-cell-is-transforming-shipping-containers-into-lab-space-in-london",
+  "fetched": "2026-12-11"
+ },
+ "https://synbiobeta.com/speakers/benjamina-bollag": {
+  "url": "https://synbiobeta.com/speakers/benjamina-bollag",
+  "status": 404,
+  "final": "https://www.synbiobeta.com/speakers/benjamina-bollag",
   "fetched": "2026-12-11"
  },
  "https://techfundingnews.com/qmatter-1-2m-pre-seed-quantum-compression-drug-discovery/": {
@@ -979,6 +1010,13 @@
   "url": "https://www.labiotech.eu/tops/top-biotechs-scotland/",
   "status": 403,
   "final": "https://www.labiotech.eu/tops/top-biotechs-scotland/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.labiotech.eu/trends-news/vacv-biotherapeutics-emerges-cancer-immunotherapies": {
+  "url": "https://www.labiotech.eu/trends-news/vacv-biotherapeutics-emerges-cancer-immunotherapies",
+  "status": 403,
+  "final": "https://www.labiotech.eu/trends-news/vacv-biotherapeutics-emerges-cancer-immunotherapies",
   "via": "curl",
   "fetched": "2026-12-11"
  },

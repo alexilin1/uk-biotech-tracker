@@ -1588,5 +1588,115 @@
   "queries": [
    "Tweidpharma Stevenage Oliver Tweedie"
   ]
+ },
+ "twig-bio": {
+  "queries": [
+   "Twig Bio London machine learning pathway engineering James Allen"
+  ],
+  "aliases": [
+   "twig"
+  ]
+ },
+ "uncommon-bio": {
+  "queries": [
+   "Uncommon Bio Cambridge Benjamina Bollag"
+  ],
+  "aliases": [
+   "Uncommon"
+  ],
+  "note": "searched, none confirmed: the company pivoted from cultivated meat (formerly Higher Steaks) to RNA therapeutics; follow-up search not run (search limit reached)"
+ },
+ "unicorn-biotechnologies": {
+  "queries": [
+   "Unicorn Biotechnologies Sheffield Adam Glen biosensing"
+  ],
+  "aliases": [
+   "Unicorn Bio"
+  ]
+ },
+ "univ8-genomics": {
+  "queries": [
+   "Univ8 Genomics Belfast David Gonzalez de Castro",
+   "Univ8 Genomics Northern Ireland diagnostic algorithm company"
+  ],
+  "note": "searched, none found"
+ },
+ "unravel-health": {
+  "queries": [
+   "Unravel Health Stevenage Liza Levy"
+  ]
+ },
+ "vactimmune": {
+  "queries": [
+   "VacTimmune Belfast Rachael Bell vaccine",
+   "VacTimmune Pseudomonas vaccine Rebecca Ingram"
+  ]
+ },
+ "vacv-biotherapeutics-uk": {
+  "queries": [
+   "VacV Biotherapeutics oncolytic vaccinia Nicholas Lemoine"
+  ],
+  "aliases": [
+   "VacV Biotherapeutics"
+  ]
+ },
+ "valink-therapeutics": {
+  "queries": [
+   "Valink Therapeutics London multispecific"
+  ],
+  "aliases": [
+   "LiliumX",
+   "Valink"
+  ]
+ },
+ "vascversa": {
+  "queries": [
+   "VascVersa Belfast regenerative cell therapy Reinhold Medina",
+   "VascVersa Angicyte cord blood cell therapy diabetic foot ulcer company"
+  ]
+ },
+ "vectorisbio": {
+  "queries": [
+   "VectorisBio Stevenage Moritz Wustenberg",
+   "VectorisBio viral vector company"
+  ],
+  "note": "searched, none found: only a Stevenage Bioscience Catalyst news headline (Lab Hotel, July 2026)"
+ },
+ "viridian-seeds": {
+  "queries": [
+   "Viridian Seeds Cambridge Manash Chatterjee alternative protein"
+  ],
+  "note": "searched, none confirmed; CB Insights puts the HQ in Cork, Ireland"
+ },
+ "virology-research-services": {
+  "queries": [
+   "Virology Research Services Sittingbourne Michela Mazzon"
+  ]
+ },
+ "vitarka-therapeutics": {
+  "queries": [
+   "Vitarka Therapeutics Sandwich Endo-Pore non-viral delivery"
+  ]
+ },
+ "william-oak-diagnostics": {
+  "queries": [
+   "William Oak Diagnostics Chatteris micronutrient point-of-care"
+  ]
+ },
+ "woven-bio": {
+  "queries": [
+   "Woven Bio Woking PINAFLEX natural fibre composites"
+  ]
+ },
+ "xterna": {
+  "queries": [
+   "Xterna Brighton immune cell binders Jessica Corry"
+  ]
+ },
+ "z7-biotech": {
+  "queries": [
+   "Z7 Biotech Nottingham Dmitry Veprintsev"
+  ],
+  "note": "searched, none found: only company-register mirrors"
  }
 }

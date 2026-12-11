@@ -2364,6 +2364,66 @@
   "interns": "",
   "confidence": "medium"
  },
+ "twig-bio": {
+  "website": "https://twig.bio/",
+  "websiteSource": "https://lbic.com/news/twig-bio-takes-2nd-place-at-the-nebius-ai-discovery-awards/",
+  "careersUrl": "https://twig.bio/join-us/",
+  "careersSource": "https://twig.bio/",
+  "linkedin": "https://www.linkedin.com/company/twigbio/",
+  "linkedinSource": "https://twig.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "unicorn-biotechnologies": {
+  "website": "https://www.unicornb.io/",
+  "websiteSource": "https://enterprisehub.raeng.org.uk/members/adam-glen/",
+  "careersUrl": "https://www.unicornb.io/careers",
+  "careersSource": "https://www.unicornb.io/",
+  "linkedin": "https://www.linkedin.com/company/unicorn-biotechnologies/",
+  "linkedinSource": "https://www.unicornb.io/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "unravel-health": {
+  "website": "https://unravel.health/",
+  "websiteSource": "https://sbrihealthcare.co.uk/impact-case-studies/company-directory/unravel-health-limited",
+  "careersUrl": "https://unravel.health/careers",
+  "careersSource": "https://unravel.health/",
+  "linkedin": "https://www.linkedin.com/company/unravel-health/",
+  "linkedinSource": "https://unravel.health/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "vacv-biotherapeutics-uk": {
+  "website": "https://vacvbtx.com/",
+  "websiteSource": "https://www.biospace.com/vacv-biotherapeutics-emerges-from-stealth-mode-to-bring-ground-breaking-cancer-immunotherapies-to-the-clinic",
+  "careersUrl": "https://vacvbtx.com/our-careers/",
+  "careersSource": "https://vacvbtx.com/",
+  "linkedin": "https://www.linkedin.com/company/vacv-biotherapeutics/",
+  "linkedinSource": "https://vacvbtx.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "valink-therapeutics": {
+  "website": "https://valinktx.com/",
+  "websiteSource": "https://valinktx.com/privacy-policy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/valinktx/",
+  "linkedinSource": "https://valinktx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "vascversa": {
+  "website": "https://www.vascversa.com/",
+  "websiteSource": "https://www.anthonynolan.org/blog/2023/07/17/how-anthony-nolan-helping-transform-treatment-diabetic-foot-ulcers",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/vascversa-ltd/",
+  "linkedinSource": "https://www.vascversa.com/",
+  "interns": "",
+  "confidence": "high"
+ },
  "vasodynamics": {
   "website": "https://www.vasodynamics.co.uk/",
   "websiteSource": "https://www.bioindustry.org/member/vasodynamics-ltd/",
@@ -2384,6 +2444,26 @@
   "interns": "",
   "confidence": "medium"
  },
+ "virology-research-services": {
+  "website": "https://virologyresearchservices.com/",
+  "websiteSource": "https://virologyresearchservices.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/virologyresearchservices/",
+  "linkedinSource": "https://virologyresearchservices.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "vitarka-therapeutics": {
+  "website": "https://www.vitarka.co.uk/",
+  "websiteSource": "https://indiebio.co/company/vitarka",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/vitarka-therapeutics/",
+  "linkedinSource": "https://www.vitarka.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
  "vivid-dx": {
   "website": "https://www.vivid-dx.com/",
   "websiteSource": "https://www.bioindustry.org/member/vivid-dx-ltd/",
@@ -2391,6 +2471,36 @@
   "careersSource": "",
   "linkedin": "",
   "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "william-oak-diagnostics": {
+  "website": "https://www.williamoakdiagnostics.com/",
+  "websiteSource": "https://sbrihealthcare.co.uk/impact-case-studies/company-directory/william-oak-diagnostics",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "woven-bio": {
+  "website": "https://wovenbio.com/",
+  "websiteSource": "https://wovenbio.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/wovenbio/",
+  "linkedinSource": "https://wovenbio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "xterna": {
+  "website": "https://www.xterna.bio/",
+  "websiteSource": "https://www.sciencecreates.co.uk/companies/xterna",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/xterna-bio/",
+  "linkedinSource": "https://www.xterna.bio/",
   "interns": "",
   "confidence": "medium"
  }

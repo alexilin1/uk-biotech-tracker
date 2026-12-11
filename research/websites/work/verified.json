@@ -5969,5 +5969,269 @@
     "source": "https://taytherapeutics.com/"
    }
   }
+ ],
+ "twig-bio": [
+  {
+   "url": "https://twig.bio/",
+   "independent": [
+    "https://lbic.com/news/twig-bio-takes-2nd-place-at-the-nebius-ai-discovery-awards/",
+    "https://seedcamp.com/?p=2880",
+    "https://www.bioindustry.org/member/twig-bio-ltd/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://twig.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://lbic.com/news/twig-bio-takes-2nd-place-at-the-nebius-ai-discovery-awards/, https://seedcamp.com/?p=2880, https://www.bioindustry.org/member/twig-bio-ltd/",
+    "S3": "names satnam surae"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://twig.bio/join-us/",
+    "source": "https://twig.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/twigbio/",
+    "source": "https://twig.bio/"
+   }
+  }
+ ],
+ "unicorn-biotechnologies": [
+  {
+   "url": "https://unicornb.io/",
+   "independent": [
+    "https://enterprisehub.raeng.org.uk/members/adam-glen/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.unicornb.io/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://enterprisehub.raeng.org.uk/members/adam-glen/",
+    "S3": "same city (sheffield) and technology (efficiency, funded, manufacturing)"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.unicornb.io/careers",
+    "source": "https://www.unicornb.io/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/unicorn-biotechnologies/",
+    "source": "https://www.unicornb.io/"
+   }
+  }
+ ],
+ "unravel-health": [
+  {
+   "url": "https://unravel.health/",
+   "independent": [
+    "https://sbrihealthcare.co.uk/impact-case-studies/company-directory/unravel-health-limited",
+    "https://www.gla.ac.uk/myglasgow/ris/ieed/innovation/innovationfunds/medtechinnovationfund/athomemini-labmonitoringmultiplebiomarkersforwomenshealth/",
+    "https://www.stevenagecatalyst.com/business/unravel-health/"
+   ],
+   "notes": [
+    "domain shown in search: \"Unravel Health Stevenage Liza Levy\"; not counted as an independent link"
+   ],
+   "rendered": true,
+   "status": 200,
+   "final": "https://unravel.health/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://sbrihealthcare.co.uk/impact-case-studies/company-directory/unravel-health-limited, https://www.gla.ac.uk/myglasgow/ris/ieed/innovation/innovationfunds/medtechinnovationfund/athomemini-labmonitoringmultiplebiomarkersforwomenshealth/, https://www.stevenagecatalyst.com/business/unravel-health/",
+    "S3": "names alexandra oti, liza levy, veronika bridgman"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://unravel.health/careers",
+    "source": "https://unravel.health/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/unravel-health/",
+    "source": "https://unravel.health/"
+   }
+  }
+ ],
+ "vacv-biotherapeutics-uk": [
+  {
+   "url": "https://vacvbtx.com/",
+   "independent": [
+    "https://www.biospace.com/vacv-biotherapeutics-emerges-from-stealth-mode-to-bring-ground-breaking-cancer-immunotherapies-to-the-clinic"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://vacvbtx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.biospace.com/vacv-biotherapeutics-emerges-from-stealth-mode-to-bring-ground-breaking-cancer-immunotherapies-to-the-clinic",
+    "S3": "names glyn edwards, nicholas lemoine, yaohe wang"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://vacvbtx.com/our-careers/",
+    "source": "https://vacvbtx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/vacv-biotherapeutics/",
+    "source": "https://vacvbtx.com/"
+   }
+  }
+ ],
+ "valink-therapeutics": [
+  {
+   "url": "https://valinktx.com/",
+   "independent": [
+    "https://hoxtonventures.com/portfolio/valink-therapuetics",
+    "https://informaconnect.com/investival-showcase/spotlight-valink-therapeutics",
+    "https://www.redalpine.com/portfolio/valink",
+    "https://www.ycombinator.com/companies/valink-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://valinktx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13077801 shown on https://valinktx.com/privacy-policy",
+    "S2": "linked from https://hoxtonventures.com/portfolio/valink-therapuetics, https://informaconnect.com/investival-showcase/spotlight-valink-therapeutics, https://www.redalpine.com/portfolio/valink",
+    "S3": "same city (london) and technology (biologics, generation, unlocking)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/valinktx/",
+    "source": "https://valinktx.com/"
+   }
+  }
+ ],
+ "virology-research-services": [
+  {
+   "url": "https://virologyresearchservices.com/",
+   "independent": [
+    "https://www.bioindustry.org/resource/virology-research-services-chooses-discovery-park-as-it-relocates-london-team.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://virologyresearchservices.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11718460 shown on https://virologyresearchservices.com/",
+    "S2": "linked from https://www.bioindustry.org/resource/virology-research-services-chooses-discovery-park-as-it-relocates-london-team.html",
+    "S3": "same city (sittingbourne) and technology (antiviral, project)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/virologyresearchservices/",
+    "source": "https://virologyresearchservices.com/"
+   }
+  }
+ ],
+ "vitarka-therapeutics": [
+  {
+   "url": "https://vitarka.co.uk/",
+   "independent": [
+    "https://indiebio.co/company/vitarka",
+    "https://sosv.com/company/vitarka-therapeutics/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.vitarka.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CT13 9FF shown on https://www.vitarka.co.uk/",
+    "S2": "linked from https://indiebio.co/company/vitarka, https://sosv.com/company/vitarka-therapeutics/",
+    "S3": "names john beadle, mayer schreiber, vineeta tripathi"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/vitarka-therapeutics/",
+    "source": "https://www.vitarka.co.uk/"
+   }
+  }
+ ],
+ "william-oak-diagnostics": [
+  {
+   "url": "https://williamoakdiagnostics.com/",
+   "independent": [
+    "https://sbrihealthcare.co.uk/impact-case-studies/company-directory/william-oak-diagnostics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.williamoakdiagnostics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode PE16 6AG shown on https://www.williamoakdiagnostics.com/",
+    "S2": "linked from https://sbrihealthcare.co.uk/impact-case-studies/company-directory/william-oak-diagnostics",
+    "S3": "names alexander patto"
+   },
+   "confidence": "high"
+  }
+ ],
+ "woven-bio": [
+  {
+   "url": "https://wovenbio.com/",
+   "independent": [
+    "https://www.b2match.com/e/sustainablesolutionsmatch2026/participations/656622"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://wovenbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 16073298 shown on https://wovenbio.com/",
+    "S2": "linked from https://www.b2match.com/e/sustainablesolutionsmatch2026/participations/656622",
+    "S3": "names robert allen"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/wovenbio/",
+    "source": "https://wovenbio.com/"
+   }
+  }
+ ],
+ "xterna": [
+  {
+   "url": "https://xterna.uk/",
+   "independent": [
+    "https://www.sciencecreates.co.uk/companies/xterna"
+   ],
+   "notes": [
+    "redirects to xterna.bio"
+   ],
+   "status": 200,
+   "final": "https://www.xterna.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.sciencecreates.co.uk/companies/xterna",
+    "S3": "names christopher wan, jessica corry"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/xterna-bio/",
+    "source": "https://www.xterna.bio/"
+   }
+  }
+ ],
+ "vascversa": [
+  {
+   "url": "https://vascversa.com/",
+   "independent": [
+    "https://www.anthonynolan.org/blog/2023/07/17/how-anthony-nolan-helping-transform-treatment-diabetic-foot-ulcers"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.vascversa.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode BT7 1NF shown on https://www.vascversa.com/",
+    "S2": "linked from https://www.anthonynolan.org/blog/2023/07/17/how-anthony-nolan-helping-transform-treatment-diabetic-foot-ulcers",
+    "S3": "names aidan courtney, alan stitt"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/vascversa-ltd/",
+    "source": "https://www.vascversa.com/"
+   }
+  }
  ]
 }

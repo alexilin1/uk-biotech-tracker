@@ -2424,15 +2424,68 @@
   }
  },
  "tweidpharma": {},
- "twig-bio": {},
+ "twig-bio": {
+  "sites": {
+   "https://twig.bio/": [
+    "https://lbic.com/news/twig-bio-takes-2nd-place-at-the-nebius-ai-discovery-awards/",
+    "https://seedcamp.com/?p=2880",
+    "https://www.bioindustry.org/member/twig-bio-ltd/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/twigbio/": [
+    "https://www.bioindustry.org/member/twig-bio-ltd/"
+   ]
+  }
+ },
  "uncommon-bio": {},
- "unicorn-biotechnologies": {},
+ "unicorn-biotechnologies": {
+  "sites": {
+   "https://unicornb.io/": [
+    "https://enterprisehub.raeng.org.uk/members/adam-glen/"
+   ]
+  }
+ },
  "univ8-genomics": {},
- "unravel-health": {},
+ "unravel-health": {
+  "sites": {
+   "https://unravel.health/": [
+    "https://sbrihealthcare.co.uk/impact-case-studies/company-directory/unravel-health-limited",
+    "https://www.gla.ac.uk/myglasgow/ris/ieed/innovation/innovationfunds/medtechinnovationfund/athomemini-labmonitoringmultiplebiomarkersforwomenshealth/",
+    "https://www.stevenagecatalyst.com/business/unravel-health/"
+   ]
+  }
+ },
  "vactimmune": {},
- "vacv-biotherapeutics-uk": {},
- "valink-therapeutics": {},
- "vascversa": {},
+ "vacv-biotherapeutics-uk": {
+  "sites": {
+   "https://vacvbtx.com/": [
+    "https://www.biospace.com/vacv-biotherapeutics-emerges-from-stealth-mode-to-bring-ground-breaking-cancer-immunotherapies-to-the-clinic"
+   ]
+  }
+ },
+ "valink-therapeutics": {
+  "sites": {
+   "https://valinktx.com/": [
+    "https://hoxtonventures.com/portfolio/valink-therapuetics",
+    "https://informaconnect.com/investival-showcase/spotlight-valink-therapeutics",
+    "https://www.redalpine.com/portfolio/valink",
+    "https://www.ycombinator.com/companies/valink-therapeutics"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/valinktx/": [
+    "https://www.redalpine.com/portfolio/valink"
+   ]
+  }
+ },
+ "vascversa": {
+  "sites": {
+   "https://vascversa.com/": [
+    "https://www.anthonynolan.org/blog/2023/07/17/how-anthony-nolan-helping-transform-treatment-diabetic-foot-ulcers"
+   ]
+  }
+ },
  "vasodynamics": {
   "sites": {
    "https://vasodynamics.co.uk/": [
@@ -2454,8 +2507,27 @@
  },
  "vectorisbio": {},
  "viridian-seeds": {},
- "virology-research-services": {},
- "vitarka-therapeutics": {},
+ "virology-research-services": {
+  "sites": {
+   "https://virologyresearchservices.com/": [
+    "https://www.bioindustry.org/resource/virology-research-services-chooses-discovery-park-as-it-relocates-london-team.html"
+   ]
+  }
+ },
+ "vitarka-therapeutics": {
+  "sites": {
+   "https://vitarka.co.uk/": [
+    "https://indiebio.co/company/vitarka",
+    "https://sosv.com/company/vitarka-therapeutics/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/vitarka-therapeutics/": [
+    "https://indiebio.co/company/vitarka",
+    "https://sosv.com/company/vitarka-therapeutics/"
+   ]
+  }
+ },
  "vivid-dx": {
   "sites": {
    "https://vivid-dx.com/": [
@@ -2469,8 +2541,26 @@
    ]
   }
  },
- "william-oak-diagnostics": {},
- "woven-bio": {},
- "xterna": {},
+ "william-oak-diagnostics": {
+  "sites": {
+   "https://williamoakdiagnostics.com/": [
+    "https://sbrihealthcare.co.uk/impact-case-studies/company-directory/william-oak-diagnostics"
+   ]
+  }
+ },
+ "woven-bio": {
+  "sites": {
+   "https://wovenbio.com/": [
+    "https://www.b2match.com/e/sustainablesolutionsmatch2026/participations/656622"
+   ]
+  }
+ },
+ "xterna": {
+  "sites": {
+   "https://xterna.uk/": [
+    "https://www.sciencecreates.co.uk/companies/xterna"
+   ]
+  }
+ },
  "z7-biotech": {}
 }
