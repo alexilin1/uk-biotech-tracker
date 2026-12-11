@@ -101,9 +101,8 @@ def check_site(company, root, sources, harvested_sources=()):
         if r_info.get('status') == 200 and len(text_of(r_body)) > len(text_of(body)):
             info, body = r_info, r_body
             out['rendered'] = True
-    elif info.get('status') != 200:
-        info, body = render(root)
-        out['rendered'] = True
+    # A site that refuses plain requests (403, bot checks) is not opened in the
+    # browser instead: that would get around the site's own block.
     out['status'] = info.get('status')
     out['final'] = info.get('final', root)
     if info.get('status') != 200 or not body:
@@ -121,7 +120,7 @@ def check_site(company, root, sources, harvested_sources=()):
             sub.append(url.split('#')[0])
     for url in list(dict.fromkeys(sub))[:10]:
         sub_info, sub_body = fetch(url)
-        if out.get('rendered') and (sub_info.get('status') != 200 or len(text_of(sub_body)) < 800):
+        if out.get('rendered') and sub_info.get('status') == 200 and len(text_of(sub_body)) < 800:
             sub_info, sub_body = render(url)
         if sub_info.get('status') == 200 and sub_body:
             pages[url] = sub_body
@@ -162,6 +161,9 @@ def check_site(company, root, sources, harvested_sources=()):
     # search are opened now and must link to this domain to count.
     confirmed = []
     for source in sources:
+        if source.startswith('search:'):
+            out['notes'].append(f'domain shown in {source}; not counted as an independent link')
+            continue
         if source.startswith('research/raw/'):
             # A saved directory page: cite the live directory if it still links here.
             live = next((u for u in LIVE_DIRECTORIES if links_to(u, root, final_host)), None)

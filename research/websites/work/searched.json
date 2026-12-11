@@ -1,0 +1,52 @@
+{
+ "yellowstone-biosciences": {
+  "sites": [
+   {
+    "url": "https://yellowstonebio.com/",
+    "sources": [
+     "search: \"Yellowstone Biosciences Ltd company website TCR\""
+    ]
+   }
+  ]
+ },
+ "nunabio": {
+  "sites": [
+   {
+    "url": "https://nunabio.com/",
+    "sources": [
+     "search: \"NunaBio Ltd cell-free DNA manufacturing NB-3\""
+    ]
+   }
+  ]
+ },
+ "anomer-bio": {
+  "sites": [
+   {
+    "url": "https://anomer.bio/",
+    "sources": [
+     "search: \"Anomer Bio synthetic monosaccharides immunity\""
+    ]
+   }
+  ]
+ },
+ "antigenesis-biologics": {
+  "sites": [
+   {
+    "url": "https://antigenesis-bio.com/",
+    "sources": [
+     "search: \"Antigenesis Biologics Belfast antibody discovery\""
+    ]
+   }
+  ]
+ },
+ "bactobio": {
+  "sites": [
+   {
+    "url": "https://bacto.bio/",
+    "sources": [
+     "search: \"\"Bactobio\" company website antimicrobial discovery\""
+    ]
+   }
+  ]
+ }
+}

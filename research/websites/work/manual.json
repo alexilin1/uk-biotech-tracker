@@ -85,5 +85,40 @@
   "notes": [
    "eternabiologics.com is a one-page holding site (contact email only)"
   ]
+ },
+ "cirrus-therapeutics": {
+  "signals": {
+   "https://cirrustx.com/": {
+    "S3": "site names co-founder Professor Andrew Dick (University of Bristol) and describes its dry AMD programme with the University of Bristol and UCL Institute of Ophthalmology, matching the record"
+   }
+  },
+  "notes": [
+   "the site's news datelines are Cambridge, MA; our record has Bristol (the university it spun out of)"
+  ]
+ },
+ "nunabio": {
+  "signals": {
+   "https://nunabio.com/": {
+    "S3": "site footer names 'NunaBio Ltd, The Biosphere, Newcastle Helix, Newcastle upon Tyne' and describes synthetic DNA manufacturing, matching the record (enzymatic DNA manufacturing, Newcastle)"
+   }
+  }
+ },
+ "antibody-design": {
+  "signals": {
+   "https://www.antibodydesign.com/": {
+    "S3": "team page names 'Alex Ramirez, PhD' (Companies House director: Dr. Alejandro Ramirez) and 'Our story' says it is a London-based biotech start-up, matching the record (London)"
+   }
+  },
+  "notes": [
+   "antibodydesign.com is a small holding site; the director's first name appears as Alex (short form of Alejandro), so the match leans on the name and city"
+  ]
+ },
+ "antigenesis-biologics": {
+  "notes": [
+   "antigenesis-bio.com names the Companies House directors (Terence Brannigan, Ciaran Doherty) but no independent page linking to it was found and the site shows no company number: kept for review"
+  ]
+ },
+ "4d-medicine": {
+  "statusNote": "Trades as 4D Biomaterials (company name 4D Medicine Ltd); its site is 4dmedicine.co.uk."
  }
 }

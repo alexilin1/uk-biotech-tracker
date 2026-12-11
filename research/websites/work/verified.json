@@ -194,24 +194,6 @@
    "confidence": "medium"
   }
  ],
- "alceus-biosciences": [
-  {
-   "url": "https://alceus.bio/",
-   "independent": [
-    "https://www.milner.cam.ac.uk/?p=24711"
-   ],
-   "notes": [
-    "placeholder page (\"coming soon\")"
-   ],
-   "status": 200,
-   "final": "https://alceus.bio/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.milner.cam.ac.uk/?p=24711"
-   },
-   "confidence": "low"
-  }
- ],
  "expressionedits": [
   {
    "url": "https://expressionedits.com/",
@@ -643,21 +625,6 @@
    "confidence": "high"
   }
  ],
- "singula-bio": [
-  {
-   "url": "https://singulabio.com/",
-   "independent": [
-    "https://www.cancerresearchhorizons.com/news-and-events/our-news/singula-bio-provides-new-hope-cancer-diverse-individualised-therapies"
-   ],
-   "notes": [
-    "does not load (0 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>)"
-   ],
-   "rendered": true,
-   "status": 0,
-   "final": "https://singulabio.com/",
-   "confidence": "none"
-  }
- ],
  "cellestial-health": [
   {
    "url": "https://cellestialhealth.com/",
@@ -670,23 +637,6 @@
    "name_on_site": true,
    "signals": {
     "S2": "linked from https://www.bioindustry.org/member/cellestial-health-ltd/"
-   },
-   "confidence": "low"
-  }
- ],
- "eterna-biologics": [
-  {
-   "url": "https://eternabiologics.com/",
-   "independent": [
-    "https://www.cbinsights.com/company/eterna-biologics/"
-   ],
-   "notes": [],
-   "rendered": true,
-   "status": 200,
-   "final": "https://www.eternabiologics.com/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.cbinsights.com/company/eterna-biologics/"
    },
    "confidence": "low"
   }
@@ -1156,47 +1106,6 @@
    }
   }
  ],
- "helical": [
-  {
-   "url": "https://helical-ai.com/",
-   "independent": [
-    "https://aws.amazon.com/aws-startups/learn/from-data-to-discovery-helical-powers-a-virtual-lab-for-pfizer-with-aws/",
-    "https://thenextweb.com/news/helical-10m-seed-bio-foundation-models-pharma-ai"
-   ],
-   "notes": [
-    "does not load (0 URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1035)>)"
-   ],
-   "rendered": true,
-   "status": 0,
-   "final": "https://helical-ai.com/",
-   "confidence": "none"
-  },
-  {
-   "url": "https://helical.bio/",
-   "independent": [
-    "https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/",
-    "https://siliconangle.com/2026/04/14/helical-raises-10m-bridge-gap-foundation-models-drug-discovery-decisions/",
-    "https://tech.eu/2026/04/14/helical-secures-10m-to-advance-virtual-ai-lab-for-pharma-research/"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://www.helical.bio/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/, https://siliconangle.com/2026/04/14/helical-raises-10m-bridge-gap-foundation-models-drug-discovery-decisions/, https://tech.eu/2026/04/14/helical-secures-10m-to-advance-virtual-ai-lab-for-pharma-research/",
-    "S3": "same city (london) and technology (programmes, virtual)"
-   },
-   "confidence": "medium",
-   "careers": {
-    "url": "https://apply.workable.com/helical/",
-    "source": "https://www.helical.bio/"
-   },
-   "linkedin": {
-    "url": "https://www.linkedin.com/company/helical-ai/",
-    "source": "https://www.helical.bio/"
-   }
-  }
- ],
  "scindo": [
   {
    "url": "https://scindo.bio/",
@@ -1391,26 +1300,6 @@
    "linkedin": {
     "url": "https://www.linkedin.com/company/neela-biotech/",
     "source": "https://neelabiotech.com/"
-   }
-  }
- ],
- "cirrus-therapeutics": [
-  {
-   "url": "https://cirrustx.com/",
-   "independent": [
-    "https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://cirrustx.com/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html"
-   },
-   "confidence": "low",
-   "linkedin": {
-    "url": "https://www.linkedin.com/company/cirrus-therapeutics/",
-    "source": "https://cirrustx.com/"
    }
   }
  ],
@@ -2590,6 +2479,803 @@
    "linkedin": {
     "url": "https://www.linkedin.com/company/vector-bioscience-cambridge/",
     "source": "https://vectorbiocam.com/"
+   }
+  }
+ ],
+ "nuclide-therapeutics": [
+  {
+   "url": "https://nuclidetx.com/",
+   "independent": [
+    "https://www.kcl.ac.uk/from-researcher-to-founder-nuclide-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://nuclidetx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.kcl.ac.uk/from-researcher-to-founder-nuclide-therapeutics",
+    "S3": "names matthias untisz, richard edwards, sofia santos"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/nuclide-therapeutics/",
+    "source": "https://nuclidetx.com/"
+   }
+  }
+ ],
+ "52north": [
+  {
+   "url": "https://52north.health/",
+   "independent": [
+    "https://www.enterprise.cam.ac.uk/case-studies/52north-bringing-healthcare-closer-to-patients-with-advanced-medical-devices/",
+    "https://www.macmillan.org.uk/about-us/what-we-do/innovation-at-macmillan/macmillan-ventures/52-north",
+    "https://www.uktech.news/medtech/52-north-health-awarded-1m-20220429"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://52north.health/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.enterprise.cam.ac.uk/case-studies/52north-bringing-healthcare-closer-to-patients-with-advanced-medical-devices/, https://www.macmillan.org.uk/about-us/what-we-do/innovation-at-macmillan/macmillan-ventures/52-north, https://www.uktech.news/medtech/52-north-health-awarded-1m-20220429",
+    "S3": "same city (cambridge) and technology (finger, neutrocheck, sepsis)"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://52north.health/careers",
+    "source": "https://52north.health/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/52north/",
+    "source": "https://52north.health/"
+   }
+  }
+ ],
+ "pharmenable": [
+  {
+   "url": "https://pharmenable.com/",
+   "independent": [
+    "https://www.biospace.com/cambridge-spin-out-pharmenable-raises-1-8-million-for-drug-discovery-expansion",
+    "https://www.enterprise.cam.ac.uk/case-studies/pharmenable-creating-revolutionary-new-medicines-with-an-ai-enabled-platform/",
+    "https://www.jbs.cam.ac.uk/ventures/pharmenable"
+   ],
+   "notes": [
+    "redirects to pharmenabletx.com"
+   ],
+   "status": 200,
+   "final": "https://pharmenabletx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 10430444 shown on https://pharmenabletx.com/terms-of-use/",
+    "S2": "linked from https://www.biospace.com/cambridge-spin-out-pharmenable-raises-1-8-million-for-drug-discovery-expansion, https://www.enterprise.cam.ac.uk/case-studies/pharmenable-creating-revolutionary-new-medicines-with-an-ai-enabled-platform/, https://www.jbs.cam.ac.uk/ventures/pharmenable",
+    "S3": "names david ford, hannah sore, ian collins"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://pharmenabletx.com/careers/",
+    "source": "https://pharmenabletx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/pharmenable/",
+    "source": "https://pharmenabletx.com/"
+   }
+  },
+  {
+   "url": "https://pharmenabletx.com/",
+   "independent": [
+    "https://www.enterprise.cam.ac.uk/case-studies/pharmenable-creating-revolutionary-new-medicines-with-an-ai-enabled-platform/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://pharmenabletx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 10430444 shown on https://pharmenabletx.com/terms-of-use/",
+    "S2": "linked from https://www.enterprise.cam.ac.uk/case-studies/pharmenable-creating-revolutionary-new-medicines-with-an-ai-enabled-platform/",
+    "S3": "names david ford, hannah sore, ian collins"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://pharmenabletx.com/careers/",
+    "source": "https://pharmenabletx.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/pharmenable/",
+    "source": "https://pharmenabletx.com/"
+   }
+  }
+ ],
+ "semarion": [
+  {
+   "url": "https://semarion.com/",
+   "independent": [
+    "https://builtin.com/company/semarion",
+    "https://www.enterprise.cam.ac.uk/news/semarion-secures-3-8-million-to-scale-next-generation-cell-assay-technology-and-accelerate-pharma-adoption/",
+    "https://www.enterprise.cam.ac.uk/news/university-spin-out-semarion-raises-2-14m-to-commercialise-cell-assaying-platform/",
+    "https://www.news-medical.net/news/20250409/Advancing-Adherent-Cell-Assays-with-SemaCytec2ae-Technology.aspx"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.semarion.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://builtin.com/company/semarion, https://www.enterprise.cam.ac.uk/news/semarion-secures-3-8-million-to-scale-next-generation-cell-assay-technology-and-accelerate-pharma-adoption/, https://www.enterprise.cam.ac.uk/news/university-spin-out-semarion-raises-2-14m-to-commercialise-cell-assaying-platform/",
+    "S3": "names jeroen verheyen, russell cowburn, tarun vemulkar"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.semarion.com/careers/",
+    "source": "https://www.semarion.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/semarion/",
+    "source": "https://www.semarion.com/"
+   }
+  }
+ ],
+ "atelerix": [
+  {
+   "url": "https://atelerix.co.uk/",
+   "independent": [
+    "https://www.selectscience.net/company/atelerix"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.atelerix.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 10803595 shown on https://www.atelerix.co.uk/website-terms-of-use/",
+    "S2": "linked from https://www.selectscience.net/company/atelerix",
+    "S3": "names alastair carrington, sunil shah"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.atelerix.co.uk/careers/",
+    "source": "https://www.atelerix.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/atelerix/",
+    "source": "https://www.atelerix.co.uk/"
+   }
+  }
+ ],
+ "sulantrix": [
+  {
+   "url": "https://sulantrix.com/",
+   "independent": [
+    "https://liverpool.ac.uk/collaborate/enterprise/spin-out-companies/sulantrix"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://sulantrix.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13843002 shown on https://sulantrix.com/",
+    "S2": "linked from https://liverpool.ac.uk/collaborate/enterprise/spin-out-companies/sulantrix",
+    "S3": "names david williams, patrick eyers, peter woodhall"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/sulantrix/",
+    "source": "https://sulantrix.com/"
+   }
+  }
+ ],
+ "17cicada": [
+  {
+   "url": "https://17cicada.com/",
+   "independent": [
+    "https://houseofbiodesign.com/?p=2792"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.17cicada.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13429166 shown on https://www.17cicada.com/",
+    "S2": "linked from https://houseofbiodesign.com/?p=2792",
+    "S3": "names andrew rogan, peter knight"
+   },
+   "confidence": "high"
+  }
+ ],
+ "4d-medicine": [
+  {
+   "url": "https://4dmedicine.co.uk/",
+   "independent": [
+    "https://www.birmingham.ac.uk/news/2024/4d-medicine-raises-3.4m-for-unique-biomaterial-platform-1"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://4dmedicine.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11598297 shown on https://4dmedicine.co.uk/",
+    "S2": "linked from https://www.birmingham.ac.uk/news/2024/4d-medicine-raises-3.4m-for-unique-biomaterial-platform-1",
+    "S3": "names andrew dove, andrew newland, philip smith"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/4d-medicine-ltd/",
+    "source": "https://4dmedicine.co.uk/"
+   }
+  }
+ ],
+ "alceus-biosciences": [
+  {
+   "url": "https://alceus.bio/",
+   "independent": [
+    "https://sxswlondon.com/speakers/alexander-evans-37fd4a37",
+    "https://www.milner.cam.ac.uk/?p=24711"
+   ],
+   "notes": [
+    "placeholder page (\"coming soon\")"
+   ],
+   "status": 200,
+   "final": "https://alceus.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://sxswlondon.com/speakers/alexander-evans-37fd4a37, https://www.milner.cam.ac.uk/?p=24711"
+   },
+   "confidence": "low"
+  }
+ ],
+ "singula-bio": [
+  {
+   "url": "https://singulabio.com/",
+   "independent": [
+    "https://www.cancerresearchhorizons.com/news-and-events/our-news/singula-bio-provides-new-hope-cancer-diverse-individualised-therapies"
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>)"
+   ],
+   "status": 0,
+   "final": "https://singulabio.com/",
+   "confidence": "none"
+  }
+ ],
+ "eterna-biologics": [
+  {
+   "url": "https://eternabiologics.com/",
+   "independent": [
+    "https://www.cbinsights.com/company/eterna-biologics/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.eternabiologics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.cbinsights.com/company/eterna-biologics/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "helical": [
+  {
+   "url": "https://helical-ai.com/",
+   "independent": [
+    "https://aws.amazon.com/aws-startups/learn/from-data-to-discovery-helical-powers-a-virtual-lab-for-pfizer-with-aws/",
+    "https://thenextweb.com/news/helical-10m-seed-bio-foundation-models-pharma-ai"
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1035)>)"
+   ],
+   "status": 0,
+   "final": "https://helical-ai.com/",
+   "confidence": "none"
+  },
+  {
+   "url": "https://helical.bio/",
+   "independent": [
+    "https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/",
+    "https://siliconangle.com/2026/04/14/helical-raises-10m-bridge-gap-foundation-models-drug-discovery-decisions/",
+    "https://tech.eu/2026/04/14/helical-secures-10m-to-advance-virtual-ai-lab-for-pharma-research/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.helical.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/, https://siliconangle.com/2026/04/14/helical-raises-10m-bridge-gap-foundation-models-drug-discovery-decisions/, https://tech.eu/2026/04/14/helical-secures-10m-to-advance-virtual-ai-lab-for-pharma-research/",
+    "S3": "same city (london) and technology (programmes, virtual)"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://apply.workable.com/helical/",
+    "source": "https://www.helical.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/helical-ai/",
+    "source": "https://www.helical.bio/"
+   }
+  }
+ ],
+ "adendra-therapeutics": [
+  {
+   "url": "https://adendratx.com/",
+   "independent": [
+    "https://onenucleus.com/atp-launches-adendra-therapeutics-new-kind-immunotherapy-company-deploying-novel-insights-dendritic"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://adendratx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode EN6 1HS shown on https://adendratx.com/terms-of-use/",
+    "S2": "linked from https://onenucleus.com/atp-launches-adendra-therapeutics-new-kind-immunotherapy-company-deploying-novel-insights-dendritic",
+    "S3": "names caetano sousa, donna hackett, raj mehta"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/adendra-therapeutics/",
+    "source": "https://adendratx.com/"
+   }
+  }
+ ],
+ "yellowstone-biosciences": [
+  {
+   "url": "https://yellowstonebio.com/",
+   "independent": [
+    "https://biopharmguy.com/company.php/Yellowstone%20Biosciences",
+    "https://parsers.vc/startup/yellowstonebio.com"
+   ],
+   "notes": [
+    "domain shown in search: \"Yellowstone Biosciences Ltd company website TCR\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://yellowstonebio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 14606478 shown on https://yellowstonebio.com/privacy-policy/",
+    "S2": "linked from https://biopharmguy.com/company.php/Yellowstone%20Biosciences, https://parsers.vc/startup/yellowstonebio.com",
+    "S3": "names james macdonald"
+   },
+   "confidence": "high"
+  }
+ ],
+ "cirrus-therapeutics": [
+  {
+   "url": "https://cirrustx.com/",
+   "independent": [
+    "https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://cirrustx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/cirrus-therapeutics/",
+    "source": "https://cirrustx.com/"
+   }
+  }
+ ],
+ "nunabio": [
+  {
+   "url": "https://nunabio.com/",
+   "independent": [
+    "https://www.technologynetworks.com/biopharma/blog/unlocking-the-potential-of-minicircle-dna-401073"
+   ],
+   "notes": [
+    "domain shown in search: \"NunaBio Ltd cell-free DNA manufacturing NB-3\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://nunabio.com/",
+   "name_on_site": false,
+   "signals": {
+    "S2": "linked from https://www.technologynetworks.com/biopharma/blog/unlocking-the-potential-of-minicircle-dna-401073"
+   },
+   "confidence": "low"
+  }
+ ],
+ "ternary-therapeutics": [
+  {
+   "url": "https://ternarytx.co.uk/",
+   "independent": [
+    "https://www.startupmag.co.uk/funding/ternary-therapeutics-2026-seed-funding"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.ternarytx.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode NW1 3BF shown on https://www.ternarytx.co.uk/",
+    "S2": "linked from https://www.startupmag.co.uk/funding/ternary-therapeutics-2026-seed-funding",
+    "S3": "same city (uk) and technology (molecular, proteins)"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.ternarytx.co.uk/careers/",
+    "source": "https://www.ternarytx.co.uk/"
+   }
+  }
+ ],
+ "alive-labs": [
+  {
+   "url": "https://alivelabs.co.uk/",
+   "independent": [
+    "https://stacker.com/stories/sustainability-climate/imagining-mossy-cities-future",
+    "https://trust.ebico.org.uk/alive-labs/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.alivelabs.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode E3 2TB shown on https://www.alivelabs.co.uk/",
+    "S2": "linked from https://stacker.com/stories/sustainability-climate/imagining-mossy-cities-future, https://trust.ebico.org.uk/alive-labs/",
+    "S3": "names david traynor"
+   },
+   "confidence": "high"
+  }
+ ],
+ "aminoanalytica": [
+  {
+   "url": "https://aminoanalytica.com/",
+   "independent": [
+    "https://healthcarediscovery.ai/companies/aminoanalytica/",
+    "https://www.ycombinator.com/companies/aminoanalytica"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.aminoanalytica.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode WC2H 9JQ shown on https://www.aminoanalytica.com/privacy",
+    "S2": "linked from https://healthcarediscovery.ai/companies/aminoanalytica/, https://www.ycombinator.com/companies/aminoanalytica"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.aminoanalytica.com/careers/",
+    "source": "https://www.aminoanalytica.com/"
+   }
+  },
+  {
+   "url": "https://aminoanalytica.app/",
+   "independent": [
+    "https://nordic9.com/companies/aminoanalytica"
+   ],
+   "notes": [
+    "redirects to aminoanalytica.com"
+   ],
+   "status": 200,
+   "final": "https://www.aminoanalytica.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode WC2H 9JQ shown on https://www.aminoanalytica.com/privacy",
+    "S2": "linked from https://nordic9.com/companies/aminoanalytica"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.aminoanalytica.com/careers/",
+    "source": "https://www.aminoanalytica.com/"
+   }
+  }
+ ],
+ "amply-discovery": [
+  {
+   "url": "https://amplydiscovery.com/",
+   "independent": [
+    "https://builtin.com/company/amply-discovery"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://amplydiscovery.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number NI676691 shown on https://amplydiscovery.com/",
+    "S2": "linked from https://builtin.com/company/amply-discovery",
+    "S3": "names dermot tierney, mark beards"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/amply-discovery/",
+    "source": "https://amplydiscovery.com/"
+   }
+  }
+ ],
+ "anomer-bio": [
+  {
+   "url": "https://anomer.bio/",
+   "independent": [
+    "https://sosv.com/company/anomer-bio/"
+   ],
+   "notes": [
+    "domain shown in search: \"Anomer Bio synthetic monosaccharides immunity\"; not counted as an independent link"
+   ],
+   "rendered": true,
+   "status": 200,
+   "final": "https://anomer.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://sosv.com/company/anomer-bio/",
+    "S3": "names marcos ramos, oliver pearce, sophie james"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "antigenesis-biologics": [
+  {
+   "url": "https://antigenesis-bio.com/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Antigenesis Biologics Belfast antibody discovery\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://antigenesis-bio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S3": "names ciaran doherty, hugh morgan, terence brannigan"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://antigenesis-bio.com/index.php/collaboration-opportunities/",
+    "source": "https://antigenesis-bio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/antigenesis-bio/",
+    "source": "https://antigenesis-bio.com/"
+   }
+  }
+ ],
+ "apeikon-therapeutics": [
+  {
+   "url": "https://apeikon.co.uk/",
+   "independent": [
+    "https://www.kcl.ac.uk/spinning-out-apeikon-therapeutics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.apeikon.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode WC2H 9JQ shown on https://www.apeikon.co.uk/",
+    "S2": "linked from https://www.kcl.ac.uk/spinning-out-apeikon-therapeutics",
+    "S3": "same city (london) and technology (delivery, focused, guided, ultrasound)"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/apeikon-therapeutics/",
+    "source": "https://www.apeikon.co.uk/"
+   }
+  }
+ ],
+ "apis-assay-technologies": [
+  {
+   "url": "https://apisassay.com/",
+   "independent": [
+    "https://builtin.com/company/apis-assay-technologies-ltd"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.apisassay.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11563620 shown on https://www.apisassay.com/privacy-policy",
+    "S2": "linked from https://builtin.com/company/apis-assay-technologies-ltd",
+    "S3": "names ian kavanagh, joachim schorr, rowena burns"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.apisassay.com/open-positions",
+    "source": "https://www.apisassay.com/",
+    "interns": "Internship"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/apis-assay-technologies-ltd/",
+    "source": "https://www.apisassay.com/"
+   }
+  }
+ ],
+ "apobec-discovery": [
+  {
+   "url": "https://apobecdiscovery.com/",
+   "independent": [
+    "https://www.cbinsights.com/company/apobec-discovery"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://apobecdiscovery.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11653696 shown on https://apobecdiscovery.com/",
+    "S2": "linked from https://www.cbinsights.com/company/apobec-discovery",
+    "S3": "names david beadle, james leiper, james scott"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/apobec-discovery/",
+    "source": "https://apobecdiscovery.com/"
+   }
+  }
+ ],
+ "arcitekbio": [
+  {
+   "url": "https://arcitekbio.co.uk/",
+   "independent": [
+    "https://ambitionnorth.wales/economic-well-being/regional-working/agri-tech-and-food-technology-cluster-for-mid-and-north-wales/agri-tech-and-food-technology-innovation-across-mid-and-north-wales-case-study-library/arcitekbio-ltd-ceredigion-1/",
+    "https://foodinnovation.wales/directory-entry/arcitekbio-ltd/",
+    "https://solarimpulse.com/companies/arcitekbio-ltd",
+    "https://www.aber.ac.uk/en/rbi/research/150-research-innovation-stories/case-studies/dr-david-bryant.html"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://arcitekbio.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SY23 3EE shown on https://arcitekbio.co.uk/website-terms-and-conditions",
+    "S2": "linked from https://ambitionnorth.wales/economic-well-being/regional-working/agri-tech-and-food-technology-cluster-for-mid-and-north-wales/agri-tech-and-food-technology-innovation-across-mid-and-north-wales-case-study-library/arcitekbio-ltd-ceredigion-1/, https://foodinnovation.wales/directory-entry/arcitekbio-ltd/, https://solarimpulse.com/companies/arcitekbio-ltd",
+    "S3": "same city (aberystwyth) and technology (consumer, experience, process, xylitol)"
+   },
+   "confidence": "high"
+  }
+ ],
+ "avigen": [
+  {
+   "url": "https://avigen.bio/",
+   "independent": [
+    "https://medipex.co.uk/case-studies/avigen-immunotherapy-validation-and-selection"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://avigen.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode W12 7RZ shown on https://avigen.bio/",
+    "S2": "linked from https://medipex.co.uk/case-studies/avigen-immunotherapy-validation-and-selection",
+    "S3": "names neelima kc, tobias gamper"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://avigen.bio/work-with-us/",
+    "source": "https://avigen.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/avigen-uk/",
+    "source": "https://avigen.bio/"
+   }
+  }
+ ],
+ "axiom-therapeutics": [
+  {
+   "url": "https://axiom-therapeutics.com/",
+   "independent": [
+    "https://creativedestructionlab.com/companies/axiom-therapeutics/",
+    "https://f4.fund/startups/axiom-therapeutics",
+    "https://johnian.joh.cam.ac.uk/articles/drug-discovery-start-up/",
+    "https://www.joinef.com/companies/axiom-therapeutics/?pagenum=2"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://axiom-therapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://creativedestructionlab.com/companies/axiom-therapeutics/, https://f4.fund/startups/axiom-therapeutics, https://johnian.joh.cam.ac.uk/articles/drug-discovery-start-up/",
+    "S3": "names ryan geiser"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "beyond-blood-diagnostics": [
+  {
+   "url": "https://beyondblood.co/",
+   "independent": [
+    "https://greyb.com/startups/beyond-blood-diagnostics/",
+    "https://www.idtechex.com/es/timeline/beyond-blood-diagnostics/c159292"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.beyondblood.co/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode W10 5JJ shown on https://www.beyondblood.co/",
+    "S2": "linked from https://greyb.com/startups/beyond-blood-diagnostics/, https://www.idtechex.com/es/timeline/beyond-blood-diagnostics/c159292",
+    "S3": "names christoph schmidt, manfredi germano"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/beyond-blood-diagnostics/",
+    "source": "https://www.beyondblood.co/"
+   }
+  }
+ ],
+ "biocentis": [
+  {
+   "url": "https://biocentis.com/",
+   "independent": [
+    "https://www.startupmag.co.uk/funding/biocentis-2025-growth-funding",
+    "https://www.trysignalbase.com/news/funding/biocentis-secures-5-million-in-funding-to-revolutionize-eco-friendly-genetic-solutions-for-pest-control"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.biocentis.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12888938 shown on https://www.biocentis.com/privacy-policy",
+    "S2": "linked from https://www.startupmag.co.uk/funding/biocentis-2025-growth-funding, https://www.trysignalbase.com/news/funding/biocentis-secures-5-million-in-funding-to-revolutionize-eco-friendly-genetic-solutions-for-pest-control",
+    "S3": "names giorgio rocca"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/biocentis/",
+    "source": "https://www.biocentis.com/"
+   }
+  }
+ ],
+ "antibody-design": [
+  {
+   "url": "https://antibodydesign.com/",
+   "independent": [
+    "https://bouncewatch.com/company/antibody-design"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.antibodydesign.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://bouncewatch.com/company/antibody-design"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/antibody-design/",
+    "source": "https://www.antibodydesign.com/"
+   }
+  }
+ ],
+ "aureum-diagnostics": [
+  {
+   "url": "https://aureumdx.com/",
+   "independent": [
+    "https://www.bouncewatch.com/explore/startup/aureum-diagnostics-limited"
+   ],
+   "notes": [
+    "redirects to aureumdx.co.uk"
+   ],
+   "status": 200,
+   "final": "https://aureumdx.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bouncewatch.com/explore/startup/aureum-diagnostics-limited",
+    "S3": "names damion corrigan, mark hegarty, tessa ogle"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://aureumdx.co.uk/careers/",
+    "source": "https://aureumdx.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/aureum-diagnostics-limited/",
+    "source": "https://aureumdx.co.uk/"
+   }
+  }
+ ],
+ "bactobio": [
+  {
+   "url": "https://bacto.bio/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"\"Bactobio\" company website antimicrobial discovery\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.bacto.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12614308 shown on https://www.bacto.bio/termsofuse",
+    "S3": "names daniel hansen, peder nielsen, victoria lennep"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.bacto.bio/careers",
+    "source": "https://www.bacto.bio/",
+    "interns": "Internship"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/bactobio/",
+    "source": "https://www.bacto.bio/"
    }
   }
  ]

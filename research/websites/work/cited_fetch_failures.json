@@ -5,10 +5,37 @@
   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for '049.medsci.ox.ac.uk'. (_ssl.c:1035)>",
   "fetched": "2026-12-11"
  },
+ "https://academicjobs.com/professor-ratings/damion-corrigan": {
+  "url": "https://academicjobs.com/professor-ratings/damion-corrigan",
+  "status": 403,
+  "final": "https://www.academicjobs.com/professor-ratings/damion-corrigan",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://bioworld.com/articles/709708-yellowstone-biosciences-launches-with-focus-on-bispecific-tcr-based-therapies-for-cancer": {
+  "url": "https://bioworld.com/articles/709708-yellowstone-biosciences-launches-with-focus-on-bispecific-tcr-based-therapies-for-cancer",
+  "status": 403,
+  "final": "https://www.bioworld.com/articles/709708-yellowstone-biosciences-launches-with-focus-on-bispecific-tcr-based-therapies-for-cancer",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://bpjw.bio.org/participating-companies/pharmenable-tx": {
+  "url": "https://bpjw.bio.org/participating-companies/pharmenable-tx",
+  "status": 404,
+  "final": "https://bpjw.bio.org/participating-companies/pharmenable-tx",
+  "fetched": "2026-12-11"
+ },
  "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech": {
   "url": "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech",
   "status": 429,
   "final": "https://businessweekly.co.uk/posts/cambridge-startup-outsee-ltd-aims-to-unearth-new-drug-targets-with-its-ai-genomics-tech",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://businessweekly.co.uk/posts/ternarytx-tackling-diseases-previously-thought-untreatable": {
+  "url": "https://businessweekly.co.uk/posts/ternarytx-tackling-diseases-previously-thought-untreatable",
+  "status": 429,
+  "final": "https://businessweekly.co.uk/posts/ternarytx-tackling-diseases-previously-thought-untreatable",
   "via": "curl",
   "fetched": "2026-12-11"
  },
@@ -24,6 +51,19 @@
   "final": "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix",
   "fetched": "2026-12-11"
  },
+ "https://funding.tech.eu/companies/6D1A9401-19D0-4DE3-916E-489B8985FF8B": {
+  "url": "https://funding.tech.eu/companies/6D1A9401-19D0-4DE3-916E-489B8985FF8B",
+  "status": 429,
+  "final": "https://funding.tech.eu/companies/6D1A9401-19D0-4DE3-916E-489B8985FF8B",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://htworld.co.uk/news/ai/ternary-raises-3-6m-for-ai-powered-drug-discovery-platform-htai26/": {
+  "url": "https://htworld.co.uk/news/ai/ternary-raises-3-6m-for-ai-powered-drug-discovery-platform-htai26/",
+  "status": 520,
+  "final": "https://htworld.co.uk/news/ai/ternary-raises-3-6m-for-ai-powered-drug-discovery-platform-htai26/",
+  "fetched": "2026-12-11"
+ },
  "https://icr.ac.uk/industry-partnerships/why-partner-with-us/spin-out-companies": {
   "url": "https://icr.ac.uk/industry-partnerships/why-partner-with-us/spin-out-companies",
   "status": 403,
@@ -35,6 +75,24 @@
   "url": "https://innovation.ox.ac.uk/spinout-sector/therapeutics-and-biotech/page/2",
   "status": 404,
   "final": "https://innovation.ox.ac.uk/spinout-sector/therapeutics-and-biotech/page/2",
+  "fetched": "2026-12-11"
+ },
+ "https://longevity.technology/news/gene-therapy-startup-targets-aging-itself-to-combat-blinding-disease/": {
+  "url": "https://longevity.technology/news/gene-therapy-startup-targets-aging-itself-to-combat-blinding-disease/",
+  "status": 502,
+  "final": "https://longevity.technology/news/gene-therapy-startup-targets-aging-itself-to-combat-blinding-disease/",
+  "fetched": "2026-12-11"
+ },
+ "https://longevity.technology/news/ternary-raises-4-4m-to-fight-inflammaging-with-ai-drugs/": {
+  "url": "https://longevity.technology/news/ternary-raises-4-4m-to-fight-inflammaging-with-ai-drugs/",
+  "status": 502,
+  "final": "https://longevity.technology/news/ternary-raises-4-4m-to-fight-inflammaging-with-ai-drugs/",
+  "fetched": "2026-12-11"
+ },
+ "https://myriad-ireland.azurewebsites.net/case-studies/arden-biotech": {
+  "url": "https://myriad-ireland.azurewebsites.net/case-studies/arden-biotech",
+  "status": 0,
+  "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
   "fetched": "2026-12-11"
  },
  "https://open.endole.co.uk/insight/company/14212968-orfonyx-bio-ltd": {
@@ -50,6 +108,26 @@
   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
   "fetched": "2026-12-11"
  },
+ "https://rdm.ox.ac.uk/news/yellowstone-biosciences-2024": {
+  "url": "https://rdm.ox.ac.uk/news/yellowstone-biosciences-2024",
+  "status": 202,
+  "final": "https://www.rdm.ox.ac.uk/news/yellowstone-biosciences-2024",
+  "fetched": "2026-12-11"
+ },
+ "https://researchportal.port.ac.uk/en/projects/resorbable-magnesium-medical-implants-with-multifunctional-surfac/": {
+  "url": "https://researchportal.port.ac.uk/en/projects/resorbable-magnesium-medical-implants-with-multifunctional-surfac/",
+  "status": 403,
+  "final": "https://researchportal.port.ac.uk/en/projects/resorbable-magnesium-medical-implants-with-multifunctional-surfac/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://russellgroup.ac.uk/impact/atelerix-newcastle-spinout-transforming-storage-biological-materials": {
+  "url": "https://russellgroup.ac.uk/impact/atelerix-newcastle-spinout-transforming-storage-biological-materials",
+  "status": 403,
+  "final": "https://www.russellgroup.ac.uk:443/impact/atelerix-newcastle-spinout-transforming-storage-biological-materials",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://seedtable.com/companies/laverock-therapeutics/funding-rounds/seed-2026-06": {
   "url": "https://seedtable.com/companies/laverock-therapeutics/funding-rounds/seed-2026-06",
   "status": 403,
@@ -57,10 +135,51 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://seedtable.com/companies/nuclide-therapeutics/funding-rounds/seed-2025-09": {
+  "url": "https://seedtable.com/companies/nuclide-therapeutics/funding-rounds/seed-2025-09",
+  "status": 403,
+  "final": "https://seedtable.com/companies/nuclide-therapeutics/funding-rounds/seed-2025-09",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://seedtable.com/person/Ryan_Cawood-K439W6E": {
+  "url": "https://seedtable.com/person/Ryan_Cawood-K439W6E",
+  "status": 403,
+  "final": "https://seedtable.com/person/Ryan_Cawood-K439W6E",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://siliconcanals.com/amply-discovery-completes-e1-5m-seed-funding/": {
+  "url": "https://siliconcanals.com/amply-discovery-completes-e1-5m-seed-funding/",
+  "status": 403,
+  "final": "https://siliconcanals.com/amply-discovery-completes-e1-5m-seed-funding/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://siliconcanals.com/london-biotech-bactobio-gets-6-9m": {
+  "url": "https://siliconcanals.com/london-biotech-bactobio-gets-6-9m",
+  "status": 403,
+  "final": "https://siliconcanals.com/london-biotech-bactobio-gets-6-9m",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://synbiobeta.com/london-based-biotech-baccuico-announces-3-8m-seed-round-and-name-change-to-bactobio": {
+  "url": "https://synbiobeta.com/london-based-biotech-baccuico-announces-3-8m-seed-round-and-name-change-to-bactobio",
+  "status": 404,
+  "final": "https://www.synbiobeta.com/london-based-biotech-baccuico-announces-3-8m-seed-round-and-name-change-to-bactobio",
+  "fetched": "2026-12-11"
+ },
  "https://techfundingnews.com/qmatter-1-2m-pre-seed-quantum-compression-drug-discovery/": {
   "url": "https://techfundingnews.com/qmatter-1-2m-pre-seed-quantum-compression-drug-discovery/",
   "status": 403,
   "final": "https://techfundingnews.com/qmatter-1-2m-pre-seed-quantum-compression-drug-discovery/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://techxplore.com/news/2024-06-bacterial-batteries-harvest-energy-soil.html": {
+  "url": "https://techxplore.com/news/2024-06-bacterial-batteries-harvest-energy-soil.html",
+  "status": 400,
+  "final": "https://techxplore.com/news/2024-06-bacterial-batteries-harvest-energy-soil.html",
   "via": "curl",
   "fetched": "2026-12-11"
  },
@@ -71,11 +190,31 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://village.ai/company/axiomtx": {
+  "url": "https://village.ai/company/axiomtx",
+  "status": 403,
+  "final": "https://village.ai/company/axiomtx",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://village.ai/company/camgenetx": {
   "url": "https://village.ai/company/camgenetx",
   "status": 403,
   "final": "https://village.ai/company/camgenetx",
   "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://village.ai/person/ryan-cawood-MzQwNzEyODM": {
+  "url": "https://village.ai/person/ryan-cawood-MzQwNzEyODM",
+  "status": 403,
+  "final": "https://village.ai/person/ryan-cawood-MzQwNzEyODM",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.aber.ac.uk/en/ibers/about-ibers/impactcasestories/sustainable-sweeteners/": {
+  "url": "https://www.aber.ac.uk/en/ibers/about-ibers/impactcasestories/sustainable-sweeteners/",
+  "status": 404,
+  "final": "https://www.aber.ac.uk/en/ibers/about-ibers/impactcasestories/sustainable-sweeteners/",
   "fetched": "2026-12-11"
  },
  "https://www.bioescalator.ox.ac.uk/@@search": {
@@ -106,6 +245,18 @@
   "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/eterna-biologics-revolutionising-rna-therapeutics",
   "status": 202,
   "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/eterna-biologics-revolutionising-rna-therapeutics",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/icosphere-biosciences-appoints-dr-john-beadle-as-non-executive-director": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/icosphere-biosciences-appoints-dr-john-beadle-as-non-executive-director",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/icosphere-biosciences-appoints-dr-john-beadle-as-non-executive-director",
+  "fetched": "2026-12-11"
+ },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/innovate-uk-awards-icosphere-biomedical-catalyst-grant": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/innovate-uk-awards-icosphere-biomedical-catalyst-grant",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/innovate-uk-awards-icosphere-biomedical-catalyst-grant",
   "fetched": "2026-12-11"
  },
  "https://www.bioescalator.ox.ac.uk/news-and-events/news/integrated-cancer-biotech-infinitopes-secures-12-8m-seed-financing-to-enhance-its-precision-immunomics-tm-antigen-discovery-technologies-to-target-five-more-cancers": {
@@ -150,6 +301,13 @@
   "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/welcome-sandbox-bioscience-to-the-bioescalator-community",
   "fetched": "2026-12-11"
  },
+ "https://www.bioworld.com/articles/728645-altx-formed-to-drug-pathway-by-which-cancer-cells-become-immortal": {
+  "url": "https://www.bioworld.com/articles/728645-altx-formed-to-drug-pathway-by-which-cancer-cells-become-immortal",
+  "status": 403,
+  "final": "https://www.bioworld.com/articles/728645-altx-formed-to-drug-pathway-by-which-cancer-cells-become-immortal",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.businessweekly.co.uk/posts/cambridge-startup-tolemy-bio-and-californias-geminibio-unite-for-cell-therapy-mission": {
   "url": "https://www.businessweekly.co.uk/posts/cambridge-startup-tolemy-bio-and-californias-geminibio-unite-for-cell-therapy-mission",
   "status": 429,
@@ -185,10 +343,31 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://www.businesswire.com/news/home/20221205005059/en": {
+  "url": "https://www.businesswire.com/news/home/20221205005059/en",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20221205005059/en",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businesswire.com/news/home/20221205005059/en/Bactobio-Raises-%C2%A36-Million-To-Discover-Novel-Antimicrobials": {
+  "url": "https://www.businesswire.com/news/home/20221205005059/en/Bactobio-Raises-%C2%A36-Million-To-Discover-Novel-Antimicrobials",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20221205005059/en/Bactobio-Raises-%C2%A36-Million-To-Discover-Novel-Antimicrobials",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.businesswire.com/news/home/20230725932870/en/": {
   "url": "https://www.businesswire.com/news/home/20230725932870/en/",
   "status": 403,
   "final": "https://www.businesswire.com/news/home/20230725932870/en/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businesswire.com/news/home/20240619160028/en/Yellowstone-Biosciences-launches-with-%C2%A316.5-million-to-pioneer-soluble-bispecific-TCR-based-therapies-for-cancer": {
+  "url": "https://www.businesswire.com/news/home/20240619160028/en/Yellowstone-Biosciences-launches-with-%C2%A316.5-million-to-pioneer-soluble-bispecific-TCR-based-therapies-for-cancer",
+  "status": 403,
+  "final": "https://www.businesswire.com/news/home/20240619160028/en/Yellowstone-Biosciences-launches-with-%C2%A316.5-million-to-pioneer-soluble-bispecific-TCR-based-therapies-for-cancer",
   "via": "curl",
   "fetched": "2026-12-11"
  },
@@ -239,6 +418,13 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://www.fiercebiotech.com/biotech/apple-tree-partners-breaks-into-uk-biotech-adendra-therapeutics-launch-raises-53m-series-a": {
+  "url": "https://www.fiercebiotech.com/biotech/apple-tree-partners-breaks-into-uk-biotech-adendra-therapeutics-launch-raises-53m-series-a",
+  "status": 403,
+  "final": "https://www.fiercebiotech.com/biotech/apple-tree-partners-breaks-into-uk-biotech-adendra-therapeutics-launch-raises-53m-series-a",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.icr.ac.uk/about-us/icr-news/detail/precision-oncology-company-sentinal4d-completes-pre-seed-funding-round-and-launches-to-the-public": {
   "url": "https://www.icr.ac.uk/about-us/icr-news/detail/precision-oncology-company-sentinal4d-completes-pre-seed-funding-round-and-launches-to-the-public",
   "status": 403,
@@ -253,6 +439,24 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://www.imm.ox.ac.uk/news/yellowstone-biosciences-2024": {
+  "url": "https://www.imm.ox.ac.uk/news/yellowstone-biosciences-2024",
+  "status": 202,
+  "final": "https://www.imm.ox.ac.uk/news/yellowstone-biosciences-2024",
+  "fetched": "2026-12-11"
+ },
+ "https://www.irwinmitchell.com/news-and-insights/newsandmedia/2020/september/irwin-mitchell-advises-apis-assay-technologies-on-beogenomics-deal": {
+  "url": "https://www.irwinmitchell.com/news-and-insights/newsandmedia/2020/september/irwin-mitchell-advises-apis-assay-technologies-on-beogenomics-deal",
+  "status": 404,
+  "final": "https://www.irwinmitchell.com/news-and-insights/newsandmedia/2020/september/irwin-mitchell-advises-apis-assay-technologies-on-beogenomics-deal",
+  "fetched": "2026-12-11"
+ },
+ "https://www.kcl.ac.uk/people/professor-maya-thanou": {
+  "url": "https://www.kcl.ac.uk/people/professor-maya-thanou",
+  "status": 404,
+  "final": "https://www.kcl.ac.uk/people/professor-maya-thanou",
+  "fetched": "2026-12-11"
+ },
  "https://www.labiotech.eu/startup-scout/neobe-therapeutics-cancer-bacteria/": {
   "url": "https://www.labiotech.eu/startup-scout/neobe-therapeutics-cancer-bacteria/",
   "status": 403,
@@ -260,10 +464,22 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/nunabio-secures-seed-funding": {
+  "url": "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/nunabio-secures-seed-funding",
+  "status": 404,
+  "final": "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/nunabio-secures-seed-funding",
+  "fetched": "2026-12-11"
+ },
  "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/spinout-marrabio-secures-seed-investment": {
   "url": "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/spinout-marrabio-secures-seed-investment",
   "status": 404,
   "final": "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/spinout-marrabio-secures-seed-investment",
+  "fetched": "2026-12-11"
+ },
+ "https://www.ncl.ac.uk/press/articles/latest/2019/08/atelerixfunding": {
+  "url": "https://www.ncl.ac.uk/press/articles/latest/2019/08/atelerixfunding",
+  "status": 404,
+  "final": "https://www.ncl.ac.uk/press/articles/latest/2019/08/atelerixfunding",
   "fetched": "2026-12-11"
  },
  "https://www.ox.ac.uk/news/2021-02-25-singula-bio-new-oxford-spin-out-company-cancer-need-not-be-fatal-0": {
@@ -280,10 +496,50 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://www.ox.ac.uk/news/2024-07-15-yellowstone-biosciences-spinout-launches-advance-cutting-edge-cancer-therapies": {
+  "url": "https://www.ox.ac.uk/news/2024-07-15-yellowstone-biosciences-spinout-launches-advance-cutting-edge-cancer-therapies",
+  "status": 403,
+  "final": "https://www.ox.ac.uk/news/2024-07-15-yellowstone-biosciences-spinout-launches-advance-cutting-edge-cancer-therapies",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.path.cam.ac.uk/news/alceus-bio-wins-pioneer-group-and-abbvies-golden-ticket": {
+  "url": "https://www.path.cam.ac.uk/news/alceus-bio-wins-pioneer-group-and-abbvies-golden-ticket",
+  "status": 404,
+  "final": "https://www.path.cam.ac.uk/news/alceus-bio-wins-pioneer-group-and-abbvies-golden-ticket",
+  "fetched": "2026-12-11"
+ },
+ "https://www.pharmasalmanac.com/thought-leaders/company/nunabio": {
+  "url": "https://www.pharmasalmanac.com/thought-leaders/company/nunabio",
+  "status": 429,
+  "final": "https://www.pharmasalmanac.com/thought-leaders/company/nunabio",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.pharmiweb.com/press-release/2025-10-01/spin-out-raises-2m-for-new-gene-editing-tool": {
   "url": "https://www.pharmiweb.com/press-release/2025-10-01/spin-out-raises-2m-for-new-gene-editing-tool",
   "status": 0,
   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+  "fetched": "2026-12-11"
+ },
+ "https://www.pharmiweb.com/press-release/2026-02-06/altx-therapeutics-launches-into-the-slingshot-accelerator-with-1255-million-of-funding": {
+  "url": "https://www.pharmiweb.com/press-release/2026-02-06/altx-therapeutics-launches-into-the-slingshot-accelerator-with-1255-million-of-funding",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+  "fetched": "2026-12-11"
+ },
+ "https://www.populer.com/antigenesis_bio-3377127/view": {
+  "url": "https://www.populer.com/antigenesis_bio-3377127/view",
+  "status": 403,
+  "final": "https://www.populer.com/antigenesis_bio-3377127/view",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.startuphub.ai/startups/ternary-therapeutics": {
+  "url": "https://www.startuphub.ai/startups/ternary-therapeutics",
+  "status": 403,
+  "final": "https://www.startuphub.ai/startups/ternary-therapeutics",
+  "via": "curl",
   "fetched": "2026-12-11"
  },
  "https://www.startuphub.ai/startups/tolemy-bio": {
@@ -291,6 +547,12 @@
   "status": 403,
   "final": "https://www.startuphub.ai/startups/tolemy-bio",
   "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.the-microbiologist.com/prosemble/23931.tag": {
+  "url": "https://www.the-microbiologist.com/prosemble/23931.tag",
+  "status": 405,
+  "final": "https://www.the-microbiologist.com/prosemble/23931.tag",
   "fetched": "2026-12-11"
  },
  "https://www.thejc.com/news/uk/houdini-british-jewish-start-ai-fix-genes-fatal-diseases-xxdabng8": {

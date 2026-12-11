@@ -179,5 +179,223 @@
   "queries": [
    "\"Bloomsbury Genetic Therapies\" UCL gene therapy"
   ]
+ },
+ "nuclide-therapeutics": {
+  "queries": [
+   "Nuclide Therapeutics King's College London cancer"
+  ]
+ },
+ "prosemble": {
+  "queries": [
+   "Prosemble Julien Bergeron nanoparticle drug discovery",
+   "\"Prosemble\" King's College spin-out cancer nanoparticle company"
+  ]
+ },
+ "52north": {
+  "queries": [
+   "52North Health Neutrocheck sepsis Cambridge"
+  ]
+ },
+ "pharmenable": {
+  "queries": [
+   "PharmEnable Cambridge drug discovery company"
+  ]
+ },
+ "semarion": {
+  "queries": [
+   "Semarion Cambridge cell assay SemaCyte"
+  ]
+ },
+ "yellowstone-biosciences": {
+  "queries": [
+   "Yellowstone Biosciences Oxford T-cell therapy",
+   "Yellowstone Biosciences Ltd company website TCR"
+  ]
+ },
+ "icosphere-biosciences": {
+  "queries": [
+   "Icosphere Biosciences Oxford gene therapy",
+   "\"Icosphere Biosciences\" IcoGenesis Ryan Cawood"
+  ]
+ },
+ "cirrus-therapeutics": {
+  "queries": [
+   "Cirrus Therapeutics Bristol dry AMD gene therapy"
+  ]
+ },
+ "nunabio": {
+  "queries": [
+   "NunaBio enzymatic DNA Newcastle",
+   "NunaBio Ltd cell-free DNA manufacturing NB-3"
+  ]
+ },
+ "atelerix": {
+  "queries": [
+   "Atelerix Newcastle cell storage hydrogel"
+  ]
+ },
+ "sulantrix": {
+  "queries": [
+   "Sulantrix pseudokinase Liverpool"
+  ]
+ },
+ "ternary-therapeutics": {
+  "queries": [
+   "Ternary Therapeutics molecular glue AI UK",
+   "TernaryTx Chris Tame molecular glues daphni"
+  ]
+ },
+ "17cicada": {
+  "queries": [
+   "17Cicada Cambridge hyaluronic acid Samantha Bryan"
+  ]
+ },
+ "4d-medicine": {
+  "queries": [
+   "4D Medicine Nottingham Andrew Dove polymer",
+   "4D Biomaterials Nottingham 4Degra website"
+  ],
+  "note": "trades as 4D Biomaterials (4D Medicine Ltd)"
+ },
+ "acionna-therapeutics": {
+  "queries": [
+   "Acionna Therapeutics Alzheimer's neuroimmune"
+  ]
+ },
+ "adendra-therapeutics": {
+  "queries": [
+   "Adendra Therapeutics dendritic cell Caetano Reis e Sousa"
+  ]
+ },
+ "alceus-biosciences": {
+  "queries": [
+   "Alceus Biosciences Cambridge cell-encoded therapeutics"
+  ]
+ },
+ "alive-labs": {
+  "queries": [
+   "Alive Labs Bio-Cladding London architecture algae",
+   "\"Alive Labs\" Terranite moss panels London"
+  ]
+ },
+ "alphavectors-biotech": {
+  "queries": [
+   "AlphaVectors Biotech Rongjun Chen"
+  ]
+ },
+ "altx-therapeutics": {
+  "queries": [
+   "ALTx Therapeutics Simon Boulton Crick",
+   "\"ALTx Therapeutics\" ALT pathway inhibitors company site"
+  ]
+ },
+ "aminoanalytica": {
+  "queries": [
+   "AminoAnalytica London molecular diagnostics startup"
+  ]
+ },
+ "amply-discovery": {
+  "queries": [
+   "Amply Discovery Belfast AI drug discovery"
+  ]
+ },
+ "anomer-bio": {
+  "queries": [
+   "Anomer Bio synthetic monosaccharides immunity"
+  ]
+ },
+ "antigenesis-biologics": {
+  "queries": [
+   "Antigenesis Biologics Belfast antibody discovery",
+   "\"Antigenesis Biologics\" companion animal antibody canine lymphoma"
+  ],
+  "note": "directory listings describe antibody therapeutics for companion animals (veterinary oncology)"
+ },
+ "apeikon-therapeutics": {
+  "queries": [
+   "Apeikon Therapeutics focused ultrasound drug delivery Maria Thanou"
+  ]
+ },
+ "apis-assay-technologies": {
+  "queries": [
+   "APIS Assay Technologies Manchester"
+  ]
+ },
+ "apobec-discovery": {
+  "queries": [
+   "Apobec Discovery Cambridge drug untreated",
+   "\"Apobec Discovery\" Ltd"
+  ]
+ },
+ "arcitekbio": {
+  "queries": [
+   "ArcitekBio Aberystwyth xylitol Abhishek Somani"
+  ]
+ },
+ "arden-biotechnology": {
+  "queries": [
+   "Arden Biotechnology Birmingham biocontrol"
+  ],
+  "note": "a grant-consultancy case study puts Arden in Lincolnshire (Chris Stanford, MD); our record says Birmingham (registered office)"
+ },
+ "ascent-rna": {
+  "queries": [
+   "Ascent RNA Edinburgh startup"
+  ]
+ },
+ "aureum-diagnostics": {
+  "queries": [
+   "Aureum Diagnostics Damion Corrigan",
+   "\"Aureum Diagnostics\" electrochemical"
+  ]
+ },
+ "avigen": {
+  "queries": [
+   "Avigen immunotherapy London Samuel Au Tobias Gamper"
+  ]
+ },
+ "axiom-therapeutics": {
+  "queries": [
+   "Axiom Therapeutics covalent AI London Ryan Geiser"
+  ]
+ },
+ "antibody-design": {
+  "queries": [
+   "\"Antibody Design\" Ltd London Alejandro Ramirez"
+  ]
+ },
+ "bactery": {
+  "queries": [
+   "Bactery soil-rechargeable batteries Bristol Mirella Di Lorenzo",
+   "\"Bactery\" University of Bath spin-out website soil battery"
+  ],
+  "note": "University of Bath spin-out"
+ },
+ "bactobio": {
+  "queries": [
+   "Bactobio antibiotics London Daniel Hansen",
+   "\"Bactobio\" company website antimicrobial discovery"
+  ]
+ },
+ "base-rx": {
+  "queries": [
+   "BASE Rx Sanger spinout Cambridge"
+  ]
+ },
+ "beyond-blood-diagnostics": {
+  "queries": [
+   "Beyond Blood Diagnostics home blood cell count London"
+  ]
+ },
+ "biocentis": {
+  "queries": [
+   "Biocentis Ltd London biotech"
+  ]
+ },
+ "biocera-medical": {
+  "queries": [
+   "BioCera Medical resorbable magnesium implants Cambridge",
+   "\"BioCera Medical\" Ltd magnesium coating"
+  ]
  }
 }

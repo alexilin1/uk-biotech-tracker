@@ -299,6 +299,16 @@
   "interns": "",
   "confidence": "high"
  },
+ "eterna-biologics": {
+  "website": "https://www.eternabiologics.com/",
+  "websiteSource": "https://www.cbinsights.com/company/eterna-biologics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
  "helical": {
   "website": "https://www.helical.bio/",
   "websiteSource": "https://gradient.com/blog/posts/helical-ai-virtual-lab-pharma-drug-discovery/",
@@ -379,6 +389,16 @@
   "interns": "",
   "confidence": "medium"
  },
+ "nuclide-therapeutics": {
+  "website": "https://nuclidetx.com/",
+  "websiteSource": "https://www.kcl.ac.uk/from-researcher-to-founder-nuclide-therapeutics",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/nuclide-therapeutics/",
+  "linkedinSource": "https://nuclidetx.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
  "orthogonal-peptides": {
   "website": "https://www.orthogonalpeptides.com/",
   "websiteSource": "https://www.imperial.ac.uk/news/267673/new-imperial-spinout-developing-breakthrough-drugs/",
@@ -399,6 +419,76 @@
   "interns": "",
   "confidence": "medium"
  },
+ "52north": {
+  "website": "https://52north.health/",
+  "websiteSource": "https://www.enterprise.cam.ac.uk/case-studies/52north-bringing-healthcare-closer-to-patients-with-advanced-medical-devices/",
+  "careersUrl": "https://52north.health/careers",
+  "careersSource": "https://52north.health/",
+  "linkedin": "https://www.linkedin.com/company/52north/",
+  "linkedinSource": "https://52north.health/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "pharmenable": {
+  "website": "https://pharmenabletx.com/",
+  "websiteSource": "https://pharmenabletx.com/terms-of-use/",
+  "careersUrl": "https://pharmenabletx.com/careers/",
+  "careersSource": "https://pharmenabletx.com/",
+  "linkedin": "https://www.linkedin.com/company/pharmenable/",
+  "linkedinSource": "https://pharmenabletx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "semarion": {
+  "website": "https://www.semarion.com/",
+  "websiteSource": "https://builtin.com/company/semarion",
+  "careersUrl": "https://www.semarion.com/careers/",
+  "careersSource": "https://www.semarion.com/",
+  "linkedin": "https://www.linkedin.com/company/semarion/",
+  "linkedinSource": "https://www.semarion.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "yellowstone-biosciences": {
+  "website": "https://yellowstonebio.com/",
+  "websiteSource": "https://yellowstonebio.com/privacy-policy/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "cirrus-therapeutics": {
+  "website": "https://cirrustx.com/",
+  "websiteSource": "https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/cirrus-therapeutics/",
+  "linkedinSource": "https://cirrustx.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "nunabio": {
+  "website": "https://nunabio.com/",
+  "websiteSource": "https://www.technologynetworks.com/biopharma/blog/unlocking-the-potential-of-minicircle-dna-401073",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "atelerix": {
+  "website": "https://www.atelerix.co.uk/",
+  "websiteSource": "https://www.atelerix.co.uk/website-terms-of-use/",
+  "careersUrl": "https://www.atelerix.co.uk/careers/",
+  "careersSource": "https://www.atelerix.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/atelerix/",
+  "linkedinSource": "https://www.atelerix.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
  "metallobio": {
   "website": "https://www.metallobio.com/",
   "websiteSource": "https://sheffield.ac.uk/commercialisation/news/biotech-spinout-metallobio-raises-ps400k-tackle-antibiotic-resistance",
@@ -408,6 +498,16 @@
   "linkedinSource": "https://www.metallobio.com/",
   "interns": "",
   "confidence": "medium"
+ },
+ "sulantrix": {
+  "website": "https://sulantrix.com/",
+  "websiteSource": "https://sulantrix.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/sulantrix/",
+  "linkedinSource": "https://sulantrix.com/",
+  "interns": "",
+  "confidence": "high"
  },
  "awen-oncology": {
   "website": "https://www.awenoncology.com/",
@@ -419,6 +519,37 @@
   "interns": "",
   "confidence": "medium"
  },
+ "ternary-therapeutics": {
+  "website": "https://www.ternarytx.co.uk/",
+  "websiteSource": "https://www.startupmag.co.uk/funding/ternary-therapeutics-2026-seed-funding",
+  "careersUrl": "https://www.ternarytx.co.uk/careers/",
+  "careersSource": "https://www.ternarytx.co.uk/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "17cicada": {
+  "website": "https://www.17cicada.com/",
+  "websiteSource": "https://www.17cicada.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "4d-medicine": {
+  "website": "https://4dmedicine.co.uk/",
+  "websiteSource": "https://4dmedicine.co.uk/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/4d-medicine-ltd/",
+  "linkedinSource": "https://4dmedicine.co.uk/",
+  "interns": "",
+  "confidence": "high",
+  "statusNote": "Trades as 4D Biomaterials (company name 4D Medicine Ltd); its site is 4dmedicine.co.uk."
+ },
  "accession-therapeutics": {
   "website": "https://www.accessiontherapeutics.com/",
   "websiteSource": "https://www.accessiontherapeutics.com/",
@@ -426,6 +557,16 @@
   "careersSource": "https://www.accessiontherapeutics.com/",
   "linkedin": "https://www.linkedin.com/company/accession-therapeutics-limited/",
   "linkedinSource": "https://www.accessiontherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "adendra-therapeutics": {
+  "website": "https://adendratx.com/",
+  "websiteSource": "https://onenucleus.com/atp-launches-adendra-therapeutics-new-kind-immunotherapy-company-deploying-novel-insights-dendritic",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/adendra-therapeutics/",
+  "linkedinSource": "https://adendratx.com/",
   "interns": "",
   "confidence": "high"
  },
@@ -439,6 +580,16 @@
   "interns": "",
   "confidence": "high"
  },
+ "alive-labs": {
+  "website": "https://www.alivelabs.co.uk/",
+  "websiteSource": "https://stacker.com/stories/sustainability-climate/imagining-mossy-cities-future",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
  "alveogene": {
   "website": "https://alveogene.com/",
   "websiteSource": "https://www.oxfordscienceenterprises.com/portfolio/alveogene",
@@ -446,6 +597,86 @@
   "careersSource": "",
   "linkedin": "https://www.linkedin.com/company/alveogene/",
   "linkedinSource": "https://alveogene.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "aminoanalytica": {
+  "website": "https://www.aminoanalytica.com/",
+  "websiteSource": "https://healthcarediscovery.ai/companies/aminoanalytica/",
+  "careersUrl": "https://www.aminoanalytica.com/careers/",
+  "careersSource": "https://www.aminoanalytica.com/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "amply-discovery": {
+  "website": "https://amplydiscovery.com/",
+  "websiteSource": "https://amplydiscovery.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/amply-discovery/",
+  "linkedinSource": "https://amplydiscovery.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "anomer-bio": {
+  "website": "https://anomer.bio/",
+  "websiteSource": "https://sosv.com/company/anomer-bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "antibody-design": {
+  "website": "https://www.antibodydesign.com/",
+  "websiteSource": "https://bouncewatch.com/company/antibody-design",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/antibody-design/",
+  "linkedinSource": "https://www.antibodydesign.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "apeikon-therapeutics": {
+  "website": "https://www.apeikon.co.uk/",
+  "websiteSource": "https://www.kcl.ac.uk/spinning-out-apeikon-therapeutics",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/apeikon-therapeutics/",
+  "linkedinSource": "https://www.apeikon.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "apis-assay-technologies": {
+  "website": "https://www.apisassay.com/",
+  "websiteSource": "https://www.apisassay.com/privacy-policy",
+  "careersUrl": "https://www.apisassay.com/open-positions",
+  "careersSource": "https://www.apisassay.com/",
+  "linkedin": "https://www.linkedin.com/company/apis-assay-technologies-ltd/",
+  "linkedinSource": "https://www.apisassay.com/",
+  "interns": "careers page mentions internships or placements (\"Internship\", seen 2026-12-11)",
+  "confidence": "high"
+ },
+ "apobec-discovery": {
+  "website": "https://apobecdiscovery.com/",
+  "websiteSource": "https://apobecdiscovery.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/apobec-discovery/",
+  "linkedinSource": "https://apobecdiscovery.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "arcitekbio": {
+  "website": "https://arcitekbio.co.uk/",
+  "websiteSource": "https://ambitionnorth.wales/economic-well-being/regional-working/agri-tech-and-food-technology-cluster-for-mid-and-north-wales/agri-tech-and-food-technology-innovation-across-mid-and-north-wales-case-study-library/arcitekbio-ltd-ceredigion-1/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
   "interns": "",
   "confidence": "high"
  },
@@ -469,6 +700,46 @@
   "interns": "",
   "confidence": "medium"
  },
+ "aureum-diagnostics": {
+  "website": "https://aureumdx.co.uk/",
+  "websiteSource": "https://www.bouncewatch.com/explore/startup/aureum-diagnostics-limited",
+  "careersUrl": "https://aureumdx.co.uk/careers/",
+  "careersSource": "https://aureumdx.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/aureum-diagnostics-limited/",
+  "linkedinSource": "https://aureumdx.co.uk/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "avigen": {
+  "website": "https://avigen.bio/",
+  "websiteSource": "https://medipex.co.uk/case-studies/avigen-immunotherapy-validation-and-selection",
+  "careersUrl": "https://avigen.bio/work-with-us/",
+  "careersSource": "https://avigen.bio/",
+  "linkedin": "https://www.linkedin.com/company/avigen-uk/",
+  "linkedinSource": "https://avigen.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "axiom-therapeutics": {
+  "website": "https://axiom-therapeutics.com/",
+  "websiteSource": "https://creativedestructionlab.com/companies/axiom-therapeutics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "bactobio": {
+  "website": "https://www.bacto.bio/",
+  "websiteSource": "https://www.bacto.bio/termsofuse",
+  "careersUrl": "https://www.bacto.bio/careers",
+  "careersSource": "https://www.bacto.bio/",
+  "linkedin": "https://www.linkedin.com/company/bactobio/",
+  "linkedinSource": "https://www.bacto.bio/",
+  "interns": "careers page mentions internships or placements (\"Internship\", seen 2026-12-11)",
+  "confidence": "high"
+ },
  "better-dairy": {
   "website": "https://betterdairy.com/",
   "websiteSource": "https://vegconomist.com/cultivated-cell-cultured-biotechnology/fermentation/better-dairy-raises-e22m-at-forefront-of-cow-free-dairy-cheese/",
@@ -478,6 +749,26 @@
   "linkedinSource": "https://betterdairy.com/",
   "interns": "",
   "confidence": "medium"
+ },
+ "beyond-blood-diagnostics": {
+  "website": "https://www.beyondblood.co/",
+  "websiteSource": "https://greyb.com/startups/beyond-blood-diagnostics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/beyond-blood-diagnostics/",
+  "linkedinSource": "https://www.beyondblood.co/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "biocentis": {
+  "website": "https://www.biocentis.com/",
+  "websiteSource": "https://www.biocentis.com/privacy-policy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/biocentis/",
+  "linkedinSource": "https://www.biocentis.com/",
+  "interns": "",
+  "confidence": "high"
  },
  "bioorbit": {
   "website": "https://www.bioorbit.com/",
@@ -546,7 +837,7 @@
   "careersSource": "https://concr.co/",
   "linkedin": "https://www.linkedin.com/company/concr/",
   "linkedinSource": "https://concr.co/",
-  "interns": "careers page mentions \"internship\" (seen 2026-12-11)",
+  "interns": "careers page mentions internships or placements (\"internship\", seen 2026-12-11)",
   "confidence": "high"
  },
  "constructive-biology": {
@@ -716,7 +1007,7 @@
   "careersSource": "https://immuone.com/",
   "linkedin": "https://www.linkedin.com/company/14818512/",
   "linkedinSource": "https://immuone.com/",
-  "interns": "careers page mentions \"internships\" (seen 2026-12-11)",
+  "interns": "careers page mentions internships or placements (\"internships\", seen 2026-12-11)",
   "confidence": "medium"
  },
  "immutrin": {

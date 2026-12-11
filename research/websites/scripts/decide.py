@@ -43,6 +43,11 @@ def root_of(url):
     return f'https://{p.hostname}/'
 
 
+def host_of(url):
+    host = urllib.parse.urlparse(url).hostname or ''
+    return host[4:] if host.startswith('www.') else host
+
+
 def confidence(signals, name_on_site=True, blocked=False):
     if blocked or not name_on_site:
         return 'low'
@@ -67,9 +72,11 @@ def main():
             if result.get('status') != 200:
                 continue
             signals = dict(result.get('signals', {}))
-            extra = fix.get('signals', {}).get(result['url'], {})
+            # Hand checks are keyed by site root; match with or without www.
+            same = lambda key: host_of(key) in (host_of(result['url']), host_of(result.get('final') or result['url']))
+            extra = next((v for k, v in fix.get('signals', {}).items() if same(k)), {})
             signals.update(extra)
-            rejected = fix.get('reject', {}).get(result['url'])
+            rejected = next((v for k, v in fix.get('reject', {}).items() if same(k)), None)
             final = root_of(result.get('final') or result['url'])
             conf = 'none' if rejected else confidence(signals, result.get('name_on_site') or bool(extra), result.get('parked'))
             redirect_note = [n for n in result.get('notes', []) if n.startswith('redirect target')]
@@ -110,7 +117,7 @@ def main():
             if careers and careers.get('url'):
                 row.update(careersUrl=careers['url'], careersSource=careers['source'])
                 if careers.get('interns'):
-                    row['interns'] = f"careers page mentions \"{careers['interns']}\" (seen {result.get('seen', today)})"
+                    row['interns'] = f"careers page mentions internships or placements (\"{careers['interns']}\", seen {result.get('seen', today)})"
             linkedin = fix.get('linkedin', result.get('linkedin'))
             if linkedin and linkedin.get('url'):
                 row.update(linkedin=linkedin['url'], linkedinSource=linkedin['source'])

@@ -367,7 +367,13 @@
    ]
   }
  },
- "nuclide-therapeutics": {},
+ "nuclide-therapeutics": {
+  "sites": {
+   "https://nuclidetx.com/": [
+    "https://www.kcl.ac.uk/from-researcher-to-founder-nuclide-therapeutics"
+   ]
+  }
+ },
  "prosemble": {},
  "orthogonal-peptides": {
   "sites": {
@@ -383,10 +389,55 @@
    ]
   }
  },
- "52north": {},
- "pharmenable": {},
- "semarion": {},
- "yellowstone-biosciences": {},
+ "52north": {
+  "sites": {
+   "https://52north.health/": [
+    "https://www.enterprise.cam.ac.uk/case-studies/52north-bringing-healthcare-closer-to-patients-with-advanced-medical-devices/",
+    "https://www.macmillan.org.uk/about-us/what-we-do/innovation-at-macmillan/macmillan-ventures/52-north",
+    "https://www.uktech.news/medtech/52-north-health-awarded-1m-20220429"
+   ]
+  }
+ },
+ "pharmenable": {
+  "sites": {
+   "https://pharmenable.com/": [
+    "https://www.biospace.com/cambridge-spin-out-pharmenable-raises-1-8-million-for-drug-discovery-expansion",
+    "https://www.enterprise.cam.ac.uk/case-studies/pharmenable-creating-revolutionary-new-medicines-with-an-ai-enabled-platform/",
+    "https://www.jbs.cam.ac.uk/ventures/pharmenable"
+   ],
+   "https://pharmenabletx.com/": [
+    "https://www.enterprise.cam.ac.uk/case-studies/pharmenable-creating-revolutionary-new-medicines-with-an-ai-enabled-platform/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/pharmenable/": [
+    "https://www.jbs.cam.ac.uk/ventures/pharmenable"
+   ]
+  }
+ },
+ "semarion": {
+  "sites": {
+   "https://semarion.com/": [
+    "https://builtin.com/company/semarion",
+    "https://www.enterprise.cam.ac.uk/news/semarion-secures-3-8-million-to-scale-next-generation-cell-assay-technology-and-accelerate-pharma-adoption/",
+    "https://www.enterprise.cam.ac.uk/news/university-spin-out-semarion-raises-2-14m-to-commercialise-cell-assaying-platform/",
+    "https://www.news-medical.net/news/20250409/Advancing-Adherent-Cell-Assays-with-SemaCytec2ae-Technology.aspx"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/semarion/": [
+    "https://www.news-medical.net/news/20250409/Advancing-Adherent-Cell-Assays-with-SemaCytec2ae-Technology.aspx"
+   ]
+  }
+ },
+ "yellowstone-biosciences": {
+  "sites": {
+   "https://yellowstonebio.com/": [
+    "https://biopharmguy.com/company.php/Yellowstone%20Biosciences",
+    "https://parsers.vc/startup/yellowstonebio.com"
+   ]
+  }
+ },
  "icosphere-biosciences": {},
  "cirrus-therapeutics": {
   "sites": {
@@ -396,12 +447,25 @@
   },
   "linkedin": {
    "https://www.linkedin.com/company/cirrus-therapeutics/": [
-    "https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html"
+    "https://www.bristol.ac.uk/news/2025/october/cirrus-therapeutics-fundraising.html",
+    "https://www.eurekalert.org/news-releases/1046798"
    ]
   }
  },
- "nunabio": {},
- "atelerix": {},
+ "nunabio": {
+  "sites": {
+   "https://nunabio.com/": [
+    "https://www.technologynetworks.com/biopharma/blog/unlocking-the-potential-of-minicircle-dna-401073"
+   ]
+  }
+ },
+ "atelerix": {
+  "sites": {
+   "https://atelerix.co.uk/": [
+    "https://www.selectscience.net/company/atelerix"
+   ]
+  }
+ },
  "metallobio": {
   "sites": {
    "https://metallobio.com/": [
@@ -409,7 +473,13 @@
    ]
   }
  },
- "sulantrix": {},
+ "sulantrix": {
+  "sites": {
+   "https://sulantrix.com/": [
+    "https://liverpool.ac.uk/collaborate/enterprise/spin-out-companies/sulantrix"
+   ]
+  }
+ },
  "awen-oncology": {
   "sites": {
    "https://awenoncology.com/": [
@@ -417,9 +487,27 @@
    ]
   }
  },
- "ternary-therapeutics": {},
- "17cicada": {},
- "4d-medicine": {},
+ "ternary-therapeutics": {
+  "sites": {
+   "https://ternarytx.co.uk/": [
+    "https://www.startupmag.co.uk/funding/ternary-therapeutics-2026-seed-funding"
+   ]
+  }
+ },
+ "17cicada": {
+  "sites": {
+   "https://17cicada.com/": [
+    "https://houseofbiodesign.com/?p=2792"
+   ]
+  }
+ },
+ "4d-medicine": {
+  "sites": {
+   "https://4dmedicine.co.uk/": [
+    "https://www.birmingham.ac.uk/news/2024/4d-medicine-raises-3.4m-for-unique-biomaterial-platform-1"
+   ]
+  }
+ },
  "accession-therapeutics": {
   "linkedin": {
    "https://www.linkedin.com/company/accession-therapeutics-limited/": [
@@ -433,10 +521,17 @@
   }
  },
  "acionna-therapeutics": {},
- "adendra-therapeutics": {},
+ "adendra-therapeutics": {
+  "sites": {
+   "https://adendratx.com/": [
+    "https://onenucleus.com/atp-launches-adendra-therapeutics-new-kind-immunotherapy-company-deploying-novel-insights-dendritic"
+   ]
+  }
+ },
  "alceus-biosciences": {
   "sites": {
    "https://alceus.bio/": [
+    "https://sxswlondon.com/speakers/alexander-evans-37fd4a37",
     "https://www.milner.cam.ac.uk/?p=24711"
    ]
   }
@@ -453,7 +548,14 @@
    ]
   }
  },
- "alive-labs": {},
+ "alive-labs": {
+  "sites": {
+   "https://alivelabs.co.uk/": [
+    "https://stacker.com/stories/sustainability-climate/imagining-mossy-cities-future",
+    "https://trust.ebico.org.uk/alive-labs/"
+   ]
+  }
+ },
  "alphavectors-biotech": {
   "linkedin": {
    "https://www.linkedin.com/company/alphavectors-biotech/": [
@@ -474,15 +576,85 @@
    ]
   }
  },
- "aminoanalytica": {},
- "amply-discovery": {},
- "anomer-bio": {},
- "antibody-design": {},
+ "aminoanalytica": {
+  "sites": {
+   "https://aminoanalytica.com/": [
+    "https://healthcarediscovery.ai/companies/aminoanalytica/",
+    "https://www.ycombinator.com/companies/aminoanalytica"
+   ],
+   "https://aminoanalytica.app/": [
+    "https://nordic9.com/companies/aminoanalytica"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/aminoanalytica/": [
+    "https://www.ycombinator.com/companies/aminoanalytica"
+   ]
+  }
+ },
+ "amply-discovery": {
+  "sites": {
+   "https://amplydiscovery.com/": [
+    "https://builtin.com/company/amply-discovery"
+   ]
+  }
+ },
+ "anomer-bio": {
+  "sites": {
+   "https://anomer.bio/": [
+    "https://sosv.com/company/anomer-bio/"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/anomer-bio/": [
+    "https://sosv.com/company/anomer-bio/"
+   ]
+  }
+ },
+ "antibody-design": {
+  "sites": {
+   "https://antibodydesign.com/": [
+    "https://bouncewatch.com/company/antibody-design"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/antibody-design/": [
+    "https://bouncewatch.com/company/antibody-design"
+   ]
+  }
+ },
  "antigenesis-biologics": {},
- "apeikon-therapeutics": {},
- "apis-assay-technologies": {},
- "apobec-discovery": {},
- "arcitekbio": {},
+ "apeikon-therapeutics": {
+  "sites": {
+   "https://apeikon.co.uk/": [
+    "https://www.kcl.ac.uk/spinning-out-apeikon-therapeutics"
+   ]
+  }
+ },
+ "apis-assay-technologies": {
+  "sites": {
+   "https://apisassay.com/": [
+    "https://builtin.com/company/apis-assay-technologies-ltd"
+   ]
+  }
+ },
+ "apobec-discovery": {
+  "sites": {
+   "https://apobecdiscovery.com/": [
+    "https://www.cbinsights.com/company/apobec-discovery"
+   ]
+  }
+ },
+ "arcitekbio": {
+  "sites": {
+   "https://arcitekbio.co.uk/": [
+    "https://ambitionnorth.wales/economic-well-being/regional-working/agri-tech-and-food-technology-cluster-for-mid-and-north-wales/agri-tech-and-food-technology-innovation-across-mid-and-north-wales-case-study-library/arcitekbio-ltd-ceredigion-1/",
+    "https://foodinnovation.wales/directory-entry/arcitekbio-ltd/",
+    "https://solarimpulse.com/companies/arcitekbio-ltd",
+    "https://www.aber.ac.uk/en/rbi/research/150-research-innovation-stories/case-studies/dr-david-bryant.html"
+   ]
+  }
+ },
  "arden-biotechnology": {},
  "ascent-rna": {},
  "assuredrop": {
@@ -504,11 +676,50 @@
    ]
   }
  },
- "aureum-diagnostics": {},
- "avigen": {},
- "axiom-therapeutics": {},
- "bactery": {},
- "bactobio": {},
+ "aureum-diagnostics": {
+  "sites": {
+   "https://aureumdx.com/": [
+    "https://www.bouncewatch.com/explore/startup/aureum-diagnostics-limited"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/aureum-diagnostics-limited/": [
+    "https://www.bouncewatch.com/explore/startup/aureum-diagnostics-limited"
+   ]
+  }
+ },
+ "avigen": {
+  "sites": {
+   "https://avigen.bio/": [
+    "https://medipex.co.uk/case-studies/avigen-immunotherapy-validation-and-selection"
+   ]
+  }
+ },
+ "axiom-therapeutics": {
+  "sites": {
+   "https://axiom-therapeutics.com/": [
+    "https://creativedestructionlab.com/companies/axiom-therapeutics/",
+    "https://f4.fund/startups/axiom-therapeutics",
+    "https://johnian.joh.cam.ac.uk/articles/drug-discovery-start-up/",
+    "https://www.joinef.com/companies/axiom-therapeutics/?pagenum=2"
+   ]
+  }
+ },
+ "bactery": {
+  "linkedin": {
+   "https://www.linkedin.com/company/bactery-ltd/": [
+    "https://www.bath.ac.uk/announcements/soil-power-uk-startup-bactery-is-generating-sustainable-energy-from-the-earth/",
+    "https://www.scidev.net/global/news/bacterial-batteries-harvest-energy-from-soil/"
+   ]
+  }
+ },
+ "bactobio": {
+  "linkedin": {
+   "https://www.linkedin.com/company/bactobio/": [
+    "https://www.bouncewatch.com/explore/startup/bactobio"
+   ]
+  }
+ },
  "base-rx": {},
  "better-dairy": {
   "sites": {
@@ -517,8 +728,22 @@
    ]
   }
  },
- "beyond-blood-diagnostics": {},
- "biocentis": {},
+ "beyond-blood-diagnostics": {
+  "sites": {
+   "https://beyondblood.co/": [
+    "https://greyb.com/startups/beyond-blood-diagnostics/",
+    "https://www.idtechex.com/es/timeline/beyond-blood-diagnostics/c159292"
+   ]
+  }
+ },
+ "biocentis": {
+  "sites": {
+   "https://biocentis.com/": [
+    "https://www.startupmag.co.uk/funding/biocentis-2025-growth-funding",
+    "https://www.trysignalbase.com/news/funding/biocentis-secures-5-million-in-funding-to-revolutionize-eco-friendly-genetic-solutions-for-pest-control"
+   ]
+  }
+ },
  "biocera-medical": {},
  "biocortex": {},
  "biofidelity": {},
