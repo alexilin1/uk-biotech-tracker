@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-11",
-  "count": 55,
+  "count": 56,
   "programmes": [
     {
       "id": "gsk-global-health-placement-2027",
@@ -653,7 +653,51 @@
         "https://www.pfizer.co.uk/careers/undergraduate-placements"
       ],
       "lastVerified": "2026-12-11",
-      "notes": "Finance placements start on 12 July 2027 instead, to overlap with the outgoing students.",
+      "notes": "Finance placements start on 12 July 2027 instead, to overlap with the outgoing students. On 11 December 2026 Pfizer's job site listed two open UK placement adverts: Oncology Undergraduate Regulatory Strategist (listed separately here, closes 13 December 2026) and AI Application Developer Undergraduate (a computing role, closes 3 January 2027).",
+      "careersHubUrl": "https://www.pfizer.co.uk/careers",
+      "careersHubSource": "https://www.pfizer.co.uk/careers"
+    },
+    {
+      "id": "pfizer-oncology-regulatory-strategist-placement-2027",
+      "company": "Pfizer",
+      "companySlug": "pfizer",
+      "companySector": "Pharma",
+      "programmeName": "Oncology Undergraduate Regulatory Strategist (Undergraduate Programme 2027–2028)",
+      "type": "Year in industry",
+      "function": "Regulatory",
+      "duration": "12 months",
+      "startDate": "1 September 2027 (fixed, for a two-week induction)",
+      "locations": [
+        "Walton Oaks, Tadworth"
+      ],
+      "cycle": "Placement 2027–28",
+      "opensDate": "2026-11-23",
+      "closesDate": "2026-12-13",
+      "dateStatus": "confirmed",
+      "expectedWindow": null,
+      "closesEarly": "",
+      "applicationState": "",
+      "eligibility": {
+        "summary": "Completing a placement as part of a life science degree at a UK university (year in industry or industrial placement), or a gap year.",
+        "yearGroups": [],
+        "subjects": "Life sciences",
+        "placementDegree": "required"
+      },
+      "rightToWork": "Not stated",
+      "internationalEligible": "not stated",
+      "pay": "",
+      "places": "",
+      "applicationSteps": [
+        "Download the Pfizer Placement Application Form (Word) from the undergraduate vacancies page",
+        "Upload it in the CV section of the Workday application (CVs and cover letters are not considered)"
+      ],
+      "applyUrl": "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/job/United-Kingdom---Walton-Oaks/Oncology-Undergraduate-Regulatory-Strategist_4968138",
+      "sourceUrl": "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/job/United-Kingdom---Walton-Oaks/Oncology-Undergraduate-Regulatory-Strategist_4968138",
+      "moreSources": [
+        "https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies"
+      ],
+      "lastVerified": "2026-12-11",
+      "notes": "Posted on 23 November 2026; the advert says it closes for applications on 13 December 2026. On site (Walton Oaks). Includes TOPRA membership and its careers fair.",
       "careersHubUrl": "https://www.pfizer.co.uk/careers",
       "careersHubSource": "https://www.pfizer.co.uk/careers"
     },
@@ -1253,8 +1297,8 @@
       "applyUrl": "https://www.bayer.co.uk/en-gb/careers/year-in-industry",
       "sourceUrl": "https://www.bayer.co.uk/en-gb/careers/year-in-industry",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "For the 2027/28 intake, Bayer asks students to register their interest. It says programmes may change from year to year.",
+      "lastVerified": "2026-12-11",
+      "notes": "For the 2027/28 intake, Bayer asks students to register their interest. It says programmes may change from year to year. Checked again on 11 December 2026: the page still says to register your interest for the 2027/28 intake, and to check at the beginning of the academic year for the next year's intake. No advert or dates yet.",
       "careersHubUrl": "https://www.bayer.co.uk/en-gb/careers",
       "careersHubSource": "https://www.bayer.co.uk/en-gb/careers/year-in-industry"
     },
@@ -1455,8 +1499,8 @@
       "applyUrl": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
       "sourceUrl": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "Placements in marketing, regulatory affairs and corporate affairs. The page gives no dates, so check Takeda Jobs for a current advert.",
+      "lastVerified": "2026-12-11",
+      "notes": "Placements in marketing, regulatory affairs and corporate affairs. The page gives no dates, so check Takeda Jobs for a current advert. Checked again on 11 December 2026: Takeda's UK page still describes the programme (marketing, regulatory affairs and corporate affairs, ideally life science or business students) but its job site had no placement advert open, and the page gives no dates.",
       "careersHubUrl": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
       "careersHubSource": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/"
     },
@@ -1469,7 +1513,7 @@
       "type": "Year in industry",
       "function": "R&D lab",
       "duration": "12 months",
-      "startDate": "June 2027",
+      "startDate": "28 June 2027",
       "locations": [
         "Weybridge"
       ],
@@ -1479,7 +1523,7 @@
       "dateStatus": "unknown",
       "expectedWindow": null,
       "closesEarly": "The advert says to apply as soon as possible because the role may close due to the volume of applications.",
-      "applicationState": "",
+      "applicationState": "closed",
       "eligibility": {
         "summary": "In your 2nd year of study (England) or 3rd year (Scotland), or on an integrated master's, and doing a year in industry with your university.",
         "yearGroups": [
@@ -1502,8 +1546,8 @@
       "applyUrl": "https://careers.haleon.com/careers/job/563705892697099",
       "sourceUrl": "https://careers.haleon.com/careers/job/563705892697099",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "Oral health category. A job board listed a 22 October 2026 deadline; Haleon's own page doesn't show one.",
+      "lastVerified": "2026-12-11",
+      "notes": "The advert said \"No longer accepting applications\" when we checked on 11 December 2026. It gave no closing date; interviews were held in November and December 2026, and it advised applying early because roles may close due to the volume of applications.",
       "careersHubUrl": "https://www.haleon.com/careers/build-your-future-at-haleon",
       "careersHubSource": "https://www.haleon.com/careers/build-your-future-at-haleon"
     },
@@ -1525,7 +1569,7 @@
       "closesDate": "",
       "dateStatus": "unknown",
       "expectedWindow": null,
-      "closesEarly": "",
+      "closesEarly": "The advert says to apply as soon as possible because the role may close due to the volume of applications.",
       "applicationState": "closed",
       "eligibility": {
         "summary": "In your 2nd year of study (England) or 3rd year (Scotland), or on an integrated master's, and doing a year in industry with your university.",
@@ -1549,8 +1593,8 @@
       "applyUrl": "https://careers.haleon.com/careers/job/563705892697084",
       "sourceUrl": "https://careers.haleon.com/careers/job/563705892697084",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "The advert says it is no longer accepting applications.",
+      "lastVerified": "2026-12-11",
+      "notes": "The advert said \"No longer accepting applications\" when we checked on 11 December 2026. It gave no closing date; interviews were held in November and December 2026, and it advised applying early because roles may close due to the volume of applications.",
       "careersHubUrl": "https://www.haleon.com/careers/build-your-future-at-haleon",
       "careersHubSource": "https://www.haleon.com/careers/build-your-future-at-haleon"
     },
@@ -1563,7 +1607,7 @@
       "type": "Year in industry",
       "function": "Commercial & business",
       "duration": "12 months",
-      "startDate": "June 2027",
+      "startDate": "28 June 2027",
       "locations": [
         "London (Bankside)"
       ],
@@ -1572,8 +1616,8 @@
       "closesDate": "",
       "dateStatus": "unknown",
       "expectedWindow": null,
-      "closesEarly": "",
-      "applicationState": "",
+      "closesEarly": "The advert says to apply as soon as possible because the role may close due to the volume of applications.",
+      "applicationState": "closed",
       "eligibility": {
         "summary": "In your 2nd year of study (England) or 3rd year (Scotland), or on an integrated master's, and doing a year in industry with your university.",
         "yearGroups": [
@@ -1598,8 +1642,8 @@
       "moreSources": [
         "https://careers.haleon.com/careers/job/563705890209177"
       ],
-      "lastVerified": "2026-12-10",
-      "notes": "Haleon also has a register-your-interest page for its 2027 UK early talent roles.",
+      "lastVerified": "2026-12-11",
+      "notes": "The advert said \"No longer accepting applications\" when we checked on 11 December 2026. It gave no closing date; interviews were held in November and December 2026, and it advised applying early because roles may close due to the volume of applications.",
       "careersHubUrl": "https://www.haleon.com/careers/build-your-future-at-haleon",
       "careersHubSource": "https://www.haleon.com/careers/build-your-future-at-haleon"
     },
@@ -1679,8 +1723,8 @@
       "applyUrl": "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements",
       "sourceUrl": "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements",
       "moreSources": [],
-      "lastVerified": "2026-12-10",
-      "notes": "The first three months include a handover with the previous placement student. No 2027–28 adverts were found yet.",
+      "lastVerified": "2026-12-11",
+      "notes": "The first three months include a handover with the previous placement student. No 2027–28 adverts were found yet. Checked again on 11 December 2026: the programme page has no dates and no 2027–28 adverts were found.",
       "careersHubUrl": "https://www.siemens-healthineers.com/en-uk/careers",
       "careersHubSource": "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements"
     },
@@ -1939,8 +1983,8 @@
       "moreSources": [
         "https://croda.com/en-gb/careers/our-locations/europe-and-eemea/united-kingdom"
       ],
-      "lastVerified": "2026-12-10",
-      "notes": "Croda says it offers industrial placements every year. No dates were published.",
+      "lastVerified": "2026-12-11",
+      "notes": "Croda says it offers industrial placements every year. No dates were published. Checked again on 11 December 2026: Croda's page says it offers industrial placements each year and lists them under current vacancies; no 2027–28 placement was visible there when we checked.",
       "careersHubUrl": "https://www.croda.com/en-gb/careers",
       "careersHubSource": "https://www.croda.com/en-gb/media-hub/life-at-croda/industrial-placements-at-croda"
     },
@@ -1981,7 +2025,7 @@
         "https://www.syngenta.co.uk/work-experience"
       ],
       "lastVerified": "2026-12-10",
-      "notes": "Syngenta UK lists student placements (industrial placement and summer harvest work) and work experience at Jealott's Hill for university students, without dates.",
+      "notes": "Syngenta UK lists student placements (industrial placement and summer harvest work) and work experience at Jealott's Hill for university students, without dates. syngenta.co.uk refused automated visits when we checked again on 11 December 2026, so this record could not be rechecked.",
       "careersHubUrl": "https://www.syngenta.co.uk/careers",
       "careersHubSource": "https://www.syngenta.co.uk/careers"
     },

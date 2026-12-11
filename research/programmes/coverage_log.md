@@ -1,4 +1,4 @@
-# Coverage log: structured programmes (checked 10 December 2026)
+# Coverage log: structured programmes (checked 10–11 December 2026)
 
 ## How each company was checked
 
@@ -117,3 +117,24 @@ No life-science spring week was confirmed on a company site for 2027. Gradcracke
 | Gradcracker | Insight events, summer placements | Discovery only |
 | Milkround, Prospects, Nature Careers, PharmiWeb | Searched | Nothing extra found for this cycle |
 | LinkedIn | Not used | Pages need sign-in |
+
+## Recheck of existing records (11 December 2026)
+
+This time company pages were opened directly: plain GET requests, the public job-search feeds behind Workday and Eightfold careers sites, and a headless browser only for pages that load but build their text with JavaScript. Pages that refuse automated visits (403 or a bot check) were left alone. The Internet Archive could not be reached from the research machine, so adverts already taken down could not be read again: their missing dates stay missing.
+
+| Company | Result | Change |
+|---|---|---|
+| Pfizer | Found | New: Oncology Undergraduate Regulatory Strategist placement, posted 23 Nov 2026, closes 13 Dec 2026. An AI Application Developer placement (closes 3 Jan 2027) is a computing role, so it was not added. |
+| Haleon | Closed | All three 2027 adverts say "No longer accepting applications". Start date 28 June 2027, £28,860, interviews Nov–Dec 2026. Marked closed. |
+| GSK | Not added | One new 2027 advert, HR (Multiple Roles), London, closes 16 Dec 2026: an HR role for HR, business or psychology students, so out of scope. The 9 science adverts are still gone. |
+| AstraZeneca | No change | The R&D placements page still says "Applications are now CLOSED". |
+| Takeda | Found (no dates) | UK page unchanged; no placement advert on its job site. |
+| Bayer | Found (no dates) | Still "register your interest" for 2027/28. |
+| Reckitt | Previous cycle only | No UK placement on its own job site (graduates and interns list: 18 roles, none in the UK). A job board lists a 2027 R&D Year in Industry with assessment centres on 9–13 Nov 2026, but it could not be confirmed on careers.reckitt.com. |
+| Croda | Found (no dates) | No placement visible in current vacancies. Job boards list a 2027–28 analytical placement at Rawcliffe Bridge; not confirmed on croda.com. |
+| Siemens Healthineers | Found (no dates) | No 2027–28 adverts found. |
+| Smith+Nephew | Advert taken down | No UK student role on its Workday site. |
+| Eli Lilly, Syngenta | Not rechecked | lilly.com and syngenta.co.uk refuse automated visits. |
+| Boehringer Ingelheim | Not rechecked | Adverts load only behind a bot check. |
+| Babraham, Dehns | No change | No 2027 dates published. |
+
