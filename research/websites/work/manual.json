@@ -236,5 +236,44 @@
     "S3": "names directors Carl Daintree (CEO) and Richard Fu; address 21 LGA, Alderley Park; GRACE brain tumour implant matches the record"
    }
   }
+ },
+ "sensible-biotechnologies": {
+  "signals": {
+   "https://www.sensible.bio/": {
+    "S3": "names its Oxford R&D site and describes a cell-based mRNA design and manufacturing platform, matching the record (making mRNA inside cells)"
+   }
+  }
+ },
+ "santo-therapeutics": {
+  "reject": {
+   "https://santobiopharma.com/": "Chinese-language site of the Hangzhou parent (Santo BioPharma, \u795e\u62d3\u751f\u7269), linked from the Stevenage Bioscience Catalyst welcome page; it does not mention the UK company Santo Therapeutics Ltd, so it is not confirmed as this record's site"
+  },
+  "notes": [
+   "Possible parent-company site santobiopharma.com (Hangzhou); review before adding."
+  ]
+ },
+ "switch-biologics": {
+  "signals": {
+   "https://switch-biologics.com/": {
+    "S3": "names founder and CEO Zakir Tnimov (the record's director); pre-clinical, Cambridge UK; AND-gated enzyme cancer therapies"
+   }
+  }
+ },
+ "tailor-bio": {
+  "signals": {
+   "https://www.tailor.bio/": {
+    "S3": "team page names directors Geoff Macintyre (CSO) and Kathryn Corzo (NED); contact page gives Tailor Bio Ltd, 47-51 Norfolk St, Cambridge CB1 2LD"
+   }
+  }
+ },
+ "tweidpharma": {
+  "signals": {
+   "https://tweidpharma.com/": {
+    "S3": "pharmaceutical distribution partner based at Stevenage Bioscience Catalyst, matching the record (registered for wholesale of pharmaceutical goods)"
+   }
+  },
+  "notes": [
+   "Registered-office postcode SG1 2FX is the shared Stevenage Bioscience Catalyst campus; no independent page linking the domain was found."
+  ]
  }
 }

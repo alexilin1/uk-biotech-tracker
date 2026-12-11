@@ -379,27 +379,6 @@
    }
   }
  ],
- "sensible-biotechnologies": [
-  {
-   "url": "https://sensible.bio/",
-   "independent": [
-    "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://www.sensible.bio/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.bioindustry.org/member/sensible-biotechnologies-ltd/"
-   },
-   "confidence": "low",
-   "careers": {
-    "url": "https://jobs.sloneek.com/ats-v2/sensible",
-    "source": "https://www.sensible.bio/",
-    "interns": "Internship"
-   }
-  }
- ],
  "swarm-oncology": [
   {
    "url": "https://swarmoncology.bio/",
@@ -420,22 +399,6 @@
     "url": "https://swarmoncology.bio/careers",
     "source": "https://swarmoncology.bio/"
    }
-  }
- ],
- "switch-biologics": [
-  {
-   "url": "https://switch-biologics.com/",
-   "independent": [
-    "https://www.bioindustry.org/member/switch-biologics-ltd/"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://switch-biologics.com/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.bioindustry.org/member/switch-biologics-ltd/"
-   },
-   "confidence": "low"
   }
  ],
  "symphorna": [
@@ -2332,26 +2295,6 @@
    "linkedin": {
     "url": "https://www.linkedin.com/company/sortera-bio/",
     "source": "https://sortera.bio/"
-   }
-  }
- ],
- "tailor-bio": [
-  {
-   "url": "https://tailor.bio/",
-   "independent": [
-    "https://www.bioindustry.org/member/tailor-bio/"
-   ],
-   "notes": [],
-   "status": 200,
-   "final": "https://www.tailor.bio/",
-   "name_on_site": true,
-   "signals": {
-    "S2": "linked from https://www.bioindustry.org/member/tailor-bio/"
-   },
-   "confidence": "low",
-   "linkedin": {
-    "url": "https://www.linkedin.com/company/tailor-bio/",
-    "source": "https://www.tailor.bio/"
    }
   }
  ],
@@ -5305,6 +5248,725 @@
    "linkedin": {
     "url": "https://www.linkedin.com/company/relation-therapeutics/",
     "source": "https://www.relationrx.com/"
+   }
+  }
+ ],
+ "rinri-therapeutics": [
+  {
+   "url": "https://rinri-therapeutics.com/",
+   "independent": [
+    "https://hearinghealthmatters.org/hearing-news-watch/2025/rinri-cell-therapy-trial/",
+    "https://sheffield.ac.uk/research/features/verge-reversing-deafness",
+    "https://www.sheffield.ac.uk/news/first-human-trial-regenerative-cell-therapy-sensorineural-hearing-loss-approved"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.rinri-therapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11680455 shown on https://www.rinri-therapeutics.com/terms-conditions-of-website-use/",
+    "S2": "linked from https://hearinghealthmatters.org/hearing-news-watch/2025/rinri-cell-therapy-trial/, https://sheffield.ac.uk/research/features/verge-reversing-deafness, https://www.sheffield.ac.uk/news/first-human-trial-regenerative-cell-therapy-sensorineural-hearing-loss-approved",
+    "S3": "names david hipkiss, erica whittaker, simon chandler"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.rinri-therapeutics.com/careers/",
+    "source": "https://www.rinri-therapeutics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/rinri-therapeutics/",
+    "source": "https://www.rinri-therapeutics.com/"
+   }
+  }
+ ],
+ "samsara-therapeutics": [
+  {
+   "url": "https://samsaratherapeutics.com/",
+   "independent": [
+    "https://theoxfordtrust.co.uk/5_minutes-with/five-minutes-with-peter-hamley-from-samsara-therapeutics/",
+    "https://www.technologynetworks.com/drug-discovery/product-news/samsara-therapeutics-unveils-promising-autophagy-drug-candidate-372982"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://samsaratherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://theoxfordtrust.co.uk/5_minutes-with/five-minutes-with-peter-hamley-from-samsara-therapeutics/, https://www.technologynetworks.com/drug-discovery/product-news/samsara-therapeutics-unveils-promising-autophagy-drug-candidate-372982",
+    "S3": "same city (oxford) and technology (funded, project)"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "santo-therapeutics": [
+  {
+   "url": "https://santobiopharma.com/",
+   "independent": [
+    "https://www.stevenagecatalyst.com/welcome-santo-biopharma-to-sbc/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://santobiopharma.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.stevenagecatalyst.com/welcome-santo-biopharma-to-sbc/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "screenin3d": [
+  {
+   "url": "https://screenin3d.com/",
+   "independent": [
+    "https://www.strath.ac.uk/whystrathclyde/news/2022/pre-clinicalscreeningtechnologycouldincreasecancertestnumbersby50times/",
+    "https://www.strath.ac.uk/whystrathclyde/news/2023/screenin3dsecures225kseedinvestmenttocommercialisedisease-on-a-chiptechnology/",
+    "https://www.strath.ac.uk/whystrathclyde/news/2025/spinoutsecures750000investmentintobreakthroughcancertechnology/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://screenin3d.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number SC614453 shown on https://screenin3d.com/",
+    "S2": "linked from https://www.strath.ac.uk/whystrathclyde/news/2022/pre-clinicalscreeningtechnologycouldincreasecancertestnumbersby50times/, https://www.strath.ac.uk/whystrathclyde/news/2023/screenin3dsecures225kseedinvestmenttocommercialisedisease-on-a-chiptechnology/, https://www.strath.ac.uk/whystrathclyde/news/2025/spinoutsecures750000investmentintobreakthroughcancertechnology/",
+    "S3": "names fiona nicolson, michele zagnoni, nicola broughton"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://screenin3d.com/careers/",
+    "source": "https://screenin3d.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/screenin3d/",
+    "source": "https://screenin3d.com/"
+   }
+  }
+ ],
+ "scubatx": [
+  {
+   "url": "https://scubatx.com/",
+   "independent": [
+    "https://www.ncl.ac.uk/press/articles/archive/2020/08/scubatxorganpreservationdevice/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.scubatx.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SG8 9JN shown on https://www.scubatx.com/privacypolicy",
+    "S2": "linked from https://www.ncl.ac.uk/press/articles/archive/2020/08/scubatxorganpreservationdevice/",
+    "S3": "names david campbell, mark horncastle, william scott"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/scubatx/",
+    "source": "https://www.scubatx.com/"
+   }
+  }
+ ],
+ "senisca": [
+  {
+   "url": "https://senisca.com/",
+   "independent": [
+    "https://www.exeter.ac.uk/faculties/hls/business/senisca/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://senisca.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.exeter.ac.uk/faculties/hls/business/senisca/",
+    "S3": "names allan weiner, lorna harries, richard haycock"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/senisca/",
+    "source": "https://senisca.com/"
+   }
+  }
+ ],
+ "sensible-biotechnologies": [
+  {
+   "url": "https://sensible.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/",
+    "https://www.ycombinator.com/companies/sensible-biotechnologies"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.sensible.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/sensible-biotechnologies-ltd/, https://www.ycombinator.com/companies/sensible-biotechnologies"
+   },
+   "confidence": "low",
+   "careers": {
+    "url": "https://jobs.sloneek.com/ats-v2/sensible",
+    "source": "https://www.sensible.bio/",
+    "interns": "Internship"
+   }
+  }
+ ],
+ "sentinal4d": [
+  {
+   "url": "https://sentinal4d.com/",
+   "independent": [
+    "https://www.ed.ac.uk/bayes/accelerating-entrepreneurship/vbi/cohorts/venture-builder-cohort-2/sentinal4d"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.sentinal4d.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode N1 9UZ shown on https://www.sentinal4d.com/",
+    "S2": "linked from https://www.ed.ac.uk/bayes/accelerating-entrepreneurship/vbi/cohorts/venture-builder-cohort-2/sentinal4d"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/sentinal4d/",
+    "source": "https://www.sentinal4d.com/"
+   }
+  }
+ ],
+ "signacor-therapeutics": [
+  {
+   "url": "https://signacor.co.uk/",
+   "independent": [
+    "https://www.qubis.co.uk/portfolio/signacor",
+    "https://www.zinc.vc/blog/tackling-heart-disease-at-its-roots-why-zinc-invested-in-signacor/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://signacor.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.qubis.co.uk/portfolio/signacor, https://www.zinc.vc/blog/tackling-heart-disease-at-its-roots-why-zinc-invested-in-signacor/",
+    "S3": "names chris watson, darach neeson, john fox"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/signacorltd/",
+    "source": "https://signacor.co.uk/"
+   }
+  }
+ ],
+ "silvibio": [
+  {
+   "url": "https://silvibio.com/",
+   "independent": [
+    "https://iuk-business-connect.org.uk/projects/women-in-innovation/alicja-dzieciol/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.silvibio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode EH54 8RA shown on https://www.silvibio.com/",
+    "S2": "linked from https://iuk-business-connect.org.uk/projects/women-in-innovation/alicja-dzieciol/",
+    "S3": "names alicja dzieciol, philip shelton"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/silvibio/",
+    "source": "https://www.silvibio.com/"
+   }
+  }
+ ],
+ "solasta-bio": [
+  {
+   "url": "https://solastabio.com/",
+   "independent": [
+    "https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/solastabio/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://solastabio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode G20 0SP shown on https://solastabio.com/",
+    "S2": "linked from https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/solastabio/",
+    "S3": "names joy faucher, sherri brown, tijl hoefnagels"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/solasta-bio/",
+    "source": "https://solastabio.com/"
+   }
+  }
+ ],
+ "spectre-bio": [
+  {
+   "url": "https://spectrebio.co/",
+   "independent": [
+    "https://bionow.co.uk/membership-directory/corporate/3057073",
+    "https://www.sciencecreates.co.uk/companies/spectre-bio"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://spectrebio.co/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://bionow.co.uk/membership-directory/corporate/3057073, https://www.sciencecreates.co.uk/companies/spectre-bio",
+    "S3": "names boon lim"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "stembond-technologies": [
+  {
+   "url": "https://stembond.tech/",
+   "independent": [
+    "https://bionow.co.uk/membership-directory/corporate/3338707",
+    "https://iuk-business-connect.org.uk/casestudy/biotech-business-stembond-nurtures-growth-with-regenerative-innovation/",
+    "https://members.alliancerm.org/Online/Directory/Member-Directory-Profile.aspx?ID=66505"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://stembond.tech/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://bionow.co.uk/membership-directory/corporate/3338707, https://iuk-business-connect.org.uk/casestudy/biotech-business-stembond-nurtures-growth-with-regenerative-innovation/, https://members.alliancerm.org/Online/Directory/Member-Directory-Profile.aspx?ID=66505",
+    "S3": "names amanda wooding, andrew hodgson, jason mellad"
+   },
+   "confidence": "medium"
+  }
+ ],
+ "rosettapath": [
+  {
+   "url": "https://rosettapath.com/",
+   "independent": [
+    "https://www.stevenagecatalyst.com/business/rosettapath/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://rosettapath.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.stevenagecatalyst.com/business/rosettapath/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "salient-labs": [
+  {
+   "url": "https://salient.bio/",
+   "independent": [
+    "https://femtechinsider.com/salient-bio-raises-2-35m-to-launch-ibd-diagnostic-test-and-focus-on-womens-health/"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://salient.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12662440 shown on https://salient.bio/",
+    "S2": "linked from https://femtechinsider.com/salient-bio-raises-2-35m-to-launch-ibd-diagnostic-test-and-focus-on-womens-health/",
+    "S3": "names miles priestman"
+   },
+   "confidence": "high"
+  }
+ ],
+ "sequential-skin": [
+  {
+   "url": "https://sequential.bio/",
+   "independent": [
+    "https://sosv.com/company/sequential-skin/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.sequential.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12547483 shown on https://www.sequential.bio/privacy-policy",
+    "S2": "linked from https://sosv.com/company/sequential-skin/",
+    "S3": "names albert dashi"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://www.sequential.bio/jobs",
+    "source": "https://www.sequential.bio/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/sequentialbio/",
+    "source": "https://www.sequential.bio/"
+   }
+  },
+  {
+   "url": "https://sequentialskin.com/",
+   "independent": [
+    "https://www.tatlerasia.com/style/beauty/sequential-skin-singapore-beauty-startup-at-home-test-kits-skincare"
+   ],
+   "notes": [
+    "domain shown in search: \"Sequential skin microbiome testing company Oliver Worsley Albert Dashi website\"; not counted as an independent link"
+   ],
+   "rendered": true,
+   "status": 200,
+   "final": "https://www.sequentialskin.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.tatlerasia.com/style/beauty/sequential-skin-singapore-beauty-startup-at-home-test-kits-skincare"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/sequential-skin/",
+    "source": "https://www.sequentialskin.com/"
+   }
+  }
+ ],
+ "smi-drug-discovery": [
+  {
+   "url": "https://smisystems.co.uk/",
+   "independent": [
+    "https://www.clinicalresearchnewsonline.com/news/2023/06/14/smi-discloses-6-million-seed-funding-round-bolsters-team-with-new-c-suite-hire"
+   ],
+   "notes": [
+    "domain shown in search: \"SMi single molecule imaging Cambridge startup super-resolution drug discovery instrument\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://smisystems.co.uk/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 11175710 shown on https://smisystems.co.uk/",
+    "S2": "linked from https://www.clinicalresearchnewsonline.com/news/2023/06/14/smi-discloses-6-million-seed-funding-round-bolsters-team-with-new-c-suite-hire",
+    "S3": "names andrew thompson, james clark, john hirst"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://smisystems.co.uk/careers",
+    "source": "https://smisystems.co.uk/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/smi-drug-discovery-ltd/",
+    "source": "https://smisystems.co.uk/"
+   }
+  }
+ ],
+ "spliceor": [
+  {
+   "url": "https://spliceor.com/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Spliceor trans-splicing gene therapy Tim Landy liver cancer\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://spliceor.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 12826144 shown on https://spliceor.com/",
+    "S3": "names andrew foxley, carin ingemarsdotter, sam goldsmith"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/98730159/",
+    "source": "https://spliceor.com/"
+   }
+  }
+ ],
+ "sterling-bio-machines": [
+  {
+   "url": "https://sterlingbiomachines.com/",
+   "independent": [
+    "https://portfolio.dtl.vc/sterling-bio-machines",
+    "https://proteinreport.org/directory/sterling-bio-machines"
+   ],
+   "notes": [
+    "does not load (0 URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>)"
+   ],
+   "status": 0,
+   "final": "https://sterlingbiomachines.com/",
+   "confidence": "none"
+  }
+ ],
+ "sun-bear-biofuture": [
+  {
+   "url": "https://sunbearbiofuture.com/",
+   "independent": [
+    "https://vegconomist.com/ingredients/sun-bear-biofuture-completes-25000-pilot-plant-yeast-derived-cocoa-butter-alternative/",
+    "https://www.eitfood.eu/community/startups/eitfoodacceleratornetwork-sun-bear-biofuture"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.sunbearbiofuture.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://vegconomist.com/ingredients/sun-bear-biofuture-completes-25000-pilot-plant-yeast-derived-cocoa-butter-alternative/, https://www.eitfood.eu/community/startups/eitfoodacceleratornetwork-sun-bear-biofuture",
+    "S3": "same technology (alternative, derived, fermentation, project)"
+   },
+   "confidence": "medium",
+   "careers": {
+    "url": "https://www.sunbearbiofuture.com/careers",
+    "source": "https://www.sunbearbiofuture.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/sun-bear-biofuture/",
+    "source": "https://www.sunbearbiofuture.com/"
+   }
+  }
+ ],
+ "switch-biologics": [
+  {
+   "url": "https://switch-biologics.com/",
+   "independent": [
+    "https://www.bioindustry.org/member/switch-biologics-ltd/",
+    "https://www.sciencecreates.co.uk/companies/switch-biologics"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://switch-biologics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/switch-biologics-ltd/, https://www.sciencecreates.co.uk/companies/switch-biologics"
+   },
+   "confidence": "low"
+  }
+ ],
+ "symbiotic-blue": [
+  {
+   "url": "https://symbiotic.blue/",
+   "independent": [
+    "https://www.bioindustry.org/resource/symbiotic-blue-launches-to-combine-oxford-and-cambridge-scientific-brain-power-with-bioentrepreneurial-leadership-to-reinvent-ai-drug-discovery.html"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://symbiotic.blue/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 16424196 shown on https://symbiotic.blue/",
+    "S2": "linked from https://www.bioindustry.org/resource/symbiotic-blue-launches-to-combine-oxford-and-cambridge-scientific-brain-power-with-bioentrepreneurial-leadership-to-reinvent-ai-drug-discovery.html",
+    "S3": "names ana domingos, nigel brooksby, paul jesson"
+   },
+   "confidence": "high"
+  }
+ ],
+ "synthistat": [
+  {
+   "url": "https://synthistat.com/",
+   "independent": [
+    "https://www.stevenagecatalyst.com/business/synthistat/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://synthistat.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 16605552 shown on https://synthistat.com/privacy-policy",
+    "S2": "linked from https://www.stevenagecatalyst.com/business/synthistat/",
+    "S3": "names zakeria abdi"
+   },
+   "confidence": "high"
+  }
+ ],
+ "t-therapeutics": [
+  {
+   "url": "https://t-therapeutics.com/",
+   "independent": [
+    "https://www.british-business-bank.co.uk/news-and-events/news/british-business-bank-invests-ps15m-biotech-spinout-t-therapeutics",
+    "https://www.enterprise.cam.ac.uk/case-studies/t-therapeutics-reshaping-the-clinical-landscape-for-cancer-patients/",
+    "https://www.enterprise.cam.ac.uk/news/next-gen-cancer-therapies-lands-48-million-for-t-therapeutics/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://t-therapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB21 6DP shown on https://t-therapeutics.com/",
+    "S2": "linked from https://www.british-business-bank.co.uk/news-and-events/news/british-business-bank-invests-ps15m-biotech-spinout-t-therapeutics, https://www.enterprise.cam.ac.uk/case-studies/t-therapeutics-reshaping-the-clinical-landscape-for-cancer-patients/, https://www.enterprise.cam.ac.uk/news/next-gen-cancer-therapies-lands-48-million-for-t-therapeutics/",
+    "S3": "names allan bradley, graziano seghezzi, jemma day"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/t-therapeutics/",
+    "source": "https://t-therapeutics.com/"
+   }
+  }
+ ],
+ "tailor-bio": [
+  {
+   "url": "https://tailor.bio/",
+   "independent": [
+    "https://www.bioindustry.org/member/tailor-bio/",
+    "https://www.eurekalert.org/news-releases/1088321"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.tailor.bio/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://www.bioindustry.org/member/tailor-bio/, https://www.eurekalert.org/news-releases/1088321"
+   },
+   "confidence": "low",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/tailor-bio/",
+    "source": "https://www.tailor.bio/"
+   }
+  }
+ ],
+ "tessellatebio": [
+  {
+   "url": "https://tessellatebio.com/",
+   "independent": [
+    "https://forbion.com/portfolio/tessellate-bio/",
+    "https://www.biospace.com/press-releases/tessellate-bio-appoints-katie-chapman-as-chief-scientific-officer",
+    "https://www.biospace.com/tessellate-bio-emerges-from-stealththe-next-generation-synthetic-lethality-precision-oncology-company"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://tessellatebio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S2": "linked from https://forbion.com/portfolio/tessellate-bio/, https://www.biospace.com/press-releases/tessellate-bio-appoints-katie-chapman-as-chief-scientific-officer, https://www.biospace.com/tessellate-bio-emerges-from-stealththe-next-generation-synthetic-lethality-precision-oncology-company",
+    "S3": "names tessellate bio"
+   },
+   "confidence": "medium",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/98439640/",
+    "source": "https://tessellatebio.com/"
+   }
+  }
+ ],
+ "transdermal-diagnostics": [
+  {
+   "url": "https://transdermal-diagnostics.com/",
+   "independent": [
+    "https://bath.ac.uk/announcements/1-1m-funding-for-the-worlds-first-needle-free-continuous-glucose-monitor"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://transdermal-diagnostics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13566819 shown on https://transdermal-diagnostics.com/",
+    "S2": "linked from https://bath.ac.uk/announcements/1-1m-funding-for-the-worlds-first-needle-free-continuous-glucose-monitor",
+    "S3": "names giles hamilton, luca lipani, richard guy"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://transdermal-diagnostics.com/careers/",
+    "source": "https://transdermal-diagnostics.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/transdermal-diagnostics/",
+    "source": "https://transdermal-diagnostics.com/"
+   }
+  }
+ ],
+ "transition-bio": [
+  {
+   "url": "https://transitionbio.com/",
+   "independent": [
+    "https://www.cambridgenetwork.co.uk/index.php/news/transition-bio-inc-closes-seed-financing-and-launches-company",
+    "https://www.enterprise.cam.ac.uk/news/joint-harvard-cambridge-spin-out-closes-50m-series-a-to-drive-biomolecular-condensate-drug-discovery/"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://transitionbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode CB2 8DU shown on https://transitionbio.com/",
+    "S2": "linked from https://www.cambridgenetwork.co.uk/index.php/news/transition-bio-inc-closes-seed-financing-and-launches-company, https://www.enterprise.cam.ac.uk/news/joint-harvard-cambridge-spin-out-closes-50m-series-a-to-drive-biomolecular-condensate-drug-discovery/",
+    "S3": "names samuel cohen, tuomas knowles"
+   },
+   "confidence": "high",
+   "careers": {
+    "url": "https://transitionbio.com/careers/",
+    "source": "https://transitionbio.com/"
+   },
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/transition-bio-inc/",
+    "source": "https://transitionbio.com/"
+   }
+  }
+ ],
+ "tweidpharma": [
+  {
+   "url": "https://tweidpharma.com/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"Tweidpharma Stevenage Oliver Tweedie\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://tweidpharma.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "registered office postcode SG1 2FX shown on https://tweidpharma.com/"
+   },
+   "confidence": "low"
+  }
+ ],
+ "synaptixbio": [
+  {
+   "url": "https://synaptixbio.com/",
+   "independent": [
+    "https://mtec-sc.org/life-sciences/synaptixbio"
+   ],
+   "notes": [],
+   "status": 200,
+   "final": "https://www.synaptixbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13318389 shown on https://www.synaptixbio.com/",
+    "S2": "linked from https://mtec-sc.org/life-sciences/synaptixbio",
+    "S3": "names bent jakobsen, michelle teng"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/synaptixbio/",
+    "source": "https://www.synaptixbio.com/"
+   }
+  },
+  {
+   "url": "https://pir international recently partnered with synaptixbio and is pleased to announce the appointment of uwe meya as chief medical officer./",
+   "independent": [
+    "https://www.bioindustry.org/resource/pir-international-supports-appointment-of-chief-medical-officer-at-synaptixbio.html"
+   ],
+   "notes": [
+    "does not load (0 UnicodeEncodeError: 'idna' codec can't encode characters in position 0-132: label too long)"
+   ],
+   "status": 0,
+   "final": "https://pir international recently partnered with synaptixbio and is pleased to announce the appointment of uwe meya as chief medical officer./",
+   "confidence": "none"
+  },
+  {
+   "url": "https://www.synaptixbio.com/",
+   "independent": [],
+   "notes": [
+    "domain shown in search: \"SynaptixBio leadership team H-ABC company website\"; not counted as an independent link"
+   ],
+   "status": 200,
+   "final": "https://www.synaptixbio.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number 13318389 shown on https://www.synaptixbio.com/",
+    "S3": "names bent jakobsen, michelle teng"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/synaptixbio/",
+    "source": "https://www.synaptixbio.com/"
+   }
+  }
+ ],
+ "tay-therapeutics": [
+  {
+   "url": "https://taytherapeutics.com/",
+   "independent": [
+    "https://www.biospace.com/tay-therapeutics-announces-licensing-to-vyne-therapeutics-of-oral-bet-inhibitor-for-immuno-inflammatory-and-fibrotic-disorders"
+   ],
+   "notes": [],
+   "rendered": true,
+   "status": 200,
+   "final": "https://taytherapeutics.com/",
+   "name_on_site": true,
+   "signals": {
+    "S1": "Companies House number SC651132 shown on https://taytherapeutics.com/contact/",
+    "S2": "linked from https://www.biospace.com/tay-therapeutics-announces-licensing-to-vyne-therapeutics-of-oral-bet-inhibitor-for-immuno-inflammatory-and-fibrotic-disorders",
+    "S3": "names sunil shah"
+   },
+   "confidence": "high",
+   "linkedin": {
+    "url": "https://www.linkedin.com/company/taytx/",
+    "source": "https://taytherapeutics.com/"
    }
   }
  ]

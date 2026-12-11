@@ -2038,14 +2038,60 @@
  },
  "ribogenyx": {},
  "ringlet-therapeutics": {},
- "rinri-therapeutics": {},
+ "rinri-therapeutics": {
+  "sites": {
+   "https://rinri-therapeutics.com/": [
+    "https://hearinghealthmatters.org/hearing-news-watch/2025/rinri-cell-therapy-trial/",
+    "https://sheffield.ac.uk/research/features/verge-reversing-deafness",
+    "https://www.sheffield.ac.uk/news/first-human-trial-regenerative-cell-therapy-sensorineural-hearing-loss-approved"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/rinri-therapeutics/": [
+    "https://www.sheffield.ac.uk/news/first-human-trial-regenerative-cell-therapy-sensorineural-hearing-loss-approved"
+   ]
+  }
+ },
  "rna-agribio": {},
- "rosettapath": {},
- "salient-labs": {},
- "samsara-therapeutics": {},
+ "rosettapath": {
+  "sites": {
+   "https://rosettapath.com/": [
+    "https://www.stevenagecatalyst.com/business/rosettapath/"
+   ]
+  }
+ },
+ "salient-labs": {
+  "sites": {
+   "https://salient.bio/": [
+    "https://femtechinsider.com/salient-bio-raises-2-35m-to-launch-ibd-diagnostic-test-and-focus-on-womens-health/"
+   ]
+  }
+ },
+ "samsara-therapeutics": {
+  "sites": {
+   "https://samsaratherapeutics.com/": [
+    "https://theoxfordtrust.co.uk/5_minutes-with/five-minutes-with-peter-hamley-from-samsara-therapeutics/",
+    "https://www.technologynetworks.com/drug-discovery/product-news/samsara-therapeutics-unveils-promising-autophagy-drug-candidate-372982"
+   ]
+  }
+ },
  "sansanima": {},
- "santo-therapeutics": {},
- "screenin3d": {},
+ "santo-therapeutics": {
+  "sites": {
+   "https://santobiopharma.com/": [
+    "https://www.stevenagecatalyst.com/welcome-santo-biopharma-to-sbc/"
+   ]
+  }
+ },
+ "screenin3d": {
+  "sites": {
+   "https://screenin3d.com/": [
+    "https://www.strath.ac.uk/whystrathclyde/news/2022/pre-clinicalscreeningtechnologycouldincreasecancertestnumbersby50times/",
+    "https://www.strath.ac.uk/whystrathclyde/news/2023/screenin3dsecures225kseedinvestmenttocommercialisedisease-on-a-chiptechnology/",
+    "https://www.strath.ac.uk/whystrathclyde/news/2025/spinoutsecures750000investmentintobreakthroughcancertechnology/"
+   ]
+  }
+ },
  "scripta-therapeutics": {
   "linkedin": {
    "https://www.linkedin.com/company/scripta-therapeutics/": [
@@ -2058,24 +2104,71 @@
    ]
   }
  },
- "scubatx": {},
- "senisca": {},
+ "scubatx": {
+  "sites": {
+   "https://scubatx.com/": [
+    "https://www.ncl.ac.uk/press/articles/archive/2020/08/scubatxorganpreservationdevice/"
+   ]
+  }
+ },
+ "senisca": {
+  "sites": {
+   "https://senisca.com/": [
+    "https://www.exeter.ac.uk/faculties/hls/business/senisca/"
+   ]
+  }
+ },
  "sensible-biotechnologies": {
   "linkedin": {
    "https://www.linkedin.com/company/sensible-biotechnologies/": [
-    "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/"
+    "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/",
+    "https://www.ycombinator.com/companies/sensible-biotechnologies"
    ]
   },
   "sites": {
    "https://sensible.bio/": [
-    "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/"
+    "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/",
+    "https://www.ycombinator.com/companies/sensible-biotechnologies"
    ]
   }
  },
- "sentinal4d": {},
- "sequential-skin": {},
- "signacor-therapeutics": {},
- "silvibio": {},
+ "sentinal4d": {
+  "sites": {
+   "https://sentinal4d.com/": [
+    "https://www.ed.ac.uk/bayes/accelerating-entrepreneurship/vbi/cohorts/venture-builder-cohort-2/sentinal4d"
+   ]
+  }
+ },
+ "sequential-skin": {
+  "sites": {
+   "https://sequential.bio/": [
+    "https://sosv.com/company/sequential-skin/"
+   ],
+   "https://sequentialskin.com/": [
+    "https://www.tatlerasia.com/style/beauty/sequential-skin-singapore-beauty-startup-at-home-test-kits-skincare"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/sequentialbio/": [
+    "https://sosv.com/company/sequential-skin/"
+   ]
+  }
+ },
+ "signacor-therapeutics": {
+  "sites": {
+   "https://signacor.co.uk/": [
+    "https://www.qubis.co.uk/portfolio/signacor",
+    "https://www.zinc.vc/blog/tackling-heart-disease-at-its-roots-why-zinc-invested-in-signacor/"
+   ]
+  }
+ },
+ "silvibio": {
+  "sites": {
+   "https://silvibio.com/": [
+    "https://iuk-business-connect.org.uk/projects/women-in-innovation/alicja-dzieciol/"
+   ]
+  }
+ },
  "simplex-molecular": {
   "linkedin": {
    "https://www.linkedin.com/company/simplex-molecular/": [
@@ -2088,8 +2181,20 @@
    ]
   }
  },
- "smi-drug-discovery": {},
- "solasta-bio": {},
+ "smi-drug-discovery": {
+  "sites": {
+   "https://smisystems.co.uk/": [
+    "https://www.clinicalresearchnewsonline.com/news/2023/06/14/smi-discloses-6-million-seed-funding-round-bolsters-team-with-new-c-suite-hire"
+   ]
+  }
+ },
+ "solasta-bio": {
+  "sites": {
+   "https://solastabio.com/": [
+    "https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/solastabio/"
+   ]
+  }
+ },
  "solena-materials": {
   "sites": {
    "https://solena-materials.com/": [
@@ -2110,12 +2215,51 @@
    ]
   }
  },
- "spectre-bio": {},
+ "spectre-bio": {
+  "sites": {
+   "https://spectrebio.co/": [
+    "https://bionow.co.uk/membership-directory/corporate/3057073",
+    "https://www.sciencecreates.co.uk/companies/spectre-bio"
+   ]
+  }
+ },
  "spliceor": {},
- "stembond-technologies": {},
- "sterling-bio-machines": {},
+ "stembond-technologies": {
+  "sites": {
+   "https://stembond.tech/": [
+    "https://bionow.co.uk/membership-directory/corporate/3338707",
+    "https://iuk-business-connect.org.uk/casestudy/biotech-business-stembond-nurtures-growth-with-regenerative-innovation/",
+    "https://members.alliancerm.org/Online/Directory/Member-Directory-Profile.aspx?ID=66505"
+   ]
+  }
+ },
+ "sterling-bio-machines": {
+  "sites": {
+   "https://sterlingbiomachines.com/": [
+    "https://portfolio.dtl.vc/sterling-bio-machines",
+    "https://proteinreport.org/directory/sterling-bio-machines"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/sterling-bio-machines/": [
+    "https://proteinreport.org/directory/sterling-bio-machines"
+   ]
+  }
+ },
  "stingray-bio": {},
- "sun-bear-biofuture": {},
+ "sun-bear-biofuture": {
+  "sites": {
+   "https://sunbearbiofuture.com/": [
+    "https://vegconomist.com/ingredients/sun-bear-biofuture-completes-25000-pilot-plant-yeast-derived-cocoa-butter-alternative/",
+    "https://www.eitfood.eu/community/startups/eitfoodacceleratornetwork-sun-bear-biofuture"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/sun-bear-biofuture/": [
+    "https://www.eitfood.eu/community/startups/eitfoodacceleratornetwork-sun-bear-biofuture"
+   ]
+  }
+ },
  "sundara-pharmaceuticals": {},
  "swarm-oncology": {
   "linkedin": {
@@ -2137,11 +2281,18 @@
   },
   "sites": {
    "https://switch-biologics.com/": [
-    "https://www.bioindustry.org/member/switch-biologics-ltd/"
+    "https://www.bioindustry.org/member/switch-biologics-ltd/",
+    "https://www.sciencecreates.co.uk/companies/switch-biologics"
    ]
   }
  },
- "symbiotic-blue": {},
+ "symbiotic-blue": {
+  "sites": {
+   "https://symbiotic.blue/": [
+    "https://www.bioindustry.org/resource/symbiotic-blue-launches-to-combine-oxford-and-cambridge-scientific-brain-power-with-bioentrepreneurial-leadership-to-reinvent-ai-drug-discovery.html"
+   ]
+  }
+ },
  "symphorna": {
   "linkedin": {
    "https://www.linkedin.com/company/symphorna/": [
@@ -2154,7 +2305,21 @@
    ]
   }
  },
- "synaptixbio": {},
+ "synaptixbio": {
+  "sites": {
+   "https://synaptixbio.com/": [
+    "https://mtec-sc.org/life-sciences/synaptixbio"
+   ],
+   "https://pir international recently partnered with synaptixbio and is pleased to announce the appointment of uwe meya as chief medical officer./": [
+    "https://www.bioindustry.org/resource/pir-international-supports-appointment-of-chief-medical-officer-at-synaptixbio.html"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/synaptixbio/": [
+    "https://mtec-sc.org/life-sciences/synaptixbio"
+   ]
+  }
+ },
  "syngensys": {
   "linkedin": {
    "https://www.linkedin.com/company/syngensys-limited/": [
@@ -2167,12 +2332,20 @@
    ]
   }
  },
- "synthistat": {},
+ "synthistat": {
+  "sites": {
+   "https://synthistat.com/": [
+    "https://www.stevenagecatalyst.com/business/synthistat/"
+   ]
+  }
+ },
  "sysora-health": {},
  "t-therapeutics": {
   "sites": {
    "https://t-therapeutics.com/": [
-    "https://www.british-business-bank.co.uk/news-and-events/news/british-business-bank-invests-ps15m-biotech-spinout-t-therapeutics"
+    "https://www.british-business-bank.co.uk/news-and-events/news/british-business-bank-invests-ps15m-biotech-spinout-t-therapeutics",
+    "https://www.enterprise.cam.ac.uk/case-studies/t-therapeutics-reshaping-the-clinical-landscape-for-cancer-patients/",
+    "https://www.enterprise.cam.ac.uk/news/next-gen-cancer-therapies-lands-48-million-for-t-therapeutics/"
    ]
   }
  },
@@ -2184,18 +2357,51 @@
   },
   "sites": {
    "https://tailor.bio/": [
-    "https://www.bioindustry.org/member/tailor-bio/"
+    "https://www.bioindustry.org/member/tailor-bio/",
+    "https://www.eurekalert.org/news-releases/1088321"
    ]
   }
  },
- "tay-therapeutics": {},
+ "tay-therapeutics": {
+  "sites": {
+   "https://taytherapeutics.com/": [
+    "https://www.biospace.com/tay-therapeutics-announces-licensing-to-vyne-therapeutics-of-oral-bet-inhibitor-for-immuno-inflammatory-and-fibrotic-disorders"
+   ]
+  }
+ },
  "tesla-diagnostix": {},
- "tessellatebio": {},
+ "tessellatebio": {
+  "sites": {
+   "https://tessellatebio.com/": [
+    "https://forbion.com/portfolio/tessellate-bio/",
+    "https://www.biospace.com/press-releases/tessellate-bio-appoints-katie-chapman-as-chief-scientific-officer",
+    "https://www.biospace.com/tessellate-bio-emerges-from-stealththe-next-generation-synthetic-lethality-precision-oncology-company"
+   ]
+  },
+  "linkedin": {
+   "https://www.linkedin.com/company/tessellate-bio/": [
+    "https://www.biospace.com/tessellate-bio-emerges-from-stealththe-next-generation-synthetic-lethality-precision-oncology-company"
+   ]
+  }
+ },
  "thelior-bio": {},
  "theraport": {},
  "thirtyfivebio": {},
- "transdermal-diagnostics": {},
- "transition-bio": {},
+ "transdermal-diagnostics": {
+  "sites": {
+   "https://transdermal-diagnostics.com/": [
+    "https://bath.ac.uk/announcements/1-1m-funding-for-the-worlds-first-needle-free-continuous-glucose-monitor"
+   ]
+  }
+ },
+ "transition-bio": {
+  "sites": {
+   "https://transitionbio.com/": [
+    "https://www.cambridgenetwork.co.uk/index.php/news/transition-bio-inc-closes-seed-financing-and-launches-company",
+    "https://www.enterprise.cam.ac.uk/news/joint-harvard-cambridge-spin-out-closes-50m-series-a-to-drive-biomolecular-condensate-drug-discovery/"
+   ]
+  }
+ },
  "trimtech-therapeutics": {
   "sites": {
    "https://trimtechtherapeutics.com/": [

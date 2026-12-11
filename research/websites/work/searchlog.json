@@ -1325,5 +1325,268 @@
    "Ribogenyx Cambridge RNA startup"
   ],
   "note": "searched, none found"
+ },
+ "ringlet-therapeutics": {
+  "queries": [
+   "Ringlet Therapeutics Daniel Gooding protein",
+   "\"Ringlet Therapeutics\""
+  ],
+  "note": "searched, none found: results only show Ring Therapeutics (US, different company)"
+ },
+ "rinri-therapeutics": {
+  "queries": [
+   "Rinri Therapeutics Sheffield hearing loss cell therapy Simon Chandler"
+  ]
+ },
+ "rna-agribio": {
+  "queries": [
+   "RNA Agribio Plymouth Trevor Grigg biopesticide",
+   "RNA AgriBio cabbage stem flea beetle RNAi Norwich startup"
+  ],
+  "aliases": [
+   "RNA AgriBio"
+  ]
+ },
+ "rosettapath": {
+  "queries": [
+   "RosettaPath Stevenage Richard Haworth",
+   "RosettaPath pathology consultancy digital toxicologic pathology"
+  ]
+ },
+ "salient-labs": {
+  "queries": [
+   "Salient Labs London microbiome Marta Ciechonska",
+   "Salient Bio IBD SIGNAL test microbiome London"
+  ],
+  "aliases": [
+   "Salient Bio"
+  ]
+ },
+ "samsara-therapeutics": {
+  "queries": [
+   "Samsara Therapeutics Oxford autophagy"
+  ]
+ },
+ "sansanima": {
+  "queries": [
+   "Sansanima Sheffield Ciara Doran tetanus vaccine assay",
+   "Sansanima Ltd spin-out University of Sheffield clostridial neurotoxin animal-free"
+  ]
+ },
+ "santo-therapeutics": {
+  "queries": [
+   "Santo Therapeutics Stevenage Lu Zhou"
+  ]
+ },
+ "screenin3d": {
+  "queries": [
+   "ScreenIn3D Glasgow Nicola Broughton",
+   "ScreenIn3D Ltd 3D cell culture cancer screening Glasgow spin-out"
+  ]
+ },
+ "scubatx": {
+  "queries": [
+   "ScubaTx Stevenage organ preservation"
+  ]
+ },
+ "senisca": {
+  "queries": [
+   "Senisca Exeter senescence splicing Lorna Harries"
+  ]
+ },
+ "sensible-biotechnologies": {
+  "queries": [
+   "Sensible Biotechnologies Oxford mRNA inside cells Miroslav Gasparek"
+  ]
+ },
+ "sentinal4d": {
+  "queries": [
+   "Sentinal4D Chris Bakal Institute of Cancer Research spinout"
+  ]
+ },
+ "sequential-skin": {
+  "queries": [
+   "Sequential Skin Cambridge skin microbiome test",
+   "Sequential skin microbiome testing company Oliver Worsley Albert Dashi website"
+  ],
+  "aliases": [
+   "Sequential Bio",
+   "Sequential"
+  ]
+ },
+ "signacor-therapeutics": {
+  "queries": [
+   "Signacor Therapeutics Belfast epigenetic John Fox"
+  ],
+  "aliases": [
+   "SignaCor"
+  ]
+ },
+ "silvibio": {
+  "queries": [
+   "Silvibio Edinburgh wool waste Alicja Dzieciol"
+  ],
+  "aliases": [
+   "SilviBio"
+  ]
+ },
+ "smi-drug-discovery": {
+  "queries": [
+   "SMI Drug Discovery Cambridge automated optical device",
+   "SMi single molecule imaging Cambridge startup super-resolution drug discovery instrument"
+  ],
+  "aliases": [
+   "SMi",
+   "SMi Systems"
+  ]
+ },
+ "solasta-bio": {
+  "queries": [
+   "Solasta Bio Glasgow peptide insecticides Shireen Davies"
+  ]
+ },
+ "spectre-bio": {
+  "queries": [
+   "Spectre Bio Oxford bacterial-like particles Boon Lim"
+  ]
+ },
+ "spliceor": {
+  "queries": [
+   "Spliceor Cambridge AAV gene therapy",
+   "Spliceor trans-splicing gene therapy Tim Landy liver cancer"
+  ]
+ },
+ "stembond-technologies": {
+  "queries": [
+   "StemBond Technologies Cambridge Kevin Chalut cell therapy"
+  ],
+  "aliases": [
+   "StemBond"
+  ]
+ },
+ "sterling-bio-machines": {
+  "queries": [
+   "Sterling Bio Machines London bioreactor Stephen Goldenberg",
+   "Sterling Bio Machines modular bioreactor cell therapy"
+  ],
+  "note": "sterlingbiomachines.com is linked by Deeptech Labs and Protein Report but its TLS certificate has expired, so it does not load safely"
+ },
+ "stingray-bio": {
+  "queries": [
+   "Stingray Bio Georgios Giamas kinase breast cancer",
+   "Stingray Bio LMTK3 Jeff Roix ValiRx evaluation agreement"
+  ],
+  "aliases": [
+   "StingRay Bio"
+  ]
+ },
+ "sun-bear-biofuture": {
+  "queries": [
+   "Sun Bear Biofuture Birmingham fermentation Benjamin Wilding"
+  ]
+ },
+ "sundara-pharmaceuticals": {
+  "queries": [
+   "Sundara Pharmaceuticals Newcastle Samer Taslaq",
+   "Sundara Pharmaceuticals Ltd"
+  ],
+  "note": "searched, none found: only company-register pages"
+ },
+ "switch-biologics": {
+  "queries": [
+   "Switch Biologics Cambridge Zakir Tnimov oncology"
+  ]
+ },
+ "symbiotic-blue": {
+  "queries": [
+   "Symbiotic.blue AI drug discovery Ana Domingos"
+  ]
+ },
+ "synaptixbio": {
+  "queries": [
+   "SynaptixBio Oxford antisense oligonucleotide H-ABC TUBB4A",
+   "SynaptixBio leadership team H-ABC company website"
+  ]
+ },
+ "synthistat": {
+  "queries": [
+   "Synthistat Stevenage biotech"
+  ]
+ },
+ "sysora-health": {
+  "queries": [
+   "Sysora Health Cambridge P. gingivalis destruction",
+   "Sysora Health periodontitis startup"
+  ],
+  "note": "searched, none found: only a Crunchbase profile"
+ },
+ "t-therapeutics": {
+  "queries": [
+   "T-Therapeutics Cambridge TCR Allan Bradley"
+  ]
+ },
+ "tailor-bio": {
+  "queries": [
+   "Tailor Bio Cambridge Geoff Macintyre copy number signatures"
+  ]
+ },
+ "tay-therapeutics": {
+  "queries": [
+   "Tay Therapeutics Dundee read-through",
+   "Tay Therapeutics BET inhibitor VYNE Andrew Woodland"
+  ]
+ },
+ "tesla-diagnostix": {
+  "queries": [
+   "Tesla Diagnostix Bristol Glucostrip painless diabetes",
+   "\"Tesla Diagnostix\""
+  ],
+  "note": "searched, none found: results are about Tesla car diagnostics (name clash)"
+ },
+ "tessellatebio": {
+  "queries": [
+   "Tessellate Bio Stevenage Kathryn Chapman ALT cancer"
+  ],
+  "aliases": [
+   "Tessellate Bio",
+   "Tessellate BIO"
+  ]
+ },
+ "thelior-bio": {
+  "queries": [
+   "Thelior Bio barrier tissue repair chronic inflammatory disease",
+   "\"Thelior Bio\"",
+   "Thelior Bio Oxford Science Enterprises inflammatory bowel disease seed"
+  ]
+ },
+ "theraport": {
+  "queries": [
+   "Theraport Walsall exosome drug loading",
+   "Theraport Ltd exosomes Innovate UK startup"
+  ]
+ },
+ "thirtyfivebio": {
+  "queries": [
+   "Thirtyfivebio Oxford GPR35",
+   "ThirtyFiveBio GPR35 antagonist seed financing M:M Bio Canaan"
+  ],
+  "aliases": [
+   "ThirtyFiveBio"
+  ]
+ },
+ "transdermal-diagnostics": {
+  "queries": [
+   "Transdermal Diagnostics Bath needle-free glucose monitor"
+  ]
+ },
+ "transition-bio": {
+  "queries": [
+   "Transition Bio Cambridge Tuomas Knowles condensates drug discovery"
+  ]
+ },
+ "tweidpharma": {
+  "queries": [
+   "Tweidpharma Stevenage Oliver Tweedie"
+  ]
  }
 }

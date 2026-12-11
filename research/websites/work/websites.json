@@ -1994,6 +1994,46 @@
   "interns": "",
   "confidence": "high"
  },
+ "rinri-therapeutics": {
+  "website": "https://www.rinri-therapeutics.com/",
+  "websiteSource": "https://www.rinri-therapeutics.com/terms-conditions-of-website-use/",
+  "careersUrl": "https://www.rinri-therapeutics.com/careers/",
+  "careersSource": "https://www.rinri-therapeutics.com/",
+  "linkedin": "https://www.linkedin.com/company/rinri-therapeutics/",
+  "linkedinSource": "https://www.rinri-therapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "salient-labs": {
+  "website": "https://salient.bio/",
+  "websiteSource": "https://salient.bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "samsara-therapeutics": {
+  "website": "https://samsaratherapeutics.com/",
+  "websiteSource": "https://theoxfordtrust.co.uk/5_minutes-with/five-minutes-with-peter-hamley-from-samsara-therapeutics/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "screenin3d": {
+  "website": "https://screenin3d.com/",
+  "websiteSource": "https://screenin3d.com/",
+  "careersUrl": "https://screenin3d.com/careers/",
+  "careersSource": "https://screenin3d.com/",
+  "linkedin": "https://www.linkedin.com/company/screenin3d/",
+  "linkedinSource": "https://screenin3d.com/",
+  "interns": "",
+  "confidence": "high"
+ },
  "scripta-therapeutics": {
   "website": "https://www.scriptatherapeutics.com/",
   "websiteSource": "https://www.bioindustry.org/member/scripta-therapeutics/",
@@ -2004,6 +2044,76 @@
   "interns": "",
   "confidence": "high"
  },
+ "scubatx": {
+  "website": "https://www.scubatx.com/",
+  "websiteSource": "https://www.ncl.ac.uk/press/articles/archive/2020/08/scubatxorganpreservationdevice/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/scubatx/",
+  "linkedinSource": "https://www.scubatx.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "senisca": {
+  "website": "https://senisca.com/",
+  "websiteSource": "https://www.exeter.ac.uk/faculties/hls/business/senisca/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/senisca/",
+  "linkedinSource": "https://senisca.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "sensible-biotechnologies": {
+  "website": "https://www.sensible.bio/",
+  "websiteSource": "https://www.bioindustry.org/member/sensible-biotechnologies-ltd/",
+  "careersUrl": "https://jobs.sloneek.com/ats-v2/sensible",
+  "careersSource": "https://www.sensible.bio/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "careers page mentions internships or placements (\"Internship\", seen 2026-12-11)",
+  "confidence": "medium"
+ },
+ "sentinal4d": {
+  "website": "https://www.sentinal4d.com/",
+  "websiteSource": "https://www.ed.ac.uk/bayes/accelerating-entrepreneurship/vbi/cohorts/venture-builder-cohort-2/sentinal4d",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/sentinal4d/",
+  "linkedinSource": "https://www.sentinal4d.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "sequential-skin": {
+  "website": "https://www.sequential.bio/",
+  "websiteSource": "https://www.sequential.bio/privacy-policy",
+  "careersUrl": "https://www.sequential.bio/jobs",
+  "careersSource": "https://www.sequential.bio/",
+  "linkedin": "https://www.linkedin.com/company/sequentialbio/",
+  "linkedinSource": "https://www.sequential.bio/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "signacor-therapeutics": {
+  "website": "https://signacor.co.uk/",
+  "websiteSource": "https://www.qubis.co.uk/portfolio/signacor",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/signacorltd/",
+  "linkedinSource": "https://signacor.co.uk/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "silvibio": {
+  "website": "https://www.silvibio.com/",
+  "websiteSource": "https://iuk-business-connect.org.uk/projects/women-in-innovation/alicja-dzieciol/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/silvibio/",
+  "linkedinSource": "https://www.silvibio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
  "simplex-molecular": {
   "website": "https://simplexmolecular.com/",
   "websiteSource": "https://www.bioindustry.org/member/simplex-molecular-ltd/",
@@ -2011,6 +2121,26 @@
   "careersSource": "",
   "linkedin": "https://www.linkedin.com/company/simplex-molecular/",
   "linkedinSource": "https://simplexmolecular.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "smi-drug-discovery": {
+  "website": "https://smisystems.co.uk/",
+  "websiteSource": "https://smisystems.co.uk/",
+  "careersUrl": "https://smisystems.co.uk/careers",
+  "careersSource": "https://smisystems.co.uk/",
+  "linkedin": "https://www.linkedin.com/company/smi-drug-discovery-ltd/",
+  "linkedinSource": "https://smisystems.co.uk/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "solasta-bio": {
+  "website": "https://solastabio.com/",
+  "websiteSource": "https://www.gla.ac.uk/colleges/mvls/research-innovation/translational-research/projects/solastabio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/solasta-bio/",
+  "linkedinSource": "https://solastabio.com/",
   "interns": "",
   "confidence": "high"
  },
@@ -2034,11 +2164,71 @@
   "interns": "",
   "confidence": "high"
  },
+ "spectre-bio": {
+  "website": "https://spectrebio.co/",
+  "websiteSource": "https://bionow.co.uk/membership-directory/corporate/3057073",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "spliceor": {
+  "website": "https://spliceor.com/",
+  "websiteSource": "https://spliceor.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/98730159/",
+  "linkedinSource": "https://spliceor.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "stembond-technologies": {
+  "website": "https://stembond.tech/",
+  "websiteSource": "https://bionow.co.uk/membership-directory/corporate/3338707",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "sun-bear-biofuture": {
+  "website": "https://www.sunbearbiofuture.com/",
+  "websiteSource": "https://vegconomist.com/ingredients/sun-bear-biofuture-completes-25000-pilot-plant-yeast-derived-cocoa-butter-alternative/",
+  "careersUrl": "https://www.sunbearbiofuture.com/careers",
+  "careersSource": "https://www.sunbearbiofuture.com/",
+  "linkedin": "https://www.linkedin.com/company/sun-bear-biofuture/",
+  "linkedinSource": "https://www.sunbearbiofuture.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
  "swarm-oncology": {
   "website": "https://swarmoncology.bio/",
   "websiteSource": "https://swarmoncology.bio/",
   "careersUrl": "https://swarmoncology.bio/careers",
   "careersSource": "https://swarmoncology.bio/",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "switch-biologics": {
+  "website": "https://switch-biologics.com/",
+  "websiteSource": "https://www.bioindustry.org/member/switch-biologics-ltd/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "symbiotic-blue": {
+  "website": "https://symbiotic.blue/",
+  "websiteSource": "https://symbiotic.blue/",
+  "careersUrl": "",
+  "careersSource": "",
   "linkedin": "",
   "linkedinSource": "",
   "interns": "",
@@ -2054,6 +2244,16 @@
   "interns": "",
   "confidence": "medium"
  },
+ "synaptixbio": {
+  "website": "https://www.synaptixbio.com/",
+  "websiteSource": "https://www.synaptixbio.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/synaptixbio/",
+  "linkedinSource": "https://www.synaptixbio.com/",
+  "interns": "",
+  "confidence": "high"
+ },
  "syngensys": {
   "website": "https://www.syngensys.com/",
   "websiteSource": "https://www.syngensys.com/legal/terms-conditions",
@@ -2061,6 +2261,76 @@
   "careersSource": "https://www.syngensys.com/",
   "linkedin": "",
   "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "synthistat": {
+  "website": "https://synthistat.com/",
+  "websiteSource": "https://synthistat.com/privacy-policy",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
+  "interns": "",
+  "confidence": "high"
+ },
+ "t-therapeutics": {
+  "website": "https://t-therapeutics.com/",
+  "websiteSource": "https://www.british-business-bank.co.uk/news-and-events/news/british-business-bank-invests-ps15m-biotech-spinout-t-therapeutics",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/t-therapeutics/",
+  "linkedinSource": "https://t-therapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "tailor-bio": {
+  "website": "https://www.tailor.bio/",
+  "websiteSource": "https://www.bioindustry.org/member/tailor-bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/tailor-bio/",
+  "linkedinSource": "https://www.tailor.bio/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "tay-therapeutics": {
+  "website": "https://taytherapeutics.com/",
+  "websiteSource": "https://taytherapeutics.com/contact/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/taytx/",
+  "linkedinSource": "https://taytherapeutics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "tessellatebio": {
+  "website": "https://tessellatebio.com/",
+  "websiteSource": "https://forbion.com/portfolio/tessellate-bio/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "https://www.linkedin.com/company/98439640/",
+  "linkedinSource": "https://tessellatebio.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "transdermal-diagnostics": {
+  "website": "https://transdermal-diagnostics.com/",
+  "websiteSource": "https://transdermal-diagnostics.com/",
+  "careersUrl": "https://transdermal-diagnostics.com/careers/",
+  "careersSource": "https://transdermal-diagnostics.com/",
+  "linkedin": "https://www.linkedin.com/company/transdermal-diagnostics/",
+  "linkedinSource": "https://transdermal-diagnostics.com/",
+  "interns": "",
+  "confidence": "high"
+ },
+ "transition-bio": {
+  "website": "https://transitionbio.com/",
+  "websiteSource": "https://www.cambridgenetwork.co.uk/index.php/news/transition-bio-inc-closes-seed-financing-and-launches-company",
+  "careersUrl": "https://transitionbio.com/careers/",
+  "careersSource": "https://transitionbio.com/",
+  "linkedin": "https://www.linkedin.com/company/transition-bio-inc/",
+  "linkedinSource": "https://transitionbio.com/",
   "interns": "",
   "confidence": "high"
  },
@@ -2081,6 +2351,16 @@
   "careersSource": "",
   "linkedin": "https://www.linkedin.com/company/trogenixbio/",
   "linkedinSource": "https://trogenix.com/",
+  "interns": "",
+  "confidence": "medium"
+ },
+ "tweidpharma": {
+  "website": "https://tweidpharma.com/",
+  "websiteSource": "https://tweidpharma.com/",
+  "careersUrl": "",
+  "careersSource": "",
+  "linkedin": "",
+  "linkedinSource": "",
   "interns": "",
   "confidence": "medium"
  },

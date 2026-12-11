@@ -5,6 +5,12 @@
   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for '049.medsci.ox.ac.uk'. (_ssl.c:1035)>",
   "fetched": "2026-12-11"
  },
+ "https://WWW.COSMETICSDESIGN-ASIA.COM/Article/2022/03/03/microbiome-testing-startup-sequential-skin-opens-up-b2b-in-vivo-service-sequential-bio": {
+  "url": "https://WWW.COSMETICSDESIGN-ASIA.COM/Article/2022/03/03/microbiome-testing-startup-sequential-skin-opens-up-b2b-in-vivo-service-sequential-bio",
+  "status": 0,
+  "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+  "fetched": "2026-12-11"
+ },
  "https://academicjobs.com/professor-ratings/damion-corrigan": {
   "url": "https://academicjobs.com/professor-ratings/damion-corrigan",
   "status": 403,
@@ -46,6 +52,12 @@
   "url": "https://bayes-centre.ed.ac.uk/entrepreneurship/prozymi-biolabs",
   "status": 404,
   "final": "https://bayes-centre.ed.ac.uk/entrepreneurship/prozymi-biolabs",
+  "fetched": "2026-12-11"
+ },
+ "https://berlin.emwa.org/leader/Richard_Haworth": {
+  "url": "https://berlin.emwa.org/leader/Richard_Haworth",
+  "status": 0,
+  "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
   "fetched": "2026-12-11"
  },
  "https://bif.bio.org/speakers/jenny-barnett": {
@@ -128,6 +140,13 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://businessweekly.co.uk/posts/tessellate-bio-in-historic-cancer-research-initiative": {
+  "url": "https://businessweekly.co.uk/posts/tessellate-bio-in-historic-cancer-research-initiative",
+  "status": 429,
+  "final": "https://businessweekly.co.uk/posts/tessellate-bio-in-historic-cancer-research-initiative",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://carboncopy.eco/?p=4001": {
   "url": "https://carboncopy.eco/?p=4001",
   "status": 404,
@@ -158,6 +177,18 @@
   "final": "https://convention.bio.org/exhibitors/orfonyx",
   "fetched": "2026-12-11"
  },
+ "https://convention.bio.org/exhibitors/sterling-bio-machines": {
+  "url": "https://convention.bio.org/exhibitors/sterling-bio-machines",
+  "status": 404,
+  "final": "https://convention.bio.org/exhibitors/sterling-bio-machines",
+  "fetched": "2026-12-11"
+ },
+ "https://convention.bio.org/exhibitors/thirtyfivebio": {
+  "url": "https://convention.bio.org/exhibitors/thirtyfivebio",
+  "status": 404,
+  "final": "https://convention.bio.org/exhibitors/thirtyfivebio",
+  "fetched": "2026-12-11"
+ },
  "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix": {
   "url": "https://edinburgh-innovations.ed.ac.uk/news/70m-investment-in-trogenix",
   "status": 404,
@@ -174,6 +205,13 @@
   "url": "https://funding.tech.eu/companies/6D1A9401-19D0-4DE3-916E-489B8985FF8B",
   "status": 429,
   "final": "https://funding.tech.eu/companies/6D1A9401-19D0-4DE3-916E-489B8985FF8B",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://globenewswire.com/news-release/2023/11/15/2780714/0/en/T-Therapeutics-raises-48-million-Series-A-for-development-of-next-generation-TCR-therapeutics-to-transform-cancer-treatment.html": {
+  "url": "https://globenewswire.com/news-release/2023/11/15/2780714/0/en/T-Therapeutics-raises-48-million-Series-A-for-development-of-next-generation-TCR-therapeutics-to-transform-cancer-treatment.html",
+  "status": 403,
+  "final": "https://www.globenewswire.com:443/news-release/2023/11/15/2780714/0/en/T-Therapeutics-raises-48-million-Series-A-for-development-of-next-generation-TCR-therapeutics-to-transform-cancer-treatment.html",
   "via": "curl",
   "fetched": "2026-12-11"
  },
@@ -219,6 +257,24 @@
   "url": "https://longevity.technology/news/gene-therapy-startup-targets-aging-itself-to-combat-blinding-disease/",
   "status": 502,
   "final": "https://longevity.technology/news/gene-therapy-startup-targets-aging-itself-to-combat-blinding-disease/",
+  "fetched": "2026-12-11"
+ },
+ "https://longevity.technology/news/putting-autophagy-front-and-centre-in-longevity-drug-development/": {
+  "url": "https://longevity.technology/news/putting-autophagy-front-and-centre-in-longevity-drug-development/",
+  "status": 502,
+  "final": "https://longevity.technology/news/putting-autophagy-front-and-centre-in-longevity-drug-development/",
+  "fetched": "2026-12-11"
+ },
+ "https://longevity.technology/news/senisca-seeks-funding-for-senescence-reversal/": {
+  "url": "https://longevity.technology/news/senisca-seeks-funding-for-senescence-reversal/",
+  "status": 502,
+  "final": "https://longevity.technology/news/senisca-seeks-funding-for-senescence-reversal/",
+  "fetched": "2026-12-11"
+ },
+ "https://longevity.technology/news/sensible-hands-mrna-production-back-to-the-cell/": {
+  "url": "https://longevity.technology/news/sensible-hands-mrna-production-back-to-the-cell/",
+  "status": 502,
+  "final": "https://longevity.technology/news/sensible-hands-mrna-production-back-to-the-cell/",
   "fetched": "2026-12-11"
  },
  "https://longevity.technology/news/ternary-raises-4-4m-to-fight-inflammaging-with-ai-drugs/": {
@@ -271,8 +327,26 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://outsourcing-pharma.com/Article/2023/09/21/smi-system-s-single-molecule-imaging-technology-patented": {
+  "url": "https://outsourcing-pharma.com/Article/2023/09/21/smi-system-s-single-molecule-imaging-technology-patented",
+  "status": 404,
+  "final": "https://outsourcing-pharma.com/Article/2023/09/21/smi-system-s-single-molecule-imaging-technology-patented",
+  "fetched": "2026-12-11"
+ },
+ "https://pharmiweb.com/press-release/2023-05-02/tay-therapeutics-announces-licensing-to-vyne-therapeutics-of-oral-bet-inhibitor-for-immuno-inflammatory-and-fibrotic-disorders": {
+  "url": "https://pharmiweb.com/press-release/2023-05-02/tay-therapeutics-announces-licensing-to-vyne-therapeutics-of-oral-bet-inhibitor-for-immuno-inflammatory-and-fibrotic-disorders",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+  "fetched": "2026-12-11"
+ },
  "https://pharmiweb.com/press-release/2023-09-19/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics-to-treat-ciliopathies": {
   "url": "https://pharmiweb.com/press-release/2023-09-19/alsa-ventures-launches-novel-gene-therapy-portfolio-company-axovia-therapeutics-to-treat-ciliopathies",
+  "status": 0,
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
+  "fetched": "2026-12-11"
+ },
+ "https://pharmiweb.com/press-release/2024-12-20/precision-oncology-company-sentinal4d-completes-pre-seed-funding-round-and-launches-to-the-public": {
+  "url": "https://pharmiweb.com/press-release/2024-12-20/precision-oncology-company-sentinal4d-completes-pre-seed-funding-round-and-launches-to-the-public",
   "status": 0,
   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
   "fetched": "2026-12-11"
@@ -281,6 +355,13 @@
   "url": "https://rdm.ox.ac.uk/news/yellowstone-biosciences-2024",
   "status": 202,
   "final": "https://www.rdm.ox.ac.uk/news/yellowstone-biosciences-2024",
+  "fetched": "2026-12-11"
+ },
+ "https://researchportal.bath.ac.uk/en/projects/transdermal-diagnostics-non-invasive-affordable-continuous-glucos-2/": {
+  "url": "https://researchportal.bath.ac.uk/en/projects/transdermal-diagnostics-non-invasive-affordable-continuous-glucos-2/",
+  "status": 403,
+  "final": "https://researchportal.bath.ac.uk/en/projects/transdermal-diagnostics-non-invasive-affordable-continuous-glucos-2/",
+  "via": "curl",
   "fetched": "2026-12-11"
  },
  "https://researchportal.port.ac.uk/en/projects/resorbable-magnesium-medical-implants-with-multifunctional-surfac/": {
@@ -507,6 +588,12 @@
   "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/introducing-singula-bio",
   "fetched": "2026-12-11"
  },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/introducing-theraport": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/introducing-theraport",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/introducing-theraport",
+  "fetched": "2026-12-11"
+ },
  "https://www.bioescalator.ox.ac.uk/news-and-events/news/orfonyx-bio-2013-big-ambitions-in-protein-upregulation": {
   "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/orfonyx-bio-2013-big-ambitions-in-protein-upregulation",
   "status": 202,
@@ -525,6 +612,12 @@
   "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/re-aim-therapeutics-targeting-disease-causal-cells-to-cure-autoimmunity",
   "fetched": "2026-12-11"
  },
+ "https://www.bioescalator.ox.ac.uk/news-and-events/news/spectre-bio-moves-from-computation-to-the-lab-as-it-joins-the-bioescalator": {
+  "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/spectre-bio-moves-from-computation-to-the-lab-as-it-joins-the-bioescalator",
+  "status": 202,
+  "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/spectre-bio-moves-from-computation-to-the-lab-as-it-joins-the-bioescalator",
+  "fetched": "2026-12-11"
+ },
  "https://www.bioescalator.ox.ac.uk/news-and-events/news/the-bioescalator-welcomes-the-15th-company-to-join-its-current-cohort-recondria-therapeutics": {
   "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/the-bioescalator-welcomes-the-15th-company-to-join-its-current-cohort-recondria-therapeutics",
   "status": 202,
@@ -535,6 +628,12 @@
   "url": "https://www.bioescalator.ox.ac.uk/news-and-events/news/welcome-sandbox-bioscience-to-the-bioescalator-community",
   "status": 202,
   "final": "https://www.bioescalator.ox.ac.uk/news-and-events/news/welcome-sandbox-bioscience-to-the-bioescalator-community",
+  "fetched": "2026-12-11"
+ },
+ "https://www.biopharma-reporter.com/Article/2023/06/22/smi-discloses-6-million-seed-funding-round": {
+  "url": "https://www.biopharma-reporter.com/Article/2023/06/22/smi-discloses-6-million-seed-funding-round",
+  "status": 404,
+  "final": "https://www.biopharma-reporter.com/Article/2023/06/22/smi-discloses-6-million-seed-funding-round",
   "fetched": "2026-12-11"
  },
  "https://www.bioworld.com/articles/728645-altx-formed-to-drug-pathway-by-which-cancer-cells-become-immortal": {
@@ -564,6 +663,13 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://www.businessweekly.co.uk/posts/chinese-biotech-graces-stevenage-bioscience-catalyst-with-tumour-treatment-world-first": {
+  "url": "https://www.businessweekly.co.uk/posts/chinese-biotech-graces-stevenage-bioscience-catalyst-with-tumour-treatment-world-first",
+  "status": 429,
+  "final": "https://www.businessweekly.co.uk/posts/chinese-biotech-graces-stevenage-bioscience-catalyst-with-tumour-treatment-world-first",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.businessweekly.co.uk/posts/cyclana-bio-raises-ps5m-to-boost-womens-health": {
   "url": "https://www.businessweekly.co.uk/posts/cyclana-bio-raises-ps5m-to-boost-womens-health",
   "status": 429,
@@ -582,6 +688,13 @@
   "url": "https://www.businessweekly.co.uk/posts/oxbridge-techbio-startup-aims-to-reinvent-ai-drug-discovery",
   "status": 429,
   "final": "https://www.businessweekly.co.uk/posts/oxbridge-techbio-startup-aims-to-reinvent-ai-drug-discovery",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.businessweekly.co.uk/posts/santo-therapeutics-raises-funding-to-advance-gene-therapy-pipeline": {
+  "url": "https://www.businessweekly.co.uk/posts/santo-therapeutics-raises-funding-to-advance-gene-therapy-pipeline",
+  "status": 429,
+  "final": "https://www.businessweekly.co.uk/posts/santo-therapeutics-raises-funding-to-advance-gene-therapy-pipeline",
   "via": "curl",
   "fetched": "2026-12-11"
  },
@@ -715,11 +828,51 @@
   "final": "https://www.cmi-norwich.ac.uk/impact-on-society/research-commercialisation/",
   "fetched": "2026-12-11"
  },
+ "https://www.cosmeticsandtoiletries.com/testing/microbiology/news/22105697/sequential-skin-debuts-sequential-bio-testing-solution": {
+  "url": "https://www.cosmeticsandtoiletries.com/testing/microbiology/news/22105697/sequential-skin-debuts-sequential-bio-testing-solution",
+  "status": 403,
+  "final": "https://www.cosmeticsandtoiletries.com/testing/microbiology/news/22105697/sequential-skin-debuts-sequential-bio-testing-solution",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.drugtargetreview.com/news/166129/new-therapy-for-incurable-brain-disease-heads-to-clinical-trials/": {
+  "url": "https://www.drugtargetreview.com/news/166129/new-therapy-for-incurable-brain-disease-heads-to-clinical-trials/",
+  "status": 405,
+  "final": "https://www.drugtargetreview.com/news/166129/new-therapy-for-incurable-brain-disease-heads-to-clinical-trials/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.dundee.ac.uk/life-sciences/start-ups": {
+  "url": "https://www.dundee.ac.uk/life-sciences/start-ups",
+  "status": 403,
+  "final": "https://www.dundee.ac.uk/life-sciences/start-ups",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.dundee.ac.uk/press-release/new-spin-out-targets-obesity-muscle-sparing-therapies": {
+  "url": "https://www.dundee.ac.uk/press-release/new-spin-out-targets-obesity-muscle-sparing-therapies",
+  "status": 403,
+  "final": "https://www.dundee.ac.uk/press-release/new-spin-out-targets-obesity-muscle-sparing-therapies",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.dundee.ac.uk/press-release/spinout-agrees-potential-50-million-deal": {
+  "url": "https://www.dundee.ac.uk/press-release/spinout-agrees-potential-50-million-deal",
+  "status": 403,
+  "final": "https://www.dundee.ac.uk/press-release/spinout-agrees-potential-50-million-deal",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.dundee.ac.uk/stories/new-spin-out-targets-obesity-muscle-sparing-therapies": {
   "url": "https://www.dundee.ac.uk/stories/new-spin-out-targets-obesity-muscle-sparing-therapies",
   "status": 403,
   "final": "https://www.dundee.ac.uk/stories/new-spin-out-targets-obesity-muscle-sparing-therapies",
   "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.enterprise.cam.ac.uk/wp-content/uploads/2022/10/2022_10_13-CE-Investor-Information-Sheet_StemBond_FINAL.pdf": {
+  "url": "https://www.enterprise.cam.ac.uk/wp-content/uploads/2022/10/2022_10_13-CE-Investor-Information-Sheet_StemBond_FINAL.pdf",
+  "status": 404,
+  "final": "https://www.enterprise.cam.ac.uk/wp-content/uploads/2022/10/2022_10_13-CE-Investor-Information-Sheet_StemBond_FINAL.pdf",
   "fetched": "2026-12-11"
  },
  "https://www.eurekamagazine.co.uk/content/technology/the-ocean-sensing-plastic-that-only-degrades-in-the-sea-by-eva-biosystems": {
@@ -743,6 +896,12 @@
   "via": "curl",
   "fetched": "2026-12-11"
  },
+ "https://www.fruitnet.com/fresh-produce-journal/solasta-bio-secures-10-7m-investment-to-develop-bioinsecticides/262397.article": {
+  "url": "https://www.fruitnet.com/fresh-produce-journal/solasta-bio-secures-10-7m-investment-to-develop-bioinsecticides/262397.article",
+  "status": 405,
+  "final": "https://www.fruitnet.com/fresh-produce-journal/solasta-bio-secures-10-7m-investment-to-develop-bioinsecticides/262397.article",
+  "fetched": "2026-12-11"
+ },
  "https://www.genomeweb.com/gene-editing-gene-silencing-crispr/broken-string-biosciences-closes-15m-series-financing-round": {
   "url": "https://www.genomeweb.com/gene-editing-gene-silencing-crispr/broken-string-biosciences-closes-15m-series-financing-round",
   "status": 403,
@@ -762,6 +921,19 @@
   "status": 403,
   "final": "https://www.icr.ac.uk/about-us/icr-news/detail/seed-financing-announcement-for-new-icr-and-oxford-spinout-company-kodiform-therapeutics",
   "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.icr.ac.uk/working-with-industry/our-successes/spin-out-companies": {
+  "url": "https://www.icr.ac.uk/working-with-industry/our-successes/spin-out-companies",
+  "status": 403,
+  "final": "https://www.icr.ac.uk/working-with-industry/our-successes/spin-out-companies",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.imm.ox.ac.uk/news/thelior-bio": {
+  "url": "https://www.imm.ox.ac.uk/news/thelior-bio",
+  "status": 202,
+  "final": "https://www.imm.ox.ac.uk/news/thelior-bio",
   "fetched": "2026-12-11"
  },
  "https://www.imm.ox.ac.uk/news/yellowstone-biosciences-2024": {
@@ -822,6 +994,19 @@
   "final": "https://www.lammashow.com/exhibitors/crobio",
   "fetched": "2026-12-11"
  },
+ "https://www.longevity.technology/senisca-targeted-interventions-that-boast-exquisite-specificity/": {
+  "url": "https://www.longevity.technology/senisca-targeted-interventions-that-boast-exquisite-specificity/",
+  "status": 502,
+  "final": "https://www.longevity.technology/senisca-targeted-interventions-that-boast-exquisite-specificity/",
+  "fetched": "2026-12-11"
+ },
+ "https://www.marketscreener.com/quote/stock/AIFORIA-TECHNOLOGIES-OYJ-130004024/news/Aiforia-Technologies-Oyj-Appoints-Richard-Haworth-to-Its-Scientific-Advisory-Board-46395000/": {
+  "url": "https://www.marketscreener.com/quote/stock/AIFORIA-TECHNOLOGIES-OYJ-130004024/news/Aiforia-Technologies-Oyj-Appoints-Richard-Haworth-to-Its-Scientific-Advisory-Board-46395000/",
+  "status": 403,
+  "final": "https://www.marketscreener.com/quote/stock/AIFORIA-TECHNOLOGIES-OYJ-130004024/news/Aiforia-Technologies-Oyj-Appoints-Richard-Haworth-to-Its-Scientific-Advisory-Board-46395000/",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/nunabio-secures-seed-funding": {
   "url": "https://www.ncl.ac.uk/business-and-partnerships/latest-news/item/nunabio-secures-seed-funding",
   "status": 404,
@@ -880,6 +1065,13 @@
   "final": "https://www.path.cam.ac.uk/news/alceus-bio-wins-pioneer-group-and-abbvies-golden-ticket",
   "fetched": "2026-12-11"
  },
+ "https://www.pharmasalmanac.com/articles/rare-disease-biotech-announces-hugely-significant-milestone-with-selection-of-candidate-drug": {
+  "url": "https://www.pharmasalmanac.com/articles/rare-disease-biotech-announces-hugely-significant-milestone-with-selection-of-candidate-drug",
+  "status": 429,
+  "final": "https://www.pharmasalmanac.com/articles/rare-disease-biotech-announces-hugely-significant-milestone-with-selection-of-candidate-drug",
+  "via": "curl",
+  "fetched": "2026-12-11"
+ },
  "https://www.pharmasalmanac.com/thought-leaders/company/nunabio": {
   "url": "https://www.pharmasalmanac.com/thought-leaders/company/nunabio",
   "status": 429,
@@ -904,6 +1096,12 @@
   "status": 403,
   "final": "https://www.populer.com/antigenesis_bio-3377127/view",
   "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.rdm.ox.ac.uk/news/thelior-bio-rethinking-gut-health-from-the-inside-out": {
+  "url": "https://www.rdm.ox.ac.uk/news/thelior-bio-rethinking-gut-health-from-the-inside-out",
+  "status": 202,
+  "final": "https://www.rdm.ox.ac.uk/news/thelior-bio-rethinking-gut-health-from-the-inside-out",
   "fetched": "2026-12-11"
  },
  "https://www.reinforcedplastics.com/content/news/plant-based-composites": {
@@ -938,6 +1136,12 @@
   "status": 403,
   "final": "https://www.startuphub.ai/startups/tolemy-bio",
   "via": "curl",
+  "fetched": "2026-12-11"
+ },
+ "https://www.stevenagecatalyst.com/?p=310": {
+  "url": "https://www.stevenagecatalyst.com/?p=310",
+  "status": 404,
+  "final": "https://www.stevenagecatalyst.com/?p=310",
   "fetched": "2026-12-11"
  },
  "https://www.techcorridor.co.uk/?p=3772": {

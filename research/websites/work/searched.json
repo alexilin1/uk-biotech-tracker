@@ -188,5 +188,55 @@
     ]
    }
   ]
+ },
+ "sequential-skin": {
+  "sites": [
+   {
+    "url": "https://sequentialskin.com/",
+    "sources": [
+     "search: \"Sequential skin microbiome testing company Oliver Worsley Albert Dashi website\""
+    ]
+   }
+  ]
+ },
+ "spliceor": {
+  "sites": [
+   {
+    "url": "https://spliceor.com/",
+    "sources": [
+     "search: \"Spliceor trans-splicing gene therapy Tim Landy liver cancer\""
+    ]
+   }
+  ]
+ },
+ "smi-drug-discovery": {
+  "sites": [
+   {
+    "url": "https://smisystems.co.uk/",
+    "sources": [
+     "search: \"SMi single molecule imaging Cambridge startup super-resolution drug discovery instrument\""
+    ]
+   }
+  ]
+ },
+ "tweidpharma": {
+  "sites": [
+   {
+    "url": "https://tweidpharma.com/",
+    "sources": [
+     "search: \"Tweidpharma Stevenage Oliver Tweedie\""
+    ]
+   }
+  ]
+ },
+ "synaptixbio": {
+  "sites": [
+   {
+    "url": "https://www.synaptixbio.com/",
+    "sources": [
+     "search: \"SynaptixBio leadership team H-ABC company website\""
+    ]
+   }
+  ]
  }
 }
