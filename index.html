@@ -42,7 +42,8 @@
     <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="logo-tile" width="32" height="32" rx="9"/><circle class="logo-ring" cx="16" cy="16" r="10.5"/><circle class="logo-cell highlight" cx="12.5" cy="14" r="3.2"/><circle class="logo-cell" cx="19.5" cy="18.5" r="2.4"/><circle class="logo-cell" cx="18" cy="11" r="1.5"/><circle class="logo-cell" cx="13" cy="20.5" r="1.2"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
-      <a href="#/fields" data-nav="fields">Fields</a>
+      <a href="#/programmes" data-nav="programmes">Internships<span class="nav-long">&nbsp;&amp; placements</span></a>
+      <a class="nav-fields" href="#/fields" data-nav="fields">Fields</a>
       <a href="#/investors" data-nav="investors">Investors</a>
       <a class="nav-method" href="#/method" data-nav="method">Method</a>
       <a href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
@@ -88,6 +89,7 @@
           <h2 class="section-title" id="companies-title">All companies</h2>
           <p class="estimate-note">Internship chance is our estimate from public data. <a href="#/method/internship">How we estimate this</a></p>
         </div>
+        <p class="crosslink">Looking for a structured programme at a big company? <a href="#/programmes">Internships &amp; placements<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></p>
 
         <div class="toolbar" aria-label="Filter and sort companies" role="group">
           <select class="input" id="filter-field" aria-label="Field"><option value="">All fields</option></select>
@@ -137,17 +139,83 @@
       <div class="page-head tracker-head">
         <div>
           <h1 class="display" id="tracker-title" tabindex="-1">My list</h1>
-          <p class="page-intro">Every company you’ve starred, from first email to offer. A “Follow up” badge appears when an email has had no reply for a week. Saved in this browser only, so export a copy to keep it safe or move it to another device.</p>
+          <nav class="tabs" aria-label="My list">
+            <a href="#/tracker" data-tab-link="startups">Startups <span class="tab-count" data-shortlist-count>0</span></a>
+            <a href="#/tracker/programmes" data-tab-link="programmes">Internships &amp; placements <span class="tab-count" data-applications-count>0</span></a>
+          </nav>
+          <p class="page-intro" data-tab="startups">Every company you’ve starred, from first email to offer. A “Follow up” badge appears when an email has had no reply for a week. Saved in this browser only, so export a copy to keep it safe or move it to another device.</p>
         </div>
-        <div class="tracker-actions">
+        <div class="tracker-actions" data-tab="startups">
           <button class="button" id="export-tracker" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Export my list</button>
           <button class="button" id="import-tracker-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Import</button>
           <input class="visually-hidden" id="import-tracker" type="file" accept=".csv,text/csv" tabindex="-1" aria-hidden="true">
         </div>
       </div>
       <p class="tracker-message" id="tracker-message" role="status"></p>
-      <div id="tracker-content"></div>
+      <div id="tracker-content" data-tab="startups"></div>
+      <div data-tab="programmes" hidden>
+        <div class="tracker-tab-head">
+          <p class="page-intro">Internships and placements you’ve saved, from interested to offer. Saved in this browser only, apart from your startup list.</p>
+          <div class="tracker-actions">
+            <button class="button" id="applications-ics" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg>Add deadlines to calendar</button>
+            <button class="button" id="export-applications" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Export CSV</button>
+          </div>
+        </div>
+        <div id="applications-content"></div>
+      </div>
     </div>
+  </section>
+
+  <section class="view view-programmes" data-view="programmes" aria-labelledby="programmes-title" hidden>
+    <div class="container">
+      <div class="page-head programmes-head">
+        <p class="eyebrow">For UCL and UK students in the life sciences</p>
+        <h1 class="display" id="programmes-title" tabindex="-1">Internships &amp; placements</h1>
+        <p class="page-intro">Structured programmes at established companies and institutes: summer internships, years in industry, spring weeks and insight days. Each one links to the company’s own page. Dates change every year, so we show which cycle each record is for and whether its dates are confirmed or only expected.</p>
+        <p class="programmes-links"><a class="button" href="#/programmes/guide"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Guide: when and how to apply</a><span class="crosslink">Want something smaller and more hands-on? <a href="#/">Early-stage startups<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></span></p>
+      </div>
+
+      <div class="programme-search" role="search" aria-label="Programmes">
+        <label class="visually-hidden" for="prog-search">Search programmes</label>
+        <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+        <input class="search-input" id="prog-search" type="search" placeholder="Company or programme, e.g. GSK, data science" autocomplete="off" enterkeyhint="search">
+      </div>
+
+      <div class="toolbar programme-toolbar" aria-label="Filter and sort programmes" role="group">
+        <select class="input" id="prog-type" aria-label="Programme type"><option value="">All types</option></select>
+        <select class="input" id="prog-function" aria-label="Kind of work"><option value="">All kinds of work</option></select>
+        <select class="input" id="prog-sector" aria-label="Sector"><option value="">All sectors</option></select>
+        <select class="input" id="prog-location" aria-label="Location"><option value="">All locations</option></select>
+        <select class="input" id="prog-year" aria-label="Year of study"><option value="">Any year of study</option></select>
+        <select class="input" id="prog-sort" aria-label="Sort by"></select>
+      </div>
+
+      <div class="toolbar-secondary">
+        <div class="quick-filters" id="prog-toggles" role="group" aria-label="Only show"></div>
+        <div class="toolbar-end">
+          <div class="segmented" role="group" aria-label="Show as">
+            <button type="button" data-prog-view="list" aria-pressed="true" title="Show as a list"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h.01" /><path d="M3 18h.01" /><path d="M3 6h.01" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M8 6h13" /></svg><span>List</span></button>
+            <button type="button" data-prog-view="timeline" aria-pressed="false" title="Show as a month-by-month timeline"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg><span>Timeline</span></button>
+          </div>
+        </div>
+      </div>
+
+      <p class="result-count" id="prog-count" aria-live="polite"></p>
+      <div id="programme-results"></div>
+      <p class="programmes-footnote">No acceptance rates are shown: companies don’t publish them. Where a company publishes the number of places, it’s on the programme’s page. Missing a programme? <a href="https://github.com/alexilin1/uk-biotech-tracker/issues/new" target="_blank" rel="noopener">Tell us on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section class="view view-company" data-view="programme" aria-labelledby="programme-title" hidden>
+    <div id="programme-content"></div>
+  </section>
+
+  <section class="view view-company" data-view="programme-company" aria-labelledby="programme-company-title" hidden>
+    <div id="programme-company-content"></div>
+  </section>
+
+  <section class="view" data-view="guide" aria-labelledby="guide-title" hidden>
+    <div id="guide-content"></div>
   </section>
 
   <section class="view" data-view="investors" aria-labelledby="investors-title" hidden>
@@ -242,7 +310,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a></p>
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a></p>
     <p>Visits are counted with Vercel Web Analytics, which uses no cookies and stores nothing on your device. Your shortlist, notes and email details stay in your browser.</p>
   </div>
 </footer>

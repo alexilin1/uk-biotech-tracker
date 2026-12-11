@@ -24,6 +24,7 @@ import { suggestionIssueUrl } from './suggest.js';
 import { investorIndex } from './investors.js';
 import { renderInvestorsView } from './views-investors.js';
 import { companyCsvRows } from './export.js';
+import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes } from './app-programmes.js';
 
 /* ---------- Data ---------- */
 
@@ -175,10 +176,23 @@ const VIEWS = {
     if (renderedListKey !== listKey()) renderList();
     return '';
   },
-  tracker: () => {
+  tracker: ({ tab }) => {
+    document.querySelectorAll('[data-view="tracker"] [data-tab]').forEach(element => {
+      element.hidden = element.dataset.tab !== tab;
+    });
+    document.querySelectorAll('[data-tab-link]').forEach(link => {
+      if (link.dataset.tabLink === tab) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    byId('tracker-message').textContent = '';
+    if (tab === 'programmes') {
+      renderApplications();
+      return 'My list: internships & placements';
+    }
     renderTracker();
     return 'My list';
   },
+  ...PROGRAMME_VIEWS,
   investors: () => {
     const content = byId('investors-content');
     if (!content.firstChild) content.innerHTML = renderInvestorsView(investors, companies);
@@ -213,6 +227,7 @@ history.scrollRestoration = 'manual';
 
 let currentPage = { view: null };
 let listScrollY = 0;
+let programmesScrollY = 0;
 
 function parseHash() {
   const hash = location.hash || '#/';
@@ -220,7 +235,8 @@ function parseHash() {
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'company') return { view: 'company', slug: decodeURIComponent(parts[1] || '') };
   if (parts[0] === 'fields') return { view: 'fields' };
-  if (parts[0] === 'tracker') return { view: 'tracker' };
+  if (parts[0] === 'tracker') return { view: 'tracker', tab: parts[1] === 'programmes' ? 'programmes' : 'startups' };
+  if (parts[0] === 'programmes') return parseProgrammesHash(parts, query);
   if (parts[0] === 'investors') return { view: 'investors' };
   if (parts[0] === 'method') return { view: 'method', section: parts[1] };
   return { view: 'list', query };
@@ -245,8 +261,9 @@ function route() {
   const page = parseHash();
   const previous = currentPage;
   const isFirstRoute = previous.view === null;
-  const changedPage = page.view !== previous.view || page.slug !== previous.slug;
+  const changedPage = page.view !== previous.view || page.slug !== previous.slug || page.tab !== previous.tab;
   if (previous.view === 'list' && changedPage) listScrollY = scrollY;
+  if (previous.view === 'programmes' && changedPage) programmesScrollY = scrollY;
   currentPage = page;
   if (page.view === 'list') {
     applyFiltersFromHash(page.query);
@@ -256,7 +273,7 @@ function route() {
   document.querySelectorAll('[data-view]').forEach(element => {
     element.hidden = element.dataset.view !== page.view;
   });
-  const navView = page.view === 'company' ? 'list' : page.view;
+  const navView = page.view === 'company' ? 'list' : PROGRAMME_NAV[page.view] || page.view;
   document.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === navView) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -279,8 +296,16 @@ function route() {
     else focusHeading('list');
     return;
   }
+  if (page.view === 'programmes' && ['programme', 'programme-company'].includes(previous.view)) {
+    // Back from a programme: same place in the list, focus on the programme just left.
+    scrollTo(0, programmesScrollY);
+    const link = byId('programme-results').querySelector(`a[href="#/programmes/${CSS.escape(previous.slug)}"]`);
+    if (link) link.focus({ preventScroll: true });
+    else focusHeading('programmes');
+    return;
+  }
   scrollTo(0, 0);
-  if (!isFirstRoute || page.view === 'company') focusHeading(page.view);
+  if (!isFirstRoute || ['company', 'programme', 'programme-company', 'guide'].includes(page.view)) focusHeading(page.view);
 }
 
 /* ---------- "Why this %" tooltip ---------- */
@@ -672,6 +697,7 @@ systemDark.addEventListener('change', showTheme);
 showTheme();
 
 fillFilterOptions();
+setupProgrammes(companies);
 showShortlistCount();
 updateSuggestionLink();
 renderHome();

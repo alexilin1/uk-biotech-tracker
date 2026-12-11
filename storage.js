@@ -1,14 +1,17 @@
 // What the site remembers in this browser: the shortlist (bt-stars), the
 // outreach tracker (bt-tracker), the student's details for the email draft
-// (bt-me) and display choices. Nothing leaves the browser.
+// (bt-me), saved internship and placement applications (bt-applications) and
+// display choices. Nothing leaves the browser.
 
 import { blankEntry, cleanEntry } from './tracker.js';
+import { cleanApplication } from './applications.js';
 
 const SHORTLIST_KEY = 'bt-stars';
 const SENDER_KEY = 'bt-me';
 const THEME_KEY = 'bt-theme';
 const DENSITY_KEY = 'bt-density';
 const TRACKER_KEY = 'bt-tracker';
+const APPLICATIONS_KEY = 'bt-applications';
 
 // Until December 2026 the shortlist stored each company's position in the
 // list. These are the companies in that original order, so old shortlists
@@ -107,4 +110,19 @@ export function loadTracker(shortlist) {
 
 export function saveTracker(tracker) {
   write(TRACKER_KEY, tracker);
+}
+
+// Saved programmes: { programmeId: { stage, changed, note, added } }. Separate
+// from the startup tracker, so neither can overwrite the other.
+export function loadApplications() {
+  const stored = read(APPLICATIONS_KEY, {});
+  const applications = {};
+  for (const [id, entry] of Object.entries(stored && typeof stored === 'object' ? stored : {})) {
+    applications[id] = cleanApplication(entry);
+  }
+  return applications;
+}
+
+export function saveApplications(applications) {
+  write(APPLICATIONS_KEY, applications);
 }
