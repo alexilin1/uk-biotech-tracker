@@ -106,6 +106,7 @@ const CAREERS_HUBS = {
   lgc: ['https://www.lgcgroup.com/careers/careers-at-lgc/'],
   revvity: ['https://jobs.revvity.com/'],
   immunocore: ['https://www.immunocore.com/careers'],
+  'church-dwight': ['https://www.churchdwight.co.uk/careers/internships.aspx'],
 };
 const withCareersHub = programme => {
   const [careersHubUrl = '', careersHubSource = careersHubUrl] = CAREERS_HUBS[programme.companySlug] || [];
@@ -1712,5 +1713,24 @@ export const PROGRAMMES = [
     sourceUrl: 'https://peoplecore.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN955',
     moreSources: [], lastVerified: '2026-12-11',
     notes: 'Immunocore advert VN955. Application deadline 11 January 2027; Teams interviews start shortly after; shortlisted candidates attend an assessment centre on 22, 23, 24 or 25 February 2027 and must be free on all those dates. Placements are expected to begin on 6 September 2027. Full time at the Abingdon office and "contracted through a third party". Paid, with 25 days\' leave pro rata and pension eligibility; the amount is not published. Scale-up group (commercial-stage biotech). Opening date not shown on the advert.',
+  },
+  {
+    id: 'church-dwight-rd-intern-2027',
+    company: 'Church & Dwight UK', companySlug: 'church-dwight', companySector: 'Consumer & agri',
+    programmeName: 'R&D Intern (placement)',
+    type: 'Year in industry', function: 'R&D lab',
+    duration: '12 months', startDate: 'From June 2027',
+    locations: ['Folkestone'],
+    cycle: 'Placement 2027–28',
+    opensDate: '2026-10-02', closesDate: '', dateStatus: 'confirmed', expectedWindow: null,
+    closesEarly: '', applicationState: '',
+    eligibility: { summary: 'Undergraduates or postgraduates in cosmetic science, process or mechanical engineering, product design, or a related science or engineering subject.', yearGroups: [], subjects: 'Cosmetic science, chemistry or related science; process or mechanical engineering; product design', placementDegree: 'not stated' },
+    rightToWork: 'Right to work in the UK needed; a student visa that allows the internship counts.', internationalEligible: 'yes',
+    pay: 'Competitively paid (amount not published)', places: '',
+    applicationSteps: ['CV and cover letter', 'Telephone interview'],
+    applyUrl: 'https://churchdwight.wd1.myworkdayjobs.com/chdukcareers/job/Folkestone-Kent-United-Kingdom/R-D-Intern_R2026-15689',
+    sourceUrl: 'https://churchdwight.wd1.myworkdayjobs.com/chdukcareers/job/Folkestone-Kent-United-Kingdom/R-D-Intern_R2026-15689',
+    moreSources: ['https://www.churchdwight.co.uk/careers/internships.aspx'], lastVerified: '2026-12-11',
+    notes: 'Lab placement in consumer health and personal care R&D (Batiste, Nair, Femfresh): stability and compatibility testing, preparing solutions, pilot manufacturing and line trials. The careers page says placements last 12 months, start in June/July and are "competitively paid". Posted 2 October 2026 with no closing date given; the company advertises "usually in Winter each year". Other 2027 internships (supply chain, consumer relations, import/export compliance) are business roles and were not added.',
   },
 ].map(withCareersHub);

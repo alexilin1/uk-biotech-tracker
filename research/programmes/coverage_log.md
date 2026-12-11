@@ -223,3 +223,14 @@ Each company's own careers site was opened first. Job boards (Bright Network, Ta
 | Autolus | Not checked | 0 | Site returned 403. |
 | Verona Pharma | Not found | 0 | Now part of Merck & Co. (the site redirects to merck.com); see MSD. |
 | 250 startups in data.js | Not found | 0 | A crawler opened each startup's home page and careers links and searched for placement text. None advertise an undergraduate placement year; APIS Assay Technologies offers PhD internships only. |
+
+## Food, consumer and industrial (11 December 2026)
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Church & Dwight (Folkestone) | Found | 1 | Open: R&D Intern placement from June 2027, posted 2 Oct 2026, no closing date (Workday). Found through the Leeds placement list. |
+| Nestlé (York) | Not checked | 0 | nestle.co.uk returned 403 ("temporarily unavailable"). Boards list a 2027 R&D Product Experience placement in York (£26,000 pro rata, start 14 June 2027, applications from 2 Nov 2026), unconfirmed. |
+| PepsiCo | Out of scope | 0 | UK placement year is supply chain and engineering (Leicester sites). |
+| Cargill | Out of scope | 0 | Its university page offers a 13-month UK engineering placement programme. A board lists a 2027 R&D placement, not found on Cargill's site. |
+| Kerry | Not confirmed | 0 | Its UK early-careers page mentions work placements; no UK science placement found in its job search. |
+| Mondelez, Danone/Nutricia, AB Mauri / British Sugar, Quorn, Tate & Lyle, Diageo, BASF, Ecolab, Lubrizol, Novonesis, dsm-firmenich | Not found | 0 | No placement-year text on their careers pages; Diageo offers graduate schemes only. |
