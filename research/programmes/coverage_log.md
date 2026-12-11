@@ -198,3 +198,16 @@ Each company's own careers site was opened first. Job boards (Bright Network, Ta
 | Quotient Sciences | Previous cycle only | 0 | Last round's Nottingham sandwich placements were posted 19 Dec 2025, expiring 31 Jan 2026 (boards). Its Dayforce job board had no placements on 11 Dec 2026. |
 | Eurofins | Not found | 0 | Only an old 2020/21 placement and apprenticeships. |
 | Intertek, Charnwood Molecular, Peak Proteins | Not found | 0 | |
+
+## Tools, diagnostics and instruments (11 December 2026)
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Revvity (Euroimmun) | Found | 1 | Open: assay development placement at East Boldon for summer 2027; interviews from January. No closing date. The only placement on jobs.revvity.com. |
+| Thermo Fisher Scientific | Not confirmed | 0 | Bright Network lists a Basingstoke microbiology R&D placement (start 30 June 2027) for the Oxoid/Remel microbiology business, which the advert says has been acquired from Thermo Fisher. Thermo Fisher's Workday site shows only engineering and marketing interns in Paisley. |
+| Qiagen (Manchester) | Previous cycle only | 0 | A molecular assay development placement ran for a Sept 2025 start (no visa sponsorship). Its Workday site could not be queried. |
+| Malvern Panalytical | Previous cycle only | 0 | Its own article describes 15 year-in-industry placements for July 2022 – July 2023; boards show 2024–25 science and engineering placements. Nothing current found. |
+| Randox | Not confirmed | 0 | Randox's news pages describe a long-running placement programme (60+ students a year in 2019), and boards show science placements in Antrim and Crumlin. Its job portal (GetGot) showed no placement adverts. |
+| Bio-Techne | Out of scope | 0 | Only an 8–12 week customer experience summer internship at Abingdon. |
+| Sartorius, Bruker, Illumina | Not found | 0 | No UK student roles on their job sites. |
+| Promega UK, NEB UK, Horizon (Revvity), Cellular Highways, Genedrive, Abcam | Not found | 0 | No placement adverts. NEB Abingdon has taken placement students before (a Surrey graduate profile), but nothing is advertised. |

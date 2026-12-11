@@ -104,6 +104,7 @@ const CAREERS_HUBS = {
   pharmaron: ['https://careerssearch.pharmaron.com/jobs/'],
   'concept-life-sciences': ['https://www.conceptlifesciences.com/careers'],
   lgc: ['https://www.lgcgroup.com/careers/careers-at-lgc/'],
+  revvity: ['https://jobs.revvity.com/'],
 };
 const withCareersHub = programme => {
   const [careersHubUrl = '', careersHubSource = careersHubUrl] = CAREERS_HUBS[programme.companySlug] || [];
@@ -1406,5 +1407,24 @@ export const PROGRAMMES = [
     sourceUrl: 'https://www.lgcgroup.com/careers/careers-at-lgc/',
     moreSources: [], lastVerified: '2026-12-11',
     notes: 'LGC\'s careers page says "We also provide year-in-industry placements and apprenticeships", tailored to each site. No adverts were found on 11 December 2026. Job boards show earlier placements in analytical chemistry at Guildford (National Laboratories) and in anti-doping and drug testing at Fordham, Cambridgeshire.',
+  },
+  {
+    id: 'revvity-euroimmun-assay-development-placement-2027',
+    company: 'Revvity (Euroimmun)', companySlug: 'revvity', companySector: 'Tools & Dx',
+    programmeName: 'ASD Technician (Industrial Placement)',
+    type: 'Year in industry', function: 'R&D lab',
+    duration: '', startDate: 'Summer 2027',
+    locations: ['East Boldon'],
+    cycle: 'Placement 2027–28',
+    opensDate: '', closesDate: '', dateStatus: 'rolling', expectedWindow: null,
+    closesEarly: '', applicationState: 'open',
+    eligibility: { summary: 'Studying for a BSc in science; biochemistry or biomedicine preferred. A basic understanding of immunoassays helps.', yearGroups: [], subjects: 'Biochemistry, biomedicine or another science', placementDegree: 'not stated' },
+    rightToWork: 'Not stated', internationalEligible: 'not stated',
+    pay: '', places: '',
+    applicationSteps: [],
+    applyUrl: 'https://jobs.revvity.com/job/east-boldon/asd-technician-industrial-placement/20539/103739526896',
+    sourceUrl: 'https://jobs.revvity.com/job/east-boldon/asd-technician-industrial-placement/20539/103739526896',
+    moreSources: [], lastVerified: '2026-12-11',
+    notes: 'Assay development placement in Euroimmun\'s diagnostics R&D lab (with Immunodiagnostic Systems), supporting new product development. The advert says it is "for our Summer 2027 intake" and that "Applying early is recommended as we intend to start interviewing in January." No closing date or pay is given. Req ID JR-046036.',
   },
 ].map(withCareersHub);
