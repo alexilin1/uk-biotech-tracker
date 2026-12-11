@@ -422,6 +422,11 @@ button {
     padding-block: var(--space-6) var(--space-7);
   }
 
+  .view-home,
+  .view-company {
+    padding-top: 0;
+  }
+
   .page-head h1 {
     font-size: var(--text-2xl);
   }
@@ -2173,12 +2178,35 @@ button.field-chip[aria-pressed="true"] .dot {
 
 /* ---------- Company page ---------- */
 
-/* A soft band of the company's field colour behind the header. */
+/* A band of the company's field colour behind the header, with a faint
+   pattern of cells that fades out towards the text. */
 .company-band {
-  padding-block: var(--space-5) var(--space-6);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-5) var(--space-7);
   border-bottom: 1px solid var(--colour-rule);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--field) 16%, var(--colour-page)), var(--colour-page) 92%);
+    radial-gradient(60% 90% at 88% 0%, color-mix(in srgb, var(--field) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--field) 18%, var(--colour-page)), var(--colour-page) 96%);
+}
+
+.company-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--field) 55%, transparent) 0 3px, transparent 4px) 0 0 / 46px 46px,
+    radial-gradient(circle, color-mix(in srgb, var(--field) 35%, transparent) 0 6px, transparent 7px) 23px 23px / 46px 46px;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
+  mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
+  pointer-events: none;
+}
+
+.company-band .monogram.large {
+  box-shadow: 0 10px 34px -8px color-mix(in srgb, var(--field) 70%, transparent);
 }
 
 .back-link {
@@ -2274,7 +2302,7 @@ button.field-chip[aria-pressed="true"] .dot {
   color: inherit;
 }
 
-/* The three key figures as stat blocks. */
+/* The three key figures: a ring and the number beside it. */
 .stats {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
@@ -2283,10 +2311,18 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--colour-rule);
   border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  background: color-mix(in srgb, var(--colour-surface) 88%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-text {
+  min-width: 0;
 }
 
 .stat-label {
@@ -2305,21 +2341,105 @@ button.field-chip[aria-pressed="true"] .dot {
   line-height: 1;
 }
 
-.stat.main .stat-value {
-  color: var(--colour-brand);
-}
-
-.stat .figure-bar {
-  margin-top: var(--space-3);
-}
-
 .stat-caption {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   margin-top: var(--space-2);
   font-size: var(--text-s);
   color: var(--colour-ink-3);
+}
+
+.ring {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+
+.stat.main .ring {
+  width: 88px;
+  height: 88px;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.stat.main .ring circle {
+  stroke-width: 5.5;
+}
+
+.ring-track {
+  stroke: var(--colour-data-track);
+}
+
+.ring-value {
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: var(--ring-offset);
+  animation: ring-fill 900ms var(--ease) 120ms backwards;
+}
+
+.ring-brand .ring-value {
+  stroke: url(#ring-gradient);
+}
+
+.ring-potential .ring-value {
+  stroke: var(--colour-potential);
+}
+
+.ring-confidence .ring-value {
+  stroke: var(--colour-confidence);
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* The "why" rows slide in one after another when the estimates come into view. */
+.estimates-panel.is-seen .points > div {
+  animation: why-in var(--slow) var(--ease) backwards;
+  animation-delay: calc(var(--why-index, 0) * 40ms);
+}
+
+.points > div:nth-child(2) { --why-index: 1; }
+.points > div:nth-child(3) { --why-index: 2; }
+.points > div:nth-child(4) { --why-index: 3; }
+.points > div:nth-child(5) { --why-index: 4; }
+.points > div:nth-child(6) { --why-index: 5; }
+.points > div:nth-child(n+7) { --why-index: 6; }
+
+@keyframes why-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+/* List to company page: the monogram and the name glide between the two. */
+.company-band .monogram.large {
+  view-transition-name: company-mark;
+}
+
+.company-band h1 {
+  view-transition-name: company-name;
+  width: fit-content;
+}
+
+::view-transition-group(company-mark),
+::view-transition-group(company-name) {
+  animation-duration: var(--slow);
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
 }
 
 /* Sections: About and Funding/People side by side, then Estimates and the email. */
@@ -2729,6 +2849,20 @@ button.field-chip[aria-pressed="true"] .dot {
 
   .stat-value {
     font-size: var(--text-2xl);
+  }
+
+  .stat {
+    gap: var(--space-3);
+  }
+
+  .stat:not(.main) .ring {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stat.main .ring {
+    width: 72px;
+    height: 72px;
   }
 
   .panel {

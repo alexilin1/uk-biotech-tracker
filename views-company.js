@@ -5,7 +5,7 @@ import { MONTHLY_SPEND_PER_PERSON, stageLabel } from './model.js';
 import { escapeHtml, formatDate, formatUsd, sourceHost } from './format.js';
 import { icon } from './icons.js';
 import {
-  placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderConfidenceMarker,
+  placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderConfidenceMarker,
   renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge, renderNewBadge,
 } from './ui.js';
 import { updatedLabel } from './freshness.js';
@@ -233,12 +233,22 @@ function renderEmail(company, sender) {
 
 /* ---------- Header ---------- */
 
-function renderStat(label, value, caption, bar, extraClass = '') {
+// A ring that fills to the value (0–100). Its stroke animates in from empty; see styles.css.
+function renderRing(value, kind) {
+  return `<svg class="ring ring-${kind}" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+      <circle class="ring-track" cx="22" cy="22" r="19" pathLength="100"></circle>
+      <circle class="ring-value" cx="22" cy="22" r="19" pathLength="100" style="--ring-offset: ${100 - Math.max(0, Math.min(100, value))}"></circle>
+    </svg>`;
+}
+
+function renderStat(label, value, caption, ring, extraClass = '') {
   return `<div class="stat ${extraClass}">
-      <p class="stat-label">${label}</p>
-      <p class="stat-value">${value}</p>
-      ${bar}
-      <p class="stat-caption">${caption}</p>
+      ${ring}
+      <div class="stat-text">
+        <p class="stat-label">${label}</p>
+        <p class="stat-value">${value}</p>
+        <p class="stat-caption">${caption}</p>
+      </div>
     </div>`;
 }
 
@@ -247,9 +257,9 @@ function renderStats(company) {
   return `<div class="stats">
       ${renderStat('Internship chance', `${estimate.internChance}%`,
         `Likely ${estimate.internLow}–${estimate.internHigh}% ${renderConfidenceMarker(estimate.confidenceLabel)}`,
-        renderBar(estimate.internChance, 'brand'), 'main')}
-      ${renderStat('Potential', estimate.potential, 'Out of 100', renderBar(estimate.potential))}
-      ${renderStat('Confidence', estimate.confidence, `Out of 100 · ${estimate.confidenceLabel}`, renderBar(estimate.confidence))}
+        renderRing(estimate.internChance, 'brand'), 'main')}
+      ${renderStat('Potential', estimate.potential, 'Out of 100', renderRing(estimate.potential, 'potential'))}
+      ${renderStat('Confidence', estimate.confidence, `Out of 100 · ${estimate.confidenceLabel}`, renderRing(estimate.confidence, 'confidence'))}
     </div>`;
 }
 

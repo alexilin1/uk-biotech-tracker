@@ -276,7 +276,23 @@ function renderCompanyView(slug) {
     sender: loadSender(), starred: shortlist.has(slug), entry: tracker[slug], backHref: listHref(),
   });
   wireEmailForm(company);
+  revealOnSight(content.querySelector('.estimates-panel'));
   return company.name;
+}
+
+// Adds "is-seen" the first time an element scrolls into view (at once with reduced motion).
+function revealOnSight(element) {
+  if (!element) return;
+  if (!('IntersectionObserver' in window) || reducedMotion()) {
+    element.classList.add('is-seen');
+    return;
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    element.classList.add('is-seen');
+    observer.disconnect();
+  }, { rootMargin: '0px 0px -80px 0px' });
+  observer.observe(element);
 }
 
 // Each view renders itself and returns its page title.
@@ -363,7 +379,46 @@ function focusHeading(view) {
   document.querySelector(`[data-view="${view}"] h1`)?.focus({ preventScroll: true });
 }
 
+// Between the list and a company page, the company's monogram and name glide
+// from one to the other (View Transitions). Elsewhere, or without support or
+// with reduced motion, pages simply fade in.
+function morphTargets(fromView, toView, slug) {
+  if (!slug || !document.startViewTransition || reducedMotion()) return null;
+  if (!((fromView === 'list' && toView === 'company') || (fromView === 'company' && toView === 'list'))) return null;
+  const link = byId('company-list').querySelector(`a.company-open[href="#/company/${CSS.escape(slug)}"]`);
+  const row = link?.closest('.company-row');
+  if (!row) return null;
+  const rect = row.getBoundingClientRect();
+  if (fromView === 'list' && (rect.bottom < 0 || rect.top > innerHeight)) return null;
+  return { mark: row.querySelector('.monogram'), name: link };
+}
+
+function setMorphNames(targets, on) {
+  targets.mark.style.viewTransitionName = on ? 'company-mark' : '';
+  targets.name.style.viewTransitionName = on ? 'company-name' : '';
+}
+
 function route() {
+  const page = parseHash();
+  const slug = page.view === 'company' ? page.slug : currentPage.slug;
+  const targets = morphTargets(currentPage.view, page.view, slug);
+  if (!targets) {
+    routeNow(true);
+    return;
+  }
+  // Going to the company: the row carries the names in the old picture. Coming
+  // back: the row takes them over in the new one.
+  const toCompany = page.view === 'company';
+  if (toCompany) setMorphNames(targets, true);
+  const transition = document.startViewTransition(() => {
+    if (toCompany) setMorphNames(targets, false);
+    routeNow(false);
+    if (!toCompany) setMorphNames(targets, true);
+  });
+  transition.finished.finally(() => setMorphNames(targets, false));
+}
+
+function routeNow(fade) {
   if (LEGACY_HASHES[location.hash]) {
     location.replace(LEGACY_HASHES[location.hash]);
     return;
@@ -390,7 +445,7 @@ function route() {
   });
   const title = VIEWS[page.view](page);
   document.title = title ? `${title} · ${SITE_NAME}` : HOME_TITLE;
-  if (changedPage && !isFirstRoute) playEntrance(document.querySelector(`[data-view="${page.view}"]`));
+  if (fade && changedPage && !isFirstRoute) playEntrance(document.querySelector(`[data-view="${page.view}"]`));
 
   const target = page.section && byId(`method-${page.section}`);
   if (target) {
