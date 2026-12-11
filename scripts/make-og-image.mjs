@@ -14,7 +14,62 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { COMPANIES } from '../data.js';
 import { estimate, typicalRaisedByStage } from '../model.js';
-import { renderDotField } from '../views-list.js';
+import { FIELDS } from '../model.js';
+
+/* ---------- Every company as a dot, by field (the home page's old hero) ---------- */
+
+const DOT_SPACING = 8.5;
+
+// Field groups, largest first, each with a radius big enough for its dots.
+function fieldGroups(companies) {
+  return Object.keys(FIELDS)
+    .map(field => ({ field, members: companies.filter(company => company.field === field) }))
+    .filter(group => group.members.length)
+    .sort((a, b) => b.members.length - a.members.length)
+    .map(group => ({ ...group, radius: DOT_SPACING * Math.sqrt(group.members.length) + 6 }));
+}
+
+// Places each group on an outward spiral at the first spot that overlaps no other.
+function placeGroups(groups) {
+  const placed = [];
+  for (const group of groups) {
+    for (let step = 0; ; step++) {
+      const angle = step * 0.4;
+      const x = Math.cos(angle) * step * 3.2;
+      const y = Math.sin(angle) * step * 2.2;
+      const clear = placed.every(other => Math.hypot(other.x - x, other.y - y) >= other.radius + group.radius + 2);
+      if (clear) {
+        placed.push({ ...group, x, y });
+        break;
+      }
+    }
+  }
+  return placed;
+}
+
+// Dots in a sunflower spiral, like a colony on a plate. Bigger dots: higher internship chance.
+function renderColony(group) {
+  const members = [...group.members].sort((a, b) => b.estimate.internChance - a.estimate.internChance);
+  return members.map((company, index) => {
+    const distance = DOT_SPACING * 0.92 * Math.sqrt(index + 0.5);
+    const angle = index * 2.39996;
+    const x = group.x + Math.cos(angle) * distance;
+    const y = group.y + Math.sin(angle) * distance;
+    const size = 2.6 + company.estimate.internChance / 65 * 2.8;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size.toFixed(1)}"/>`;
+  }).join('');
+}
+
+// Decorative: the legend under it carries the same information as buttons.
+function renderDotField(companies) {
+  const groups = placeGroups(fieldGroups(companies));
+  const left = Math.min(...groups.map(group => group.x - group.radius)) - 4;
+  const top = Math.min(...groups.map(group => group.y - group.radius)) - 4;
+  const width = Math.max(...groups.map(group => group.x + group.radius)) + 4 - left;
+  const height = Math.max(...groups.map(group => group.y + group.radius)) + 4 - top;
+  const colonies = groups.map((group, index) => `<g class="colony drift-${index % 4} field-${group.field}">${renderColony(group)}</g>`).join('');
+  return `<svg class="dot-field" viewBox="${left.toFixed(0)} ${top.toFixed(0)} ${width.toFixed(0)} ${height.toFixed(0)}" aria-hidden="true" focusable="false">${colonies}</svg>`;
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const typical = typicalRaisedByStage(COMPANIES);

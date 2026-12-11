@@ -39,7 +39,7 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="logo-tile" width="32" height="32" rx="9"/><circle class="logo-ring" cx="16" cy="16" r="10.5"/><circle class="logo-cell highlight" cx="12.5" cy="14" r="3.2"/><circle class="logo-cell" cx="19.5" cy="18.5" r="2.4"/><circle class="logo-cell" cx="18" cy="11" r="1.5"/><circle class="logo-cell" cx="13" cy="20.5" r="1.2"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
+    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-membrane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="logo-nucleus"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f3fc"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="#141f3a"/><circle cx="16" cy="16" r="10" fill="none" stroke="url(#logo-membrane)" stroke-width="2.4"/><circle cx="13.5" cy="14.5" r="4.6" fill="url(#logo-nucleus)"/><circle cx="20" cy="19" r="1.7" fill="#f472b6"/><circle cx="19" cy="11.5" r="1.1" fill="#a78bfa"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
       <a href="#/programmes" data-nav="programmes">Internships<span class="nav-long">&nbsp;&amp; placements</span></a>
@@ -56,34 +56,38 @@
 
   <section class="view view-home" data-view="list" aria-labelledby="list-title">
     <div class="hero">
+      <!-- Every startup as a glowing cell, coloured and clustered by field. Decorative:
+           the list below has the same companies as links. -->
+      <canvas class="hero-cells" id="hero-cells" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <p class="cell-tip" id="cell-tip" aria-hidden="true" hidden></p>
       <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="hero-kicker"><span class="hero-count" id="hero-count" data-company-count></span> UK biotech startups tracked</p>
-          <h1 class="display hero-title" id="list-title" tabindex="-1">Find the UK biotech startups worth writing to.</h1>
-          <p class="hero-pitch">Early-stage companies, each with an estimated internship chance, so you know where to start. Updated December 2026.</p>
-          <form class="hero-search" id="hero-search" role="search" aria-label="Companies">
-            <label class="visually-hidden" for="search">Search companies</label>
-            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-            <input class="search-input" id="search" type="search" placeholder="e.g. cancer, Oxford, seed" autocomplete="off" enterkeyhint="search">
-            <button class="button primary" type="submit">Search</button>
-          </form>
-        </div>
-        <div class="hero-visual">
-          <div class="dot-field-frame" id="dot-field"></div>
-          <ul class="field-legend" id="field-legend" aria-label="Show one field"></ul>
-        </div>
+        <h1 class="display hero-title" id="list-title" tabindex="-1">Find the UK biotech startups <span class="hero-highlight">worth knocking on.</span></h1>
+        <p class="hero-pitch">Early-stage companies, each with an estimated internship chance, so you know where to start. Updated December 2026.</p>
+        <form class="hero-search" id="hero-search" role="search" aria-label="Companies">
+          <label class="visually-hidden" for="search">Search companies</label>
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+          <input class="search-input" id="search" type="search" placeholder="e.g. cancer, Oxford, seed" autocomplete="off" enterkeyhint="search">
+          <button class="button primary" type="submit">Search</button>
+        </form>
+        <dl class="hero-stats">
+          <div><dt>startups tracked</dt><dd><span class="hero-count" id="hero-count" data-company-count></span></dd></div>
+          <div><dt>raised in 2026 rounds</dt><dd id="hero-raised"></dd></div>
+          <div><dt>cities</dt><dd id="hero-cities"></dd></div>
+        </dl>
+        <ul class="field-legend" id="field-legend" aria-label="Show one field"></ul>
       </div>
     </div>
 
-    <div class="container">
-      <section class="home-section" aria-labelledby="recent-title">
-        <div class="section-head">
-          <h2 class="section-title" id="recent-title">Recently funded</h2>
-          <a class="text-link" href="#/?sort=date" data-show-newest>Newest first<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-        </div>
-        <ol class="recent-cards" id="recent-cards"></ol>
-      </section>
+    <section class="just-funded" aria-labelledby="recent-title">
+      <div class="container just-funded-head">
+        <h2 class="just-funded-title" id="recent-title"><span class="pulse" aria-hidden="true"></span>Just funded</h2>
+        <a class="text-link" href="#/?sort=date" data-show-newest>Newest first<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+      <div class="marquee" id="recent-marquee"><ol class="marquee-track" id="recent-cards"></ol></div>
+    </section>
 
+    <div class="container">
       <section class="home-section" id="companies" aria-labelledby="companies-title">
         <div class="section-head">
           <h2 class="section-title" id="companies-title">All companies</h2>

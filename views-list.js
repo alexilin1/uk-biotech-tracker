@@ -7,59 +7,14 @@ import {
   placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge,
 } from './ui.js';
 
-/* ---------- Hero: every company as a dot ---------- */
+/* ---------- Hero: field chips ---------- */
 
-const DOT_SPACING = 8.5;
-
-// Field groups, largest first, each with a radius big enough for its dots.
+// Fields, largest first.
 function fieldGroups(companies) {
   return Object.keys(FIELDS)
     .map(field => ({ field, members: companies.filter(company => company.field === field) }))
     .filter(group => group.members.length)
-    .sort((a, b) => b.members.length - a.members.length)
-    .map(group => ({ ...group, radius: DOT_SPACING * Math.sqrt(group.members.length) + 6 }));
-}
-
-// Places each group on an outward spiral at the first spot that overlaps no other.
-function placeGroups(groups) {
-  const placed = [];
-  for (const group of groups) {
-    for (let step = 0; ; step++) {
-      const angle = step * 0.4;
-      const x = Math.cos(angle) * step * 3.2;
-      const y = Math.sin(angle) * step * 2.2;
-      const clear = placed.every(other => Math.hypot(other.x - x, other.y - y) >= other.radius + group.radius + 2);
-      if (clear) {
-        placed.push({ ...group, x, y });
-        break;
-      }
-    }
-  }
-  return placed;
-}
-
-// Dots in a sunflower spiral, like a colony on a plate. Bigger dots: higher internship chance.
-function renderColony(group) {
-  const members = [...group.members].sort((a, b) => b.estimate.internChance - a.estimate.internChance);
-  return members.map((company, index) => {
-    const distance = DOT_SPACING * 0.92 * Math.sqrt(index + 0.5);
-    const angle = index * 2.39996;
-    const x = group.x + Math.cos(angle) * distance;
-    const y = group.y + Math.sin(angle) * distance;
-    const size = 2.6 + company.estimate.internChance / 65 * 2.8;
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size.toFixed(1)}"/>`;
-  }).join('');
-}
-
-// Decorative: the legend under it carries the same information as buttons.
-export function renderDotField(companies) {
-  const groups = placeGroups(fieldGroups(companies));
-  const left = Math.min(...groups.map(group => group.x - group.radius)) - 4;
-  const top = Math.min(...groups.map(group => group.y - group.radius)) - 4;
-  const width = Math.max(...groups.map(group => group.x + group.radius)) + 4 - left;
-  const height = Math.max(...groups.map(group => group.y + group.radius)) + 4 - top;
-  const colonies = groups.map((group, index) => `<g class="colony drift-${index % 4} field-${group.field}">${renderColony(group)}</g>`).join('');
-  return `<svg class="dot-field" viewBox="${left.toFixed(0)} ${top.toFixed(0)} ${width.toFixed(0)} ${height.toFixed(0)}" aria-hidden="true" focusable="false">${colonies}</svg>`;
+    .sort((a, b) => b.members.length - a.members.length);
 }
 
 // One button per field: a shortcut to the field filter.
@@ -68,34 +23,32 @@ export function renderFieldLegend(companies) {
     + `<span class="dot" aria-hidden="true"></span>${FIELDS[group.field].label}<span class="chip-count">${group.members.length}</span></button></li>`).join('');
 }
 
-/* ---------- Recently funded ---------- */
+/* ---------- Just funded ---------- */
 
 // Latest rounds with a month, newest first.
-export function recentlyFunded(companies, count = 6) {
+export function recentlyFunded(companies, count = 10) {
   return companies
     .filter(company => /^\d{4}-\d{2}$/.test(company.roundDate))
     .sort((a, b) => b.roundDate.localeCompare(a.roundDate) || b.estimate.internChance - a.estimate.internChance)
     .slice(0, count);
 }
 
-function renderRecentCard(company) {
-  return `<li class="recent-card">
-    <div class="recent-head">
-      ${renderMonogram(company)}
-      <h3 class="recent-name"><a class="card-link" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}</h3>
-    </div>
-    ${renderFieldChip(company.field)}
-    <p class="recent-round">${escapeHtml(company.latestRound)}</p>
-    <div class="recent-foot">
-      <span class="recent-date">${formatDate(company.roundDate)}</span>
-      <span class="recent-chance"><span class="figure-value">${company.estimate.internChance}%</span><span class="recent-chance-label">internship chance</span></span>
-    </div>
-    ${renderBar(company.estimate.internChance, 'brand')}
+// "£2.1M pre-seed" -> "£2.1M"; the round's own words when there's no amount.
+const roundAmount = company => (company.latestRound.match(/[£$€]\s?[\d.]+\s?[MmKk]?/) || [company.latestRound])[0].replace(/\s/g, '');
+
+function renderFundedCard(company, copy) {
+  // The second copy only makes the strip loop seamlessly: hidden from screen readers and the keyboard.
+  const link = copy ? ' tabindex="-1"' : '';
+  return `<li class="funded-card field-${company.field}"${copy ? ' aria-hidden="true"' : ''}>
+    ${renderMonogram(company)}
+    <span class="funded-text"><a class="card-link" href="${companyHref(company)}"${link}>${escapeHtml(company.name)}</a><span class="funded-date">${formatDate(company.roundDate)} · ${company.estimate.internChance}% internship chance</span></span>
+    <span class="funded-amount">${escapeHtml(roundAmount(company))}</span>
   </li>`;
 }
 
 export function renderRecentCards(companies) {
-  return recentlyFunded(companies).map(renderRecentCard).join('');
+  const recent = recentlyFunded(companies);
+  return recent.map(company => renderFundedCard(company, false)).join('') + recent.map(company => renderFundedCard(company, true)).join('');
 }
 
 /* ---------- Company list ---------- */

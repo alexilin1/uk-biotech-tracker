@@ -3,7 +3,7 @@
 // HTML from the views-*.js modules.
 
 import { COMPANIES } from './data.js';
-import { FIELDS, estimate, stageLabel, typicalRaisedByStage } from './model.js';
+import { FIELDS, estimate, parseAmountUsd, stageLabel, typicalRaisedByStage } from './model.js';
 import {
   loadShortlist, saveShortlist, loadSender, saveSender, loadTheme, saveTheme, loadDensity, saveDensity,
   loadTracker, saveTracker,
@@ -12,7 +12,8 @@ import { escapeHtml, cityKey } from './format.js';
 import { icon } from './icons.js';
 import { DEFAULT_SORT, GROUP_LABELS, ORIGINS, QUICK_FILTERS, filterAndSort, matchesOrigin } from './filters.js';
 import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
-import { renderDotField, renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
+import { renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
+import { layoutCells, startCells } from './cells.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
 import { draftEmail, wordCount } from './email.js';
@@ -120,10 +121,36 @@ let homeDrawn = false;
 function renderHome() {
   if (homeDrawn) return;
   homeDrawn = true;
-  byId('dot-field').innerHTML = renderDotField(companies);
   byId('field-legend').innerHTML = renderFieldLegend(companies);
   byId('recent-cards').innerHTML = renderRecentCards(companies);
+  startHeroCells();
 }
+
+// The hero's cells: small, bigger for a higher internship chance, on the right of the
+// headline on wide screens and in a band above it on narrow ones.
+function startHeroCells() {
+  const wide = () => innerWidth >= 960;
+  const layout = layoutCells(companies, {
+    radiusOf: company => 1.6 + company.estimate.internChance / 65 * 1.8, gap: 1.6, clusterGap: 12, aspect: 1.5,
+  });
+  startCells(byId('hero-cells'), {
+    layout,
+    drift: true,
+    tooltip: byId('cell-tip'),
+    area: (width, height) => (wide()
+      ? { x: Math.max(width * 0.5, (width - 1200) / 2 + 620), y: 40, w: Math.min(width * 0.47, 640), h: height - 80 }
+      : { x: 16, y: 20, w: width - 32, h: 190 }),
+    describe: company => `${company.name} · ${FIELDS[company.field].label}`,
+    onOpen: company => { location.hash = `#/company/${company.slug}`; },
+  });
+}
+
+// "£2.1M" style totals for the hero: rounds announced in 2026, in pounds.
+const USD_PER_GBP = 1.35;
+const raisedIn2026 = () => companies
+  .filter(company => company.roundDate.startsWith('2026'))
+  .reduce((sum, company) => sum + (parseAmountUsd(company.latestRound) || 0), 0) / USD_PER_GBP;
+const cityCount = () => new Set(companies.map(company => company.city).filter(city => city && city !== 'UK')).size;
 
 // "Companies" in the header, and "All companies" on a company page, return to
 // the list as it was left (onFilterChange keeps this link's href up to date).
@@ -602,12 +629,14 @@ document.querySelectorAll('[data-density]').forEach(button => button.addEventLis
 /* ---------- Hero count ---------- */
 
 // Counts up to the number of companies in about 250 ms; shows it at once with reduced motion.
-function countUp(element, target) {
+// Counts up to a figure in under a second; shows it at once with reduced motion.
+function countUp(element, target, format = String) {
+  element.textContent = format(target);
   if (reducedMotion()) return;
   const start = performance.now();
   const step = now => {
-    const progress = Math.min(1, (now - start) / 250);
-    element.textContent = Math.round(target * (1 - (1 - progress) ** 3));
+    const progress = Math.min(1, (now - start) / 900);
+    element.textContent = format(Math.round(target * (1 - (1 - progress) ** 3)));
     if (progress < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -708,5 +737,7 @@ showShortlistCount();
 updateSuggestionLink();
 showDensity(loadDensity());
 countUp(byId('hero-count'), companies.length);
+countUp(byId('hero-raised'), Math.round(raisedIn2026() / 1e6), millions => `£${millions}M`);
+countUp(byId('hero-cities'), cityCount());
 window.addEventListener('hashchange', route);
 route();
