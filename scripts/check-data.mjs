@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks data.js and prints a report. Exits with 1 when something needs fixing.
+// Checks data.js and programmes.js and prints a report. Exits with 1 when something needs fixing.
 //
 //   node scripts/check-data.mjs                  everything, including links
 //   node scripts/check-data.mjs --no-links       fields and duplicates only (no network)
@@ -9,6 +9,10 @@
 //   1. Required fields are present and well-formed (dates, field and stage values, URLs).
 //   2. No two companies share a slug, a name or a website domain.
 //   3. Every sourceUrl, moreSources link, website, LinkedIn and careers link still loads.
+//   5. Programmes (programmes.js): required fields and allowed values, dates in the
+//      right format, closesDate not before opensDate, lastVerified within 60 days,
+//      the application cycle not already over, and applyUrl/sourceUrl still load
+//      (with the links in check 3).
 //   4. With COMPANIES_HOUSE_API_KEY set, every company with a companyNumber is "active"
 //      on Companies House. The key is read from the environment only (a repository
 //      secret in the weekly GitHub Action) and never printed.
@@ -16,8 +20,12 @@
 import { writeFileSync } from 'node:fs';
 import { COMPANIES } from '../data.js';
 import { FIELDS } from '../model.js';
+import { PROGRAMMES, PROGRAMME_SECTORS, PROGRAMME_TYPES, PROGRAMME_FUNCTIONS } from '../programmes.js';
 
 const args = process.argv.slice(2);
+// --today YYYY-MM-DD checks dates as if it were that day (used by the tests).
+const todayArg = args.includes('--today') ? args[args.indexOf('--today') + 1] : null;
+const TODAY = todayArg ? new Date(`${todayArg}T00:00:00Z`) : new Date();
 const checkLinks = !args.includes('--no-links');
 const reportPath = args.includes('--report') ? args[args.indexOf('--report') + 1] : null;
 
@@ -130,11 +138,16 @@ async function inBatches(items, fn, size = CONCURRENCY) {
   return results;
 }
 
-async function checkAllLinks(companies) {
+async function checkAllLinks(companies, programmes) {
   const links = [];
   for (const company of companies) {
     for (const key of LINK_FIELDS) if (company[key]) links.push({ company, key, url: company[key] });
     for (const url of company.moreSources || []) links.push({ company, key: 'moreSources', url });
+  }
+  for (const programme of programmes) {
+    const owner = { name: programmeName(programme) };
+    for (const key of PROGRAMME_LINKS) if (programme[key]) links.push({ company: owner, key, url: programme[key] });
+    for (const url of programme.moreSources || []) links.push({ company: owner, key: 'moreSources', url });
   }
   // Each address is fetched once, however many companies share it.
   const unique = [...new Set(links.map(link => link.url))];
@@ -154,6 +167,90 @@ async function checkAllLinks(companies) {
     }
   }
   return { checked: unique.length, broken };
+}
+
+/* ---------- 5. Programmes ---------- */
+
+const PROGRAMME_REQUIRED = ['id', 'company', 'companySlug', 'companySector', 'programmeName', 'type', 'function', 'cycle', 'dateStatus', 'applyUrl', 'sourceUrl', 'lastVerified'];
+const PROGRAMME_LINKS = ['applyUrl', 'sourceUrl'];
+const DATE_STATUSES = ['confirmed', 'expected', 'rolling', 'unknown'];
+const YEAR_GROUPS = ['first', 'second', 'penultimate', 'final', 'graduate'];
+const VERIFIED_MAX_DAYS = 60;
+const programmeName = programme => `${programme.company || '?'}: ${programme.programmeName || programme.id || '?'}`;
+const isProgrammeDate = value => /^\d{4}-\d{2}(-\d{2})?$/.test(value) && !Number.isNaN(Date.parse(value.length === 7 ? `${value}-01` : value));
+const isMonth = value => /^\d{4}-\d{2}$/.test(value || '');
+
+// The last moment a date can mean: the end of the month for "YYYY-MM".
+function dateEdge(value, edge) {
+  if (!value) return null;
+  if (value.length === 7) {
+    const [year, month] = value.split('-').map(Number);
+    return edge === 'end' ? Date.UTC(year, month, 0) : Date.UTC(year, month - 1, 1);
+  }
+  return Date.parse(`${value}T00:00:00Z`);
+}
+
+// When a cycle is over: "Summer 2027" or "Spring 2027" after 30 September 2027;
+// "Placement 2027–28" after 30 September 2028. Cycles with no year aren't judged.
+function cycleEnd(cycle) {
+  const range = cycle.match(/(\d{4})\s*[–-]\s*(\d{2,4})/);
+  let year = null;
+  if (range) year = range[2].length === 2 ? Number(range[1].slice(0, 2) + range[2]) : Number(range[2]);
+  else if (cycle.match(/\d{4}/)) year = Math.max(...cycle.match(/\d{4}/g).map(Number));
+  return year ? Date.UTC(year, 8, 30) : null;
+}
+
+function checkProgramme(programme) {
+  const owner = { name: programmeName(programme) };
+  for (const key of PROGRAMME_REQUIRED) {
+    if (typeof programme[key] !== 'string' || !programme[key].trim()) error(owner, `missing \`${key}\``);
+  }
+  if (programme.id && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(programme.id)) error(owner, `id \`${programme.id}\` should be lower-case words joined by hyphens`);
+  if (programme.companySector && !PROGRAMME_SECTORS.includes(programme.companySector)) error(owner, `unknown companySector \`${programme.companySector}\``);
+  if (programme.type && !PROGRAMME_TYPES.includes(programme.type)) error(owner, `unknown type \`${programme.type}\``);
+  if (programme.function && !PROGRAMME_FUNCTIONS.includes(programme.function)) error(owner, `unknown function \`${programme.function}\``);
+  if (programme.dateStatus && !DATE_STATUSES.includes(programme.dateStatus)) error(owner, `unknown dateStatus \`${programme.dateStatus}\``);
+  if (!Array.isArray(programme.locations)) error(owner, '`locations` should be a list');
+  if (!Array.isArray(programme.applicationSteps)) error(owner, '`applicationSteps` should be a list');
+  if (!Array.isArray(programme.moreSources)) error(owner, '`moreSources` should be a list');
+  const years = programme.eligibility?.yearGroups;
+  if (!Array.isArray(years) || years.some(year => !YEAR_GROUPS.includes(year))) error(owner, `\`eligibility.yearGroups\` should use ${YEAR_GROUPS.join(', ')}`);
+  if (!['yes', 'no', 'not stated'].includes(programme.internationalEligible)) error(owner, '`internationalEligible` should be yes, no or not stated');
+  for (const key of PROGRAMME_LINKS) {
+    if (programme[key] && !isUrl(programme[key])) error(owner, `\`${key}\` is not a web address`);
+  }
+  for (const key of ['opensDate', 'closesDate']) {
+    if (programme[key] && !isProgrammeDate(programme[key])) error(owner, `\`${key}\` should be YYYY-MM-DD or YYYY-MM, not \`${programme[key]}\``);
+  }
+  // Dates must match how sure we are of them.
+  if (programme.dateStatus === 'confirmed' && !programme.opensDate && !programme.closesDate && programme.applicationState !== 'closed') {
+    error(owner, '`dateStatus` is confirmed but there is no opensDate or closesDate');
+  }
+  if (programme.dateStatus === 'expected') {
+    const window = programme.expectedWindow;
+    if (!window || (!window.opens && !window.closes) || !window.basis) error(owner, 'expected dates need `expectedWindow` with opens or closes, and a basis');
+    else for (const key of ['opens', 'closes']) if (window[key] && !isMonth(window[key])) error(owner, `\`expectedWindow.${key}\` should be YYYY-MM`);
+    if (programme.opensDate || programme.closesDate) error(owner, 'expected programmes keep their dates in `expectedWindow`, not opensDate/closesDate');
+  }
+  const opens = dateEdge(programme.opensDate, 'start');
+  const closes = dateEdge(programme.closesDate, 'end');
+  if (opens != null && closes != null && closes < opens) error(owner, `closesDate ${programme.closesDate} is before opensDate ${programme.opensDate}`);
+  if (programme.lastVerified && !isIsoDate(programme.lastVerified)) error(owner, `\`lastVerified\` should be YYYY-MM-DD`);
+  else if (programme.lastVerified) {
+    const age = Math.floor((TODAY - Date.parse(`${programme.lastVerified}T00:00:00Z`)) / 86400000);
+    if (age > VERIFIED_MAX_DAYS) warn(owner, `last verified ${programme.lastVerified}, ${age} days ago (check again every ${VERIFIED_MAX_DAYS} days)`);
+  }
+  const end = programme.cycle ? cycleEnd(programme.cycle) : null;
+  if (end != null && end < TODAY) warn(owner, `cycle "${programme.cycle}" is over: update the record for the next cycle (see README)`);
+}
+
+function checkProgrammes(programmes) {
+  const ids = new Map();
+  for (const programme of programmes) {
+    checkProgramme(programme);
+    if (ids.has(programme.id)) error({ name: programmeName(programme) }, `same id as ${programmeName(ids.get(programme.id))}`);
+    else ids.set(programme.id, programme);
+  }
 }
 
 /* ---------- 4. Companies House status ---------- */
@@ -194,13 +291,14 @@ async function checkCompaniesHouse(companies, key) {
 const list = items => (items.length ? items.map(item => `- ${item}`).join('\n') : '- None');
 
 async function main() {
-  const started = new Date();
-  const summary = [`Companies: ${COMPANIES.length}`];
+  const started = TODAY;
+  const summary = [`Companies: ${COMPANIES.length}`, `Programmes: ${PROGRAMMES.length}`];
   COMPANIES.forEach(checkFields);
   checkDuplicates(COMPANIES);
+  checkProgrammes(PROGRAMMES);
 
   if (checkLinks) {
-    const { checked, broken } = await checkAllLinks(COMPANIES);
+    const { checked, broken } = await checkAllLinks(COMPANIES, PROGRAMMES);
     summary.push(`Links checked: ${checked} (${broken} broken)`);
   } else {
     summary.push('Links: skipped (--no-links)');
