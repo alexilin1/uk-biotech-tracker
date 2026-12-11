@@ -174,3 +174,27 @@ Each company's own careers site was opened first. Job boards (Bright Network, Ta
 | Cytiva | Not confirmed | 0 | Bright Network lists a 13-month lab filtration R&D placement in Portsmouth (no year). Danaher's Workday site shows only an IT undergraduate analyst role (Pall, Portsmouth). |
 | Ipsen (Wrexham) | Out of scope | 0 | A 12-month HR placement in Wrexham; the last science placement seen was in 2022. |
 | Piramal (Morpeth), Seqens | Not found | 0 | |
+
+## Animal health (11 December 2026)
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Zoetis | Not found | 0 | No UK student roles on its Workday site. Boards show 12-month HR and commercial internships in Leatherhead, which are out of scope. |
+| MSD Animal Health | Out of scope | 0 | Higherin lists a "register your interest" IT automation placement for 2027 in Milton Keynes, which is out of scope. MSD's Workday site had no UK student roles on 11 Dec 2026. |
+| Elanco | Out of scope | 0 | Placements at Hook are IT and marketing only (£25,000). |
+| Boehringer Ingelheim Animal Health | Not checked | 0 | Boehringer's job pages load only behind a bot check. |
+| Dechra | Not found | 0 | Generic early-careers page only. |
+
+## CROs and drug discovery services (11 December 2026)
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Pharmaron | Found | 6 | Six 2027–28 placements on its own job site: four in Hoddesdon chemistry (analytical, synthetic, automation, product development), DMPK at Hoddesdon and metabolism at Rushden. All closed between 16 Oct and 27 Nov 2026. Pay "competitive". |
+| Concept Life Sciences | Found (no dates) | 1 | Careers page describes "Year in Industry" placements; no adverts. |
+| LGC | Found (no dates) | 1 | Careers page says it offers year-in-industry placements; no adverts found. Its job site could not be queried. |
+| Sygnature Discovery | Not found | 0 | Only PhD professional internships at Macclesfield. |
+| Evotec | Previous cycle only | 0 | Its 2025 placement advert (Abingdon) now returns 404; no 2027 adverts on careers.evotec.com. |
+| Domainex | Previous cycle only | 0 | A board lists a 12-month chemistry placement starting Sept 2025. careers.domainex.co.uk returned 503 and the careers page lists no placements. |
+| Quotient Sciences | Previous cycle only | 0 | Last round's Nottingham sandwich placements were posted 19 Dec 2025, expiring 31 Jan 2026 (boards). Its Dayforce job board had no placements on 11 Dec 2026. |
+| Eurofins | Not found | 0 | Only an old 2020/21 placement and apprenticeships. |
+| Intertek, Charnwood Molecular, Peak Proteins | Not found | 0 | |
