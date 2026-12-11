@@ -138,3 +138,26 @@ This time company pages were opened directly: plain GET requests, the public job
 | Boehringer Ingelheim | Not rechecked | Adverts load only behind a bot check. |
 | Babraham, Dehns | No change | No 2027 dates published. |
 
+
+## Mid-size and specialist pharma (11 December 2026)
+
+Each company's own careers site was opened first. Job boards (Bright Network, TargetJobs, Higherin, Cogent Skills, RateMyPlacement) were used only to find leads; a lead counts only if the company's own site confirms it.
+
+| Company | Status | Records | Notes and problems |
+|---|---|---|---|
+| Vertex | Found | 1 | UK placement page gives the 2027–28 timeline (recruitment from Oct 2026, interviews Nov 2026 – Mar 2027, start Sept 2027). No adverts on its Workday site on 11 Dec. |
+| Chiesi | Not found | 0 | Only a 12-month public affairs internship in Manchester: not a science role. |
+| Norgine | Not found | 0 | Workable job list has no student roles. |
+| Hikma | Not found | 0 | No UK student roles. |
+| Indivior | Not found | 0 | Business placements only. |
+| Napp / Mundipharma | Not found | 0 | ABPI lists it as offering sandwich placements, but napp.co.uk/careers returns 404 and nothing was found on its own site. |
+| Jazz | Previous cycle only | 0 | A BSO analyst placement ran through Cogent Skills for a 2025 start; nothing on careers.jazzpharma.com now. |
+| Daiichi Sankyo | Not found | 0 | |
+| Kyowa Kirin | Not confirmed | 0 | Higherin lists a 2027–28 internship in Marlow (assessment centres 1–5 Feb 2027, no visa sponsorship), but its own iCIMS site shows no UK student role. |
+| Otsuka | Previous cycle only | 0 | Job boards show a one-year internship (June 2025 – June 2026, Wexham). Its Workday site could not be queried. |
+| Grünenthal | Not found | 0 | Working-student roles in Aachen only. |
+| Teva | Not confirmed | 0 | Boards show a Runcorn device engineering placement (engineering) and a Larne analytical placement (2025). Nothing found on Teva's own search. |
+| Viatris | Not confirmed | 0 | An aggregator lists a Canterbury materials scientist placement; Viatris's job site could not be queried. |
+| Sandoz | Out of scope | 0 | Cambridge device development placements are engineering only. |
+| UCB | Not confirmed | 0 | ABPI lists Slough sandwich placements and Cogent Skills ran earlier rounds; nothing on UCB's own site now. |
+| Accord, Bausch, Galderma, Almirall, Ipsen | Not found | 0 | No UK placement text on their careers pages. |

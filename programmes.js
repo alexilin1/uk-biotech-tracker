@@ -98,6 +98,7 @@ const CAREERS_HUBS = {
   zs: ['https://www.zs.com/careers/find-your-path/internships'],
   'carpmaels-ransford': ['https://recruitment.carpmaels.com/graduate-careers', 'https://recruitment.carpmaels.com/key-dates/'],
   dehns: ['https://www.dehns.com/graduates-and-students/', 'https://www.dehns.com/summer-placement-scheme/'],
+  vertex: ['https://www.vrtx.com/en-global/careers/career-growth-and-opportunities/industrial-placements/'],
 };
 const withCareersHub = programme => {
   const [careersHubUrl = '', careersHubSource = careersHubUrl] = CAREERS_HUBS[programme.companySlug] || [];
@@ -1191,5 +1192,24 @@ export const PROGRAMMES = [
     sourceUrl: 'https://www.dehns.com/summer-placement-scheme/',
     moreSources: [], lastVerified: '2026-12-11',
     notes: 'The 2026 scheme ran from 22 June to 3 July 2026 and its applications are closed. No 2027 dates were published when we checked on 11 December 2026.',
+  },
+  {
+    id: 'vertex-industrial-placement-2027',
+    company: 'Vertex Pharmaceuticals', companySlug: 'vertex', companySector: 'Pharma',
+    programmeName: 'Vertex Industrial Placement Program',
+    type: 'Year in industry', function: 'R&D lab',
+    duration: '12 months (September to August)', startDate: 'September 2027',
+    locations: ['London (Paddington)', 'Oxford (Milton Park)'],
+    cycle: 'Placement 2027–28',
+    opensDate: '2026-10', closesDate: '', dateStatus: 'confirmed', expectedWindow: null,
+    closesEarly: '', applicationState: '',
+    eligibility: { summary: 'Must be enrolled at a university on a qualification that allows a year in industry.', yearGroups: [], subjects: '', placementDegree: 'yes' },
+    rightToWork: 'Not stated', internationalEligible: 'not stated',
+    pay: '', places: '',
+    applicationSteps: ['Recruitment starts October 2026', 'Interviews November 2026 – March 2027'],
+    applyUrl: 'https://vrtx.wd501.myworkdayjobs.com/vertex_careers',
+    sourceUrl: 'https://www.vrtx.com/en-global/careers/career-growth-and-opportunities/industrial-placements/',
+    moreSources: [], lastVerified: '2026-12-11',
+    notes: 'Vertex\'s UK placement page gives the 2027–28 timeline: recruitment kicks off in October 2026, interviews run November 2026 to March 2027, and the placement runs September 2027 to August 2028. No closing date is given. Placements cover several departments, lab and non-lab. On 11 December 2026 Vertex\'s job site listed no UK placement adverts, so check back for individual roles.',
   },
 ].map(withCareersHub);
