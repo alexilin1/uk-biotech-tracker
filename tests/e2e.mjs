@@ -10,7 +10,13 @@
 //   - "Export my list" and "Import" round-trip the tracker through CSV
 //   - a shared filtered URL shows the same list in a fresh browser
 //   - "Suggest on GitHub" pre-fills a new issue
+//   - internships & placements: filters kept in a shared URL, status badges
+//     against a fixed date, the timeline, saved applications surviving a
+//     reload, the .ics calendar and the applications CSV
 //   - no console errors or warnings on any page
+//
+// To test against another server, e.g. `python3 -m http.server 8000`:
+//   E2E_BASE=http://localhost:8000/ node tests/e2e.mjs
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -43,8 +49,12 @@ const server = http.createServer(async (request, response) => {
     response.writeHead(404).end();
   }
 });
-await new Promise(resolve => server.listen(0, resolve));
-const base = `http://localhost:${server.address().port}/`;
+let base = process.env.E2E_BASE;
+if (base) server.close();
+else {
+  await new Promise(resolve => server.listen(0, resolve));
+  base = `http://localhost:${server.address().port}/`;
+}
 
 let failures = 0;
 const check = (label, ok, detail = '') => {
@@ -57,6 +67,8 @@ const browser = await chromium.launch();
 async function run(width, scheme) {
   const tag = `${width} ${scheme}`;
   const context = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, colorScheme: scheme, acceptDownloads: true });
+  // Vercel serves the analytics script; other servers don't have it.
+  await context.route('**/_vercel/insights/script.js', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
   const page = await context.newPage();
   const errors = [];
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
@@ -118,14 +130,130 @@ async function run(width, scheme) {
     && issue.searchParams.get('title') === 'Suggestion: Example Bio' && issue.searchParams.get('labels') === 'suggestion'
     && issue.searchParams.get('body').includes('https://example.org/news'));
 
+  await programmeChecks(context, page, tag, width, scheme);
+
   // Every page, for console errors and sideways scrolling.
-  for (const hash of ['#/', '#/company/octopath-ai', '#/fields', '#/investors', '#/tracker', '#/method']) {
+  for (const hash of ['#/', '#/company/octopath-ai', '#/fields', '#/investors', '#/tracker', '#/method',
+    '#/programmes', '#/programmes?view=timeline', '#/programmes/jic-undergraduate-summer-school-2027',
+    '#/programmes/company/gsk', '#/programmes/guide', '#/programmes/guide/ucl', '#/programmes/guide/timeline',
+    '#/programmes/guide/stages', '#/programmes/guide/visas', '#/tracker/programmes']) {
     await page.goto(base + hash, { waitUntil: 'networkidle' });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     if (overflow) check(`${tag}: ${hash} fits the screen`, false);
   }
   check(`${tag}: no console errors or warnings`, errors.length === 0, errors.join(' | '));
   await context.close();
+}
+
+/* ---------- Internships & placements ---------- */
+
+// Badges are worked out from today's date, so these checks fix the clock.
+// On 5 January 2027: the John Innes summer school closes on 15 January (10 days),
+// Carpmaels opens "January 2027" (month only), the Crick sandwich placement closed
+// on 30 November 2026 and AstraZeneca's summer internships are only expected.
+const FIXED_DAY = new Date('2027-01-05T10:00:00Z');
+const JIC = 'jic-undergraduate-summer-school-2027';
+
+async function programmeChecks(context, page, tag, width, scheme) {
+  await page.clock.setFixedTime(FIXED_DAY);
+  const badge = id => page.textContent(`[data-programme-row="${id}"] .deadline`);
+  await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
+  const first = await page.getAttribute('.programme-row', 'data-programme-row');
+  check(`${tag}: programme badges follow today's date`, first === JIC
+    && (await badge(JIC)) === 'Closing in 10 days'
+    && (await badge('carpmaels-spring-open-day-2027')) === 'Opens Jan 2027'
+    && (await badge('crick-sandwich-students-2027')) === 'Closed'
+    && (await badge('astrazeneca-uk-summer-internships-2027')) === 'Expected (not confirmed)'
+    && (await badge('sanofi-supply-chain-placement-2027')) === 'Dates not published',
+  `first row ${first}, JIC "${await badge(JIC)}"`);
+  check(`${tag}: closed programmes come last`, await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.programme-row')];
+    const firstClosed = rows.findIndex(row => row.classList.contains('tone-closed'));
+    return firstClosed > 0 && rows.slice(firstClosed).every(row => row.classList.contains('tone-closed'));
+  }));
+
+  // Filters go into the URL, and the URL brings them back in a fresh browser.
+  await page.selectOption('#prog-type', 'Year in industry');
+  await page.click('[data-prog-toggle="paid"]');
+  await page.fill('#prog-search', 'gsk');
+  await page.waitForFunction(() => location.hash.includes('q=gsk'));
+  await page.waitForTimeout(300);
+  const shared = page.url();
+  const ids = await page.$$eval('.programme-row', rows => rows.map(row => row.dataset.programmeRow));
+  const freshContext = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme });
+  await freshContext.route('**/_vercel/insights/script.js', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
+  const fresh = await freshContext.newPage();
+  await fresh.clock.setFixedTime(FIXED_DAY);
+  await fresh.goto(shared, { waitUntil: 'networkidle' });
+  const freshIds = await fresh.$$eval('.programme-row', rows => rows.map(row => row.dataset.programmeRow));
+  const restored = await fresh.inputValue('#prog-type') === 'Year in industry'
+    && await fresh.getAttribute('[data-prog-toggle="paid"]', 'aria-pressed') === 'true';
+  check(`${tag}: programme filters live in a shared URL`, shared.includes('paid=1') && ids.length > 0
+    && ids.every(id => id.startsWith('gsk-')) && JSON.stringify(ids) === JSON.stringify(freshIds) && restored, `${ids.length} programmes`);
+  await fresh.context().close();
+
+  // Timeline.
+  await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
+  await page.click('[data-prog-view="timeline"]');
+  await page.waitForFunction(() => location.hash.includes('view=timeline'));
+  const timeline = await page.evaluate(id => ({
+    months: document.querySelectorAll('.tl-month').length,
+    now: document.querySelector('.tl-month[aria-current="date"]')?.textContent,
+    jic: !!document.querySelector(`[data-timeline-row="${id}"] .tl-close`),
+    expected: document.querySelectorAll('[data-timeline-row="astrazeneca-uk-summer-internships-2027"] .is-expected').length,
+  }), JIC);
+  check(`${tag}: timeline shows 12 months with confirmed and expected windows`, timeline.months === 12 && timeline.now?.startsWith('Jan')
+    && timeline.jic && timeline.expected > 0, JSON.stringify(timeline));
+
+  // Add to my applications, set a stage and a note, reload.
+  const trackerBefore = await page.evaluate(() => localStorage.getItem('bt-tracker'));
+  await page.click('[data-prog-view="list"]');
+  await page.click(`[data-programme-row="${JIC}"] [data-save-programme]`);
+  await page.goto(`${base}#/programmes/${JIC}`, { waitUntil: 'networkidle' });
+  check(`${tag}: programme page shows it saved`, await page.getAttribute('.save-button.labelled', 'aria-pressed') === 'true');
+  await page.selectOption(`[data-stage="${JIC}"]`, 'interview');
+  await page.goto(`${base}#/tracker/programmes`, { waitUntil: 'networkidle' });
+  await page.fill(`[data-application-note="${JIC}"]`, 'Interview 12 Jan, "bring notes", =1+1');
+  await page.waitForTimeout(400);
+  await page.reload({ waitUntil: 'networkidle' });
+  check(`${tag}: saved programme, stage and note survive a reload`,
+    await page.inputValue(`#applications-content [data-stage="${JIC}"]`) === 'interview'
+    && (await page.inputValue(`[data-application-note="${JIC}"]`)).startsWith('Interview 12 Jan')
+    && await page.textContent('.tabs [data-applications-count]') === '1');
+  check(`${tag}: startup tracker data untouched by applications`, await page.evaluate(() => localStorage.getItem('bt-tracker')) === trackerBefore);
+  check(`${tag}: startup tab still shows starred companies`, await (async () => {
+    await page.click('[data-tab-link="startups"]');
+    await page.waitForSelector('[data-tracker-row="helical"]');
+    return !(await page.isHidden('#export-tracker')) && await page.isHidden('#applications-content');
+  })());
+
+  // CSV export of applications.
+  await page.goto(`${base}#/tracker/programmes`, { waitUntil: 'networkidle' });
+  const [csvDownload] = await Promise.all([page.waitForEvent('download'), page.click('#export-applications')]);
+  const csv = await readFile(await csvDownload.path(), 'utf8');
+  check(`${tag}: applications CSV export`, csv.replace(/^\uFEFF/, '').startsWith('id,company,programme,type,cycle,stage') && csv.includes(JIC) && csv.includes('Interview'), JSON.stringify(csv.slice(0, 80)));
+
+  // Calendar: all saved, then one programme.
+  const [allIcs] = await Promise.all([page.waitForEvent('download'), page.click('#applications-ics')]);
+  const all = await readFile(await allIcs.path(), 'utf8');
+  await page.goto(`${base}#/programmes/${JIC}`, { waitUntil: 'networkidle' });
+  const [oneIcs] = await Promise.all([page.waitForEvent('download'), page.click(`[data-programme-ics="${JIC}"]`)]);
+  const one = await readFile(await oneIcs.path(), 'utf8');
+  const valid = text => text.startsWith('BEGIN:VCALENDAR\r\n') && text.trimEnd().endsWith('END:VCALENDAR')
+    && text.includes('DTSTART;VALUE=DATE:20270115') && text.includes('SUMMARY:Deadline: John Innes Centre')
+    && text.split('\r\n').every(line => new TextEncoder().encode(line).length <= 75);
+  check(`${tag}: .ics downloads hold the confirmed deadline`, valid(all) && valid(one) && oneIcs.suggestedFilename() === `${JIC}.ics`);
+  // Expected dates never go in a calendar.
+  await page.goto(`${base}#/programmes/astrazeneca-uk-summer-internships-2027`, { waitUntil: 'networkidle' });
+  check(`${tag}: expected dates are not offered as calendar events`, await page.locator('[data-programme-ics]').count() === 0
+    && (await page.textContent('.calendar-note')).includes('Only confirmed dates'));
+
+  // Cross-links both ways.
+  await page.goto(base, { waitUntil: 'networkidle' });
+  const toProgrammes = await page.locator('.crosslink a[href="#/programmes"]').count();
+  await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
+  const toStartups = await page.locator('.crosslink a[href="#/"]').count();
+  check(`${tag}: cross-links between startups and programmes`, toProgrammes === 1 && toStartups === 1);
 }
 
 for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) await run(width, scheme);
