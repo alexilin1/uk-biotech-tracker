@@ -145,7 +145,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/us/en/job/445782/Global-Health-Multiple-Roles-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/us/en/job/445782/Global-Health-Multiple-Roles-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'The advert gives 9 December 2026 as the expected closing date.',
   },
   {
@@ -164,7 +164,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/gb/en/job/446656/Programming-Statistics-Data-Science-Multiple-Roles-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/gb/en/job/446656/Programming-Statistics-Data-Science-Multiple-Roles-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    moreSources: [], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'gsk-analytical-synthetic-chemistry-placement-2027',
@@ -182,7 +182,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/gb/en/job/446640/Analytical-and-Synthetic-Chemistry-Multiple-Roles-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/gb/en/job/446640/Analytical-and-Synthetic-Chemistry-Multiple-Roles-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'GSK plans to move its Stevenage R&D teams to a new Cambridge site in phases by 2029.',
   },
   {
@@ -201,7 +201,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/gb/en/job/445770/Chemistry-Multiple-Roles-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/gb/en/job/445770/Chemistry-Multiple-Roles-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    moreSources: [], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'gsk-engineering-placement-2027',
@@ -219,7 +219,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/pk/en/job/447551/Engineering-Multiple-Roles-and-Locations-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/pk/en/job/447551/Engineering-Multiple-Roles-and-Locations-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'Two copies of this advert gave different closing dates (22 October and 6 October 2026). The later one is shown.',
   },
   {
@@ -238,7 +238,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/gb/en/job/445711/Biological-Biomedical-Sciences-Multiple-Roles-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/gb/en/job/445711/Biological-Biomedical-Sciences-Multiple-Roles-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'We could not read this advert\'s closing date. GSK\'s other 2027 science placements closed in October 2026, so check the advert before you spend time on an application.',
   },
   {
@@ -257,7 +257,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/gb/en/job/445780/Global-Clinical-Operations-Multiple-Roles-and-Locations-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/gb/en/job/445780/Global-Clinical-Operations-Multiple-Roles-and-Locations-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    moreSources: [], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'gsk-pharmaceutical-science-placement-2027',
@@ -275,7 +275,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/us/en/job/445803/Pharmaceutical-Science-Multiple-Roles-and-Locations-Industrial-Placement-2027',
     sourceUrl: 'https://jobs.gsk.com/us/en/job/445803/Pharmaceutical-Science-Multiple-Roles-and-Locations-Industrial-Placement-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    moreSources: [], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'gsk-data-generation-scicomms-placement-2027',
@@ -293,7 +293,7 @@ export const PROGRAMMES = [
     applicationSteps: GSK_STEPS,
     applyUrl: 'https://jobs.gsk.com/be/en/job/447045/Data-Generation-and-Scientific-Communication-Multiple-Roles-Industrial-Placement-UK-2027',
     sourceUrl: 'https://jobs.gsk.com/be/en/job/447045/Data-Generation-and-Scientific-Communication-Multiple-Roles-Industrial-Placement-UK-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'A science communication route inside a pharma company.',
   },
   {
@@ -461,7 +461,7 @@ export const PROGRAMMES = [
     applicationSteps: ['Application', 'Final assessment centre (expected around 7 December 2026)'],
     applyUrl: 'https://careers.roche.com/global/en/job/202609-123916/Regulated-Bioanalysis-Biosample-Operations-Placement-Student',
     sourceUrl: 'https://careers.roche.com/global/en/job/202609-123916/Regulated-Bioanalysis-Biosample-Operations-Placement-Student', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'Part of Roche Pharma Research and Early Development (pRED).',
   },
   {
@@ -480,7 +480,7 @@ export const PROGRAMMES = [
     applicationSteps: [],
     applyUrl: 'https://careers.roche.com/global/en/job/202609-122536/Data-Science-Industrial-Placement-Multiple-roles-within-Biostats-Data-Management-Real-World-Data-and-more',
     sourceUrl: 'https://careers.roche.com/global/en/job/202609-122536/Data-Science-Industrial-Placement-Multiple-roles-within-Biostats-Data-Management-Real-World-Data-and-more', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'Advert posted in September 2026. We could not read its dates or requirements.',
   },
   {
@@ -499,7 +499,7 @@ export const PROGRAMMES = [
     applicationSteps: ['Application', 'Face-to-face assessment day (December 2026)'],
     applyUrl: 'https://jobs.sanofi.com/en/early-careers-uk',
     sourceUrl: 'https://jobs.sanofi.com/en/job/reading/regulatory-affairs-industrial-placement/2649/45583967936', sourceRemoved: '2026-12-11',
-    moreSources: ['https://jobs.sanofi.com/en/early-careers-uk'], lastVerified: VERIFIED,
+    moreSources: ['https://jobs.sanofi.com/en/early-careers-uk'], lastVerified: '2026-12-11',
     notes: 'Assessment days are in December 2026, so applications have probably closed.',
   },
   {
@@ -518,7 +518,7 @@ export const PROGRAMMES = [
     applicationSteps: [],
     applyUrl: 'https://jobs.sanofi.com/en/early-careers-uk',
     sourceUrl: 'https://jobs.sanofi.com/en/job/reading/pharmacovigilance-industrial-placement/2649/45583968448', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    moreSources: [], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'sanofi-clinical-project-assistant-2027',
@@ -536,7 +536,7 @@ export const PROGRAMMES = [
     applicationSteps: [],
     applyUrl: 'https://jobs.sanofi.com/en/early-careers-uk',
     sourceUrl: 'https://jobs.sanofi.com/en/job/reading/industrial-placement-clinical-project-assistant-cpa/2649/45574877888', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    moreSources: [], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'sanofi-supply-chain-placement-2027',
@@ -554,7 +554,7 @@ export const PROGRAMMES = [
     applicationSteps: [],
     applyUrl: 'https://jobs.sanofi.com/en/early-careers-uk',
     sourceUrl: 'https://jobs.sanofi.com/en/job/reading/supply-chain-industrial-placement-customer-fulfillment-and-demand-planning/2649/45567517376', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED, notes: '',
+    moreSources: [], lastVerified: '2026-12-11', notes: '',
   },
   {
     id: 'msd-clinical-research-placement-2027',
@@ -572,7 +572,7 @@ export const PROGRAMMES = [
     applicationSteps: ['Online application', 'Virtual conversation', 'Final assessment'],
     applyUrl: 'https://jobs.msd.com/gb/en/student-opportunities-uk-english-',
     sourceUrl: 'https://jobs.msd.com/gb/en/job/R418402/Student-Placement-Clinical-Research', sourceRemoved: '2026-12-11',
-    moreSources: ['https://jobs.msd.com/gb/en/student-opportunities-uk-english-'], lastVerified: VERIFIED,
+    moreSources: ['https://jobs.msd.com/gb/en/student-opportunities-uk-english-'], lastVerified: '2026-12-11',
     notes: 'A trainee clinical trial coordinator role. MSD says its student roles usually open in October.',
   },
   {
@@ -591,7 +591,7 @@ export const PROGRAMMES = [
     applicationSteps: ['Online application', 'Virtual conversation', 'Final assessment'],
     applyUrl: 'https://jobs.msd.com/gb/en/student-opportunities-uk-english-',
     sourceUrl: 'https://jobs.msd.com/gb/en/job/R418598/Student-Placement-Corporate-Affairs', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'Healthcare policy, communications and stakeholder work.',
   },
   {
@@ -629,7 +629,7 @@ export const PROGRAMMES = [
     applicationSteps: [],
     applyUrl: 'https://www.careers.jnj.com/en/jobs/r-103793/clinical-trial-assistant-student-placement/',
     sourceUrl: 'https://www.careers.jnj.com/en/jobs/r-103793/clinical-trial-assistant-student-placement/', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'Posted October 2026. Hybrid working. J&J is moving its High Wycombe and Wokingham offices to Maidenhead.',
   },
   {
@@ -915,7 +915,7 @@ export const PROGRAMMES = [
     applicationSteps: ['Online application (closed 1pm GMT, 13 November 2026)', 'Online assessments (due 20 November 2026)'],
     applyUrl: 'https://www.pgcareers.com/global/en/job/R000160058/Research-Development-Industrial-Placement-Associate-Researcher-BSc-2027',
     sourceUrl: 'https://www.pgcareers.com/global/en/job/R000160058/Research-Development-Industrial-Placement-Associate-Researcher-BSc-2027', sourceRemoved: '2026-12-11',
-    moreSources: [], lastVerified: VERIFIED,
+    moreSources: [], lastVerified: '2026-12-11',
     notes: 'Fabric and home care products. Not a medical company, but lab R&D that suits chemistry and biology students.',
   },
   {
@@ -1132,7 +1132,7 @@ export const PROGRAMMES = [
     applicationSteps: ['Online application with a full set of transcripts'],
     applyUrl: 'https://www.zs.com/careers/find-your-path/internships',
     sourceUrl: 'https://jobs.zs.com/jobs/68258?lang=en-us', sourceRemoved: '2026-12-11',
-    moreSources: ['https://www.zs.com/careers/find-your-path/internships'], lastVerified: VERIFIED,
+    moreSources: ['https://www.zs.com/careers/find-your-path/internships'], lastVerified: '2026-12-11',
     notes: 'ZS is a consulting firm that works mostly with pharma and life sciences companies.',
   },
   {

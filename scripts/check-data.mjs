@@ -29,7 +29,8 @@
 //      on Companies House. The key is read from the environment only (a repository
 //      secret in the weekly GitHub Action) and never printed.
 //   5. Programmes (programmes.js): required fields and allowed values, dates in the
-//      right format, closesDate not before opensDate, lastVerified within 60 days,
+//      right format, closesDate not before opensDate, lastVerified within 60 days
+//      and not before sourceRemoved,
 //      the application cycle not already over, and an early-careers page
 //      (careersHubUrl) with its source for every employer.
 
@@ -359,6 +360,9 @@ function checkProgramme(programme) {
   const closes = dateEdge(programme.closesDate, 'end');
   if (opens != null && closes != null && closes < opens) error(owner, `closesDate ${programme.closesDate} is before opensDate ${programme.opensDate}`);
   if (programme.sourceRemoved && !isIsoDate(programme.sourceRemoved)) error(owner, '`sourceRemoved` should be YYYY-MM-DD');
+  else if (programme.sourceRemoved && isIsoDate(programme.lastVerified) && programme.sourceRemoved > programme.lastVerified) {
+    error(owner, `\`sourceRemoved\` ${programme.sourceRemoved} is after \`lastVerified\` ${programme.lastVerified}: the check that found the advert gone is the latest check`);
+  }
   if (programme.lastVerified && !isIsoDate(programme.lastVerified)) error(owner, `\`lastVerified\` should be YYYY-MM-DD`);
   else if (programme.lastVerified) {
     const age = Math.floor((TODAY - Date.parse(`${programme.lastVerified}T00:00:00Z`)) / 86400000);
