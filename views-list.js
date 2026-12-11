@@ -56,7 +56,7 @@ export function renderRecentCards(companies) {
 // entry: the company's outreach tracker entry, shown as a badge when it is shortlisted.
 export function renderCompanyRow(company, starred, headingLevel = 3, entry = null) {
   const { estimate } = company;
-  return `<li class="company-row">
+  return `<li class="company-row field-${company.field}">
     <div class="company-cell">
       ${renderMonogram(company)}
       <div class="company-text">
@@ -76,8 +76,8 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
     </div>
     <div class="figures">
       <div class="figure-cell intern-cell"><span class="mobile-label">Internship chance</span>${renderInternFigure(company)}</div>
-      <div class="figure-cell potential-cell"><span class="mobile-label">Potential</span><span class="figure-value">${estimate.potential}</span>${renderBar(estimate.potential)}</div>
-      <div class="figure-cell confidence-cell"><span class="mobile-label">Confidence</span><span class="figure-value">${estimate.confidence}</span>${renderBar(estimate.confidence)}</div>
+      <div class="figure-cell potential-cell"><span class="mobile-label">Potential</span><span class="figure-value">${estimate.potential}</span>${renderBar(estimate.potential, 'potential')}</div>
+      <div class="figure-cell confidence-cell"><span class="mobile-label">Confidence</span><span class="figure-value">${estimate.confidence}</span>${renderBar(estimate.confidence, 'confidence')}</div>
     </div>
     <div class="star-cell">${renderStarButton(company, starred)}</div>
   </li>`;
@@ -104,10 +104,17 @@ function groupRuns(list, groupLabel) {
 
 export function renderEmptyState(total) {
   return `<div class="empty-state">
-    <span class="empty-icon">${icon('search-x')}</span>
-    <h3>No companies match</h3>
+    <svg class="empty-cell" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+      <circle class="empty-cell-halo" cx="80" cy="60" r="44"/>
+      <circle class="empty-cell-membrane" cx="80" cy="60" r="30"/>
+      <circle class="empty-cell-nucleus" cx="73" cy="55" r="10"/>
+      <circle class="empty-cell-dot" cx="93" cy="70" r="3.5"/>
+      <circle class="empty-cell-dot faint" cx="26" cy="24" r="2.5"/>
+      <circle class="empty-cell-dot faint" cx="138" cy="96" r="2"/>
+    </svg>
+    <h3>A lonely cell: no companies match</h3>
     <p>Try a shorter search, or clear the filters to see all ${total}.</p>
-    <button class="button" type="button" data-clear-filters>${icon('funnel-x')}Clear filters</button>
+    <button class="button primary" type="button" data-clear-filters>${icon('funnel-x')}Clear filters</button>
   </div>`;
 }
 

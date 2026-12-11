@@ -112,6 +112,83 @@ function renderList() {
     ? `<button class="quick-chip" type="button" aria-pressed="true" data-clear-investor title="Remove this filter">Backed by ${escapeHtml(investorsByKey.get(investor)?.name || investor)}${icon('x')}</button>`
     : '';
   byId('company-list').innerHTML = renderCompanyList(list, shortlist, { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker });
+  showFieldChips();
+  watchBars(byId('company-list'));
+}
+
+/* ---------- List motion ---------- */
+
+// Bars fill from zero the first time their row scrolls into view.
+const barObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('is-seen');
+    barObserver.unobserve(entry.target);
+  }
+}, { rootMargin: '0px 0px -40px 0px' }) : null;
+
+function watchBars(container) {
+  const rows = container.querySelectorAll('.company-row');
+  if (!barObserver || reducedMotion()) {
+    rows.forEach(row => row.classList.add('is-seen'));
+    return;
+  }
+  barObserver.disconnect();
+  rows.forEach(row => barObserver.observe(row));
+}
+
+// After a filter change the first rows fade and slide in, one after another. Only
+// the first 20, so the list stays instant with hundreds of companies.
+function staggerRows() {
+  if (reducedMotion()) return;
+  [...byId('company-list').querySelectorAll('.company-row')].slice(0, 20).forEach((row, index) => {
+    row.style.setProperty('--stagger', index);
+    row.classList.add('is-arriving');
+  });
+}
+
+/* ---------- Field chips (they set the hidden field menu) ---------- */
+
+function renderFieldChips() {
+  const counts = Object.fromEntries(Object.keys(FIELDS).map(field => [field, companies.filter(company => company.field === field).length]));
+  const chip = (field, label, count) => `<button class="field-chip${field ? ` field-${field}` : ' all-fields'}" type="button" data-field-chip="${field}" aria-pressed="false">`
+    + `${field ? '<span class="dot" aria-hidden="true"></span>' : ''}${escapeHtml(label)}<span class="chip-count">${count}</span></button>`;
+  byId('field-chips').innerHTML = chip('', 'All fields', companies.length)
+    + Object.entries(FIELDS).filter(([field]) => counts[field]).sort((a, b) => counts[b[0]] - counts[a[0]])
+      .map(([field, { label }]) => chip(field, label, counts[field])).join('');
+}
+
+function showFieldChips() {
+  const value = byId('filter-field').value;
+  byId('field-chips').querySelectorAll('[data-field-chip]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.fieldChip === value);
+  });
+}
+
+byId('field-chips').addEventListener('click', event => {
+  const button = event.target.closest('[data-field-chip]');
+  if (!button) return;
+  const field = button.dataset.fieldChip;
+  // Choosing the selected field again shows all fields.
+  byId('filter-field').value = byId('filter-field').value === field ? '' : field;
+  onFilterChange();
+});
+
+// The filter bar sticks under the header on wide screens; the list's column labels
+// stick under it, so they need its height. "is-stuck" adds the frosted background.
+function watchFilterBar() {
+  const bar = byId('filter-bar');
+  const sentinel = document.createElement('div');
+  sentinel.className = 'filter-bar-sentinel';
+  bar.before(sentinel);
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--filter-bar-height', `${bar.offsetHeight}px`);
+  }).observe(bar);
+  new IntersectionObserver(([entry]) => {
+    bar.classList.toggle('is-stuck', !entry.isIntersecting);
+    // The root reaches far below the screen, so the sentinel only leaves it by
+    // passing up under the header, however far one scroll jumps.
+  }, { rootMargin: `-${parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height'), 10) + 1}px 0px 100000px 0px` }).observe(sentinel);
 }
 
 // The hero, its dot field and "Recently funded" don't change with filters: drawn
@@ -521,6 +598,7 @@ function onFilterChange() {
   history.replaceState(null, '', hash);
   document.querySelector('[data-nav="list"]').setAttribute('href', hash);
   renderList();
+  staggerRows();
 }
 
 // Typing in the search box re-renders after a short pause; the menus re-render at once.
@@ -732,6 +810,8 @@ systemDark.addEventListener('change', showTheme);
 showTheme();
 
 fillFilterOptions();
+renderFieldChips();
+watchFilterBar();
 setupProgrammes(companies);
 showShortlistCount();
 updateSuggestionLink();
