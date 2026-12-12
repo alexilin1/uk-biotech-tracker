@@ -40,7 +40,34 @@ Company data comes from public funding announcements, university and incubator p
   - "Suggest a startup", which opens a pre-filled GitHub issue.
 - Light and dark mode, following the device until the switch in the header is used.
 
-Everything you add (shortlist, tracker, email details, theme, row density) stays in your browser's localStorage. Nothing is sent anywhere. Visits are counted with Vercel Web Analytics, which uses no cookies.
+Everything you add (shortlist, tracker, email details, theme, row density) stays in your browser's localStorage. Signing in is optional: it syncs your lists between devices. Visits are counted with Vercel Web Analytics, which uses no cookies. What the optional backend stores is on the Privacy page (`#/privacy`).
+
+## Architecture
+
+```
+ Browser (static files, no build step)
+ ├─ data.js, programmes.js, data/*.json ── curated data, always works
+ ├─ localStorage (bt-*) ────────────────── lists, answers, settings, always works
+ ├─ vendor/supabase-js.mjs ─────────────── sign-in + own rows, loaded only when needed
+ │        │                                     │
+ │        │ HTTPS (RLS: own rows only)          │ GET /api/live (cached 5 min)
+ │        ▼                                     │ POST /api/* (checked forms)
+ │   Supabase (London) ◄─── secret key ─── Vercel functions /api (London)
+ │   Postgres + Auth                        config · live · submit · founder ·
+ │   tables with RLS, public views          admin · account · subscribe · cron · updates
+ │                                               │            │
+ │                              Cloudflare Turnstile   Brevo (email)
+ │
+ GitHub Actions
+ ├─ Tests (every push): unit, browser (backend off + mocked), RLS + API on a local Supabase
+ ├─ Weekly data check (links, Companies House)
+ └─ Apply company updates (daily): approved corrections → data.js → pull request
+```
+
+- **The site never depends on the backend.** If `/api/config` says it isn't set up, or a call times out, backend features show "unavailable right now" and everything else carries on.
+- **Who can do what** is written down at the top of `supabase/migrations/20261212000000_foundation.sql`: row level security on every table; the browser reads and writes only its own quiz answers and tracker; the public reads only views of safe columns; every checked write goes through a function (captcha, rate limit, schema, HTML stripped, links only in link fields, length caps); admin decisions are checked on the server and logged.
+- **data.js and programmes.js stay the source of truth.** Founders' corrections become pull requests; only "open to interns", outcome summaries, events and counts are live data layered on top.
+- Setup is in [SETUP.md](SETUP.md).
 
 ## Files
 
@@ -68,6 +95,12 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
 - `scripts/check-data.mjs`: the data check (below). `scripts/link-check.mjs` opens one link and says what it found; the check uses it for every link.
 - `tests/e2e.mjs`: browser tests (below). `tests/link-check.mjs`: tests for the link checker, against a local server.
 - `research/`: the research database and how it was built (see `research/README.md`). `.vercelignore` leaves the working files out of the deployed site.
+- Backend (optional; see [SETUP.md](SETUP.md)):
+  - `backend.js`: loads `/api/config`, the vendored supabase-js (`vendor/`, rebuilt by `scripts/vendor-supabase.mjs`), sign-in, `/api` calls and cached live data. `captcha.js`: Cloudflare Turnstile. `account.js`: the account menu. `forms.js`: sending checked forms. `app-admin.js`: `#/admin`. `nav.js`: the mobile menu.
+  - `api/`: Vercel functions in plain Node (no dependencies). `api/_lib/` is shared code (not deployed as functions): settings, database calls, validation, captcha, rate limits. Hobby plans allow 12 functions, so related actions share one function.
+  - `supabase/migrations/`: the database, row level security and public views. `supabase/seed.sql`: the local seed. `supabase/templates/`: the sign-in email.
+  - `company-fields.js`: what founders can correct; `scripts/apply-updates.mjs` writes approved corrections into `data.js`.
+  - `scripts/dev-server.mjs`: the site plus `/api` locally.
 
 ## Run locally
 
@@ -142,6 +175,12 @@ To include the Companies House check, add your key as a repository secret named 
 npm install --no-save playwright && npx playwright install chromium
 node tests/e2e.mjs
 ```
+
+The backend has its own tests (they also run in GitHub Actions on every push):
+
+- `node --test tests/unit/*.test.mjs`: pure functions (e.g. applying corrections to `data.js`).
+- `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`).
+- With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 
 The tests serve the site themselves and run at 1440px and 390px, in light and dark mode. They check:
 

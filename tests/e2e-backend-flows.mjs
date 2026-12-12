@@ -1,0 +1,294 @@
+// The flows tests/e2e-backend.mjs runs, in each mode ('off', 'mock', 'local').
+// Each feature adds its checks to FLOWS below.
+
+import { readFile } from 'node:fs/promises';
+
+/* ---------- Test plumbing ---------- */
+
+// Cloudflare's script, replaced by one that passes at once with a unique token.
+const TURNSTILE_STUB = `(() => {
+  const widgets = [];
+  const issue = opts => setTimeout(() => opts.callback('pass-' + Date.now() + '-' + Math.random().toString(36).slice(2)), 20);
+  window.turnstile = {
+    render(el, opts) { widgets.push(opts); issue(opts); return widgets.length - 1; },
+    reset(id) { if (widgets[id]) issue(widgets[id]); },
+  };
+})();`;
+
+// The /api functions, answered in the browser for the mocked mode.
+function mockApi(env, state) {
+  const roleOf = request => {
+    const token = /^Bearer (.+)$/.exec(request.headers().authorization || '')?.[1];
+    const id = token && env.fake.users && [...env.fake.users.values()].find(user => env.fake.tables.profiles.some(p => p.id === user.id) && tokenOwner(token) === user.id);
+    return id || null;
+  };
+  const tokenOwner = token => {
+    try {
+      return JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).sub;
+    } catch {
+      return null;
+    }
+  };
+  return async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const name = url.pathname.replace('/api/', '');
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    const user = roleOf(request);
+    const body = request.postData() ? JSON.parse(request.postData()) : null;
+    state.calls.push({ name, method: request.method(), body });
+    if (name === 'config') return json(200, { configured: true, supabaseUrl: env.fake.url, publishableKey: 'sb_publishable_fake', turnstileSiteKey: '1x-test-site-key' });
+    if (name === 'live') return json(200, state.live);
+    if (name === 'submit') {
+      state.sent = (state.sent || 0) + 1;
+      if (state.sent > 10) return json(429, { error: 'Too many requests. Please wait an hour and try again.', code: 'rate_limited' });
+      if (!body.captchaToken?.startsWith('pass-')) return json(400, { error: 'The robot check failed or expired. Please try again.', code: 'captcha_failed' });
+      const handler = state.forms?.[body.form];
+      if (handler) return handler(body, user, json);
+      if (!/^https?:\/\//.test(body.sourceUrl || '')) return json(422, { error: 'Please check the form.', fields: { sourceUrl: 'Enter a full link starting with https://' } });
+      const row = { id: `s${state.suggestions.length + 1}`, type: body.form, payload: body, status: 'pending', created_at: new Date().toISOString() };
+      state.suggestions.push(row);
+      return json(201, { ok: true, id: row.id });
+    }
+    if (name === 'admin') {
+      if (!user) return json(401, { error: 'Please sign in first.' });
+      if (user.role !== 'admin') return json(403, { error: 'Admins only.' });
+      if (request.method() === 'GET') {
+        const queue = url.searchParams.get('queue');
+        if (queue === 'counts') return json(200, { counts: { suggestions: state.suggestions.filter(row => row.status === 'pending').length } });
+        if (queue === 'audit') return json(200, { rows: state.audit });
+        const rows = queue === 'suggestions' ? state.suggestions.filter(row => url.searchParams.get('show') === 'all' || row.status === 'pending') : (state.queues?.[queue] || []);
+        return json(200, { rows });
+      }
+      const row = [...state.suggestions, ...Object.values(state.queues || {}).flat()].find(item => item.id === body.id);
+      row.status = body.decision === 'approve' ? 'approved' : 'rejected';
+      state.audit.unshift({ id: state.audit.length + 1, at: new Date().toISOString(), action: `${body.queue}.${body.decision}`, target_table: body.queue, target_id: body.id, details: { note: body.note } });
+      return json(200, { ok: true, row });
+    }
+    if (name === 'account') {
+      if (!user) return json(401, { error: 'Please sign in first.' });
+      if (request.method() === 'GET') {
+        const own = table => env.fake.tables[table].filter(row => row.user_id === user.id);
+        return json(200, { exportedAt: new Date().toISOString(), account: { email: user.email, role: user.role }, forYouAnswers: own('student_prefs')[0] || null, tracker: own('tracker_items') });
+      }
+      if (body?.confirm !== 'delete my account') return json(400, { error: 'Type "delete my account" to confirm.' });
+      env.fake.users.delete(user.email);
+      for (const table of ['student_prefs', 'tracker_items']) env.fake.tables[table] = env.fake.tables[table].filter(row => row.user_id !== user.id);
+      env.fake.tables.profiles = env.fake.tables.profiles.filter(row => row.id !== user.id);
+      return json(200, { ok: true, deleted: true });
+    }
+    if (state.extra?.[name]) return state.extra[name](request, user, body, json, url);
+    return json(404, { error: 'Not found.' });
+  };
+}
+
+export async function newPage(browser, env, { width = 1280, scheme = 'light', state, storage, reducedMotion } = {}) {
+  const context = await browser.newContext({
+    viewport: { width, height: width > 600 ? 900 : 844 }, colorScheme: scheme, acceptDownloads: true,
+    reducedMotion: reducedMotion ? 'reduce' : 'no-preference',
+  });
+  await context.route('https://challenges.cloudflare.com/**', route => route.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STUB }));
+  if (env.mode === 'mock') await context.route(/\/api\/[a-z-]+(\?.*)?$/, mockApi(env, state));
+  if (storage) await context.addInitScript(values => { for (const [key, value] of Object.entries(values)) localStorage.setItem(key, JSON.stringify(value)); }, storage);
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', message => {
+    if (message.type() !== 'error' && message.type() !== 'warning') return;
+    // Expected HTTP refusals the tests provoke on purpose (401/403/422/429).
+    if (/Failed to load resource: the server responded with a status of (4\d\d)/.test(message.text())) return;
+    errors.push(message.text());
+  });
+  page.on('pageerror', error => errors.push(String(error)));
+  return { context, page, errors };
+}
+
+export const freshState = () => ({ calls: [], suggestions: [], audit: [], live: { openings: [], outcomes: [], events: [], stats: {} } });
+
+let emailCounter = 0;
+export const testEmail = prefix => `${prefix}-${Date.now()}-${emailCounter++}@example.test`;
+
+// The sign-in code: always 123456 in the mock; from the email catcher locally.
+async function codeFor(env, email) {
+  if (env.mode !== 'local') return '123456';
+  for (let i = 0; i < 40; i += 1) {
+    const list = await (await fetch(`${env.mailpit}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`)).json();
+    const message = list.messages?.[0];
+    if (message) {
+      const full = await (await fetch(`${env.mailpit}/api/v1/message/${message.ID}`)).json();
+      return /(\d{6})/.exec(full.Text)[1];
+    }
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  throw new Error(`No sign-in email for ${email}`);
+}
+
+export async function signIn(page, env, email) {
+  await page.click('#account-button');
+  await page.fill('#account-email', email);
+  await page.click('#email-form button[type="submit"]');
+  await page.waitForSelector('#account-code');
+  await page.fill('#account-code', await codeFor(env, email));
+  await page.click('#code-form button[type="submit"]');
+  await page.waitForSelector('.account-email');
+  await page.keyboard.press('Escape');
+}
+
+export async function makeAdmin(env, email) {
+  if (env.mode === 'mock') return env.fake.setRole(email, 'admin');
+  const { rest } = await import('./backend/helpers.mjs');
+  const users = await (await fetch(`${process.env.SUPABASE_URL}/auth/v1/admin/users?per_page=1000`, { headers: { apikey: process.env.SUPABASE_SECRET_KEY } })).json();
+  const user = users.users.find(item => item.email === email);
+  await rest('service', `profiles?id=eq.${user.id}`, { method: 'PATCH', body: { role: 'admin' } });
+}
+
+export const fitsScreen = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+/* ---------- Step 0: the backend foundation ---------- */
+
+async function foundationOff(browser, env, check) {
+  for (const width of [1280, 390]) {
+    const { page, errors, context } = await newPage(browser, env, { width, state: freshState() });
+    await page.goto(env.base);
+    await page.waitForTimeout(400);
+    await page.click('#account-button');
+    check(`${width} off: account menu says accounts are unavailable`, /unavailable right now/.test(await page.textContent('#account-body')));
+    await page.keyboard.press('Escape');
+    check(`${width} off: no "Send to us" without a backend`, await page.locator('#suggest-direct').isHidden());
+    await page.goto(`${env.base}#/admin`);
+    await page.waitForTimeout(300);
+    check(`${width} off: admin page shows the unavailable state`, /unavailable/.test(await page.textContent('#admin-content')));
+    await page.goto(`${env.base}#/privacy`);
+    await page.waitForTimeout(300);
+    check(`${width} off: privacy page fits the screen`, await fitsScreen(page));
+    // The tracker still works in localStorage.
+    await page.goto(`${env.base}#/`);
+    await page.locator('.company-row .star-button').first().click();
+    await page.reload();
+    check(`${width} off: shortlist still saved in this browser`, (await page.textContent('[data-shortlist-count]')).trim() === '1');
+    check(`${width} off: no console errors`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+}
+
+async function foundationOn(browser, env, check) {
+  const state = freshState();
+  const { page, errors, context } = await newPage(browser, env, { state });
+  await page.goto(env.base);
+  await page.waitForTimeout(400);
+
+  // Signing in: a wrong code, then the right one.
+  const email = testEmail('student');
+  await page.click('#account-button');
+  check(`${env.mode}: account menu offers optional sign-in`, /Sign in \(optional\)/.test(await page.textContent('#account-body')));
+  await page.fill('#account-email', email);
+  await page.click('#email-form button[type="submit"]');
+  await page.waitForSelector('#account-code');
+  await page.fill('#account-code', '000000');
+  await page.click('#code-form button[type="submit"]');
+  await page.waitForFunction(() => /wrong|expired/.test(document.getElementById('account-message').textContent));
+  check(`${env.mode}: a wrong code is refused with a clear message`, true);
+  await page.fill('#account-code', await codeFor(env, email));
+  await page.click('#code-form button[type="submit"]');
+  await page.waitForSelector('.account-email');
+  check(`${env.mode}: signed in with the emailed code`, (await page.textContent('.account-email')).includes(email));
+  await page.keyboard.press('Escape');
+  check(`${env.mode}: header shows the signed-in dot`, await page.locator('#account-button.is-signed-in').count() === 1);
+
+  // Session survives a reload.
+  await page.reload();
+  await page.waitForSelector('#account-button.is-signed-in', { timeout: 5000 }).catch(() => {});
+  check(`${env.mode}: still signed in after a reload`, await page.locator('#account-button.is-signed-in').count() === 1);
+
+  // Not an admin yet.
+  await page.goto(`${env.base}#/admin`);
+  await page.waitForFunction(() => /admin/i.test(document.getElementById('admin-content').textContent));
+  check(`${env.mode}: a student can't see the admin queues`, /isn’t an admin/.test(await page.textContent('#admin-content')));
+
+  // Suggest a startup: field error, then success.
+  await page.goto(`${env.base}#/method/suggest`);
+  await page.waitForSelector('#suggest-direct:not([hidden])');
+  const name = `E2E Bio ${Date.now()}`;
+  await page.fill('#suggest-name', name);
+  await page.fill('#suggest-link', 'not-a-link');
+  await page.click('#suggest-send');
+  await page.waitForFunction(() => /sourceUrl|link/.test(document.getElementById('suggest-status').textContent) && !/Sending/.test(document.getElementById('suggest-status').textContent));
+  check(`${env.mode}: a bad source link is flagged on its field`, await page.getAttribute('#suggest-link', 'aria-invalid') === 'true');
+  await page.fill('#suggest-link', 'https://example.org/news/e2e-bio');
+  await page.click('#suggest-send');
+  await page.waitForFunction(() => /Thanks/.test(document.getElementById('suggest-status').textContent));
+  check(`${env.mode}: suggestion sent`, true);
+
+  // Admin: approve it, see it in the audit log.
+  await makeAdmin(env, email);
+  await page.reload();
+  await page.goto(`${env.base}#/admin`);
+  await page.waitForSelector('[data-queue="suggestions"]');
+  await page.click('[data-queue="suggestions"]');
+  const item = page.locator('.admin-item', { hasText: name });
+  await item.waitFor();
+  await item.locator('input').fill('Checked the source');
+  await item.locator('[data-decide="approve"]').click();
+  await page.waitForFunction(() => /Saved/.test(document.getElementById('admin-message')?.textContent || ''));
+  check(`${env.mode}: admin approved the suggestion`, await page.locator('.admin-item', { hasText: name }).count() === 0);
+  await page.click('[data-queue="audit"]');
+  await page.waitForSelector('.audit-table');
+  check(`${env.mode}: the decision is in the audit log`, /suggestions\.approve/.test(await page.textContent('.audit-table')));
+
+  // Download my data, then delete the account.
+  await page.click('#account-button');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-download-data]')]);
+  const exported = JSON.parse(await readFile(await download.path(), 'utf8'));
+  check(`${env.mode}: "Download my data" has the account and this browser's data`, exported.account?.email === email && typeof exported.thisBrowser === 'object');
+  await page.click('.danger-zone summary');
+  await page.fill('#delete-confirm', 'nope');
+  await page.click('#delete-form button[type="submit"]');
+  check(`${env.mode}: deleting needs the exact phrase`, /Type/.test(await page.textContent('#account-message')));
+  await page.fill('#delete-confirm', 'delete my account');
+  await page.click('#delete-form button[type="submit"]');
+  await page.waitForFunction(() => /deleted/.test(document.getElementById('account-message').textContent));
+  check(`${env.mode}: account deleted and signed out`, await page.locator('#account-button.is-signed-in').count() === 0);
+  check(`${env.mode}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+
+  // Keyboard only: open the menu, move through it, close with Escape.
+  const keyboard = await newPage(browser, env, { state: freshState() });
+  await keyboard.page.goto(env.base);
+  await keyboard.page.focus('#account-button');
+  await keyboard.page.keyboard.press('Enter');
+  const focused = await keyboard.page.evaluate(() => document.activeElement?.id);
+  check(`${env.mode}: keyboard: the menu opens with focus inside`, focused === 'account-email', focused);
+  await keyboard.page.keyboard.press('Escape');
+  check(`${env.mode}: keyboard: Escape closes it and focus returns`, await keyboard.page.evaluate(() => document.activeElement?.id) === 'account-button');
+  await keyboard.context.close();
+
+  if (env.mode === 'mock') {
+    // Rate limit and a captcha failure, as the user sees them.
+    const limited = freshState();
+    limited.sent = 10;
+    const { page: p2, context: c2 } = await newPage(browser, env, { state: limited });
+    await p2.goto(`${env.base}#/method/suggest`);
+    await p2.waitForSelector('#suggest-direct:not([hidden])');
+    await p2.fill('#suggest-name', 'Limit Bio');
+    await p2.fill('#suggest-link', 'https://example.org/x');
+    await p2.click('#suggest-send');
+    await p2.waitForFunction(() => /Too many/.test(document.getElementById('suggest-status').textContent));
+    check('mock: the rate limit message is shown', true);
+    await c2.close();
+  }
+}
+
+export const FLOWS = [
+  ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
+];
+
+export async function checks(browser, env, check) {
+  for (const [name, byMode] of FLOWS) {
+    const flow = byMode[env.mode];
+    if (!flow) continue;
+    try {
+      await flow(browser, env, check);
+    } catch (error) {
+      check(`${env.mode}: ${name} flow ran to the end`, false, error.message.split('\n')[0]);
+    }
+  }
+}

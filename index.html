@@ -43,7 +43,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-membrane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="logo-nucleus"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f3fc"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="#141f3a"/><circle cx="16" cy="16" r="10" fill="none" stroke="url(#logo-membrane)" stroke-width="2.4"/><circle cx="13.5" cy="14.5" r="4.6" fill="url(#logo-nucleus)"/><circle cx="20" cy="19" r="1.7" fill="#f472b6"/><circle cx="19" cy="11.5" r="1.1" fill="#a78bfa"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
       <a href="#/programmes" data-nav="programmes">Internships<span class="nav-long">&nbsp;&amp; placements</span></a>
       <a class="nav-fields" href="#/fields" data-nav="fields">Fields</a>
@@ -52,8 +52,16 @@
       <a href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
+    <button class="theme-toggle account-button" id="account-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog" aria-label="Sign in" title="Sign in (optional)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg><span class="account-dot" aria-hidden="true"></span></button>
+    <button class="theme-toggle nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </header>
+
+<dialog class="sheet" id="account-dialog" aria-labelledby="account-title">
+  <button class="sheet-close" type="button" data-close-sheet aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+  <div id="account-body"></div>
+  <p class="sheet-message" id="account-message" role="status"></p>
+</dialog>
 
 <main id="main">
 
@@ -322,8 +330,84 @@
             <a class="button primary" id="suggest-issue" href="https://github.com/alexilin1/uk-biotech-tracker/issues/new?template=suggest-a-startup.md" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M8 12h8" /><path d="M12 8v8" /></svg>Suggest on GitHub</a>
             <p class="form-message">Opens github.com in a new tab. Nothing is sent until you submit the issue there.</p>
           </div>
+          <div class="send-direct" id="suggest-direct" hidden>
+            <p class="form-message">No GitHub account? Send it to us directly instead. An admin checks every suggestion before anything is added.</p>
+            <div class="captcha" id="suggest-captcha" hidden></div>
+            <div class="form-actions"><button class="button" type="button" id="suggest-send">Send to us</button></div>
+          </div>
+          <p class="form-status" id="suggest-status" role="status"></p>
         </form>
       </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="privacy" aria-labelledby="privacy-title" hidden>
+    <div class="container">
+      <div class="page-head">
+        <h1 class="display" id="privacy-title" tabindex="-1">Privacy</h1>
+        <p class="page-intro">What this site stores about you, why, where, for how long, and how to get a copy or delete it. In plain English, under UK GDPR.</p>
+      </div>
+      <div class="prose privacy">
+        <h2 id="privacy-short">The short version</h2>
+        <ul>
+          <li>You don’t need an account. Without one, everything you add stays in your own browser and nothing about you is sent to us.</li>
+          <li>If you sign in, we store your email address (to sign you in) and the things you choose to save or send. Nothing else about you: no name, university or CV.</li>
+          <li>Nothing personal is ever shown publicly. Outcome reports and tips appear only as anonymous counts or approved one-line tips.</li>
+          <li>Our database is in London (Supabase, AWS eu-west-2) and our server code runs in London (Vercel, lhr1).</li>
+          <li>You can download everything we hold about you, or delete your account and all of it, from the account menu (the person icon at the top right).</li>
+        </ul>
+
+        <h2 id="privacy-browser">In your browser only (no account needed)</h2>
+        <p>Your shortlist and outreach tracker, saved internships and placements, “For you” answers, email details for drafts, and display choices (theme, row density) are kept in your browser’s local storage. They never leave your device unless you sign in and they sync. Clear your browser’s site data to remove them. Use <strong>Download what this browser holds</strong> in the account menu for a copy.</p>
+
+        <h2 id="privacy-features">If you sign in or send a form</h2>
+        <div class="table-scroll">
+        <table class="privacy-table">
+          <thead><tr><th scope="col">Feature</th><th scope="col">What we store</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Account</th><td>Your email address (held by Supabase Auth), a random user id, your role (student, founder or admin), an optional display name, when you joined.</td><td>To sign you in with an emailed code.</td><td>Until you delete your account.</td></tr>
+            <tr><th scope="row">Synced list and applications</th><td>The companies and programmes you track, their status, the date it changed, and your notes.</td><td>To keep your list the same on your devices.</td><td>Until you remove the item or delete your account.</td></tr>
+            <tr><th scope="row">“For you” answers</th><td>Your quiz answers: course area, year, skills, interests, places, timing, visa need.</td><td>To rank results for you on any device.</td><td>Until you clear them or delete your account.</td></tr>
+            <tr><th scope="row">Outcome reports</th><td>Company, outcome, month, how you made contact, your year group and an optional tip. Stored under a one-way, salted code made from your user id, not your id itself.</td><td>To show other students how companies respond, only as counts once a company has 3+ approved reports.</td><td>Until you delete the report or your account.</td></tr>
+            <tr><th scope="row">Company claims (founders)</th><td>Which company, the domain of your work email (e.g. “example.bio”, not the whole address) and the claim’s status.</td><td>To check you work there before you can update the company’s page.</td><td>Until you delete your account; an admin may revoke a claim.</td></tr>
+            <tr><th scope="row">Corrections and “open to interns” (founders)</th><td>The changes you propose with their sources; whether you take interns, roles, timing, pay, how to apply, and an end date (at most 6 months).</td><td>To keep the company’s page right. Openings are public (without your name) until they expire or are withdrawn.</td><td>Openings end on their end date. Corrections are kept with the company’s history once merged.</td></tr>
+            <tr><th scope="row">Suggestions and suggested events</th><td>What you send in the form. If you’re signed in, it’s linked to your account so you can see it in your data download.</td><td>For an admin to check and, if it’s right, add to the site.</td><td>Pending ones are deleted with your account; approved ones become part of the site’s data.</td></tr>
+            <tr><th scope="row">Email digest</th><td>Your email address, whether you’ve confirmed it, and when we last sent to you. Not linked to an account.</td><td>To send the weekly “What’s new” email you asked for. We send nothing until you click the confirmation link.</td><td>Until you unsubscribe (link in every email), which deletes your address. Unconfirmed addresses are deleted after 7 days.</td></tr>
+            <tr><th scope="row">Abuse protection</th><td>A salted, one-way code made from your IP address, with a count of requests per hour.</td><td>To stop spam and floods (rate limits).</td><td>2 days.</td></tr>
+            <tr><th scope="row">Audit log</th><td>Admin decisions, claims and openings: the action, the record’s id and the time. No email addresses.</td><td>So every change to public information can be traced.</td><td>Up to 2 years.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="privacy-who">Who else handles it</h2>
+        <ul>
+          <li><strong>Supabase</strong> (database and sign-in), in London (AWS eu-west-2).</li>
+          <li><strong>Vercel</strong> hosts the site and runs our server code in London. Visits are counted with Vercel Web Analytics, which uses no cookies.</li>
+          <li><strong>Cloudflare Turnstile</strong> checks that forms and sign-ins come from a person. It sees your IP address and browser details when you open a form, under Cloudflare’s own privacy policy. It sets no tracking cookies.</li>
+          <li><strong>Our email provider</strong> sends sign-in codes and, if you asked for it, the digest. It sees your email address and the message.</li>
+        </ul>
+        <p>We don’t sell data, show ads or use tracking cookies. Supabase stores a sign-in token in your browser’s local storage while you’re signed in.</p>
+
+        <h2 id="privacy-rights">Your rights</h2>
+        <ul>
+          <li><strong>Get a copy</strong>: account menu → <em>Download my data (JSON)</em>.</li>
+          <li><strong>Delete everything</strong>: account menu → <em>Delete my account and data</em>. It takes effect at once.</li>
+          <li><strong>Delete one outcome report</strong>: from the company’s page or your list, while signed in.</li>
+          <li><strong>Stop the digest</strong>: the unsubscribe link in any digest email.</li>
+          <li>To correct something, ask a question or complain, open an issue on <a href="https://github.com/alexilin1/uk-biotech-tracker/issues" target="_blank" rel="noopener">GitHub</a>. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner’s Office</a>.</li>
+        </ul>
+        <p>Our lawful bases: your consent for the digest and for anything you choose to publish; for sign-in, syncing and forms, providing the service you ask for; and our legitimate interest in preventing abuse.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="admin" aria-labelledby="admin-title" hidden>
+    <div class="container">
+      <div class="page-head">
+        <h1 class="display" id="admin-title" tabindex="-1">Review queues</h1>
+        <p class="page-intro">Admins only. Every decision is checked on the server and written to the audit log.</p>
+      </div>
+      <div id="admin-content"></div>
     </div>
   </section>
 
@@ -335,8 +419,8 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a></p>
-    <p>Visits are counted with Vercel Web Analytics, which uses no cookies and stores nothing on your device. Your shortlist, notes and email details stay in your browser.</p>
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a> · <a href="#/privacy">Privacy</a></p>
+    <p>Visits are counted with Vercel Web Analytics, which uses no cookies and stores nothing on your device. Your shortlist, notes and email details stay in your browser unless you sign in to sync them.</p>
   </div>
 </footer>
 

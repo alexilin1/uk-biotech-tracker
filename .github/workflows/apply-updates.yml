@@ -1,0 +1,79 @@
+# Turns founder corrections an admin has approved into a pull request that
+# changes data.js. data.js stays the source of truth: nothing reaches the site
+# until a person merges the pull request.
+#
+# Runs daily, from "Run workflow", or at once when an admin approves a
+# correction (if GITHUB_DISPATCH_TOKEN is set in Vercel, /api/admin sends a
+# repository_dispatch).
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   SITE_URL       e.g. https://uk-biotech-tracker.vercel.app
+#   UPDATES_TOKEN  the same value as UPDATES_TOKEN in Vercel
+# and "Allow GitHub Actions to create and approve pull requests" switched on
+# (Settings > Actions > General). The database key never leaves Vercel.
+
+name: Apply company updates
+
+on:
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [company-updates-approved]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: apply-updates
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch approved updates
+        id: fetch
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          UPDATES_TOKEN: ${{ secrets.UPDATES_TOKEN }}
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$UPDATES_TOKEN" ]; then
+            echo "SITE_URL or UPDATES_TOKEN is not set: nothing to do."
+            echo "count=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          curl -fsS -H "Authorization: Bearer $UPDATES_TOKEN" "$SITE_URL/api/updates" -o updates.json
+          echo "count=$(node -e "console.log(JSON.parse(require('fs').readFileSync('updates.json','utf8')).updates.length)")" >> "$GITHUB_OUTPUT"
+
+      - name: Write them into data.js and check the data
+        if: steps.fetch.outputs.count != '0'
+        run: |
+          node scripts/apply-updates.mjs updates.json
+          node scripts/check-data.mjs --no-links --report data-check-report.md
+
+      - name: Open a pull request and mark the updates as applied
+        if: steps.fetch.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          UPDATES_TOKEN: ${{ secrets.UPDATES_TOKEN }}
+        run: |
+          branch="company-updates-$(date +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data.js
+          git commit -m "Apply approved founder corrections"
+          git push origin "$branch"
+          url=$(gh pr create --title "Founder corrections ($(date '+%d %b %Y'))" --body-file pr-body.md --head "$branch")
+          ids=$(node -e "console.log(JSON.stringify(require('fs').readFileSync('applied-ids.txt','utf8').split('\n').filter(Boolean)))")
+          curl -fsS -X POST -H "Authorization: Bearer $UPDATES_TOKEN" -H "Content-Type: application/json" \
+            -d "{\"ids\": $ids, \"ref\": \"$url\"}" "$SITE_URL/api/updates"

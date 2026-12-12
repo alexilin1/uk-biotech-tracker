@@ -1,0 +1,156 @@
+# Setting up the backend
+
+The site works without any of this: curated data comes from the repository, and accounts, live data and forms show "unavailable right now" until the steps below are done. Everything here uses free plans. No secret ever goes in the repository: each one is pasted into Supabase, Vercel or GitHub settings.
+
+You'll need about an hour. Do the steps in order.
+
+## 1. Create the Supabase project
+
+1. Sign up at [supabase.com](https://supabase.com) (the Free plan is enough) and click **New project**.
+2. Name: `uk-biotech-tracker`. Set a strong database password and keep it in your password manager.
+3. **Region: West EU (London)**, `eu-west-2`. The privacy page says data is stored in London, so pick this one.
+4. When it's ready, open **Project Settings → API Keys** and note:
+   - the **Project URL** (`https://<ref>.supabase.co`),
+   - the **publishable key** (`sb_publishable_…`): public, the browser uses it,
+   - the **secret key** (`sb_secret_…`): private, only Vercel gets it. (Older projects show `anon` and `service_role` instead; those work too.)
+
+## 2. Create the tables (run the migrations)
+
+With the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) (`npx supabase@3` works without installing):
+
+```bash
+npx supabase@3 login
+```
+
+```bash
+npx supabase@3 link --project-ref <ref>
+```
+
+```bash
+npx supabase@3 db push
+```
+
+This runs every file in `supabase/migrations/` in order. (Without the CLI: open **SQL Editor** in the dashboard and run each migration file's contents, oldest first.)
+
+Check: **Table Editor** lists `profiles`, `tracker_items`, `events` and the rest, each marked "RLS enabled".
+
+## 3. Create the robot check (Cloudflare Turnstile)
+
+1. Sign up at [dash.cloudflare.com](https://dash.cloudflare.com) (free) and open **Turnstile → Add widget**.
+2. Name: `UK Biotech Tracker`. Hostnames: `uk-biotech-tracker.vercel.app` (add your own domain too if you use one). Widget mode: **Managed**.
+3. Note the **site key** (public) and the **secret key** (private).
+
+## 4. Set up sending email (Brevo)
+
+Sign-in codes and the weekly digest need an email sender. Supabase's built-in sender only reaches your own team's addresses, 2 per hour, so it can't be used for real sign-ins.
+
+1. Sign up at [brevo.com](https://www.brevo.com) (Free plan: 300 emails a day).
+2. **Senders, domains & dedicated IPs → Senders → Add a sender**: use an address you own and confirm it from the email Brevo sends. If you own a domain, authenticate it under **Domains** too (better delivery; strongly recommended).
+3. **SMTP & API → SMTP**: note the SMTP server (`smtp-relay.brevo.com`, port `587`), your SMTP login, and **generate an SMTP key**. Supabase uses these for sign-in codes.
+4. **SMTP & API → API keys → Generate a new API key**. The digest uses it.
+
+(Alternative: [Resend](https://resend.com), 3,000 emails a month and 100 a day free, but it needs a domain you own. Use its SMTP settings in step 5 and set `EMAIL_PROVIDER=resend` in step 6.)
+
+## 5. Configure sign-in in Supabase
+
+In the Supabase dashboard:
+
+1. **Authentication → URL Configuration**
+   - Site URL: `https://uk-biotech-tracker.vercel.app`
+   - Redirect URLs: `https://uk-biotech-tracker.vercel.app/` (and `http://127.0.0.1:3000/` for local testing)
+2. **Authentication → Sign In / Providers → Email**: keep Email enabled. Nothing else to change: sign-in is by emailed code only, and the site never asks for a password.
+3. **Authentication → Emails → SMTP Settings → Enable custom SMTP**: host `smtp-relay.brevo.com`, port `587`, username = your Brevo SMTP login, password = the SMTP key, sender email = the sender you confirmed, sender name `UK Biotech Tracker`.
+4. **Authentication → Emails → Templates → Magic link** (and **Confirm signup**): subject `Your UK Biotech Tracker sign-in code`; paste the body of `supabase/templates/magic_link.html`. It contains the 6-digit code (`{{ .Token }}`) as well as the link.
+5. **Authentication → Rate Limits**: emails sent per hour: 30 is fine to start (each sign-in is one email; Brevo's 300/day is shared with the digest).
+6. **Authentication → Attack Protection → Enable CAPTCHA protection**: provider **Turnstile**, paste the Turnstile **secret key**.
+
+## 6. Set the Vercel environment variables
+
+In Vercel: your project → **Settings → Environment Variables**. Add each for **Production** (and Preview if you use previews):
+
+| Name | Value |
+| --- | --- |
+| `SUPABASE_URL` | the Project URL from step 1 |
+| `SUPABASE_PUBLISHABLE_KEY` | the publishable key |
+| `SUPABASE_SECRET_KEY` | the secret key (keep it secret: it bypasses row level security) |
+| `HASH_SALT` | a long random string, e.g. from `openssl rand -hex 32`. Never change it: outcome reports are found by it |
+| `TURNSTILE_SITE_KEY` | the Turnstile site key |
+| `TURNSTILE_SECRET_KEY` | the Turnstile secret key |
+| `EMAIL_PROVIDER` | `brevo` (or `resend`) |
+| `EMAIL_API_KEY` | the Brevo API key (or Resend API key) |
+| `EMAIL_FROM` | `UK Biotech Tracker <the-sender-you-confirmed@…>` |
+| `SITE_URL` | `https://uk-biotech-tracker.vercel.app` |
+| `CRON_SECRET` | a long random string. Vercel sends it to `/api/cron` every day |
+| `UPDATES_TOKEN` | a long random string. The GitHub Action uses it to fetch approved corrections |
+| `GITHUB_DISPATCH_TOKEN` | optional: a fine-grained GitHub token for this repository only, with **Contents: read and write**, so an approval starts the pull request at once. Without it, the Action runs daily |
+
+Then **Deployments → … → Redeploy** so the functions pick them up.
+
+Check: `https://uk-biotech-tracker.vercel.app/api/config` shows `"configured": true`.
+
+## 7. Set up the GitHub Action for corrections
+
+In GitHub: the repository → **Settings**:
+
+1. **Secrets and variables → Actions → New repository secret**:
+   - `SITE_URL` = `https://uk-biotech-tracker.vercel.app`
+   - `UPDATES_TOKEN` = the same value as in Vercel
+2. **Actions → General → Workflow permissions**: tick **Allow GitHub Actions to create and approve pull requests**.
+
+## 8. Make yourself an admin
+
+1. On the live site, click the person icon (top right), sign in with your email and the code you're sent.
+2. In Supabase: **SQL Editor**, run (with your address):
+
+   ```sql
+   update public.profiles set role = 'admin'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+
+3. Reload the site. The account menu now has **Admin: review queues** (`#/admin`).
+
+Nobody can make themselves an admin from the site: the role column can't be changed from the browser.
+
+## 9. Load the researched events
+
+The daily cron copies `data/events.json` into the database. To do it at once, open **Vercel → your project → Settings → Cron Jobs** and click **Run** next to `/api/cron`.
+
+## 10. Check it all
+
+- `/api/config` says `"configured": true`.
+- Signing in emails you a code, and the account menu shows your email.
+- **Download my data** gives a JSON file; **Delete my account and data** removes it (try with a second address).
+- **Method → Suggest a startup → Send to us** arrives in `#/admin`.
+
+## Keeping it free
+
+- Supabase pauses a Free project after a week with no activity. The daily cron (`/api/cron`) queries the database, which counts as activity.
+- See README → "Free tiers and limits" for each service's limits and when we'd reach them.
+
+## Local development
+
+```bash
+npx supabase@3 start
+```
+
+```bash
+cp .env.example .env.local
+```
+
+Fill `.env.local` from `npx supabase@3 status` (the publishable and secret keys), then:
+
+```bash
+node scripts/dev-server.mjs
+```
+
+The site is at `http://127.0.0.1:3000/` with the functions on `/api`. Sign-in emails land in the local email catcher at `http://127.0.0.1:54324`. Without a Turnstile key, local forms skip the robot check (it can't be skipped in production).
+
+Tests:
+
+```bash
+node --test --test-concurrency=1 tests/backend/*.test.mjs
+```
+
+```bash
+E2E_SUPABASE=1 node tests/e2e-backend.mjs
+```

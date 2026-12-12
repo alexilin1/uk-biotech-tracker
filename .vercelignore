@@ -7,3 +7,7 @@ tests
 
 # Raw notes from the programmes research.
 research/programmes/work
+
+# Backend source and tests: not served as files.
+supabase
+.env.local

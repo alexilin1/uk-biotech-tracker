@@ -38,21 +38,12 @@ try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 }
 
-// A tiny static server. The analytics script Vercel serves is stubbed out.
-const server = http.createServer(async (request, response) => {
-  const path = decodeURIComponent(new URL(request.url, 'http://x').pathname);
-  if (path === '/_vercel/insights/script.js') {
-    response.writeHead(200, { 'content-type': 'text/javascript' }).end('');
-    return;
-  }
-  const file = normalize(join(root, path === '/' ? 'index.html' : path));
-  if (!file.startsWith(root)) return response.writeHead(403).end();
-  try {
-    response.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' }).end(await readFile(file));
-  } catch {
-    response.writeHead(404).end();
-  }
-});
+// The site and its /api functions, as scripts/dev-server.mjs serves them. With
+// no Supabase settings in the environment, the backend reports "not set up",
+// as it would on Vercel before setup: these tests check the site without it.
+for (const name of ['SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'SUPABASE_SECRET_KEY', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'HASH_SALT']) delete process.env[name];
+const { createServer } = await import('../scripts/dev-server.mjs');
+const server = createServer();
 let base = process.env.E2E_BASE;
 if (base) server.close();
 else {

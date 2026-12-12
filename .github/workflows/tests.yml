@@ -1,0 +1,61 @@
+# Runs on every push and pull request:
+#   - site: the data check (no network), unit tests, the browser tests with the
+#     backend switched off and mocked, and the link checker's own tests;
+#   - backend: a local Supabase in Docker with our migrations, then the row
+#     level security proof, the /api security tests and the browser tests
+#     against the real local stack.
+# Nothing here touches the real Supabase project or needs any secret.
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright (tests only; the site has no dependencies)
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Data check
+        run: node scripts/check-data.mjs --no-links
+      - name: Unit tests
+        run: node --test tests/unit/*.test.mjs
+      - name: Browser tests, backend off
+        run: node tests/e2e.mjs
+      - name: Browser tests, backend mocked
+        run: node tests/e2e-backend.mjs
+      - name: Link checker tests
+        run: node tests/link-check.mjs
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+      - name: Start a local Supabase with our migrations
+        run: supabase start -x studio,imgproxy,vector,logflare,realtime,storage-api,edge-runtime,supavisor,postgres-meta
+      - name: Row level security and /api tests
+        run: node --test --test-concurrency=1 tests/backend/*.test.mjs
+      - name: Install Playwright
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Browser tests against the local Supabase
+        run: E2E_SUPABASE=1 node tests/e2e-backend.mjs
+      - name: Stop Supabase
+        if: always()
+        run: supabase stop --no-backup

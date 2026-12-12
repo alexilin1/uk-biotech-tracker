@@ -26,6 +26,11 @@ import { investorIndex } from './investors.js';
 import { renderInvestorsView } from './views-investors.js';
 import { companyCsvRows } from './export.js';
 import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes } from './app-programmes.js';
+import { startBackend } from './backend.js';
+import { setupAccount } from './account.js';
+import { showAdmin } from './app-admin.js';
+import { setupSuggestionSend } from './forms.js';
+import { setupNav } from './nav.js';
 
 /* ---------- Data ---------- */
 
@@ -391,6 +396,8 @@ const VIEWS = {
     return 'Method';
   },
   company: ({ slug }) => renderCompanyView(slug),
+  privacy: () => 'Privacy',
+  admin: () => showAdmin(),
 };
 
 /* ---------- Routing ---------- */
@@ -422,6 +429,8 @@ function parseHash() {
   if (parts[0] === 'programmes') return parseProgrammesHash(parts, query);
   if (parts[0] === 'investors') return { view: 'investors' };
   if (parts[0] === 'method') return { view: 'method', section: parts[1] };
+  if (parts[0] === 'privacy') return { view: 'privacy', section: parts[1] };
+  if (parts[0] === 'admin') return { view: 'admin' };
   return { view: 'list', query };
 }
 
@@ -504,7 +513,7 @@ function routeNow(fade) {
   document.title = title ? `${title} · ${SITE_NAME}` : HOME_TITLE;
   if (fade && changedPage && !isFirstRoute) playEntrance(document.querySelector(`[data-view="${page.view}"]`));
 
-  const target = page.section && byId(`method-${page.section}`);
+  const target = page.section && byId(`${page.view}-${page.section}`);
   if (target) {
     target.scrollIntoView({ behavior: 'instant' });
     return;
@@ -934,3 +943,7 @@ countUp(byId('hero-raised'), Math.round(raisedIn2026() / 1e6), millions => `£${
 countUp(byId('hero-cities'), cityCount());
 window.addEventListener('hashchange', route);
 route();
+setupNav();
+setupAccount();
+setupSuggestionSend();
+startBackend();

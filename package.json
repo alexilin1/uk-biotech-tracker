@@ -1,0 +1,15 @@
+{
+  "name": "uk-biotech-tracker",
+  "private": true,
+  "type": "module",
+  "description": "Static site (no build step) plus plain Node functions in /api. No dependencies are installed for the site or the functions.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "check": "node scripts/check-data.mjs --no-links",
+    "test": "node --test tests/unit/*.test.mjs && node tests/e2e.mjs && node tests/link-check.mjs && node tests/e2e-backend.mjs",
+    "test:backend": "node --test --test-concurrency=1 tests/backend/*.test.mjs && E2E_SUPABASE=1 node tests/e2e-backend.mjs"
+  }
+}
