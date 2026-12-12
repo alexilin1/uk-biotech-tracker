@@ -98,6 +98,18 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
 - **data.js and programmes.js stay the source of truth.** Founders' corrections become pull requests; only "open to interns", outcome summaries, events and counts are live data layered on top.
 - Setup is in [SETUP.md](SETUP.md).
 
+## Free tiers and limits
+
+Checked 12 Dec 2026. Free tiers change, so check each pricing page once a year.
+
+| Service | What we use it for | Free allowance | When we'd reach it |
+| --- | --- | --- | --- |
+| [Supabase Free](https://supabase.com/pricing), London | accounts, tracker sync, submissions, reports, audit log | 500 MB database per project, 50,000 monthly active users, 5 GB egress + 5 GB cached egress a month, 2 projects. Paused after 7 days without activity | A user's synced tracker is a few KB, so the database lasts well past 50,000 accounts. Egress first: about 10,000 active signed-in users a month. The daily cron keeps the project from pausing |
+| [Vercel Hobby](https://vercel.com/docs/plans/hobby), `lhr1` | the static site, 10 `/api` functions, the daily cron | 100 GB Fast Data Transfer, 1M function invocations, 4 hours of Active CPU a month; at most 12 functions. When a limit is hit, the project is **paused** (not billed) | A first visit is about 330 KB gzipped (repeat visits far less), so roughly 300,000 visits a month. `/api/config` and `/api/live` are cached at the edge (5–10 minutes), so invocations stay low. Hobby is for non-commercial use only |
+| [Cloudflare Turnstile Free](https://developers.cloudflare.com/turnstile/plans/) | robot check on sign-in and forms | unlimited challenges in Managed mode, up to 20 widgets, 10 hostnames per widget | Not in practice: we use one widget |
+| [Brevo Free](https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans) | sign-in codes (through Supabase SMTP) and the weekly digest | 300 emails a day | **The first limit we'd hit.** The digest sends at most 250 a day (`DAILY_CAP` in `api/_lib/digest.js`) and sends the rest the next day, so with 1,000 subscribers a Monday digest takes 4 days. Sign-ins are capped at 30 an hour in Supabase. Next step: Resend's free plan as well (100 a day), or Brevo's paid plan |
+| GitHub | code, Actions (data checks, What's new, corrections pull requests) | Actions minutes are free for public repositories | No limit we'd reach |
+
 ## Files
 
 - `index.html`: page markup, and the meta and sharing tags.
