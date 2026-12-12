@@ -29,6 +29,11 @@
 //               "Registered office", "Based at <campus>", or why it's blank
 // statusNote    Anything a reader should know first, e.g. possibly dormant
 //
+// skills        Skills a student could bring, for the "For you" match: any of
+//               wet-lab, cell-culture, molecular-biology, chemistry, data-python,
+//               ai-ml, business, communication. Written by scripts/tag-skills.mjs
+//               from data/skill-keywords.json; don't edit by hand.
+//
 // Freshness (scripts/check-data.mjs checks these):
 // lastVerified  Date the record was last checked against its sources, YYYY-MM-DD
 // dateAdded     Date the company was added to the tracker, YYYY-MM-DD. Companies
@@ -55,6 +60,7 @@ export const COMPANIES = [
   {
     name: "Octopath AI",
     slug: "octopath-ai",
+    skills: ["data-python", "ai-ml"],
     description: "AI that analyses every cell in a cancer pathology slide, instead of estimating from a few areas",
     field: "ai",
     city: "London",
@@ -81,6 +87,7 @@ export const COMPANIES = [
   {
     name: "EpilepsyGTx",
     slug: "epilepsygtx",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "One-off gene therapy for drug-resistant focal epilepsy, heading into Phase 1/2a trials",
     field: "gene",
     city: "London",
@@ -102,6 +109,7 @@ export const COMPANIES = [
   {
     name: "Houdini Bio",
     slug: "houdini-bio",
+    skills: ["wet-lab", "cell-culture", "molecular-biology", "ai-ml"],
     description: "Machine learning that checks a gene therapy's genetic sequence before it reaches patients, to make it work better and last longer",
     field: "gene",
     city: "Cambridge",
@@ -128,6 +136,7 @@ export const COMPANIES = [
   {
     name: "Cambiotics",
     slug: "cambiotics",
+    skills: ["wet-lab", "chemistry", "business"],
     description: "Probiotics designed to help reduce PFAS \"forever chemicals\" in the body, with a first US clinical trial and product launch planned",
     field: "micro",
     city: "Cambridge",
@@ -153,6 +162,7 @@ export const COMPANIES = [
   {
     name: "CardiaTec",
     slug: "cardiatec",
+    skills: ["data-python", "ai-ml"],
     description: "AI to find new drug targets for heart disease",
     field: "ai",
     city: "Cambridge",
@@ -179,6 +189,7 @@ export const COMPANIES = [
   {
     name: "Tolemy Bio",
     slug: "tolemy-bio",
+    skills: ["cell-culture", "data-python", "ai-ml"],
     description: "Orbit, an AI \"control panel\" that helps scientists understand and steer cell-based products",
     field: "ai",
     city: "Cambridge (team partly in Barcelona)",
@@ -207,6 +218,7 @@ export const COMPANIES = [
   {
     name: "Ambitious Bio",
     slug: "ambitious-bio",
+    skills: ["molecular-biology", "data-python", "ai-ml"],
     description: "Mapping human proteins at scale to create data for AI models",
     field: "ai",
     city: "Cambridge",
@@ -230,6 +242,7 @@ export const COMPANIES = [
   {
     name: "OutSee",
     slug: "outsee",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Genomics-led drug discovery, with a strategic alliance with o2h discovery",
     field: "ther",
     city: "Cambridge",
@@ -254,6 +267,7 @@ export const COMPANIES = [
   {
     name: "CamGene Therapeutics",
     slug: "camgene-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "RNA therapeutics for hearing loss",
     field: "ther",
     city: "Cambridge",
@@ -280,6 +294,7 @@ export const COMPANIES = [
   {
     name: "BioTryp Therapeutics",
     slug: "biotryp-therapeutics",
+    skills: ["wet-lab", "chemistry"],
     description: "Compounds that stop harmful bacterial biofilms from forming",
     field: "ther",
     city: "Cambridge",
@@ -308,6 +323,7 @@ export const COMPANIES = [
   {
     name: "Siftr Bio",
     slug: "siftr-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Making antibody-drug conjugate cancer drugs more precise",
     field: "ther",
     city: "London",
@@ -334,6 +350,7 @@ export const COMPANIES = [
   {
     name: "NK:IO",
     slug: "nk-io",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Natural killer cell therapy for solid tumours, starting with ovarian cancer",
     field: "gene",
     city: "London",
@@ -358,6 +375,7 @@ export const COMPANIES = [
   {
     name: "Korecyte Bio",
     slug: "korecyte-bio",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "CAR-T cell platform for solid tumours",
     field: "gene",
     city: "London",
@@ -386,6 +404,7 @@ export const COMPANIES = [
   {
     name: "Big Picture Bio",
     slug: "big-picture-bio",
+    skills: ["cell-culture", "data-python", "ai-ml"],
     description: "An AI model of tumours and immune cells that designs cancer drug combinations",
     field: "ai",
     city: "London",
@@ -410,6 +429,7 @@ export const COMPANIES = [
   {
     name: "Outpost Bio",
     slug: "outpost-bio",
+    skills: ["wet-lab", "ai-ml", "business"],
     description: "AI models of human microbiology for drug and consumer product research",
     field: "micro",
     city: "London and Boston",
@@ -438,6 +458,7 @@ export const COMPANIES = [
   {
     name: "Kiin Bio",
     slug: "kiin-bio",
+    skills: ["data-python", "ai-ml"],
     description: "An AI \"virtual scientist\" platform for drug discovery",
     field: "ai",
     city: "London",
@@ -463,6 +484,7 @@ export const COMPANIES = [
   {
     name: "Sable Bio",
     slug: "sable-bio",
+    skills: ["data-python", "ai-ml"],
     description: "AI that flags drug-target safety risks early in discovery",
     field: "ai",
     city: "London",
@@ -491,6 +513,7 @@ export const COMPANIES = [
   {
     name: "Neobe Therapeutics",
     slug: "neobe-therapeutics",
+    skills: ["wet-lab"],
     description: "Engineered bacteria that make cancer treatments work better",
     field: "ther",
     city: "UK",
@@ -517,6 +540,7 @@ export const COMPANIES = [
   {
     name: "Entelo Bio",
     slug: "entelo-bio",
+    skills: ["data-python", "ai-ml"],
     description: "AI and biology of movement and ageing, to improve physical resilience",
     field: "ai",
     city: "London",
@@ -542,6 +566,7 @@ export const COMPANIES = [
   {
     name: "Respiro Diagnostics",
     slug: "respiro-diagnostics",
+    skills: ["wet-lab"],
     description: "Breath test for lung cancer and other lung diseases",
     field: "dx",
     city: "UK",
@@ -566,6 +591,7 @@ export const COMPANIES = [
   {
     name: "Imperagen",
     slug: "imperagen",
+    skills: ["wet-lab", "molecular-biology", "ai-ml"],
     description: "AI and quantum physics to engineer enzymes that work in real-world conditions",
     field: "ind",
     city: "Manchester",
@@ -594,6 +620,7 @@ export const COMPANIES = [
   {
     name: "Cytotrait",
     slug: "cytotrait",
+    skills: ["wet-lab"],
     description: "New crop traits for food security, starting with wheat, maize, potato and canola",
     field: "ind",
     city: "Manchester",
@@ -618,6 +645,7 @@ export const COMPANIES = [
   {
     name: "BIOCAPTIVA",
     slug: "biocaptiva",
+    skills: ["wet-lab", "business"],
     description: "Liquid biopsy technology, with a first product launched in the US",
     field: "dx",
     city: "Edinburgh",
@@ -644,6 +672,7 @@ export const COMPANIES = [
   {
     name: "Concinnity Genetics",
     slug: "concinnity-genetics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Gene control systems for cell and gene therapies",
     field: "gene",
     city: "Edinburgh",
@@ -670,6 +699,7 @@ export const COMPANIES = [
   {
     name: "Glox Therapeutics",
     slug: "glox-therapeutics",
+    skills: ["wet-lab"],
     description: "Precise antibiotic therapies against antimicrobial resistance",
     field: "ther",
     city: "Oxford and Glasgow",
@@ -696,6 +726,7 @@ export const COMPANIES = [
   {
     name: "Kodiform Therapeutics",
     slug: "kodiform-therapeutics",
+    skills: ["wet-lab"],
     description: "New cancer therapeutics",
     field: "ther",
     city: "London and Oxford",
@@ -718,6 +749,7 @@ export const COMPANIES = [
   {
     name: "Singula Bio",
     slug: "singula-bio",
+    skills: ["wet-lab"],
     description: "Treatments for hard-to-treat solid cancers such as ovarian cancer",
     field: "ther",
     city: "Oxford",
@@ -740,6 +772,7 @@ export const COMPANIES = [
   {
     name: "Orfonyx Bio",
     slug: "orfonyx-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Therapeutics that work by increasing levels of a missing protein",
     field: "ther",
     city: "Oxford",
@@ -762,6 +795,7 @@ export const COMPANIES = [
   {
     name: "Sandbox Bioscience",
     slug: "sandbox-bioscience",
+    skills: ["wet-lab"],
     description: "Biotech start-up founded by virology experts",
     field: "ther",
     city: "Oxford",
@@ -784,6 +818,7 @@ export const COMPANIES = [
   {
     name: "Scarlet Therapeutics",
     slug: "scarlet-therapeutics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "A platform for making therapeutic red blood cells, starting with rare metabolic diseases",
     field: "gene",
     city: "Bristol",
@@ -808,6 +843,7 @@ export const COMPANIES = [
   {
     name: "CellVoyant",
     slug: "cellvoyant",
+    skills: ["cell-culture", "data-python", "ai-ml"],
     description: "AI and imaging to make developing stem cell therapies faster and cheaper",
     field: "ai",
     city: "Bristol",
@@ -835,6 +871,7 @@ export const COMPANIES = [
   {
     name: "TileBio",
     slug: "tilebio",
+    skills: ["wet-lab", "ai-ml"],
     description: "AI that learns the \"language of cancer\" from medical images to speed up diagnosis",
     field: "dx",
     city: "Glasgow",
@@ -863,6 +900,7 @@ export const COMPANIES = [
   {
     name: "Entourage AI",
     slug: "entourage-ai",
+    skills: ["wet-lab"],
     description: "Proteomics-based \"aging clock\" and organ health tests for longevity",
     field: "dx",
     city: "Glasgow",
@@ -886,6 +924,7 @@ export const COMPANIES = [
   {
     name: "Glen Clova Scientific",
     slug: "glen-clova-scientific",
+    skills: ["wet-lab"],
     description: "Virus-like-particle biologic drugs for eczema, asthma and other inflammatory conditions",
     field: "ther",
     city: "Dundee",
@@ -912,6 +951,7 @@ export const COMPANIES = [
   {
     name: "Re-Aim Therapeutics",
     slug: "re-aim-therapeutics",
+    skills: ["wet-lab", "cell-culture"],
     description: "Functional cures for T cell-driven autoimmune diseases",
     field: "ther",
     city: "Oxford",
@@ -936,6 +976,7 @@ export const COMPANIES = [
   {
     name: "Recondria Therapeutics",
     slug: "recondria-therapeutics",
+    skills: ["wet-lab"],
     description: "Mitochondrial transplantation therapies",
     field: "ther",
     city: "Oxford",
@@ -958,6 +999,7 @@ export const COMPANIES = [
   {
     name: "Biotix",
     slug: "biotix",
+    skills: ["wet-lab", "ai-ml"],
     description: "AI-enabled drug discovery for inflammatory skin conditions, built on the skin microbiome",
     field: "micro",
     city: "Oxford",
@@ -980,6 +1022,7 @@ export const COMPANIES = [
   {
     name: "Eterna Biologics",
     slug: "eterna-biologics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "RNA medicines",
     field: "ther",
     city: "Oxford",
@@ -1004,6 +1047,7 @@ export const COMPANIES = [
   {
     name: "Helical",
     slug: "helical",
+    skills: ["wet-lab", "data-python", "ai-ml"],
     description: "A \"virtual AI lab\" for pharmaceutical drug programmes",
     field: "ai",
     city: "London",
@@ -1031,6 +1075,7 @@ export const COMPANIES = [
   {
     name: "Scindo",
     slug: "scindo",
+    skills: ["wet-lab", "molecular-biology", "ai-ml"],
     description: "AI-powered enzyme discovery and design",
     field: "ind",
     city: "UK",
@@ -1057,6 +1102,7 @@ export const COMPANIES = [
   {
     name: "Imphatec",
     slug: "imphatec",
+    skills: ["wet-lab"],
     description: "Synthetic-biology drug implants designed to replace daily pills",
     field: "ther",
     city: "UK",
@@ -1083,6 +1129,7 @@ export const COMPANIES = [
   {
     name: "Syntato",
     slug: "syntato",
+    skills: ["wet-lab"],
     description: "Chromosome engineering in crops",
     field: "ind",
     city: "London",
@@ -1105,6 +1152,7 @@ export const COMPANIES = [
   {
     name: "Tagomics",
     slug: "tagomics",
+    skills: ["wet-lab", "business"],
     description: "LiquiPath, a blood-based platform for non-invasive disease insight, launched in August 2026",
     field: "dx",
     city: "Cambridge",
@@ -1131,6 +1179,7 @@ export const COMPANIES = [
   {
     name: "Silvia Bio",
     slug: "silvia-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Faster, cheaper manufacturing of complex medicines such as gene therapies",
     field: "ind",
     city: "Sheffield",
@@ -1157,6 +1206,7 @@ export const COMPANIES = [
   {
     name: "Healome Therapeutics",
     slug: "healome-therapeutics",
+    skills: ["wet-lab"],
     description: "Eye drop technology for debilitating eye conditions",
     field: "ther",
     city: "Birmingham",
@@ -1183,6 +1233,7 @@ export const COMPANIES = [
   {
     name: "Forge Genetics",
     slug: "forge-genetics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "A new gene-editing tool",
     field: "gene",
     city: "Nottingham",
@@ -1209,6 +1260,7 @@ export const COMPANIES = [
   {
     name: "QMatter",
     slug: "qmatter",
+    skills: ["wet-lab"],
     description: "Liquid biopsy technology for early cancer detection",
     field: "dx",
     city: "Edinburgh",
@@ -1230,6 +1282,7 @@ export const COMPANIES = [
   {
     name: "BiotaLife Healthcare",
     slug: "biotalife-healthcare",
+    skills: ["wet-lab", "chemistry", "business"],
     description: "Microbiome-first products for women's intimate health",
     field: "micro",
     city: "London",
@@ -1252,6 +1305,7 @@ export const COMPANIES = [
   {
     name: "Bloomsbury Genetic Therapies",
     slug: "bloomsbury-genetic-therapies",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Curative gene therapies",
     field: "gene",
     city: "London",
@@ -1274,6 +1328,7 @@ export const COMPANIES = [
   {
     name: "Axovia Therapeutics",
     slug: "axovia-therapeutics",
+    skills: ["wet-lab", "molecular-biology", "business"],
     description: "Medicines for ciliopathies, a group of rare genetic diseases",
     field: "ther",
     city: "London",
@@ -1301,6 +1356,7 @@ export const COMPANIES = [
   {
     name: "Nuclide Therapeutics",
     slug: "nuclide-therapeutics",
+    skills: ["wet-lab"],
     description: "Finding and targeting therapy-resistant cancers",
     field: "ther",
     city: "London",
@@ -1327,6 +1383,7 @@ export const COMPANIES = [
   {
     name: "Prosemble",
     slug: "prosemble",
+    skills: ["wet-lab", "chemistry", "ai-ml"],
     description: "Nanoparticle and AI drug discovery, starting with EGFR-positive lung cancer",
     field: "ther",
     city: "London",
@@ -1348,6 +1405,7 @@ export const COMPANIES = [
   {
     name: "Orthogonal Peptides",
     slug: "orthogonal-peptides",
+    skills: ["wet-lab", "chemistry"],
     description: "Discovering, developing and sustainably manufacturing peptide medicines",
     field: "ther",
     city: "London",
@@ -1376,6 +1434,7 @@ export const COMPANIES = [
   {
     name: "Neela Biotech",
     slug: "neela-biotech",
+    skills: ["wet-lab", "ai-ml"],
     description: "AI-guided microbes that turn food, farm and forestry waste into ingredients for sustainable aviation fuel",
     field: "ind",
     city: "Cambridge",
@@ -1402,6 +1461,7 @@ export const COMPANIES = [
   {
     name: "52North",
     slug: "52north",
+    skills: ["wet-lab"],
     description: "Neutrocheck, a finger-prick blood test to spot sepsis risk in chemotherapy patients",
     field: "dx",
     city: "Cambridge",
@@ -1429,6 +1489,7 @@ export const COMPANIES = [
   {
     name: "PharmEnable",
     slug: "pharmenable",
+    skills: ["wet-lab", "chemistry"],
     description: "Chemistry-led drug discovery, moving into drug development",
     field: "ther",
     city: "Cambridge",
@@ -1457,6 +1518,7 @@ export const COMPANIES = [
   {
     name: "Semarion",
     slug: "semarion",
+    skills: ["wet-lab", "cell-culture", "chemistry"],
     description: "A cell assay platform combining materials engineering and cell biology for drug screening",
     field: "tools",
     city: "Cambridge",
@@ -1485,6 +1547,7 @@ export const COMPANIES = [
   {
     name: "Yellowstone Biosciences",
     slug: "yellowstone-biosciences",
+    skills: ["wet-lab", "cell-culture", "molecular-biology", "business"],
     description: "T-cell therapies that target common cancer proteins",
     field: "gene",
     city: "Oxford",
@@ -1509,6 +1572,7 @@ export const COMPANIES = [
   {
     name: "Icosphere Biosciences",
     slug: "icosphere-biosciences",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Gene therapy",
     field: "gene",
     city: "Oxford",
@@ -1531,6 +1595,7 @@ export const COMPANIES = [
   {
     name: "Cirrus Therapeutics",
     slug: "cirrus-therapeutics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Gene and cell therapies for blinding eye diseases such as dry AMD",
     field: "gene",
     city: "Bristol",
@@ -1556,6 +1621,7 @@ export const COMPANIES = [
   {
     name: "NunaBio",
     slug: "nunabio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Next-generation enzymatic DNA manufacturing",
     field: "ind",
     city: "Newcastle",
@@ -1580,6 +1646,7 @@ export const COMPANIES = [
   {
     name: "Atelerix",
     slug: "atelerix",
+    skills: ["wet-lab"],
     description: "Technology for storing and transporting biological samples",
     field: "tools",
     city: "Newcastle",
@@ -1608,6 +1675,7 @@ export const COMPANIES = [
   {
     name: "MetalloBio",
     slug: "metallobio",
+    skills: ["wet-lab", "chemistry"],
     description: "New antibacterial compounds against antibiotic resistance",
     field: "ther",
     city: "Sheffield",
@@ -1634,6 +1702,7 @@ export const COMPANIES = [
   {
     name: "Sulantrix",
     slug: "sulantrix",
+    skills: ["wet-lab"],
     description: "Cancer therapies aimed at a new class of targets called pseudokinases",
     field: "ther",
     city: "Liverpool",
@@ -1660,6 +1729,7 @@ export const COMPANIES = [
   {
     name: "Awen Oncology",
     slug: "awen-oncology",
+    skills: ["wet-lab"],
     description: "Next-generation cancer treatments",
     field: "ther",
     city: "Anglesey",
@@ -1684,6 +1754,7 @@ export const COMPANIES = [
   {
     name: "Ternary Therapeutics",
     slug: "ternary-therapeutics",
+    skills: ["molecular-biology", "data-python", "ai-ml"],
     description: "An AI platform designing \"molecular glue\" drugs that make two proteins bind",
     field: "ai",
     city: "UK",
@@ -1710,6 +1781,7 @@ export const COMPANIES = [
   {
     name: "17Cicada",
     slug: "17cicada",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Sustainable synthesis of Hyaluronic Acid via engineered strains of non-pathogenic bacteria - from carbon dioxide and waste feedstock to low-cost, sustainable, and waste-free Hyaluronic Acid for cosmetics, medicine, and nutraceuticals”",
     field: "ind",
     city: "Cambridge",
@@ -1737,6 +1809,7 @@ export const COMPANIES = [
   {
     name: "4D Medicine",
     slug: "4d-medicine",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Alternative lab establishment for lumpectomy device project”",
     field: "other",
     city: "Nottingham",
@@ -1767,6 +1840,7 @@ export const COMPANIES = [
   {
     name: "Accession Therapeutics",
     slug: "accession-therapeutics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Focus: immunology/inflammation, virology, oncology (BIA directory)",
     field: "gene",
     city: "Oxford",
@@ -1796,6 +1870,7 @@ export const COMPANIES = [
   {
     name: "Acionna Therapeutics",
     slug: "acionna-therapeutics",
+    skills: ["wet-lab"],
     description: "Targets the brain's neuroimmune system to develop Alzheimer's treatments",
     field: "ther",
     city: "Huntingdon",
@@ -1819,6 +1894,7 @@ export const COMPANIES = [
   {
     name: "Adendra Therapeutics",
     slug: "adendra-therapeutics",
+    skills: ["wet-lab"],
     description: "Therapies built on dendritic cells",
     field: "ther",
     city: "London",
@@ -1846,6 +1922,7 @@ export const COMPANIES = [
   {
     name: "Alceus Biosciences",
     slug: "alceus-biosciences",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “Development of cell-encoded therapeutics for advanced solid cancers”",
     field: "gene",
     city: "Cambridge",
@@ -1871,6 +1948,7 @@ export const COMPANIES = [
   {
     name: "Alchemab Therapeutics",
     slug: "alchemab-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Focus: neurology, oncology, central nervous system (BIA directory). UKRI-funded project: “Novel protective 'self'-antibodies for disease modification in Huntington’s Disease”",
     field: "ther",
     city: "London",
@@ -1902,6 +1980,7 @@ export const COMPANIES = [
   {
     name: "Alive Labs",
     slug: "alive-labs",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Bio-Cladding - harmonising nature and architecture to improve the living conditions of urban environments”",
     field: "ind",
     city: "London",
@@ -1929,6 +2008,7 @@ export const COMPANIES = [
   {
     name: "AlphaVectors Biotech",
     slug: "alphavectors-biotech",
+    skills: ["wet-lab"],
     description: "Focus: all therapeutic areas, deep biotech (BIA directory)",
     field: "ther",
     city: "London",
@@ -1952,6 +2032,7 @@ export const COMPANIES = [
   {
     name: "ALTx Therapeutics",
     slug: "altx-therapeutics",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Huntingdon",
@@ -1975,6 +2056,7 @@ export const COMPANIES = [
   {
     name: "AlveoGene",
     slug: "alveogene",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Inhaled gene therapy aimed at rare lung diseases",
     field: "gene",
     city: "Oxford",
@@ -2003,6 +2085,7 @@ export const COMPANIES = [
   {
     name: "AminoAnalytica",
     slug: "aminoanalytica",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Molecular diagnostics",
     field: "dx",
     city: "London",
@@ -2030,6 +2113,7 @@ export const COMPANIES = [
   {
     name: "Amply Discovery",
     slug: "amply-discovery",
+    skills: ["data-python", "ai-ml"],
     description: "AI drug discovery",
     field: "ai",
     city: "Belfast",
@@ -2059,6 +2143,7 @@ export const COMPANIES = [
   {
     name: "Anomer Bio",
     slug: "anomer-bio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Smart synthetic monosaccharides to edit immunity and fibrosis”",
     field: "ther",
     city: "Oakham",
@@ -2085,6 +2170,7 @@ export const COMPANIES = [
   {
     name: "Antibody Design",
     slug: "antibody-design",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "dx",
     city: "London",
@@ -2113,6 +2199,7 @@ export const COMPANIES = [
   {
     name: "Antigenesis Biologics",
     slug: "antigenesis-biologics",
+    skills: ["wet-lab", "molecular-biology", "chemistry"],
     description: "UKRI-funded project: “Development of a new therapeutic antibody discovery platform using peptide-mRNA Nanoparticles”",
     field: "ther",
     city: "Belfast",
@@ -2138,6 +2225,7 @@ export const COMPANIES = [
   {
     name: "Apeikon Therapeutics",
     slug: "apeikon-therapeutics",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Image-guided, focused ultrasound-triggered drug delivery technology for brain cancers”",
     field: "ther",
     city: "London",
@@ -2166,6 +2254,7 @@ export const COMPANIES = [
   {
     name: "APIS Assay Technologies",
     slug: "apis-assay-technologies",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “The Development and Validation of Technology for Time Critical Genomic Testing (DEVOTE) Programme [Extension]”",
     field: "dx",
     city: "Manchester",
@@ -2197,6 +2286,7 @@ export const COMPANIES = [
   {
     name: "Apobec Discovery",
     slug: "apobec-discovery",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Development of novel drugs against an untreated common target in multiple cancers”",
     field: "ther",
     city: "Cambridge",
@@ -2225,6 +2315,7 @@ export const COMPANIES = [
   {
     name: "ArcitekBio",
     slug: "arcitekbio",
+    skills: ["wet-lab", "business"],
     description: "UKRI-funded project: “XyloPrO-CX – Xylitol Process Optimisation for enhanced Consumer eXperience”",
     field: "ind",
     city: "Aberystwyth",
@@ -2252,6 +2343,7 @@ export const COMPANIES = [
   {
     name: "Arden Biotechnology",
     slug: "arden-biotechnology",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Financial Extension to Project: Novel Biocontrol to Combat Clostridium Perfringens in Poultry Flocks (Phagiotic)”",
     field: "ind",
     city: "Birmingham",
@@ -2278,6 +2370,7 @@ export const COMPANIES = [
   {
     name: "Ascent RNA",
     slug: "ascent-rna",
+    skills: ["wet-lab", "data-python"],
     description: "Registered for data processing and hosting; no public description found yet",
     field: "ther",
     city: "Edinburgh",
@@ -2301,6 +2394,7 @@ export const COMPANIES = [
   {
     name: "AssureDrop",
     slug: "assuredrop",
+    skills: ["cell-culture", "data-python"],
     description: "Focus: stem cells/regenerative medicine, oncology (BIA directory)",
     field: "ai",
     city: "London",
@@ -2328,6 +2422,7 @@ export const COMPANIES = [
   {
     name: "AstronauTx",
     slug: "astronautx",
+    skills: ["wet-lab", "chemistry"],
     description: "Focus: small molecules, dementia, drug discovery (BIA directory). UKRI-funded project: “Improving slow wave sleep and glymphatic flow in dementia”",
     field: "ther",
     city: "",
@@ -2359,6 +2454,7 @@ export const COMPANIES = [
   {
     name: "Aureum Diagnostics",
     slug: "aureum-diagnostics",
+    skills: ["wet-lab"],
     description: "Diagnostics",
     field: "dx",
     city: "London",
@@ -2390,6 +2486,7 @@ export const COMPANIES = [
   {
     name: "Avigen",
     slug: "avigen",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Avigen, Accelerating Immunotherapy Development”",
     field: "ther",
     city: "London",
@@ -2420,6 +2517,7 @@ export const COMPANIES = [
   {
     name: "Axiom Therapeutics",
     slug: "axiom-therapeutics",
+    skills: ["data-python", "ai-ml"],
     description: "UKRI-funded project: “AI-Powered Computational Validation of Covalent Drug Discovery for Undruggable Cancer Targets”",
     field: "ai",
     city: "London",
@@ -2446,6 +2544,7 @@ export const COMPANIES = [
   {
     name: "Bactery",
     slug: "bactery",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Bactery: soil-rechargeable batteries for precision agriculture”",
     field: "ind",
     city: "Bristol",
@@ -2470,6 +2569,7 @@ export const COMPANIES = [
   {
     name: "Bactobio",
     slug: "bactobio",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “High-throughput identification of antibiotic compounds targeting P. aeruginosa”",
     field: "ther",
     city: "London",
@@ -2501,6 +2601,7 @@ export const COMPANIES = [
   {
     name: "BASE Rx",
     slug: "base-rx",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Cambridge",
@@ -2524,6 +2625,7 @@ export const COMPANIES = [
   {
     name: "Better Dairy",
     slug: "better-dairy",
+    skills: ["wet-lab"],
     description: "Precision fermentation dairy",
     field: "ind",
     city: "London",
@@ -2553,6 +2655,7 @@ export const COMPANIES = [
   {
     name: "Beyond Blood Diagnostics",
     slug: "beyond-blood-diagnostics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “R&D safe & convenient home based blood cell counting system for the improved response to chronic disease management”",
     field: "dx",
     city: "London",
@@ -2582,6 +2685,7 @@ export const COMPANIES = [
   {
     name: "Biocentis",
     slug: "biocentis",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ind",
     city: "London",
@@ -2610,6 +2714,7 @@ export const COMPANIES = [
   {
     name: "BioCera Medical",
     slug: "biocera-medical",
+    skills: [],
     description: "UKRI-funded project: “Resorbable Magnesium Implants with Antibacterial Surface REMAGIS”",
     field: "other",
     city: "Cambridge",
@@ -2635,6 +2740,7 @@ export const COMPANIES = [
   {
     name: "BioCortex",
     slug: "biocortex",
+    skills: ["data-python"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ai",
     city: "London",
@@ -2659,6 +2765,7 @@ export const COMPANIES = [
   {
     name: "Biofidelity",
     slug: "biofidelity",
+    skills: ["wet-lab", "molecular-biology", "chemistry"],
     description: "UKRI-funded project: “Novel PPL-based chemistry platform and workflow for ultra-sensitive, low cost detection of gene targets”",
     field: "dx",
     city: "Cambridge",
@@ -2689,6 +2796,7 @@ export const COMPANIES = [
   {
     name: "Biohabit",
     slug: "biohabit",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Investigating the clinical utility of a novel oral fluid heart failure point-of-care test”",
     field: "dx",
     city: "Liverpool",
@@ -2715,6 +2823,7 @@ export const COMPANIES = [
   {
     name: "BioMara",
     slug: "biomara",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “INNOSEA: INNOvative Seaweed Extraction & Application”",
     field: "ind",
     city: "Edinburgh",
@@ -2744,6 +2853,7 @@ export const COMPANIES = [
   {
     name: "Biomavericks",
     slug: "biomavericks",
+    skills: ["wet-lab", "data-python"],
     description: "UKRI-funded project: “Developing profiles for early pancreatic cancer through bioinformatics analysis”",
     field: "dx",
     city: "London",
@@ -2773,6 +2883,7 @@ export const COMPANIES = [
   {
     name: "Biomex",
     slug: "biomex",
+    skills: ["data-python", "ai-ml"],
     description: "UKRI-funded project: “ZAPPT – An AI-powered tool for reduced OA knee pain”",
     field: "ai",
     city: "London",
@@ -2804,6 +2915,7 @@ export const COMPANIES = [
   {
     name: "BioOrbit",
     slug: "bioorbit",
+    skills: ["wet-lab"],
     description: "Focus: CDMO (BIA directory)",
     field: "ind",
     city: "London",
@@ -2831,6 +2943,7 @@ export const COMPANIES = [
   {
     name: "Biotech Research Park",
     slug: "biotech-research-park",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “OpenCell: SARS-CoV-2 CONTAIN mobile testing labs”",
     field: "tools",
     city: "London",
@@ -2855,6 +2968,7 @@ export const COMPANIES = [
   {
     name: "Biotica Chemicals",
     slug: "biotica-chemicals",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Environmentally friendly new biodegradable plant-based polymer resin to coat nitrogen fertiliser for a controlled extended nutrients release”",
     field: "ind",
     city: "Wolverhampton",
@@ -2880,6 +2994,7 @@ export const COMPANIES = [
   {
     name: "Biotip",
     slug: "biotip",
+    skills: ["wet-lab", "business"],
     description: "UKRI-funded project: “A-ROAD TRL4 to TRL7 prototype to commercial ready”",
     field: "dx",
     city: "London",
@@ -2905,6 +3020,7 @@ export const COMPANIES = [
   {
     name: "Biozeroc",
     slug: "biozeroc",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “World’s First On-site Integration of BioConcrete Manufacturing”",
     field: "ind",
     city: "Cambridge",
@@ -2935,6 +3051,7 @@ export const COMPANIES = [
   {
     name: "Bitrobius Genetics",
     slug: "bitrobius-genetics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Focus: musculoskeletal disorders, engineered biology (BIA directory). UKRI-funded project: “Intercellular transfer of therapeutic DNA for gene and cancer therapies”",
     field: "gene",
     city: "Alderley Park",
@@ -2964,6 +3081,7 @@ export const COMPANIES = [
   {
     name: "Blue Beagle Bio",
     slug: "blue-beagle-bio",
+    skills: ["wet-lab", "molecular-biology", "chemistry", "business"],
     description: "UKRI-funded project: “Fast-Track Novel Gene Synthesis Method for Near-Term Market Launch”",
     field: "tools",
     city: "London",
@@ -2988,6 +3106,7 @@ export const COMPANIES = [
   {
     name: "Boobybiome",
     slug: "boobybiome",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “A device for supporting the breast milk microbiome”",
     field: "micro",
     city: "London",
@@ -3017,6 +3136,7 @@ export const COMPANIES = [
   {
     name: "Bright Biotech",
     slug: "bright-biotech",
+    skills: ["wet-lab", "cell-culture"],
     description: "Focus: stem cells/regenerative medicine, agricultural, translational medicine (BIA directory)",
     field: "ind",
     city: "Manchester",
@@ -3046,6 +3166,7 @@ export const COMPANIES = [
   {
     name: "Brigid Bio",
     slug: "brigid-bio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Brigid Bio – Developing novel, safe and life-saving anti-fungal therapies tailored for patients with complex co-morbidities”",
     field: "ther",
     city: "Aberdeen",
@@ -3070,6 +3191,7 @@ export const COMPANIES = [
   {
     name: "Broken String Biosciences",
     slug: "broken-string-biosciences",
+    skills: ["wet-lab", "ai-ml"],
     description: "UKRI-funded project: “Safe-Guide AI”",
     field: "tools",
     city: "Cambridge",
@@ -3100,6 +3222,7 @@ export const COMPANIES = [
   {
     name: "BugBiome",
     slug: "bugbiome",
+    skills: ["wet-lab"],
     description: "Microbial insecticides",
     field: "ind",
     city: "Norwich",
@@ -3127,6 +3250,7 @@ export const COMPANIES = [
   {
     name: "Cambridge RNA Technologies",
     slug: "cambridge-rna-technologies",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “Development of long lasting RNAs for in vivo T-cell engineering in Cancer”",
     field: "gene",
     city: "Cambridge",
@@ -3151,6 +3275,7 @@ export const COMPANIES = [
   {
     name: "CamMed Therapeutics",
     slug: "cammed-therapeutics",
+    skills: ["wet-lab", "chemistry"],
     description: "Therapeutics company at Stevenage Bioscience Catalyst; closed a pre-seed round",
     field: "ther",
     city: "Stevenage",
@@ -3181,6 +3306,7 @@ export const COMPANIES = [
   {
     name: "Carcinotech",
     slug: "carcinotech",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “3D Printed Cancer Models for Pre-clinical Research”",
     field: "tools",
     city: "Edinburgh",
@@ -3208,6 +3334,7 @@ export const COMPANIES = [
   {
     name: "CC Biotech",
     slug: "cc-biotech",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Continuity Grant for Project 105472/37800”",
     field: "tools",
     city: "Cambridge",
@@ -3233,6 +3360,7 @@ export const COMPANIES = [
   {
     name: "CCI Photonics",
     slug: "cci-photonics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “CCI Photonics – Lets save a life in 15 minutes: Rapid detection of antimicrobial resistant infectious diseases”",
     field: "dx",
     city: "Daresbury",
@@ -3261,6 +3389,7 @@ export const COMPANIES = [
   {
     name: "CDotBio",
     slug: "cdotbio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Novel system for adapting crop plants to the changing environment”",
     field: "ind",
     city: "Bristol",
@@ -3289,6 +3418,7 @@ export const COMPANIES = [
   {
     name: "Cellestial Health",
     slug: "cellestial-health",
+    skills: ["wet-lab"],
     description: "Focus: immunology/inflammation, neurology, drug discovery (BIA directory)",
     field: "ther",
     city: "Cambridge",
@@ -3314,6 +3444,7 @@ export const COMPANIES = [
   {
     name: "Cellexcel",
     slug: "cellexcel",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Hemp-based composite with enhanced water resistance”",
     field: "ind",
     city: "Norwich",
@@ -3344,6 +3475,7 @@ export const COMPANIES = [
   {
     name: "Cellinta",
     slug: "cellinta",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ind",
     city: "London",
@@ -3368,6 +3500,7 @@ export const COMPANIES = [
   {
     name: "Cellsway",
     slug: "cellsway",
+    skills: ["wet-lab"],
     description: "Registered for making electronic measuring and testing equipment; no public description found yet",
     field: "ind",
     city: "London",
@@ -3392,6 +3525,7 @@ export const COMPANIES = [
   {
     name: "Cellular Origins",
     slug: "cellular-origins",
+    skills: ["wet-lab", "cell-culture", "data-python"],
     description: "Focus: stem cells/regenerative medicine, ATMP (BIA directory). UKRI-funded project: “Realising Full Robotic Automation for Industrial Advanced Therapy Manufacturing; Expanding Constellation Functionality at the Catapult Digital and Automation Test Beds”",
     field: "tools",
     city: "Stevenage",
@@ -3423,6 +3557,7 @@ export const COMPANIES = [
   {
     name: "CFDX",
     slug: "cfdx",
+    skills: ["wet-lab", "molecular-biology", "ai-ml"],
     description: "UKRI-funded project: “A liquid biopsy platform technology to transform dementia clinical biomarkers using advanced deep learning”",
     field: "dx",
     city: "London",
@@ -3448,6 +3583,7 @@ export const COMPANIES = [
   {
     name: "Change Bio",
     slug: "change-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ind",
     city: "Huntingdon",
@@ -3479,6 +3615,7 @@ export const COMPANIES = [
   {
     name: "Chestnut Bio Polymers",
     slug: "chestnut-bio-polymers",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Mainstreaming Biopolymers on Teesside”",
     field: "ind",
     city: "Darlington",
@@ -3504,6 +3641,7 @@ export const COMPANIES = [
   {
     name: "Clean Food Group",
     slug: "clean-food-group",
+    skills: ["wet-lab"],
     description: "Yeast oil fermentation",
     field: "ind",
     city: "London",
@@ -3531,6 +3669,7 @@ export const COMPANIES = [
   {
     name: "Coding Bio",
     slug: "coding-bio",
+    skills: ["wet-lab", "cell-culture", "molecular-biology", "ai-ml"],
     description: "UKRI-funded project: “Development of Machine Learning tools for in silicon chimeric antigen receptor (CAR) design”",
     field: "gene",
     city: "Oxford",
@@ -3560,6 +3699,7 @@ export const COMPANIES = [
   {
     name: "Combinate Therapeutics",
     slug: "combinate-therapeutics",
+    skills: ["data-python", "ai-ml"],
     description: "UKRI-funded project: “Accelerating Combination Drug Discovery for Obesity with AI”",
     field: "ai",
     city: "Cambridge",
@@ -3584,6 +3724,7 @@ export const COMPANIES = [
   {
     name: "Concert Bio",
     slug: "concert-bio",
+    skills: ["wet-lab"],
     description: "Focus: deep biotech (BIA directory). UKRI-funded project: “Understanding and exploiting a nitrogen-fixing endophyte for enhancing sustainability and productivity of vertical farming”",
     field: "ind",
     city: "London",
@@ -3613,6 +3754,7 @@ export const COMPANIES = [
   {
     name: "CONCR",
     slug: "concr",
+    skills: ["data-python"],
     description: "Focus: oncology, other (BIA directory)",
     field: "ai",
     city: "London",
@@ -3642,6 +3784,7 @@ export const COMPANIES = [
   {
     name: "Constructive Biology",
     slug: "constructive-biology",
+    skills: ["wet-lab", "chemistry"],
     description: "Focus: immunology/inflammation, engineered biology, diabetes (BIA directory). UKRI-funded project: “Establishing a sustainability assessment framework for recombinant peptide biomanufacturing”",
     field: "ind",
     city: "London",
@@ -3673,6 +3816,7 @@ export const COMPANIES = [
   {
     name: "Copner Biotech",
     slug: "copner-biotech",
+    skills: ["wet-lab", "data-python"],
     description: "UKRI-funded project: “The development of a novel inkjet bioprinter and software operating system, enabling high precision next generation 3D bioprinting”",
     field: "tools",
     city: "Abergavenny",
@@ -3701,6 +3845,7 @@ export const COMPANIES = [
   {
     name: "Corryn Biotechnologies",
     slug: "corryn-biotechnologies",
+    skills: [],
     description: "UKRI-funded project: “Advanced Wound Healing Dressings with Active Indicatior of Bacterial Infection”",
     field: "other",
     city: "Swansea",
@@ -3729,6 +3874,7 @@ export const COMPANIES = [
   {
     name: "Cosyne Therapeutics",
     slug: "cosyne-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Commercialising the Next Generation of Synthetic Lethality: preclinical validation of lead drug-targets and discovery platform”",
     field: "ther",
     city: "London",
@@ -3753,6 +3899,7 @@ export const COMPANIES = [
   {
     name: "Crane Biosciences",
     slug: "crane-biosciences",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “SpyTCR-RBNP - Engineering a highly targeted and biocompatible drug delivery system for solid cancer treatment”",
     field: "ther",
     city: "London",
@@ -3777,6 +3924,7 @@ export const COMPANIES = [
   {
     name: "Creasallis",
     slug: "creasallis",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Investigation of CreaTap Antibody Penetration in Ovarian, Gastric and Breast Cancers”",
     field: "ther",
     city: "Cambridge",
@@ -3803,6 +3951,7 @@ export const COMPANIES = [
   {
     name: "Cresco Biotech",
     slug: "cresco-biotech",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Feasibility study into methods for improving the scalability of MICP (Microbially Induced Calcite Precipitation) for the production of Low carbon Precast Tiles and internal cladding systems”",
     field: "ind",
     city: "Montgomery",
@@ -3827,6 +3976,7 @@ export const COMPANIES = [
   {
     name: "Crobio",
     slug: "crobio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Enhanced microbes for sustainable agriculture”",
     field: "ind",
     city: "Alderley Park",
@@ -3855,6 +4005,7 @@ export const COMPANIES = [
   {
     name: "Crucible Therapeutics",
     slug: "crucible-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Therapies for genetic neurological diseases",
     field: "ther",
     city: "Sheffield",
@@ -3882,6 +4033,7 @@ export const COMPANIES = [
   {
     name: "Curve Therapeutics",
     slug: "curve-therapeutics",
+    skills: ["wet-lab"],
     description: "Registered for professional, scientific and technical services; no public description found yet",
     field: "ther",
     city: "Southampton",
@@ -3911,6 +4063,7 @@ export const COMPANIES = [
   {
     name: "Cyclana Bio",
     slug: "cyclana-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Focus: immunology/inflammation, genetics/genomics, reproductive health (BIA directory)",
     field: "tools",
     city: "Cambridge",
@@ -3940,6 +4093,7 @@ export const COMPANIES = [
   {
     name: "Cytecom",
     slug: "cytecom",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Accurate, Rapid, Robust and Economical One Health DiagnoSTics for Antimicrobial Resistance”",
     field: "dx",
     city: "Coventry",
@@ -3965,6 +4119,7 @@ export const COMPANIES = [
   {
     name: "Cytospire Therapeutics",
     slug: "cytospire-therapeutics",
+    skills: ["wet-lab", "cell-culture"],
     description: "T-cell engagers",
     field: "ther",
     city: "",
@@ -3992,6 +4147,7 @@ export const COMPANIES = [
   {
     name: "DaltonTx",
     slug: "daltontx",
+    skills: ["data-python", "ai-ml"],
     description: "AI drug discovery",
     field: "ai",
     city: "London",
@@ -4020,6 +4176,7 @@ export const COMPANIES = [
   {
     name: "Dart Biosciences",
     slug: "dart-biosciences",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “Engineering cells for medicines delivery: enhancing efficiency and testing therapeutic potential”",
     field: "gene",
     city: "London",
@@ -4044,6 +4201,7 @@ export const COMPANIES = [
   {
     name: "Deep Blue Biotech",
     slug: "deep-blue-biotech",
+    skills: ["wet-lab", "business"],
     description: "UKRI-funded project: “DBBHA-FEAS: evidencing technical and commercial feasibility of producing hyaluronic acid utilising a new highly productive strain of cyanobacteria”",
     field: "ind",
     city: "Stowmarket",
@@ -4073,6 +4231,7 @@ export const COMPANIES = [
   {
     name: "Deliver Biosciences",
     slug: "deliver-biosciences",
+    skills: ["wet-lab", "cell-culture", "molecular-biology", "chemistry"],
     description: "UKRI-funded project: “Development of an in-body cell therapy treatment using nanoparticles”",
     field: "gene",
     city: "Truro",
@@ -4104,6 +4263,7 @@ export const COMPANIES = [
   {
     name: "Demeter Bio",
     slug: "demeter-bio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “MelioShield as a Bio-Based Alternative to PFAS in Hydrophobic Coating Applications”",
     field: "ind",
     city: "London",
@@ -4130,6 +4290,7 @@ export const COMPANIES = [
   {
     name: "Dia Beta Labs",
     slug: "dia-beta-labs",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Commercialising a non-GLP-1 approach to metabolic disease management”",
     field: "ther",
     city: "Belfast",
@@ -4159,6 +4320,7 @@ export const COMPANIES = [
   {
     name: "Dimension Biotechnologies",
     slug: "dimension-biotechnologies",
+    skills: ["wet-lab", "business"],
     description: "UKRI-funded project: “Demonstrating technical and commercial feasibility of a glycocalyx engineering technology targeting the microvascular system”",
     field: "ther",
     city: "Bristol",
@@ -4185,6 +4347,7 @@ export const COMPANIES = [
   {
     name: "Disyn Biotec",
     slug: "disyn-biotec",
+    skills: ["data-python", "ai-ml"],
     description: "UKRI-funded project: “Streamlining the use of biocatalysis for API manufacture through digitisation, AI and machine learning”",
     field: "ai",
     city: "Warrington",
@@ -4210,6 +4373,7 @@ export const COMPANIES = [
   {
     name: "Draig Therapeutics",
     slug: "draig-therapeutics",
+    skills: ["data-python"],
     description: "Focus: neurology, r&d (BIA directory)",
     field: "ai",
     city: "Cardiff",
@@ -4240,6 +4404,7 @@ export const COMPANIES = [
   {
     name: "Drishti Discoveries",
     slug: "drishti-discoveries",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “In-vivo gene therapy for Retinitis Pigmentosa”",
     field: "gene",
     city: "Cambridge",
@@ -4265,6 +4430,7 @@ export const COMPANIES = [
   {
     name: "E.V.A Biosystems",
     slug: "e-v-a-biosystems",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “BIOME: Bioplastic Injection-moulding Optimisation and Microplastics Evaluation”",
     field: "ind",
     city: "Edinburgh",
@@ -4293,6 +4459,7 @@ export const COMPANIES = [
   {
     name: "Econic Biosciences",
     slug: "econic-biosciences",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Focus: immunology/inflammation, engineered biology (BIA directory)",
     field: "gene",
     city: "London",
@@ -4320,6 +4487,7 @@ export const COMPANIES = [
   {
     name: "Elastin Biosciences",
     slug: "elastin-biosciences",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Development of a first-in-class therapeutic combatting vascular pathology in Williams-Beuren Syndrome via Elastic fiber Restoration”",
     field: "ther",
     city: "London",
@@ -4348,6 +4516,7 @@ export const COMPANIES = [
   {
     name: "Empyrean Therapeutics",
     slug: "empyrean-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “BD FACSDiscover S8 sorter: Essential for Babraham Institute and Research Campus Science”",
     field: "ther",
     city: "Cambridge",
@@ -4372,6 +4541,7 @@ export const COMPANIES = [
   {
     name: "Ena Biologics",
     slug: "ena-biologics",
+    skills: ["wet-lab"],
     description: "Focus: biosimilars, manufacturing (BIA directory)",
     field: "ind",
     city: "Oxford",
@@ -4401,6 +4571,7 @@ export const COMPANIES = [
   {
     name: "Ensilicated Technologies",
     slug: "ensilicated-technologies",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Vaccines Without Refridgeration”",
     field: "ther",
     city: "Bristol",
@@ -4432,6 +4603,7 @@ export const COMPANIES = [
   {
     name: "Epiome AI",
     slug: "epiome-ai",
+    skills: ["data-python"],
     description: "UKRI-funded project: “Engineering Biology to Decode the Human Brain”",
     field: "ai",
     city: "London",
@@ -4456,6 +4628,7 @@ export const COMPANIES = [
   {
     name: "Epitopea",
     slug: "epitopea",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Focus: immunology/inflammation, blood (BIA directory)",
     field: "gene",
     city: "Cambridge",
@@ -4486,6 +4659,7 @@ export const COMPANIES = [
   {
     name: "Epoch Biodesign",
     slug: "epoch-biodesign",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Focus: engineered biology, environment, enzyme (BIA directory). UKRI-funded project: “NJA-1: A novel synthetic enzyme designed to transform polyolefin recycling”",
     field: "ind",
     city: "London",
@@ -4517,6 +4691,7 @@ export const COMPANIES = [
   {
     name: "Erebagen",
     slug: "erebagen",
+    skills: ["wet-lab", "molecular-biology", "chemistry"],
     description: "UKRI-funded project: “Genetics to new chemical entities”",
     field: "ther",
     city: "Oxford",
@@ -4542,6 +4717,7 @@ export const COMPANIES = [
   {
     name: "Etcembly",
     slug: "etcembly",
+    skills: ["data-python"],
     description: "Focus: autoimmune diseases, oncology (BIA directory)",
     field: "ai",
     city: "Oxford",
@@ -4569,6 +4745,7 @@ export const COMPANIES = [
   {
     name: "EVolution Therapeutics",
     slug: "evolution-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "mRNA therapies for wound healing",
     field: "ther",
     city: "Coventry",
@@ -4598,6 +4775,7 @@ export const COMPANIES = [
   {
     name: "Evolutor",
     slug: "evolutor",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Optimising feedstock utilisation for a fermentation-derived palm oil alternative”",
     field: "ind",
     city: "Sheffield",
@@ -4627,6 +4805,7 @@ export const COMPANIES = [
   {
     name: "Evoralis",
     slug: "evoralis",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Enzymes for textile recycling",
     field: "ind",
     city: "Oxford",
@@ -4656,6 +4835,7 @@ export const COMPANIES = [
   {
     name: "Excellio Labs",
     slug: "excellio-labs",
+    skills: ["wet-lab", "cell-culture"],
     description: "UKRI-funded project: “Optimization of miRNA Loading in Tissue - Specific Exosomes”",
     field: "ther",
     city: "Edinburgh",
@@ -4683,6 +4863,7 @@ export const COMPANIES = [
   {
     name: "Exogene",
     slug: "exogene",
+    skills: ["wet-lab", "cell-culture", "molecular-biology", "ai-ml"],
     description: "UKRI-funded project: “TCRID - Accelerating T-Cell receptor research and target identification through AI”",
     field: "gene",
     city: "London",
@@ -4708,6 +4889,7 @@ export const COMPANIES = [
   {
     name: "ExpressionEdits",
     slug: "expressionedits",
+    skills: ["data-python"],
     description: "Focus: IT/Software platform (BIA directory)",
     field: "ai",
     city: "",
@@ -4733,6 +4915,7 @@ export const COMPANIES = [
   {
     name: "Extracellular",
     slug: "extracellular",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “NAPIC: National Alternative Protein Innovation Centre”",
     field: "ind",
     city: "Bristol",
@@ -4764,6 +4947,7 @@ export const COMPANIES = [
   {
     name: "FabricNano",
     slug: "fabricnano",
+    skills: ["wet-lab"],
     description: "Cell-free biomanufacturing",
     field: "ind",
     city: "London",
@@ -4791,6 +4975,7 @@ export const COMPANIES = [
   {
     name: "Fermentation Technologies",
     slug: "fermentation-technologies",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “From brewery waste to bakery innovation: building Scotland's low carbon biofermentation hub”",
     field: "ind",
     city: "Oxford",
@@ -4820,6 +5005,7 @@ export const COMPANIES = [
   {
     name: "Field Foundry",
     slug: "field-foundry",
+    skills: ["wet-lab", "data-python"],
     description: "UKRI-funded project: “Closing the Bench-to-Pilot Data Gap: Modular Scale-Down Tools for Bio-Based Manufacturing”",
     field: "ind",
     city: "London",
@@ -4844,6 +5030,7 @@ export const COMPANIES = [
   {
     name: "Figura Analytics",
     slug: "figura-analytics",
+    skills: ["data-python"],
     description: "UKRI-funded project: “Figura Analytics”",
     field: "other",
     city: "Loughborough",
@@ -4870,6 +5057,7 @@ export const COMPANIES = [
   {
     name: "FinalDose",
     slug: "finaldose",
+    skills: ["wet-lab"],
     description: "Programmable drugs",
     field: "ther",
     city: "London",
@@ -4897,6 +5085,7 @@ export const COMPANIES = [
   {
     name: "Flowbio",
     slug: "flowbio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Sustainable heterogenoUs e-textileS for impercepTible humAn INterfaces (SUSTAIN)”",
     field: "dx",
     city: "London",
@@ -4926,6 +5115,7 @@ export const COMPANIES = [
   {
     name: "Forth Therapeutics",
     slug: "forth-therapeutics",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Canterbury",
@@ -4955,6 +5145,7 @@ export const COMPANIES = [
   {
     name: "Fuse Diagnostics",
     slug: "fuse-diagnostics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Engineering Enzymes to Transform Molecular Diagnostics”",
     field: "dx",
     city: "St Ives",
@@ -4980,6 +5171,7 @@ export const COMPANIES = [
   {
     name: "Genenet Technology (UK)",
     slug: "genenet-technology-uk",
+    skills: ["data-python", "ai-ml"],
     description: "UKRI-funded project: “Maximising bioproduction in CHO cell by interdisciplinary engineering and AI”",
     field: "ai",
     city: "London",
@@ -5005,6 +5197,7 @@ export const COMPANIES = [
   {
     name: "GenoME Diagnostics",
     slug: "genome-diagnostics",
+    skills: ["wet-lab"],
     description: "Ovarian cancer diagnostics",
     field: "dx",
     city: "Belfast",
@@ -5032,6 +5225,7 @@ export const COMPANIES = [
   {
     name: "Genomic Labs",
     slug: "genomic-labs",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Continuous Contamination Monitoring through Single-Cell Sequencing for Pharmaceutical Quality Control: Fast-track to Pilot Deployment”",
     field: "dx",
     city: "Bristol",
@@ -5057,6 +5251,7 @@ export const COMPANIES = [
   {
     name: "Glycos Biomedical",
     slug: "glycos-biomedical",
+    skills: ["wet-lab"],
     description: "Heart failure diagnostics",
     field: "dx",
     city: "London",
@@ -5082,6 +5277,7 @@ export const COMPANIES = [
   {
     name: "Gran Lab",
     slug: "gran-lab",
+    skills: [],
     description: "UKRI-funded project: “Advanced Mineral-Bioactive Complex for Skin Barrier Optimisation for Psoriasis-Prone Skin”",
     field: "other",
     city: "Belfast",
@@ -5109,6 +5305,7 @@ export const COMPANIES = [
   {
     name: "Gutsee Health",
     slug: "gutsee-health",
+    skills: ["wet-lab", "ai-ml"],
     description: "UKRI-funded project: “Reprogramming the Gut: AI-Optimised Nucleases for Targeted Gut Repair”",
     field: "micro",
     city: "Daresbury",
@@ -5134,6 +5331,7 @@ export const COMPANIES = [
   {
     name: "Harness Therapeutics",
     slug: "harness-therapeutics",
+    skills: ["wet-lab"],
     description: "Focus: neurology, drug discovery (BIA directory)",
     field: "ther",
     city: "Cambridge",
@@ -5163,6 +5361,7 @@ export const COMPANIES = [
   {
     name: "Hawkhill Therapeutics",
     slug: "hawkhill-therapeutics",
+    skills: ["wet-lab"],
     description: "Obesity treatments designed to spare muscle",
     field: "ther",
     city: "Dundee",
@@ -5186,6 +5385,7 @@ export const COMPANIES = [
   {
     name: "HCK Bioscience",
     slug: "hck-bioscience",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “SimCell vaccines against Pseudomonas aeruginosa infection”",
     field: "ther",
     city: "Oxford",
@@ -5211,6 +5411,7 @@ export const COMPANIES = [
   {
     name: "HERlab",
     slug: "herlab",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Unlocking the Next-Generation Protein Expression Systems for Animal-Free Cheese Production”",
     field: "ind",
     city: "Saltash",
@@ -5238,6 +5439,7 @@ export const COMPANIES = [
   {
     name: "Horizon Bioreactors",
     slug: "horizon-bioreactors",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Precision Fermentation Redefined”",
     field: "ind",
     city: "St Austell",
@@ -5264,6 +5466,7 @@ export const COMPANIES = [
   {
     name: "Hothouse Therapeutics",
     slug: "hothouse-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Production and diversification of potent adjuvant molecules in green plants”",
     field: "ther",
     city: "Norwich",
@@ -5292,6 +5495,7 @@ export const COMPANIES = [
   {
     name: "iBiotech",
     slug: "ibiotech",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Sustainable production of PHAs through valorisation of seaweed processing waste”",
     field: "ind",
     city: "Wolverhampton",
@@ -5317,6 +5521,7 @@ export const COMPANIES = [
   {
     name: "Ifast Diagnostics",
     slug: "ifast-diagnostics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Novel, Rapid, Antimicrobial Susceptibility Test for Bloodstream Infections”",
     field: "dx",
     city: "Whiteley",
@@ -5346,6 +5551,7 @@ export const COMPANIES = [
   {
     name: "Ignota Labs",
     slug: "ignota-labs",
+    skills: ["molecular-biology", "data-python", "ai-ml"],
     description: "UKRI-funded project: “Understanding and Mitigating Drug Toxicity Risks in Diverse Populations through AI-Enabled Genomics and Pharmacogenomics”",
     field: "ai",
     city: "Cambridge",
@@ -5377,6 +5583,7 @@ export const COMPANIES = [
   {
     name: "Ikarovec",
     slug: "ikarovec",
+    skills: ["wet-lab", "cell-culture", "molecular-biology", "chemistry"],
     description: "Focus: engineered biology, eye health, ATMP (BIA directory). UKRI-funded project: “AAV Formulation Consortium - Improving AAV stability through optimised formulations and development of an analytical toolbox for stability characterisation”",
     field: "gene",
     city: "Norwich",
@@ -5406,6 +5613,7 @@ export const COMPANIES = [
   {
     name: "Immunokey",
     slug: "immunokey",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Focus: genetics/genomics, stem cells/regenerative medicine, ATMP (BIA directory)",
     field: "gene",
     city: "Wilmslow",
@@ -5433,6 +5641,7 @@ export const COMPANIES = [
   {
     name: "Immunoserv",
     slug: "immunoserv",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “GAS Immuno-T: Development of a standardised immunity test to Group A Streptococcus”",
     field: "dx",
     city: "Cardiff",
@@ -5458,6 +5667,7 @@ export const COMPANIES = [
   {
     name: "ImmuONE",
     slug: "immuone",
+    skills: ["wet-lab", "chemistry"],
     description: "Focus: small molecules, immunology/inflammation, fibrosis (BIA directory)",
     field: "ther",
     city: "Stevenage",
@@ -5488,6 +5698,7 @@ export const COMPANIES = [
   {
     name: "Immutrin",
     slug: "immutrin",
+    skills: ["wet-lab"],
     description: "Focus: life-science (BIA directory)",
     field: "ther",
     city: "Cambridge",
@@ -5516,6 +5727,7 @@ export const COMPANIES = [
   {
     name: "Infinitopes",
     slug: "infinitopes",
+    skills: ["wet-lab"],
     description: "Cancer vaccines",
     field: "ther",
     city: "Oxford",
@@ -5545,6 +5757,7 @@ export const COMPANIES = [
   {
     name: "Intelligent Bio",
     slug: "intelligent-bio",
+    skills: ["wet-lab", "ai-ml"],
     description: "UKRI-funded project: “Project Paracelsus: Large Language Model-Based Knowledge Graph Creation from Curated Literature for Accelerated Metabolic Engineering for Foodtech R&D”",
     field: "ind",
     city: "London",
@@ -5569,6 +5782,7 @@ export const COMPANIES = [
   {
     name: "Iona Therapeutics",
     slug: "iona-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Feasibility study to determine the potential for a food fortification platform to provide population scale mitigation of heart disease risk”",
     field: "ind",
     city: "London",
@@ -5593,6 +5807,7 @@ export const COMPANIES = [
   {
     name: "Isoform Oncology",
     slug: "isoform-oncology",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Stevenage",
@@ -5618,6 +5833,7 @@ export const COMPANIES = [
   {
     name: "ISOgenix",
     slug: "isogenix",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Precision medicine built on targeting specific protein isoforms",
     field: "ther",
     city: "Oxford",
@@ -5645,6 +5861,7 @@ export const COMPANIES = [
   {
     name: "Jantomarna Therapeutics",
     slug: "jantomarna-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Predictive Design for mRNA Therapeutics”",
     field: "ther",
     city: "Leicester",
@@ -5671,6 +5888,7 @@ export const COMPANIES = [
   {
     name: "Janus Biosciences",
     slug: "janus-biosciences",
+    skills: ["cell-culture"],
     description: "UKRI-funded project: “Development of 3D scaffold structures of various architecture for skin tissue regeneration”",
     field: "other",
     city: "London",
@@ -5695,6 +5913,7 @@ export const COMPANIES = [
   {
     name: "Kāhu SiliconBio",
     slug: "kahu-siliconbio",
+    skills: ["wet-lab"],
     description: "Focus: engineered biology, medical devices, diagnostics (BIA directory)",
     field: "dx",
     city: "Edinburgh",
@@ -5722,6 +5941,7 @@ export const COMPANIES = [
   {
     name: "Kairos Biotech",
     slug: "kairos-biotech",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Epitope mimics for precision immunosuppression”",
     field: "ther",
     city: "St Asaph",
@@ -5748,6 +5968,7 @@ export const COMPANIES = [
   {
     name: "Kalium Health",
     slug: "kalium-health",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Improving the reproducibility of manufacturing a polymer-based electrochemical sensor”",
     field: "dx",
     city: "Cambridge",
@@ -5776,6 +5997,7 @@ export const COMPANIES = [
   {
     name: "Kargenera",
     slug: "kargenera",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “A first in class natural killer cell therapeutic for cancer”",
     field: "gene",
     city: "Oxford",
@@ -5800,6 +6022,7 @@ export const COMPANIES = [
   {
     name: "Katana Bioworks",
     slug: "katana-bioworks",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Phax: A Rapid Cell-Free Phage Discovery Platform for Scalable Personalised Antimicrobial Therapies”",
     field: "ther",
     city: "Edinburgh",
@@ -5824,6 +6047,7 @@ export const COMPANIES = [
   {
     name: "Keltic Pharma",
     slug: "keltic-pharma",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Keltic Pharma: A PEP-SMOL Platform for Next-Generation Drug Discovery”",
     field: "ther",
     city: "Glasgow",
@@ -5854,6 +6078,7 @@ export const COMPANIES = [
   {
     name: "Khott Biotech",
     slug: "khott-biotech",
+    skills: [],
     description: "UKRI-funded project: “PDPatch: Driving Resource Efficiency in UK Advanced Wound Care Manufacturing”",
     field: "other",
     city: "Bradford",
@@ -5878,6 +6103,7 @@ export const COMPANIES = [
   {
     name: "Kindling Bio",
     slug: "kindling-bio",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “Redirecting Immune Memory with Viral Gene Therapy for Childhood Cancer”",
     field: "gene",
     city: "London",
@@ -5906,6 +6132,7 @@ export const COMPANIES = [
   {
     name: "Kinva Bio",
     slug: "kinva-bio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Developing a Resource-Efficient Downstream Process for Microbial Astaxanthin Production”",
     field: "ind",
     city: "Cambridge",
@@ -5935,6 +6162,7 @@ export const COMPANIES = [
   {
     name: "Kleis Therapeutics",
     slug: "kleis-therapeutics",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Exploring the potential of oral TG2 small molecule inhibitors as an innovative therapy for idiopathic pulmonary therapy”",
     field: "ther",
     city: "Birmingham",
@@ -5959,6 +6187,7 @@ export const COMPANIES = [
   {
     name: "Laverock Therapeutics",
     slug: "laverock-therapeutics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Gene-control technology for new therapies",
     field: "gene",
     city: "Chandler's Ford",
@@ -5990,6 +6219,7 @@ export const COMPANIES = [
   {
     name: "LinkGevity",
     slug: "linkgevity",
+    skills: ["chemistry", "data-python"],
     description: "Focus: small molecules, drug discovery (BIA directory)",
     field: "ai",
     city: "London",
@@ -6017,6 +6247,7 @@ export const COMPANIES = [
   {
     name: "Lir Therapeutics",
     slug: "lir-therapeutics",
+    skills: ["data-python"],
     description: "Focus: deep biotech (BIA directory)",
     field: "ai",
     city: "",
@@ -6040,6 +6271,7 @@ export const COMPANIES = [
   {
     name: "Luna Therapeutics",
     slug: "luna-therapeutics",
+    skills: ["wet-lab", "cell-culture"],
     description: "UKRI-funded project: “Edible Microcarriers for Cultivated Meat Produced from Organic Waste Material”",
     field: "ind",
     city: "Cambridge",
@@ -6064,6 +6296,7 @@ export const COMPANIES = [
   {
     name: "Lypo",
     slug: "lypo",
+    skills: ["wet-lab", "chemistry"],
     description: "Focus: biofuels, chemicals/materials, engineered biology (BIA directory)",
     field: "ind",
     city: "London",
@@ -6091,6 +6324,7 @@ export const COMPANIES = [
   {
     name: "Macomics",
     slug: "macomics",
+    skills: ["wet-lab"],
     description: "Cancer therapies that work through macrophages",
     field: "ther",
     city: "Edinburgh",
@@ -6119,6 +6353,7 @@ export const COMPANIES = [
   {
     name: "Magnitude Biosciences",
     slug: "magnitude-biosciences",
+    skills: ["wet-lab"],
     description: "Focus: musculoskeletal disorders, gastrointestinal tract, contract research organisation (BIA directory). UKRI-funded project: “Innovative automation to find new interventions that slow ageing”",
     field: "tools",
     city: "Sedgefield",
@@ -6150,6 +6385,7 @@ export const COMPANIES = [
   {
     name: "Mana Biosystems",
     slug: "mana-biosystems",
+    skills: ["wet-lab", "ai-ml"],
     description: "UKRI-funded project: “FlySpy: AI-Driven Counting of BSF for Improved Efficiency in Sustainable Waste Management”",
     field: "ind",
     city: "London",
@@ -6180,6 +6416,7 @@ export const COMPANIES = [
   {
     name: "Mariposa Therapeutics",
     slug: "mariposa-therapeutics",
+    skills: ["wet-lab"],
     description: "Treatment for a rare skin disease",
     field: "ther",
     city: "Cardiff",
@@ -6203,6 +6440,7 @@ export const COMPANIES = [
   {
     name: "Marrabio",
     slug: "marrabio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Northern Eye - A Cryo-Electron Microscopy Resource in the North East”",
     field: "ind",
     city: "Newcastle",
@@ -6228,6 +6466,7 @@ export const COMPANIES = [
   {
     name: "MatchBio",
     slug: "matchbio",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Technology to make CAR-T cells more sensitive, for cancer and autoimmunity",
     field: "gene",
     city: "London",
@@ -6255,6 +6494,7 @@ export const COMPANIES = [
   {
     name: "Mechanome Bio",
     slug: "mechanome-bio",
+    skills: ["molecular-biology", "data-python"],
     description: "Focus: fibrosis, engineered biology (BIA directory). UKRI-funded project: “Mechanomics: scoping potential for a new data modality in disease biomarker and target discovery”",
     field: "ai",
     city: "Cambridge",
@@ -6284,6 +6524,7 @@ export const COMPANIES = [
   {
     name: "Medinect Bioservices",
     slug: "medinect-bioservices",
+    skills: ["wet-lab", "data-python"],
     description: "UKRI-funded project: “Development of a world-leading preclinical drug development company specialising in ophthalmology through innovative state-of-the-art preclinical models and expert provision of data interpretation”",
     field: "tools",
     city: "Belfast",
@@ -6309,6 +6550,7 @@ export const COMPANIES = [
   {
     name: "Medusa Pharmaceuticals",
     slug: "medusa-pharmaceuticals",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Testing safety of novel combination therapeutics that overcome antimicrobial resistance in Pseudomonas aeruginosa infections and reduce treatment-associated side effects”",
     field: "ther",
     city: "London",
@@ -6333,6 +6575,7 @@ export const COMPANIES = [
   {
     name: "Meomics Precision Medicine",
     slug: "meomics-precision-medicine",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Neuronal Screening Platform for Improved Mental Healthcare (NSP-4-IMH)”",
     field: "tools",
     city: "Cardiff",
@@ -6357,6 +6600,7 @@ export const COMPANIES = [
   {
     name: "Mesenbio",
     slug: "mesenbio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Preclinical development of an extracellular vesicle biotherapeutic for juvenile idiopathic arthritis”",
     field: "ther",
     city: "York",
@@ -6385,6 +6629,7 @@ export const COMPANIES = [
   {
     name: "Mestag Therapeutics",
     slug: "mestag-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Focus: oncology, drug discovery (BIA directory). UKRI-funded project: “Mestag: Unlocking anti-tumour immune responses in solid tumour patients using a first-in-class bispecific antibody to induce Tertiary Lymphoid Structures”",
     field: "ther",
     city: "Cambridge",
@@ -6414,6 +6659,7 @@ export const COMPANIES = [
   {
     name: "MetaguideX",
     slug: "metaguidex",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Nanoscale Molecularly Imprinted Polymers for Blood Biopsy Multi-Cancer Extracellular Vesicle Assay Improvements and Industrial Upscaling”",
     field: "dx",
     city: "Oxford",
@@ -6439,6 +6685,7 @@ export const COMPANIES = [
   {
     name: "MicrofluidX",
     slug: "microfluidx",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Made Smarter Innovation - People-Led Digitalisation”",
     field: "tools",
     city: "Stevenage",
@@ -6464,6 +6711,7 @@ export const COMPANIES = [
   {
     name: "Migration Biotherapeutics",
     slug: "migration-biotherapeutics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology", "business"],
     description: "UKRI-funded project: “Market Feasibility for a Engineering Biology Approach to Cell Therapy for Brain Cancer and Regenerative Medicine”",
     field: "gene",
     city: "Cardiff",
@@ -6488,6 +6736,7 @@ export const COMPANIES = [
   {
     name: "Mintech-Bio",
     slug: "mintech-bio",
+    skills: [],
     description: "UKRI-funded project: “Project SMILER: A clinical study over the efficacy of the the world's first topical varnish for Stronger MIcro-Layer Enamel Regeneration”",
     field: "other",
     city: "Cardiff",
@@ -6513,6 +6762,7 @@ export const COMPANIES = [
   {
     name: "MitoRx Therapeutics",
     slug: "mitorx-therapeutics",
+    skills: ["wet-lab"],
     description: "Medicines that act on mitochondria, including for obesity",
     field: "ther",
     city: "Harwell",
@@ -6543,6 +6793,7 @@ export const COMPANIES = [
   {
     name: "Mitotype Precision Labs",
     slug: "mitotype-precision-labs",
+    skills: [],
     description: "UKRI-funded project: “Mitotype Precision Labs”",
     field: "other",
     city: "Sheffield",
@@ -6567,6 +6818,7 @@ export const COMPANIES = [
   {
     name: "Mitra Bio",
     slug: "mitra-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Development of a non-invasive molecular diagnosis tool for skin-cancer detection”",
     field: "dx",
     city: "London",
@@ -6595,6 +6847,7 @@ export const COMPANIES = [
   {
     name: "Modern Synthesis",
     slug: "modern-synthesis",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Developing a sustainable and high performance biofabricated leather-like material”",
     field: "ind",
     city: "London",
@@ -6624,6 +6877,7 @@ export const COMPANIES = [
   {
     name: "Momentous Therapeutics",
     slug: "momentous-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Developing a transformative pan-cancer drug that unleashes the true potential of I/O”",
     field: "ther",
     city: "Cambridge",
@@ -6648,6 +6902,7 @@ export const COMPANIES = [
   {
     name: "Monument Therapeutics",
     slug: "monument-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “A novel approach to treating neuroinflammation”",
     field: "ther",
     city: "Manchester",
@@ -6673,6 +6928,7 @@ export const COMPANIES = [
   {
     name: "Morf-Bio",
     slug: "morf-bio",
+    skills: [],
     description: "UKRI-funded project: “MORF Strain Checker”",
     field: "other",
     city: "York",
@@ -6701,6 +6957,7 @@ export const COMPANIES = [
   {
     name: "Multus Biotechnology",
     slug: "multus-biotechnology",
+    skills: ["wet-lab", "molecular-biology", "business"],
     description: "UKRI-funded project: “Towards Commercial Protein Production through Co-Engineering Marine Microorganisms and Feedstocks for Precision Fermentation”",
     field: "ind",
     city: "London",
@@ -6730,6 +6987,7 @@ export const COMPANIES = [
   {
     name: "My Personal Therapeutics",
     slug: "my-personal-therapeutics",
+    skills: ["data-python", "ai-ml"],
     description: "UKRI-funded project: “Utilisation of AI to develop Personalised Treatment Plans for cancer”",
     field: "ai",
     city: "London",
@@ -6755,6 +7013,7 @@ export const COMPANIES = [
   {
     name: "NanoForge Biologics",
     slug: "nanoforge-biologics",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Stevenage",
@@ -6778,6 +7037,7 @@ export const COMPANIES = [
   {
     name: "NanoSyrinx",
     slug: "nanosyrinx",
+    skills: ["wet-lab"],
     description: "Focus: immunology/inflammation, engineered biology (BIA directory)",
     field: "ther",
     city: "Coventry",
@@ -6806,6 +7066,7 @@ export const COMPANIES = [
   {
     name: "Nascent Therapeutics",
     slug: "nascent-therapeutics",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "London",
@@ -6829,6 +7090,7 @@ export const COMPANIES = [
   {
     name: "Native Labs",
     slug: "native-labs",
+    skills: ["cell-culture", "data-python", "ai-ml"],
     description: "UKRI-funded project: “Feasibility Study for the use Native Labs' AI Tools in Optimising Cell Culture Media”",
     field: "ai",
     city: "London",
@@ -6853,6 +7115,7 @@ export const COMPANIES = [
   {
     name: "Navigate Precision Biology",
     slug: "navigate-precision-biology",
+    skills: ["wet-lab", "cell-culture"],
     description: "UKRI-funded project: “NaviCells: Engineering dental stem cells for the future of drug discovery”",
     field: "tools",
     city: "Edinburgh",
@@ -6877,6 +7140,7 @@ export const COMPANIES = [
   {
     name: "Neo-Fossil",
     slug: "neo-fossil",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Engineering cells to store atmospheric carbon dioxide for centuries”",
     field: "ind",
     city: "Bristol",
@@ -6901,6 +7165,7 @@ export const COMPANIES = [
   {
     name: "Neurolane",
     slug: "neurolane",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “SWEATPATCH: Remote SWEATSkin PATCH for Monitoring Breast Cancer Therapeutic Response”",
     field: "dx",
     city: "London",
@@ -6925,6 +7190,7 @@ export const COMPANIES = [
   {
     name: "Neurone",
     slug: "neurone",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Cannabis extract based pharmaceutical to treat refractory epilepsy”",
     field: "ther",
     city: "Calne",
@@ -6949,6 +7215,7 @@ export const COMPANIES = [
   {
     name: "Newrotex",
     slug: "newrotex",
+    skills: [],
     description: "UKRI-funded project: “Development of tubular silk conduits for housing nerve-regenerating silk fibres - CRO Usage”",
     field: "other",
     city: "Oxford",
@@ -6976,6 +7243,7 @@ export const COMPANIES = [
   {
     name: "Nexokine Therapeutics",
     slug: "nexokine-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Nexo-P: Redefining Immuno-Oncology Therapy Solutions for Challenging Cancers”",
     field: "ther",
     city: "London",
@@ -7000,6 +7268,7 @@ export const COMPANIES = [
   {
     name: "NRG Therapeutics",
     slug: "nrg-therapeutics",
+    skills: ["wet-lab"],
     description: "Focus: drug discovery (BIA directory). UKRI-funded project: “Development of Mitochondrial Permeability Transition Pore Inhibitors for the Treatment of Neurodegenerative Diseases”",
     field: "ther",
     city: "Stevenage",
@@ -7029,6 +7298,7 @@ export const COMPANIES = [
   {
     name: "Nuclearmedix",
     slug: "nuclearmedix",
+    skills: ["wet-lab", "business"],
     description: "UKRI-funded project: “Advancing the Novel SSTR-PET Tracer 'FETO' from TRL7 to TRL8 for Small-Scale Commercial Production”",
     field: "dx",
     city: "London",
@@ -7053,6 +7323,7 @@ export const COMPANIES = [
   {
     name: "Nucleome Therapeutics",
     slug: "nucleome-therapeutics",
+    skills: ["wet-lab"],
     description: "Drug discovery using the non-coding genome and 3D genome structure",
     field: "ther",
     city: "Oxford",
@@ -7081,6 +7352,7 @@ export const COMPANIES = [
   {
     name: "Occam Biosciences",
     slug: "occam-biosciences",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Discovery platform for novel thermostable recombinant growth factors”",
     field: "ind",
     city: "Dundee",
@@ -7106,6 +7378,7 @@ export const COMPANIES = [
   {
     name: "Ochre Bio",
     slug: "ochre-bio",
+    skills: ["molecular-biology", "data-python"],
     description: "Focus: genetics/genomics, metabolic disorders (BIA directory)",
     field: "ai",
     city: "Oxford",
@@ -7135,6 +7408,7 @@ export const COMPANIES = [
   {
     name: "Origin Peptides",
     slug: "origin-peptides",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Environmental Peptide Production”",
     field: "ind",
     city: "Edinburgh",
@@ -7163,6 +7437,7 @@ export const COMPANIES = [
   {
     name: "Outfox Bio",
     slug: "outfox-bio",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “Project LIPICARE - Combining nanotechnology, gene editing and CAR-T to create a 'one-shot' cure for cancer”",
     field: "gene",
     city: "Harwell",
@@ -7188,6 +7463,7 @@ export const COMPANIES = [
   {
     name: "Ovo Biomanufacturing",
     slug: "ovo-biomanufacturing",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Development of a broad spectrum respiratory antiviral treatment”",
     field: "ther",
     city: "Coventry",
@@ -7216,6 +7492,7 @@ export const COMPANIES = [
   {
     name: "Oxford StemTech",
     slug: "oxford-stemtech",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Parallelised ultra high-density electrophysiological assays to power epilepsy precision medicine”",
     field: "tools",
     city: "London",
@@ -7240,6 +7517,7 @@ export const COMPANIES = [
   {
     name: "Oxford Target Therapeutics",
     slug: "oxford-target-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Oxford Target Therapeutics: Innovative therapy to halt proliferation of high mortality cancer”",
     field: "ther",
     city: "Oxford",
@@ -7264,6 +7542,7 @@ export const COMPANIES = [
   {
     name: "Oyster Therapeutics",
     slug: "oyster-therapeutics",
+    skills: ["wet-lab"],
     description: "Making drug molecules small enough to reach the brain",
     field: "ther",
     city: "London",
@@ -7290,6 +7569,7 @@ export const COMPANIES = [
   {
     name: "Pathfinder Bio",
     slug: "pathfinder-bio",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Resource-Efficient Continuous Biocatalysis for Sustainable Chemical Manufacturing”",
     field: "ther",
     city: "Nottingham",
@@ -7319,6 +7599,7 @@ export const COMPANIES = [
   {
     name: "Pencil Biosciences",
     slug: "pencil-biosciences",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “Novel, synthetic gene editing technology for gene knock-ins without DNA cleavage”",
     field: "gene",
     city: "Alderley Park",
@@ -7348,6 +7629,7 @@ export const COMPANIES = [
   {
     name: "PfBio",
     slug: "pfbio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Development of a bacteria-based biostimulant for the berry sector”",
     field: "ind",
     city: "Norwich",
@@ -7373,6 +7655,7 @@ export const COMPANIES = [
   {
     name: "Phase Biolabs",
     slug: "phase-biolabs",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Decarbonising Chemicals Through CO2-Biomanufacturing”",
     field: "ind",
     city: "Nottingham",
@@ -7402,6 +7685,7 @@ export const COMPANIES = [
   {
     name: "PHAsT",
     slug: "phast",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Sustainable and Microplastic-Free PHA-based Materials for the Next Generation of Dental Appliances”",
     field: "ind",
     city: "Sheffield",
@@ -7427,6 +7711,7 @@ export const COMPANIES = [
   {
     name: "Pheno Therapeutics",
     slug: "pheno-therapeutics",
+    skills: ["wet-lab"],
     description: "Focus: neurology, mental health and depression, central nervous system (BIA directory)",
     field: "ther",
     city: "Edinburgh",
@@ -7453,6 +7738,7 @@ export const COMPANIES = [
   {
     name: "Phytovenomics",
     slug: "phytovenomics",
+    skills: ["molecular-biology", "data-python"],
     description: "UKRI-funded project: “The development of in silico designed human monoclonal antibodies for use in snake anti-venoms”",
     field: "ai",
     city: "Edinburgh",
@@ -7477,6 +7763,7 @@ export const COMPANIES = [
   {
     name: "PlantSea",
     slug: "plantsea",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Seaweed Pods Scale Up 2024”",
     field: "ind",
     city: "St Asaph",
@@ -7508,6 +7795,7 @@ export const COMPANIES = [
   {
     name: "Polymer Bionics",
     slug: "polymer-bionics",
+    skills: [],
     description: "UKRI-funded project: “BabEEG: A wearable solution for clinical EEG”",
     field: "other",
     city: "Cambridge",
@@ -7534,6 +7822,7 @@ export const COMPANIES = [
   {
     name: "Post Carbon Lab",
     slug: "post-carbon-lab",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Performance Quantification/Enhancement Study: Microbial Colouration & Finishing for Textiles”",
     field: "ind",
     city: "London",
@@ -7565,6 +7854,7 @@ export const COMPANIES = [
   {
     name: "Profionics",
     slug: "profionics",
+    skills: ["wet-lab"],
     description: "Registered for making medical and dental instruments; no public description found yet",
     field: "ind",
     city: "Stevenage",
@@ -7588,6 +7878,7 @@ export const COMPANIES = [
   {
     name: "Prometheus Regeneration R&D",
     slug: "prometheus-regeneration-r-and-d",
+    skills: ["cell-culture"],
     description: "UKRI-funded project: “Development of bioactive graphene based scaffolds for tissue repair”",
     field: "other",
     city: "Glasgow",
@@ -7613,6 +7904,7 @@ export const COMPANIES = [
   {
     name: "Protalea Bio",
     slug: "protalea-bio",
+    skills: ["wet-lab"],
     description: "Focus: immunology/inflammation, rare diseases, oncology (BIA directory)",
     field: "ther",
     city: "Cambridge",
@@ -7636,6 +7928,7 @@ export const COMPANIES = [
   {
     name: "Proteotype Diagnostics",
     slug: "proteotype-diagnostics",
+    skills: ["wet-lab", "chemistry", "business"],
     description: "UKRI-funded project: “Analytical validation, pre-approval revenue, and business development for next-generation Multi Cancer Early Detection assay”",
     field: "dx",
     city: "Cambridge",
@@ -7667,6 +7960,7 @@ export const COMPANIES = [
   {
     name: "Prothea Technologies",
     slug: "prothea-technologies",
+    skills: ["wet-lab"],
     description: "Imaging system to diagnose and treat lung disease in a single bronchoscopy",
     field: "dx",
     city: "Edinburgh",
@@ -7693,6 +7987,7 @@ export const COMPANIES = [
   {
     name: "Prozymi Biolabs",
     slug: "prozymi-biolabs",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Engineering gliadin degrading enzymes for gluten-free bread production”",
     field: "ind",
     city: "Edinburgh",
@@ -7720,6 +8015,7 @@ export const COMPANIES = [
   {
     name: "QV Bioelectronics",
     slug: "qv-bioelectronics",
+    skills: [],
     description: "UKRI-funded project: “Development of technology and capabilities critical for clinical translation of first of its kind brain tumour therapy”",
     field: "other",
     city: "Alderley Park",
@@ -7749,6 +8045,7 @@ export const COMPANIES = [
   {
     name: "Rapidx Bio",
     slug: "rapidx-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Engineering Nanorod–Wax Metamaterials to Enable Scalable, Microfluidics-Free Molecular Diagnostics”",
     field: "dx",
     city: "Cambridge",
@@ -7774,6 +8071,7 @@ export const COMPANIES = [
   {
     name: "Relation Therapeutics",
     slug: "relation-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “A Neoscan N80 microCT scanner to enable next generation high-resolution 3D imaging in multi-disciplinary bioscience research”",
     field: "ther",
     city: "London",
@@ -7805,6 +8103,7 @@ export const COMPANIES = [
   {
     name: "Replica Biomaterials",
     slug: "replica-biomaterials",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Proof of concept of a sustainable biofabricated crocodile exotic leather”",
     field: "ind",
     city: "Oxford",
@@ -7834,6 +8133,7 @@ export const COMPANIES = [
   {
     name: "Respire Diagnostics",
     slug: "respire-diagnostics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “ReCare - A Smart Point-Of-Care Breath Analyser”",
     field: "dx",
     city: "London",
@@ -7862,6 +8162,7 @@ export const COMPANIES = [
   {
     name: "Resurrect Bio",
     slug: "resurrect-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Crop gene editing",
     field: "ind",
     city: "London",
@@ -7891,6 +8192,7 @@ export const COMPANIES = [
   {
     name: "Revolver Therapeutics",
     slug: "revolver-therapeutics",
+    skills: ["wet-lab", "chemistry"],
     description: "Peptide medicines for colorectal cancer",
     field: "ther",
     city: "Bath",
@@ -7920,6 +8222,7 @@ export const COMPANIES = [
   {
     name: "Rhino Therapeutics",
     slug: "rhino-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Rhino Therapeutics: pre-clinical model development and efficacy testing of the first disease-modifying therapy globally to restore sensorineural olfactory loss and improve patient outcomes and quality of life”",
     field: "ther",
     city: "Cheltenham",
@@ -7944,6 +8247,7 @@ export const COMPANIES = [
   {
     name: "Rhizocore Technologies",
     slug: "rhizocore-technologies",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Development of mycoremediation filters for the clean up of agricultural water pollutants”",
     field: "ind",
     city: "Edinburgh",
@@ -7971,6 +8275,7 @@ export const COMPANIES = [
   {
     name: "Ribogenyx",
     slug: "ribogenyx",
+    skills: ["wet-lab"],
     description: "Therapies aimed at rejuvenating the proteome",
     field: "ther",
     city: "Cambridge",
@@ -7994,6 +8299,7 @@ export const COMPANIES = [
   {
     name: "Ringlet Therapeutics",
     slug: "ringlet-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Engineering next-generation proteins to unlock a derisked anti-fibrotic therapy”",
     field: "ther",
     city: "Ingatestone",
@@ -8018,6 +8324,7 @@ export const COMPANIES = [
   {
     name: "RinRi Therapeutics",
     slug: "rinri-therapeutics",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “Preclinical development of a first in class stem cell therapy for hearing loss”",
     field: "gene",
     city: "Sheffield",
@@ -8049,6 +8356,7 @@ export const COMPANIES = [
   {
     name: "RNA Agribio",
     slug: "rna-agribio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Development of a safe RNA based biopesticide to control cabbage stem flea beetle”",
     field: "ind",
     city: "Plymouth",
@@ -8073,6 +8381,7 @@ export const COMPANIES = [
   {
     name: "RosettaPath",
     slug: "rosettapath",
+    skills: [],
     description: "Registered for biotech research and development; no public description found yet",
     field: "other",
     city: "Stevenage",
@@ -8096,6 +8405,7 @@ export const COMPANIES = [
   {
     name: "Salient Labs",
     slug: "salient-labs",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Improvement of microbiome sample processing and analysis using novel testing standards”",
     field: "micro",
     city: "London",
@@ -8122,6 +8432,7 @@ export const COMPANIES = [
   {
     name: "Samsara Therapeutics",
     slug: "samsara-therapeutics",
+    skills: ["data-python", "ai-ml"],
     description: "UKRI-funded project: “Drug REpurposing with Artificial intelligence for Muscular disorderS”",
     field: "ai",
     city: "Oxford",
@@ -8148,6 +8459,7 @@ export const COMPANIES = [
   {
     name: "Sansanima",
     slug: "sansanima",
+    skills: ["wet-lab", "cell-culture"],
     description: "UKRI-funded project: “Development of a Cell-Based Assay for Tetanus Vaccine Quality Control”",
     field: "tools",
     city: "Sheffield",
@@ -8172,6 +8484,7 @@ export const COMPANIES = [
   {
     name: "Santo Therapeutics",
     slug: "santo-therapeutics",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Stevenage",
@@ -8195,6 +8508,7 @@ export const COMPANIES = [
   {
     name: "ScreenIn3D",
     slug: "screenin3d",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “A novel therapeutic antibody to improve cancer treatment through the elimination of senescent cells”",
     field: "tools",
     city: "Glasgow",
@@ -8225,6 +8539,7 @@ export const COMPANIES = [
   {
     name: "Scripta Therapeutics",
     slug: "scripta-therapeutics",
+    skills: ["data-python"],
     description: "Focus: neurology, industrial biotech (BIA directory)",
     field: "ai",
     city: "Oxford",
@@ -8254,6 +8569,7 @@ export const COMPANIES = [
   {
     name: "ScubaTx",
     slug: "scubatx",
+    skills: [],
     description: "UKRI-funded project: “Developing a new product line to improve donor-lung preservation during transport and storage”",
     field: "other",
     city: "Stevenage",
@@ -8283,6 +8599,7 @@ export const COMPANIES = [
   {
     name: "Senisca",
     slug: "senisca",
+    skills: ["wet-lab", "cell-culture"],
     description: "UKRI-funded project: “Developing treatments to turn back the 'cellular clock'”",
     field: "ther",
     city: "Exeter",
@@ -8312,6 +8629,7 @@ export const COMPANIES = [
   {
     name: "Sensible Biotechnologies",
     slug: "sensible-biotechnologies",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Making mRNA inside cells",
     field: "ind",
     city: "",
@@ -8340,6 +8658,7 @@ export const COMPANIES = [
   {
     name: "Sentinal4D",
     slug: "sentinal4d",
+    skills: ["wet-lab"],
     description: "Precision oncology",
     field: "ther",
     city: "London",
@@ -8367,6 +8686,7 @@ export const COMPANIES = [
   {
     name: "Sequential Skin",
     slug: "sequential-skin",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Rapid Identification of Inflammatory Skin Diseases Using Advanced Skin and Saliva Microbiome Panel”",
     field: "dx",
     city: "Cambridge",
@@ -8398,6 +8718,7 @@ export const COMPANIES = [
   {
     name: "Signacor Therapeutics",
     slug: "signacor-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “Repurposing Epigenetic Therapy for Hypertrophic Cardiomyopathy to facilitate the innovation and growth of a N.Ireland Cardiac Drug Development Company”",
     field: "ther",
     city: "Belfast",
@@ -8427,6 +8748,7 @@ export const COMPANIES = [
   {
     name: "Silvibio",
     slug: "silvibio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Shear Innovation: Valorising wool waste using biotechnology to enhance horticultural peat-free growing media”",
     field: "ind",
     city: "Edinburgh",
@@ -8456,6 +8778,7 @@ export const COMPANIES = [
   {
     name: "Simplex Molecular",
     slug: "simplex-molecular",
+    skills: ["wet-lab"],
     description: "Focus: diagnostics, deep biotech (BIA directory). UKRI-funded project: “Novel Isothermal Nucleic Acid Amplification technology and Its Potential Use for Decentralised Cancer Diagnostics”",
     field: "dx",
     city: "Manchester",
@@ -8485,6 +8808,7 @@ export const COMPANIES = [
   {
     name: "Smi Drug Discovery",
     slug: "smi-drug-discovery",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “An automated optical device that uses direct visualisation of single molecules for routine screening of cancer biomarkers”",
     field: "dx",
     city: "Cambridge",
@@ -8516,6 +8840,7 @@ export const COMPANIES = [
   {
     name: "Solasta Bio",
     slug: "solasta-bio",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Peptide insecticides: new targets and commercialisation”",
     field: "ind",
     city: "Glasgow",
@@ -8545,6 +8870,7 @@ export const COMPANIES = [
   {
     name: "Solena Materials",
     slug: "solena-materials",
+    skills: ["wet-lab"],
     description: "Synbio textiles",
     field: "ind",
     city: "London",
@@ -8572,6 +8898,7 @@ export const COMPANIES = [
   {
     name: "Sortera Bio",
     slug: "sortera-bio",
+    skills: ["wet-lab", "cell-culture"],
     description: "Biologics discovery",
     field: "ther",
     city: "Cambridge",
@@ -8602,6 +8929,7 @@ export const COMPANIES = [
   {
     name: "Spectre Bio",
     slug: "spectre-bio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “BLiPs: Bacterial-Like Particles for Preventive Therapies Against UTIs”",
     field: "ther",
     city: "Oxford",
@@ -8628,6 +8956,7 @@ export const COMPANIES = [
   {
     name: "Spliceor",
     slug: "spliceor",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "UKRI-funded project: “An Adeno-Associated virus (AAV) gene therapy for tumour cell specific treatment of liver cancer”",
     field: "gene",
     city: "Cambridge",
@@ -8657,6 +8986,7 @@ export const COMPANIES = [
   {
     name: "StemBond Technologies",
     slug: "stembond-technologies",
+    skills: ["wet-lab", "cell-culture"],
     description: "UKRI-funded project: “Enhancing Cell Therapy Manufacturing: The StemBond Solution for T cell Activation”",
     field: "tools",
     city: "Cambridge",
@@ -8684,6 +9014,7 @@ export const COMPANIES = [
   {
     name: "Sterling Bio Machines",
     slug: "sterling-bio-machines",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “A New, Novel Bioreactor to Power Engineering Biology”",
     field: "ind",
     city: "London",
@@ -8709,6 +9040,7 @@ export const COMPANIES = [
   {
     name: "Stingray Bio",
     slug: "stingray-bio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Targeting neglected kinases for new breast cancer therapies”",
     field: "ther",
     city: "Cambridge",
@@ -8733,6 +9065,7 @@ export const COMPANIES = [
   {
     name: "Sun Bear Biofuture",
     slug: "sun-bear-biofuture",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Optimising feedstock utilisation for a fermentation-derived palm oil alternative”",
     field: "ind",
     city: "Birmingham",
@@ -8764,6 +9097,7 @@ export const COMPANIES = [
   {
     name: "Sundara Pharmaceuticals",
     slug: "sundara-pharmaceuticals",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Newcastle",
@@ -8788,6 +9122,7 @@ export const COMPANIES = [
   {
     name: "Swarm Oncology",
     slug: "swarm-oncology",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Focus: oncology, drug discovery (BIA directory)",
     field: "gene",
     city: "London",
@@ -8815,6 +9150,7 @@ export const COMPANIES = [
   {
     name: "Switch Biologics",
     slug: "switch-biologics",
+    skills: ["wet-lab"],
     description: "Focus: oncology, deep biotech (BIA directory)",
     field: "ther",
     city: "Cambridge",
@@ -8840,6 +9176,7 @@ export const COMPANIES = [
   {
     name: "Symbiotic.blue",
     slug: "symbiotic-blue",
+    skills: ["data-python", "ai-ml"],
     description: "AI drug discovery",
     field: "ai",
     city: "Northampton",
@@ -8865,6 +9202,7 @@ export const COMPANIES = [
   {
     name: "SymphoRNA",
     slug: "symphorna",
+    skills: ["data-python"],
     description: "Focus: r&d (BIA directory)",
     field: "ai",
     city: "Stevenage",
@@ -8891,6 +9229,7 @@ export const COMPANIES = [
   {
     name: "SynaptixBio",
     slug: "synaptixbio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “SynaptixBio: Development of antisense oligonucleotide therapeutics for the treatment of rare paediatric TUBB4A-related leukodystrophies”",
     field: "ther",
     city: "Oxford",
@@ -8920,6 +9259,7 @@ export const COMPANIES = [
   {
     name: "SynGenSys",
     slug: "syngensys",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Focus: genetics/genomics, r&d (BIA directory)",
     field: "tools",
     city: "Sheffield",
@@ -8947,6 +9287,7 @@ export const COMPANIES = [
   {
     name: "Synthistat",
     slug: "synthistat",
+    skills: [],
     description: "Registered for biotech research and development; no public description found yet",
     field: "other",
     city: "Stevenage",
@@ -8972,6 +9313,7 @@ export const COMPANIES = [
   {
     name: "Sysora Health",
     slug: "sysora-health",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Demonstration of destruction of pathogenic P. gingivalis whilst preserving beneficial oral bacteria - to enable a product for better oral health and protection of body health”",
     field: "micro",
     city: "Cambridge",
@@ -8996,6 +9338,7 @@ export const COMPANIES = [
   {
     name: "T-Therapeutics",
     slug: "t-therapeutics",
+    skills: ["wet-lab", "cell-culture"],
     description: "Medicines based on T-cell receptors (TCRs)",
     field: "ther",
     city: "Cambridge",
@@ -9023,6 +9366,7 @@ export const COMPANIES = [
   {
     name: "Tailor Bio",
     slug: "tailor-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Focus: genetics/genomics, diagnostics, oncology (BIA directory). UKRI-funded project: “Improving doxorubicin treatment in ovarian cancer”",
     field: "dx",
     city: "Cambridge",
@@ -9052,6 +9396,7 @@ export const COMPANIES = [
   {
     name: "Tay Therapeutics",
     slug: "tay-therapeutics",
+    skills: ["wet-lab", "chemistry"],
     description: "UKRI-funded project: “Exploiting read-through compounds as novel anticancer agents with a unique mechanism of action”",
     field: "ther",
     city: "Dundee",
@@ -9081,6 +9426,7 @@ export const COMPANIES = [
   {
     name: "Tesla Diagnostix",
     slug: "tesla-diagnostix",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Glucostrip tehnology 4.0: towards painless diabetes management”",
     field: "dx",
     city: "Bristol",
@@ -9105,6 +9451,7 @@ export const COMPANIES = [
   {
     name: "TessellateBio",
     slug: "tessellatebio",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Stevenage",
@@ -9134,6 +9481,7 @@ export const COMPANIES = [
   {
     name: "Thelior Bio",
     slug: "thelior-bio",
+    skills: ["wet-lab"],
     description: "Therapies to repair barrier tissues in chronic inflammatory disease",
     field: "ther",
     city: "Wyton",
@@ -9157,6 +9505,7 @@ export const COMPANIES = [
   {
     name: "Theraport",
     slug: "theraport",
+    skills: ["wet-lab", "business"],
     description: "UKRI-funded project: “To develop a novel drug loading strategy for exosomes with broad clinical applications”",
     field: "ther",
     city: "Walsall",
@@ -9181,6 +9530,7 @@ export const COMPANIES = [
   {
     name: "Thirtyfivebio",
     slug: "thirtyfivebio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Enabling translational studies and clinical entry plan in gastro-intestinal inflammatory diseases and cancers for human GPR35 antagonist lead molecules”",
     field: "ther",
     city: "Oxford",
@@ -9206,6 +9556,7 @@ export const COMPANIES = [
   {
     name: "Transdermal Diagnostics",
     slug: "transdermal-diagnostics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Transdermal Diagnostics: non-invasive, affordable, continuous glucose monitoring for diabetes management and prevention”",
     field: "dx",
     city: "Bristol",
@@ -9236,6 +9587,7 @@ export const COMPANIES = [
   {
     name: "Transition Bio",
     slug: "transition-bio",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Cambridge",
@@ -9266,6 +9618,7 @@ export const COMPANIES = [
   {
     name: "Trimtech Therapeutics",
     slug: "trimtech-therapeutics",
+    skills: ["wet-lab", "molecular-biology"],
     description: "Targeted protein degradation",
     field: "ther",
     city: "Cambridge",
@@ -9296,6 +9649,7 @@ export const COMPANIES = [
   {
     name: "Trogenix",
     slug: "trogenix",
+    skills: ["wet-lab"],
     description: "Developing treatments for brain cancer",
     field: "ther",
     city: "London",
@@ -9324,6 +9678,7 @@ export const COMPANIES = [
   {
     name: "Tweidpharma",
     slug: "tweidpharma",
+    skills: ["wet-lab"],
     description: "Registered for wholesale of pharmaceutical goods; no public description found yet",
     field: "ther",
     city: "Stevenage",
@@ -9349,6 +9704,7 @@ export const COMPANIES = [
   {
     name: "Twig Bio",
     slug: "twig-bio",
+    skills: ["wet-lab", "ai-ml"],
     description: "UKRI-funded project: “Machine learning accelerated pathway engineering for sustainable Palmitic Acid biomanufacture”",
     field: "ind",
     city: "London",
@@ -9380,6 +9736,7 @@ export const COMPANIES = [
   {
     name: "Uncommon Bio",
     slug: "uncommon-bio",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “NAPIC: National Alternative Protein Innovation Centre”",
     field: "ind",
     city: "Cambridge",
@@ -9405,6 +9762,7 @@ export const COMPANIES = [
   {
     name: "Unicorn Biotechnologies",
     slug: "unicorn-biotechnologies",
+    skills: ["wet-lab", "cell-culture", "data-python"],
     description: "UKRI-funded project: “Combining biosensing data with mathematical modelling to predict stem cell behaviour to improve cell manufacturing efficiency”",
     field: "tools",
     city: "Sheffield",
@@ -9436,6 +9794,7 @@ export const COMPANIES = [
   {
     name: "Univ8 Genomics",
     slug: "univ8-genomics",
+    skills: ["wet-lab", "molecular-biology", "data-python"],
     description: "UKRI-funded project: “Feasibility of developing an algorithm to diagnose clonality in lymphoid proliferations using next generation sequencing”",
     field: "dx",
     city: "Belfast",
@@ -9461,6 +9820,7 @@ export const COMPANIES = [
   {
     name: "Unravel Health",
     slug: "unravel-health",
+    skills: [],
     description: "Registered for professional, scientific and technical services; no public description found yet",
     field: "other",
     city: "Stevenage",
@@ -9490,6 +9850,7 @@ export const COMPANIES = [
   {
     name: "VacTimmune",
     slug: "vactimmune",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Building the QC assay that enables manufacturing readiness for our first-in-class Pseudomonas vaccine”",
     field: "ther",
     city: "Belfast",
@@ -9514,6 +9875,7 @@ export const COMPANIES = [
   {
     name: "Vacv Biotherapeutics (UK)",
     slug: "vacv-biotherapeutics-uk",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Preclinical development of a systemically deliverable oncolytic Vaccinia virus (VacV002-TD-IL10D-ENPP1) for treatment of metastatic colorectal cancer”",
     field: "ther",
     city: "Leeds",
@@ -9544,6 +9906,7 @@ export const COMPANIES = [
   {
     name: "Valink Therapeutics",
     slug: "valink-therapeutics",
+    skills: ["wet-lab", "cell-culture"],
     description: "UKRI-funded project: “Unlocking discovery of next-generation multispecific biologics for targeted cancer therapies”",
     field: "ther",
     city: "London",
@@ -9572,6 +9935,7 @@ export const COMPANIES = [
   {
     name: "VascVersa",
     slug: "vascversa",
+    skills: ["wet-lab", "cell-culture", "molecular-biology"],
     description: "Regenerative cell therapy",
     field: "gene",
     city: "Belfast",
@@ -9601,6 +9965,7 @@ export const COMPANIES = [
   {
     name: "VasoDynamics",
     slug: "vasodynamics",
+    skills: ["data-python", "ai-ml"],
     description: "Focus: gastrointestinal tract, dermatology (BIA directory). UKRI-funded project: “AI-Powered Organ-on-a-Chip Systems with real-time monitoring for Cardiac Microphysiological Reconstruction and Drug Screening”",
     field: "ai",
     city: "Stevenage",
@@ -9630,6 +9995,7 @@ export const COMPANIES = [
   {
     name: "Vector Bioscience Cambridge",
     slug: "vector-bioscience-cambridge",
+    skills: ["wet-lab", "molecular-biology", "chemistry"],
     description: "Focus: genetics/genomics, r&d (BIA directory). UKRI-funded project: “Stable macromolecule formulation”",
     field: "tools",
     city: "Bishop's Stortford",
@@ -9659,6 +10025,7 @@ export const COMPANIES = [
   {
     name: "VectorisBio",
     slug: "vectorisbio",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "ther",
     city: "Stevenage",
@@ -9682,6 +10049,7 @@ export const COMPANIES = [
   {
     name: "Viridian Seeds",
     slug: "viridian-seeds",
+    skills: ["wet-lab", "molecular-biology"],
     description: "UKRI-funded project: “NAPIC: National Alternative Protein Innovation Centre”",
     field: "ind",
     city: "Cambridge",
@@ -9707,6 +10075,7 @@ export const COMPANIES = [
   {
     name: "Virology Research Services",
     slug: "virology-research-services",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Sustainable Development of a Safe and Biobased Antimicrobial, Antifungal and Antiviral Nanocoating Platform”",
     field: "tools",
     city: "Sittingbourne",
@@ -9735,6 +10104,7 @@ export const COMPANIES = [
   {
     name: "Vitarka Therapeutics",
     slug: "vitarka-therapeutics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Endo-Pore: Targeted non-viral cytoplasmic delivery of nucleic-acid therapies”",
     field: "ther",
     city: "Sandwich",
@@ -9764,6 +10134,7 @@ export const COMPANIES = [
   {
     name: "Vivid Dx",
     slug: "vivid-dx",
+    skills: ["wet-lab"],
     description: "Rapid infection diagnosis in hours",
     field: "dx",
     city: "Oxford",
@@ -9790,6 +10161,7 @@ export const COMPANIES = [
   {
     name: "William Oak Diagnostics",
     slug: "william-oak-diagnostics",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “Advancing Point-of-Care Micronutrient Diagnostics through Eco-Design and Cradle-to-Cradle Lifecycle Principles”",
     field: "dx",
     city: "Chatteris",
@@ -9817,6 +10189,7 @@ export const COMPANIES = [
   {
     name: "Woven Bio",
     slug: "woven-bio",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “PINAFLEX - Advanced Natural Fibre Composites for Automotive and Marine Applications”",
     field: "ind",
     city: "Woking",
@@ -9846,6 +10219,7 @@ export const COMPANIES = [
   {
     name: "Xterna",
     slug: "xterna",
+    skills: ["wet-lab"],
     description: "UKRI-funded project: “The development of novel immune cell binders”",
     field: "ther",
     city: "Brighton",
@@ -9875,6 +10249,7 @@ export const COMPANIES = [
   {
     name: "Z7 Biotech",
     slug: "z7-biotech",
+    skills: ["wet-lab"],
     description: "Registered for biotech research and development; no public description found yet",
     field: "tools",
     city: "Nottingham",

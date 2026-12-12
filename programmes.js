@@ -57,6 +57,8 @@
 //                  The programme page links to it when the advert has been taken down.
 // careersHubSource Where the hub was found: the hub itself when it is on the employer's
 //                  own site, or the employer's page that links to it
+// skills           Skills a student could bring (see data.js), written by
+//                  scripts/tag-skills.mjs from data/skill-keywords.json
 // lastVerified     YYYY-MM-DD; scripts/check-data.mjs flags records older than 60 days
 // notes            Anything a reader should know first
 
@@ -147,6 +149,7 @@ export const PROGRAMMES = [
   // ---------- Pharma & big biotech ----------
   {
     id: 'gsk-global-health-placement-2027',
+    skills: [],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Global Health (Multiple Roles) Industrial Placement, 2027',
     type: 'Year in industry', function: 'Other',
@@ -166,6 +169,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-data-science-placement-2027',
+    skills: ['data-python'],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Programming, Statistics & Data Science (Multiple Roles) Industrial Placement, 2027',
     type: 'Year in industry', function: 'Data & computational',
@@ -184,6 +188,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-analytical-synthetic-chemistry-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Analytical and Synthetic Chemistry (Multiple Roles) Industrial Placement, 2027',
     type: 'Year in industry', function: 'R&D lab',
@@ -203,6 +208,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-chemistry-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Chemistry (Multiple Roles) Industrial Placement, 2027',
     type: 'Year in industry', function: 'R&D lab',
@@ -221,6 +227,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-engineering-placement-2027',
+    skills: ['wet-lab'],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Engineering (Multiple Roles and Locations) Industrial Placement, 2027',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -240,6 +247,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-biological-biomedical-placement-2027',
+    skills: ['wet-lab'],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Biological & Biomedical Sciences (Multiple Roles) Industrial Placement, 2027',
     type: 'Year in industry', function: 'R&D lab',
@@ -259,6 +267,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-clinical-operations-placement-2027',
+    skills: [],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Global Clinical Operations (Multiple Roles and Locations) Industrial Placement, 2027',
     type: 'Year in industry', function: 'Clinical',
@@ -277,6 +286,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-pharmaceutical-science-placement-2027',
+    skills: ['wet-lab'],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Pharmaceutical Science (Multiple Roles and Locations) Industrial Placement, 2027',
     type: 'Year in industry', function: 'R&D lab',
@@ -295,6 +305,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'gsk-data-generation-scicomms-placement-2027',
+    skills: ['data-python', 'communication'],
     company: 'GSK', companySlug: 'gsk', companySector: 'Pharma',
     programmeName: 'Data Generation and Scientific Communication (Multiple Roles) Industrial Placement, UK 2027',
     type: 'Year in industry', function: 'Other',
@@ -314,6 +325,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'astrazeneca-biosciences-uips-2027',
+    skills: ['wet-lab'],
     company: 'AstraZeneca', companySlug: 'astrazeneca', companySector: 'Pharma',
     programmeName: '12 Month University Industrial Placement Student: Biosciences',
     type: 'Year in industry', function: 'R&D lab',
@@ -332,6 +344,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'astrazeneca-rd-uips-2027',
+    skills: ['wet-lab'],
     company: 'AstraZeneca', companySlug: 'astrazeneca', companySector: 'Pharma',
     programmeName: 'R&D University Industrial Placement Students (UIPS)',
     type: 'Year in industry', function: 'R&D lab',
@@ -351,6 +364,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'astrazeneca-ptd-placement-2027',
+    skills: ['wet-lab'],
     company: 'AstraZeneca', companySlug: 'astrazeneca', companySector: 'Pharma',
     programmeName: 'Pharmaceutical Technology & Development 12-month Industrial Placement',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -370,6 +384,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'astrazeneca-uk-summer-internships-2027',
+    skills: [],
     company: 'AstraZeneca', companySlug: 'astrazeneca', companySector: 'Pharma',
     programmeName: 'UK Summer Internships',
     type: 'Summer internship', function: 'Other',
@@ -389,6 +404,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pfizer-undergraduate-placements-2027',
+    skills: ['ai-ml', 'business'],
     company: 'Pfizer', companySlug: 'pfizer', companySector: 'Pharma',
     programmeName: 'Undergraduate Placements (September 2027 intake)',
     type: 'Year in industry', function: 'Other',
@@ -408,6 +424,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pfizer-oncology-regulatory-strategist-placement-2027',
+    skills: ['business'],
     company: 'Pfizer', companySlug: 'pfizer', companySector: 'Pharma',
     programmeName: 'Oncology Undergraduate Regulatory Strategist (Undergraduate Programme 2027–2028)',
     type: 'Year in industry', function: 'Regulatory',
@@ -427,6 +444,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pfizer-clinical-development-scientist-2027',
+    skills: [],
     company: 'Pfizer', companySlug: 'pfizer', companySector: 'Pharma',
     programmeName: 'Undergraduate Clinical Development Scientist',
     type: 'Year in industry', function: 'Clinical',
@@ -445,6 +463,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pfizer-public-private-partnerships-2027',
+    skills: ['business', 'communication'],
     company: 'Pfizer', companySlug: 'pfizer', companySector: 'Pharma',
     programmeName: 'Undergraduate, Global Public-Private Partnerships',
     type: 'Year in industry', function: 'Commercial & business',
@@ -463,6 +482,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pfizer-summer-student-2027',
+    skills: [],
     company: 'Pfizer', companySlug: 'pfizer', companySector: 'Pharma',
     programmeName: 'Summer Student Programme 2027',
     type: 'Summer internship', function: 'Other',
@@ -482,6 +502,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'roche-bioanalysis-placement-2027',
+    skills: ['wet-lab'],
     company: 'Roche', companySlug: 'roche', companySector: 'Pharma',
     programmeName: 'Regulated Bioanalysis & Biosample Operations Placement Student',
     type: 'Year in industry', function: 'R&D lab',
@@ -501,6 +522,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'roche-data-science-placement-2027',
+    skills: ['data-python'],
     company: 'Roche', companySlug: 'roche', companySector: 'Pharma',
     programmeName: 'Data Science Industrial Placement (biostatistics, data management, real-world data and more)',
     type: 'Year in industry', function: 'Data & computational',
@@ -520,6 +542,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'sanofi-regulatory-affairs-placement-2027',
+    skills: ['business'],
     company: 'Sanofi', companySlug: 'sanofi', companySector: 'Pharma',
     programmeName: 'Regulatory Affairs - Industrial Placement',
     type: 'Year in industry', function: 'Regulatory',
@@ -539,6 +562,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'sanofi-pharmacovigilance-placement-2027',
+    skills: [],
     company: 'Sanofi', companySlug: 'sanofi', companySector: 'Pharma',
     programmeName: 'Pharmacovigilance Industrial Placement',
     type: 'Year in industry', function: 'Clinical',
@@ -557,6 +581,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'sanofi-clinical-project-assistant-2027',
+    skills: [],
     company: 'Sanofi', companySlug: 'sanofi', companySector: 'Pharma',
     programmeName: 'Industrial Placement Clinical Project Assistant (CPA)',
     type: 'Year in industry', function: 'Clinical',
@@ -575,6 +600,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'sanofi-supply-chain-placement-2027',
+    skills: ['business', 'communication'],
     company: 'Sanofi', companySlug: 'sanofi', companySector: 'Pharma',
     programmeName: 'Supply Chain Industrial Placement (Customer Fulfillment & Demand Planning)',
     type: 'Year in industry', function: 'Commercial & business',
@@ -593,6 +619,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'msd-clinical-research-placement-2027',
+    skills: [],
     company: 'MSD', companySlug: 'msd', companySector: 'Pharma',
     programmeName: 'Student Placement - Clinical Research',
     type: 'Year in industry', function: 'Clinical',
@@ -612,6 +639,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'msd-corporate-affairs-placement-2027',
+    skills: ['business', 'communication'],
     company: 'MSD', companySlug: 'msd', companySector: 'Pharma',
     programmeName: 'Student Placement - Corporate Affairs',
     type: 'Year in industry', function: 'Commercial & business',
@@ -631,6 +659,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'lilly-uk-student-placements',
+    skills: ['data-python', 'business', 'communication'],
     company: 'Eli Lilly', companySlug: 'eli-lilly', companySector: 'Pharma',
     programmeName: 'UK Student Placements (science, business, technology and data)',
     type: 'Year in industry', function: 'Other',
@@ -650,6 +679,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'jnj-clinical-trial-assistant-placement-2027',
+    skills: [],
     company: 'Johnson & Johnson', companySlug: 'johnson-johnson', companySector: 'Pharma',
     programmeName: 'Clinical Trial Assistant - Student Placement',
     type: 'Year in industry', function: 'Clinical',
@@ -669,6 +699,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'bayer-year-in-industry-2027',
+    skills: ['business'],
     company: 'Bayer', companySlug: 'bayer', companySector: 'Pharma',
     programmeName: 'Year in Industry (2027/28 intake)',
     type: 'Year in industry', function: 'Other',
@@ -688,6 +719,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'boehringer-supply-chain-intern-2027',
+    skills: ['business', 'communication'],
     company: 'Boehringer Ingelheim', companySlug: 'boehringer-ingelheim', companySector: 'Pharma',
     programmeName: 'University Intern - Supply Chain',
     type: 'Year in industry', function: 'Commercial & business',
@@ -707,6 +739,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'boehringer-regulatory-affairs-intern-2027',
+    skills: ['business'],
     company: 'Boehringer Ingelheim', companySlug: 'boehringer-ingelheim', companySector: 'Pharma',
     programmeName: 'University Intern - Regulatory Affairs (UK, Ireland and Malta)',
     type: 'Year in industry', function: 'Regulatory',
@@ -726,6 +759,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'boehringer-real-world-evidence-intern-2027',
+    skills: ['data-python'],
     company: 'Boehringer Ingelheim', companySlug: 'boehringer-ingelheim', companySector: 'Pharma',
     programmeName: 'University Intern - Real World Evidence (RWE)',
     type: 'Year in industry', function: 'Data & computational',
@@ -744,6 +778,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'boehringer-trial-engagement-intern-2027',
+    skills: ['communication'],
     company: 'Boehringer Ingelheim', companySlug: 'boehringer-ingelheim', companySector: 'Pharma',
     programmeName: 'University Intern - Trial Patient and Site Engagement / Feasibility',
     type: 'Year in industry', function: 'Clinical',
@@ -762,6 +797,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'takeda-uk-sandwich-placement',
+    skills: ['business', 'communication'],
     company: 'Takeda', companySlug: 'takeda', companySector: 'Pharma',
     programmeName: 'Undergraduate one-year sandwich placement',
     type: 'Year in industry', function: 'Commercial & business',
@@ -781,6 +817,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'haleon-product-development-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Haleon', companySlug: 'haleon', companySector: 'Pharma',
     programmeName: 'Product Development Industrial Placement, 2027',
     type: 'Year in industry', function: 'R&D lab',
@@ -800,6 +837,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'haleon-medical-scientific-affairs-placement-2027',
+    skills: ['chemistry', 'business'],
     company: 'Haleon', companySlug: 'haleon', companySector: 'Pharma',
     programmeName: 'Medical & Scientific Affairs Industrial Placement, 2027',
     type: 'Year in industry', function: 'Regulatory',
@@ -819,6 +857,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'haleon-commercial-marketing-placement-2027',
+    skills: ['business', 'communication'],
     company: 'Haleon', companySlug: 'haleon', companySector: 'Pharma',
     programmeName: 'Commercial Business & Marketing Industrial Placement Student, 2027',
     type: 'Year in industry', function: 'Commercial & business',
@@ -840,6 +879,7 @@ export const PROGRAMMES = [
   // ---------- Life science tools, diagnostics & medtech ----------
   {
     id: 'oxford-nanopore-intern-programme-2027',
+    skills: [],
     company: 'Oxford Nanopore Technologies', companySlug: 'oxford-nanopore', companySector: 'Tools & Dx',
     programmeName: '2027 Intern Programme',
     type: 'Summer internship', function: 'Other',
@@ -859,6 +899,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'siemens-healthineers-industrial-placements',
+    skills: ['wet-lab', 'data-python'],
     company: 'Siemens Healthineers', companySlug: 'siemens-healthineers', companySector: 'Tools & Dx',
     programmeName: '12-month Industrial Placements',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -878,6 +919,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'smith-nephew-year-in-industry',
+    skills: [],
     company: 'Smith+Nephew', companySlug: 'smith-nephew', companySector: 'Tools & Dx',
     programmeName: 'Co-ops and Year in Industry placements',
     type: 'Year in industry', function: 'Other',
@@ -897,6 +939,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'agilent-student-internships',
+    skills: [],
     company: 'Agilent', companySlug: 'agilent', companySector: 'Tools & Dx',
     programmeName: 'Student internships (3 to 12 months)',
     type: 'Year in industry', function: 'Other',
@@ -917,6 +960,7 @@ export const PROGRAMMES = [
   // ---------- Consumer, agri & industrial bio ----------
   {
     id: 'unilever-rd-industrial-placement-2027',
+    skills: ['wet-lab', 'chemistry', 'data-python'],
     company: 'Unilever', companySlug: 'unilever', companySector: 'Consumer & agri',
     programmeName: 'UK&I Industrial Placement in Research and Development',
     type: 'Year in industry', function: 'R&D lab',
@@ -936,6 +980,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pg-rd-placement-bsc-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Procter & Gamble', companySlug: 'procter-gamble', companySector: 'Consumer & agri',
     programmeName: 'Research & Development Industrial Placement (Associate Researcher - BSc) 2027',
     type: 'Year in industry', function: 'R&D lab',
@@ -955,6 +1000,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'reckitt-year-in-industry-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Reckitt', companySlug: 'reckitt', companySector: 'Consumer & agri',
     programmeName: 'Year in Industry Placement - Lab & Non-Lab Based',
     type: 'Year in industry', function: 'R&D lab',
@@ -975,6 +1021,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'croda-industrial-placements',
+    skills: ['wet-lab', 'chemistry', 'data-python'],
     company: 'Croda', companySlug: 'croda', companySector: 'Consumer & agri',
     programmeName: 'Industrial Placements',
     type: 'Year in industry', function: 'R&D lab',
@@ -994,6 +1041,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'syngenta-uk-student-placements',
+    skills: [],
     company: 'Syngenta', companySlug: 'syngenta', companySector: 'Consumer & agri',
     programmeName: 'Student placements (industrial placement and summer)',
     type: 'Year in industry', function: 'Other',
@@ -1015,6 +1063,7 @@ export const PROGRAMMES = [
   // ---------- Research institutes & public bodies ----------
   {
     id: 'crick-sandwich-students-2027',
+    skills: ['wet-lab'],
     company: 'Francis Crick Institute', companySlug: 'francis-crick-institute', companySector: 'Institute',
     programmeName: 'Sandwich student programme',
     type: 'Year in industry', function: 'R&D lab',
@@ -1033,6 +1082,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'crick-summer-students-2027',
+    skills: ['wet-lab'],
     company: 'Francis Crick Institute', companySlug: 'francis-crick-institute', companySector: 'Institute',
     programmeName: 'Summer Student Training Programme',
     type: 'Summer internship', function: 'R&D lab',
@@ -1053,6 +1103,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'jic-undergraduate-summer-school-2027',
+    skills: ['wet-lab'],
     company: 'John Innes Centre', companySlug: 'john-innes-centre', companySector: 'Institute',
     programmeName: 'International Undergraduate Summer School 2027',
     type: 'Summer internship', function: 'R&D lab',
@@ -1072,6 +1123,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'jic-year-in-industry-2027',
+    skills: ['wet-lab'],
     company: 'John Innes Centre', companySlug: 'john-innes-centre', companySector: 'Institute',
     programmeName: 'Year in Industry',
     type: 'Year in industry', function: 'R&D lab',
@@ -1092,6 +1144,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'babraham-research-access-programme',
+    skills: ['wet-lab'],
     company: 'Babraham Institute', companySlug: 'babraham-institute', companySector: 'Institute',
     programmeName: 'Research Access Programme (summer placements)',
     type: 'Summer internship', function: 'R&D lab',
@@ -1111,6 +1164,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'nhs-scientist-training-programme-2027',
+    skills: [],
     company: 'NHS (National School of Healthcare Science)', companySlug: 'nhs-healthcare-science', companySector: 'Institute',
     programmeName: 'NHS Scientist Training Programme (STP)',
     type: 'Other', function: 'Clinical',
@@ -1133,6 +1187,7 @@ export const PROGRAMMES = [
   // ---------- Adjacent: consulting, IP ----------
   {
     id: 'clearview-summer-internship-london',
+    skills: ['business', 'communication'],
     company: 'ClearView Healthcare Partners', companySlug: 'clearview-healthcare-partners', companySector: 'Adjacent',
     programmeName: 'Summer internship for undergraduate and master\'s students',
     type: 'Summer internship', function: 'Commercial & business',
@@ -1153,6 +1208,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'zs-strategy-insights-intern-london-2027',
+    skills: ['business', 'communication'],
     company: 'ZS', companySlug: 'zs', companySector: 'Adjacent',
     programmeName: 'Strategy Insights & Planning Associate Intern - London 2027',
     type: 'Summer internship', function: 'Commercial & business',
@@ -1172,6 +1228,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'carpmaels-spring-open-day-2027',
+    skills: ['communication'],
     company: 'Carpmaels & Ransford', companySlug: 'carpmaels-ransford', companySector: 'Adjacent',
     programmeName: 'Spring open day (patent attorney careers)',
     type: 'Insight day', function: 'Other',
@@ -1191,6 +1248,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'dehns-summer-placement-scheme',
+    skills: [],
     company: 'Dehns', companySlug: 'dehns', companySector: 'Adjacent',
     programmeName: 'Summer placement scheme (patent attorney)',
     type: 'Summer internship', function: 'Other',
@@ -1210,6 +1268,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'vertex-industrial-placement-2027',
+    skills: ['wet-lab'],
     company: 'Vertex Pharmaceuticals', companySlug: 'vertex', companySector: 'Pharma',
     programmeName: 'Vertex Industrial Placement Program',
     type: 'Year in industry', function: 'R&D lab',
@@ -1229,6 +1288,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'lonza-slough-industrial-placement-2027',
+    skills: ['wet-lab', 'cell-culture', 'chemistry'],
     company: 'Lonza', companySlug: 'lonza', companySector: 'CRO',
     programmeName: 'Industrial Placement Program (Slough)',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -1248,6 +1308,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'almac-industrial-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Almac Group', companySlug: 'almac', companySector: 'CRO',
     programmeName: 'Industrial Placement Programme 2027/28',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -1267,6 +1328,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pharmaron-analytical-chemistry-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Pharmaron', companySlug: 'pharmaron', companySector: 'CRO',
     programmeName: 'Undergraduate Industrial Placement Student, Analytical Chemistry',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -1286,6 +1348,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pharmaron-synthetic-chemistry-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Pharmaron', companySlug: 'pharmaron', companySector: 'CRO',
     programmeName: 'Undergraduate Industrial Placement Student, Synthetic Chemistry',
     type: 'Year in industry', function: 'R&D lab',
@@ -1305,6 +1368,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pharmaron-automation-chemistry-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Pharmaron', companySlug: 'pharmaron', companySector: 'CRO',
     programmeName: 'Undergraduate Industrial Placement Student, Automation in Chemistry',
     type: 'Year in industry', function: 'R&D lab',
@@ -1324,6 +1388,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pharmaron-analytical-product-development-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Pharmaron', companySlug: 'pharmaron', companySector: 'CRO',
     programmeName: 'Undergraduate Industrial Placement Student, Analytical Chemistry (Product Development)',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -1343,6 +1408,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pharmaron-dmpk-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Pharmaron', companySlug: 'pharmaron', companySector: 'CRO',
     programmeName: 'Undergraduate Industrial Placement Student - Drug metabolism and pharmacokinetics (DMPK)',
     type: 'Year in industry', function: 'R&D lab',
@@ -1362,6 +1428,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pharmaron-metabolism-rushden-placement-2027',
+    skills: ['wet-lab', 'chemistry'],
     company: 'Pharmaron', companySlug: 'pharmaron', companySector: 'CRO',
     programmeName: 'Undergraduate Industrial Placement Student - Metabolism',
     type: 'Year in industry', function: 'R&D lab',
@@ -1381,6 +1448,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'concept-life-sciences-year-in-industry',
+    skills: ['wet-lab'],
     company: 'Concept Life Sciences', companySlug: 'concept-life-sciences', companySector: 'CRO',
     programmeName: 'Year in Industry placements',
     type: 'Year in industry', function: 'R&D lab',
@@ -1400,6 +1468,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'lgc-year-in-industry-placements',
+    skills: ['wet-lab', 'chemistry'],
     company: 'LGC', companySlug: 'lgc', companySector: 'CRO',
     programmeName: 'Year-in-industry placements',
     type: 'Year in industry', function: 'R&D lab',
@@ -1419,6 +1488,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'revvity-euroimmun-assay-development-placement-2027',
+    skills: ['wet-lab'],
     company: 'Revvity (Euroimmun)', companySlug: 'revvity', companySector: 'Tools & Dx',
     programmeName: 'ASD Technician (Industrial Placement)',
     type: 'Year in industry', function: 'R&D lab',
@@ -1438,6 +1508,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-bioinformatics-cmc-analytical-development-2027',
+    skills: ['wet-lab', 'chemistry', 'data-python', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Bioinformatics, CMC (Analytical Development)',
     type: 'Year in industry', function: 'Data & computational',
@@ -1457,6 +1528,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-cmc-analytical-development-bioassay-automation-2027',
+    skills: ['wet-lab', 'chemistry', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | CMC, Analytical Development, Bioassay Automation',
     type: 'Year in industry', function: 'R&D lab',
@@ -1476,6 +1548,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-cmc-process-development-2027',
+    skills: ['wet-lab', 'chemistry', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | CMC, Process Development',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -1495,6 +1568,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-cmc-qc-stability-2027',
+    skills: ['wet-lab', 'chemistry', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | CMC, QC Stability',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -1514,6 +1588,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-engager-evaluation-protein-engineering-2027',
+    skills: ['wet-lab', 'molecular-biology', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Engager Evaluation, Protein Engineering',
     type: 'Year in industry', function: 'R&D lab',
@@ -1533,6 +1608,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-exploratory-diagnostics-translational-medicine-2027',
+    skills: ['wet-lab', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Exploratory Diagnostics, Translational Medicine',
     type: 'Year in industry', function: 'R&D lab',
@@ -1552,6 +1628,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-in-silico-biologics-protein-engineering-2027',
+    skills: ['wet-lab', 'cell-culture', 'molecular-biology', 'data-python', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | In Silico Biologics, Protein Engineering',
     type: 'Year in industry', function: 'Data & computational',
@@ -1571,6 +1648,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-infectious-diseases-research-2027',
+    skills: ['wet-lab', 'molecular-biology', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Infectious Diseases, Research',
     type: 'Year in industry', function: 'R&D lab',
@@ -1590,6 +1668,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-inflammation-and-autoimmunity-research-2027',
+    skills: ['wet-lab', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Inflammation & Autoimmunity Research',
     type: 'Year in industry', function: 'R&D lab',
@@ -1609,6 +1688,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-protein-tools-and-targets-protein-engineering-2027',
+    skills: ['wet-lab', 'molecular-biology', 'chemistry', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Protein Tools & Targets, Protein Engineering',
     type: 'Year in industry', function: 'R&D lab',
@@ -1628,6 +1708,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-target-identification-and-validation-research-2027',
+    skills: ['data-python', 'ai-ml', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Target Identification & Validation, Research',
     type: 'Year in industry', function: 'Data & computational',
@@ -1647,6 +1728,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-translational-medicine-2027',
+    skills: ['wet-lab', 'data-python', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Translational Medicine',
     type: 'Year in industry', function: 'R&D lab',
@@ -1666,6 +1748,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-quality-assurance-2027',
+    skills: ['wet-lab', 'data-python', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Quality Assurance',
     type: 'Year in industry', function: 'Manufacturing & quality',
@@ -1685,6 +1768,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-research-operations-and-programme-management-2027',
+    skills: ['wet-lab', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Research Operations & Programme Management',
     type: 'Year in industry', function: 'Other',
@@ -1704,6 +1788,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'immunocore-yii-programme-and-portfolio-management-2027',
+    skills: ['data-python', 'business'],
     company: 'Immunocore', companySlug: 'immunocore', companySector: 'Pharma',
     programmeName: 'Year in industry placement | Programme & Portfolio Management',
     type: 'Year in industry', function: 'Other',
@@ -1723,6 +1808,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'church-dwight-rd-intern-2027',
+    skills: ['wet-lab', 'chemistry', 'business'],
     company: 'Church & Dwight UK', companySlug: 'church-dwight', companySector: 'Consumer & agri',
     programmeName: 'R&D Intern (placement)',
     type: 'Year in industry', function: 'R&D lab',
@@ -1742,6 +1828,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'earlham-year-in-industry-2027',
+    skills: ['wet-lab', 'molecular-biology', 'data-python', 'ai-ml'],
     company: 'Earlham Institute', companySlug: 'earlham-institute', companySector: 'Institute',
     programmeName: 'Year in Industry Programme',
     type: 'Year in industry', function: 'Data & computational',
@@ -1761,6 +1848,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'pirbright-undergraduate-internship-2027',
+    skills: ['wet-lab'],
     company: 'The Pirbright Institute', companySlug: 'pirbright-institute', companySector: 'Institute',
     programmeName: 'Undergraduate internships (placement year)',
     type: 'Year in industry', function: 'R&D lab',
@@ -1780,6 +1868,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'dstl-industrial-placement',
+    skills: ['wet-lab'],
     company: 'Dstl', companySlug: 'dstl', companySector: 'Institute',
     programmeName: 'Undergraduate industrial placement (1 year)',
     type: 'Year in industry', function: 'R&D lab',
@@ -1799,6 +1888,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'lifearc-industrial-placement',
+    skills: ['wet-lab', 'molecular-biology', 'chemistry', 'data-python'],
     company: 'LifeArc', companySlug: 'lifearc', companySector: 'Institute',
     programmeName: 'Industrial placement programme',
     type: 'Year in industry', function: 'R&D lab',
@@ -1818,6 +1908,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'stfc-isis-industrial-placements',
+    skills: ['wet-lab', 'communication'],
     company: 'STFC (ISIS Neutron and Muon Source)', companySlug: 'stfc', companySector: 'Institute',
     programmeName: 'Industrial placements',
     type: 'Year in industry', function: 'R&D lab',
@@ -1837,6 +1928,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'fortrea-business-development-placement-2027',
+    skills: ['business', 'communication'],
     company: 'Fortrea', companySlug: 'fortrea', companySector: 'CRO',
     programmeName: 'Placement year - Business Development',
     type: 'Year in industry', function: 'Commercial & business',
@@ -1856,6 +1948,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'fortrea-global-proposals-placement-2027',
+    skills: ['wet-lab', 'business', 'communication'],
     company: 'Fortrea', companySlug: 'fortrea', companySector: 'CRO',
     programmeName: 'University Student Internship – Global Proposals',
     type: 'Year in industry', function: 'Commercial & business',
@@ -1875,6 +1968,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'fortrea-pricing-placement-2027',
+    skills: ['business', 'communication'],
     company: 'Fortrea', companySlug: 'fortrea', companySector: 'CRO',
     programmeName: 'University Student Internship – Pricing',
     type: 'Year in industry', function: 'Commercial & business',
@@ -1894,6 +1988,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'fortrea-strategic-pricing-placement-2027',
+    skills: ['business', 'communication'],
     company: 'Fortrea', companySlug: 'fortrea', companySector: 'CRO',
     programmeName: 'Strategic Pricing Intern (Leeds)',
     type: 'Year in industry', function: 'Commercial & business',
@@ -1913,6 +2008,7 @@ export const PROGRAMMES = [
   },
   {
     id: 'afbi-student-placements',
+    skills: ['wet-lab'],
     company: 'Agri-Food and Biosciences Institute (AFBI)', companySlug: 'afbi', companySector: 'Institute',
     programmeName: 'Student work placements (up to one year)',
     type: 'Year in industry', function: 'R&D lab',

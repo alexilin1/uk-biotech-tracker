@@ -34,7 +34,7 @@
 //      the application cycle not already over, and an early-careers page
 //      (careersHubUrl) with its source for every employer.
 
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { COMPANIES } from '../data.js';
 import { FIELDS } from '../model.js';
 import { PROGRAMMES, PROGRAMME_SECTORS, PROGRAMME_TYPES, PROGRAMME_FUNCTIONS } from '../programmes.js';
@@ -126,7 +126,15 @@ const domain = url => {
   }
 };
 
+// Skill tags (scripts/tag-skills.mjs) must come from data/skill-keywords.json.
+const SKILL_KEYS = Object.keys(JSON.parse(readFileSync(new URL('../data/skill-keywords.json', import.meta.url), 'utf8')).skills);
+function checkSkills(owner, skills) {
+  if (skills === undefined) return;
+  if (!Array.isArray(skills) || skills.some(skill => !SKILL_KEYS.includes(skill))) error(owner, '`skills` should be a list of keys from data/skill-keywords.json: run `node scripts/tag-skills.mjs`');
+}
+
 function checkDuplicates(companies) {
+  for (const company of companies) checkSkills(company, company.skills);
   const seen = { slug: new Map(), name: new Map(), domain: new Map() };
   for (const company of companies) {
     const keys = { slug: company.slug, name: normaliseName(company.name || ''), domain: company.website ? domain(company.website) : '' };
@@ -327,6 +335,7 @@ function checkProgramme(programme) {
   for (const key of PROGRAMME_REQUIRED) {
     if (typeof programme[key] !== 'string' || !programme[key].trim()) error(owner, `missing \`${key}\``);
   }
+  checkSkills(owner, programme.skills);
   if (programme.id && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(programme.id)) error(owner, `id \`${programme.id}\` should be lower-case words joined by hyphens`);
   if (programme.companySector && !PROGRAMME_SECTORS.includes(programme.companySector)) error(owner, `unknown companySector \`${programme.companySector}\``);
   if (programme.type && !PROGRAMME_TYPES.includes(programme.type)) error(owner, `unknown type \`${programme.type}\``);

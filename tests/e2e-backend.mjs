@@ -43,7 +43,9 @@ setups.push(async () => {
 setups.push(async () => {
   if (LOCAL) {
     const { startApi } = await import('./backend/api-harness.mjs');
-    const { MAILPIT } = await import('./backend/helpers.mjs');
+    const { MAILPIT, rest } = await import('./backend/helpers.mjs');
+    // Repeated runs from 127.0.0.1 would hit the hourly form limit: start clean (local only).
+    await rest('service', 'rate_limits?count=gte.0', { method: 'DELETE' });
     const api = await startApi();
     return { name: 'local Supabase', base: `${api.base}/`, mode: 'local', mailpit: MAILPIT, close: () => api.close() };
   }

@@ -1,4 +1,4 @@
-// The mobile menu: below 760px the main links fold behind a button.
+// The mobile menu: below 1024px the main links fold behind a button.
 
 const byId = id => document.getElementById(id);
 

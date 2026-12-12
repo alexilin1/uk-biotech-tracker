@@ -1,0 +1,465 @@
+﻿type,id,name,skills,why
+startup,octopath-ai,Octopath AI,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,epilepsygtx,EpilepsyGTx,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,houdini-bio,Houdini Bio,wet-lab cell-culture molecular-biology ai-ml,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene, genetic; ai-ml: machine learning"
+startup,cambiotics,Cambiotics,wet-lab chemistry business,wet-lab: field micro; chemistry: chemicals; business: launch
+startup,cardiatec,CardiaTec,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,tolemy-bio,Tolemy Bio,cell-culture data-python ai-ml,cell-culture: cell-based; data-python: field ai; ai-ml: ai
+startup,ambitious-bio,Ambitious Bio,molecular-biology data-python ai-ml,"molecular-biology: proteins; data-python: field ai, data; ai-ml: ai"
+startup,outsee,OutSee,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: genomics
+startup,camgene-therapeutics,CamGene Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: rna
+startup,biotryp-therapeutics,BioTryp Therapeutics,wet-lab chemistry,wet-lab: field ther; chemistry: compounds
+startup,siftr-bio,Siftr Bio,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: antibody
+startup,nk-io,NK:IO,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, cell therapy; molecular-biology: field gene"
+startup,korecyte-bio,Korecyte Bio,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, car-t, t cell; molecular-biology: field gene, gene"
+startup,big-picture-bio,Big Picture Bio,cell-culture data-python ai-ml,cell-culture: immune cells; data-python: field ai; ai-ml: ai
+startup,outpost-bio,Outpost Bio,wet-lab ai-ml business,"wet-lab: field micro, microbiology; ai-ml: ai; business: consumer"
+startup,kiin-bio,Kiin Bio,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,sable-bio,Sable Bio,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,neobe-therapeutics,Neobe Therapeutics,wet-lab,wet-lab: field ther
+startup,entelo-bio,Entelo Bio,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,respiro-diagnostics,Respiro Diagnostics,wet-lab,wet-lab: field dx
+startup,imperagen,Imperagen,wet-lab molecular-biology ai-ml,wet-lab: field ind; molecular-biology: enzymes; ai-ml: ai
+startup,cytotrait,Cytotrait,wet-lab,wet-lab: field ind
+startup,biocaptiva,BIOCAPTIVA,wet-lab business,wet-lab: field dx; business: launched
+startup,concinnity-genetics,Concinnity Genetics,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,glox-therapeutics,Glox Therapeutics,wet-lab,wet-lab: field ther
+startup,kodiform-therapeutics,Kodiform Therapeutics,wet-lab,wet-lab: field ther
+startup,singula-bio,Singula Bio,wet-lab,wet-lab: field ther
+startup,orfonyx-bio,Orfonyx Bio,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: protein
+startup,sandbox-bioscience,Sandbox Bioscience,wet-lab,wet-lab: field ther
+startup,scarlet-therapeutics,Scarlet Therapeutics,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,cellvoyant,CellVoyant,cell-culture data-python ai-ml,"cell-culture: cell therapies, stem cell; data-python: field ai; ai-ml: ai"
+startup,tilebio,TileBio,wet-lab ai-ml,wet-lab: field dx; ai-ml: ai
+startup,entourage-ai,Entourage AI,wet-lab,wet-lab: field dx
+startup,glen-clova-scientific,Glen Clova Scientific,wet-lab,wet-lab: field ther
+startup,re-aim-therapeutics,Re-Aim Therapeutics,wet-lab cell-culture,wet-lab: field ther; cell-culture: t cell
+startup,recondria-therapeutics,Recondria Therapeutics,wet-lab,wet-lab: field ther
+startup,biotix,Biotix,wet-lab ai-ml,wet-lab: field micro; ai-ml: ai
+startup,eterna-biologics,Eterna Biologics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: rna
+startup,helical,Helical,wet-lab data-python ai-ml,wet-lab: lab; data-python: field ai; ai-ml: ai
+startup,scindo,Scindo,wet-lab molecular-biology ai-ml,"wet-lab: field ind; molecular-biology: enzyme; ai-ml: ai, ai-powered"
+startup,imphatec,Imphatec,wet-lab,wet-lab: field ther
+startup,syntato,Syntato,wet-lab,wet-lab: field ind
+startup,tagomics,Tagomics,wet-lab business,wet-lab: field dx; business: launched
+startup,silvia-bio,Silvia Bio,wet-lab molecular-biology,"wet-lab: field ind, lab; molecular-biology: gene"
+startup,healome-therapeutics,Healome Therapeutics,wet-lab,wet-lab: field ther
+startup,forge-genetics,Forge Genetics,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,qmatter,QMatter,wet-lab,wet-lab: field dx
+startup,biotalife-healthcare,BiotaLife Healthcare,wet-lab chemistry business,wet-lab: field micro; chemistry: catalyst; business: launched
+startup,bloomsbury-genetic-therapies,Bloomsbury Genetic Therapies,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,axovia-therapeutics,Axovia Therapeutics,wet-lab molecular-biology business,wet-lab: field ther; molecular-biology: genetic; business: launched
+startup,nuclide-therapeutics,Nuclide Therapeutics,wet-lab,wet-lab: field ther
+startup,prosemble,Prosemble,wet-lab chemistry ai-ml,"wet-lab: field ther; chemistry: catalyst, nanoparticle; ai-ml: ai"
+startup,orthogonal-peptides,Orthogonal Peptides,wet-lab chemistry,wet-lab: field ther; chemistry: peptide
+startup,neela-biotech,Neela Biotech,wet-lab ai-ml,wet-lab: field ind; ai-ml: ai
+startup,52north,52North,wet-lab,wet-lab: field dx
+startup,pharmenable,PharmEnable,wet-lab chemistry,wet-lab: field ther; chemistry: chemistry
+startup,semarion,Semarion,wet-lab cell-culture chemistry,"wet-lab: field tools, assay; cell-culture: cell biology; chemistry: materials"
+startup,yellowstone-biosciences,Yellowstone Biosciences,wet-lab cell-culture molecular-biology business,"wet-lab: field gene; cell-culture: field gene, cell therapies, t-cell; molecular-biology: field gene, proteins; business: launched"
+startup,icosphere-biosciences,Icosphere Biosciences,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,cirrus-therapeutics,Cirrus Therapeutics,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, cell therapies; molecular-biology: field gene, gene"
+startup,nunabio,NunaBio,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: dna
+startup,atelerix,Atelerix,wet-lab,wet-lab: field tools
+startup,metallobio,MetalloBio,wet-lab chemistry,wet-lab: field ther; chemistry: compounds
+startup,sulantrix,Sulantrix,wet-lab,wet-lab: field ther
+startup,awen-oncology,Awen Oncology,wet-lab,wet-lab: field ther
+startup,ternary-therapeutics,Ternary Therapeutics,molecular-biology data-python ai-ml,"molecular-biology: proteins, molecular; data-python: field ai; ai-ml: ai"
+startup,17cicada,17Cicada,wet-lab chemistry,wet-lab: field ind; chemistry: synthesis
+startup,4d-medicine,4D Medicine,wet-lab,wet-lab: lab
+startup,accession-therapeutics,Accession Therapeutics,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,acionna-therapeutics,Acionna Therapeutics,wet-lab,wet-lab: field ther
+startup,adendra-therapeutics,Adendra Therapeutics,wet-lab,wet-lab: field ther
+startup,alceus-biosciences,Alceus Biosciences,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,alchemab-therapeutics,Alchemab Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: antibodies
+startup,alive-labs,Alive Labs,wet-lab,wet-lab: field ind
+startup,alphavectors-biotech,AlphaVectors Biotech,wet-lab,wet-lab: field ther
+startup,altx-therapeutics,ALTx Therapeutics,wet-lab,wet-lab: field ther
+startup,alveogene,AlveoGene,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,aminoanalytica,AminoAnalytica,wet-lab molecular-biology,wet-lab: field dx; molecular-biology: molecular
+startup,amply-discovery,Amply Discovery,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,anomer-bio,Anomer Bio,wet-lab,wet-lab: field ther
+startup,antibody-design,Antibody Design,wet-lab,wet-lab: field dx
+startup,antigenesis-biologics,Antigenesis Biologics,wet-lab molecular-biology chemistry,"wet-lab: field ther; molecular-biology: mrna, antibody; chemistry: peptide, nanoparticles"
+startup,apeikon-therapeutics,Apeikon Therapeutics,wet-lab chemistry,wet-lab: field ther; chemistry: drug delivery
+startup,apis-assay-technologies,APIS Assay Technologies,wet-lab molecular-biology,wet-lab: field dx; molecular-biology: genomic
+startup,apobec-discovery,Apobec Discovery,wet-lab,wet-lab: field ther
+startup,arcitekbio,ArcitekBio,wet-lab business,wet-lab: field ind; business: consumer
+startup,arden-biotechnology,Arden Biotechnology,wet-lab,wet-lab: field ind
+startup,ascent-rna,Ascent RNA,wet-lab data-python,wet-lab: field ther; data-python: data
+startup,assuredrop,AssureDrop,cell-culture data-python,cell-culture: stem cells; data-python: field ai
+startup,astronautx,AstronauTx,wet-lab chemistry,wet-lab: field ther; chemistry: small molecules
+startup,aureum-diagnostics,Aureum Diagnostics,wet-lab,wet-lab: field dx
+startup,avigen,Avigen,wet-lab,wet-lab: field ther
+startup,axiom-therapeutics,Axiom Therapeutics,data-python ai-ml,"data-python: field ai, computational; ai-ml: ai, ai-powered"
+startup,bactery,Bactery,wet-lab,wet-lab: field ind
+startup,bactobio,Bactobio,wet-lab chemistry,wet-lab: field ther; chemistry: compounds
+startup,base-rx,BASE Rx,wet-lab,wet-lab: field ther
+startup,better-dairy,Better Dairy,wet-lab,"wet-lab: field ind, fermentation"
+startup,beyond-blood-diagnostics,Beyond Blood Diagnostics,wet-lab,wet-lab: field dx
+startup,biocentis,Biocentis,wet-lab,wet-lab: field ind
+startup,biocera-medical,BioCera Medical,,
+startup,biocortex,BioCortex,data-python,data-python: field ai
+startup,biofidelity,Biofidelity,wet-lab molecular-biology chemistry,wet-lab: field dx; molecular-biology: gene; chemistry: chemistry
+startup,biohabit,Biohabit,wet-lab,wet-lab: field dx
+startup,biomara,BioMara,wet-lab,wet-lab: field ind
+startup,biomavericks,Biomavericks,wet-lab data-python,wet-lab: field dx; data-python: bioinformatics
+startup,biomex,Biomex,data-python ai-ml,"data-python: field ai; ai-ml: ai, ai-powered"
+startup,bioorbit,BioOrbit,wet-lab,wet-lab: field ind
+startup,biotech-research-park,Biotech Research Park,wet-lab,wet-lab: field tools
+startup,biotica-chemicals,Biotica Chemicals,wet-lab chemistry,wet-lab: field ind; chemistry: polymer
+startup,biotip,Biotip,wet-lab business,wet-lab: field dx; business: commercial
+startup,biozeroc,Biozeroc,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: enzymes
+startup,bitrobius-genetics,Bitrobius Genetics,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, dna, gene"
+startup,blue-beagle-bio,Blue Beagle Bio,wet-lab molecular-biology chemistry business,"wet-lab: field tools; molecular-biology: gene; chemistry: synthesis; business: market, launch"
+startup,boobybiome,Boobybiome,wet-lab,wet-lab: field micro
+startup,bright-biotech,Bright Biotech,wet-lab cell-culture,wet-lab: field ind; cell-culture: stem cells
+startup,brigid-bio,Brigid Bio,wet-lab,wet-lab: field ther
+startup,broken-string-biosciences,Broken String Biosciences,wet-lab ai-ml,wet-lab: field tools; ai-ml: ai
+startup,bugbiome,BugBiome,wet-lab,wet-lab: field ind
+startup,cambridge-rna-technologies,Cambridge RNA Technologies,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, t-cell; molecular-biology: field gene"
+startup,cammed-therapeutics,CamMed Therapeutics,wet-lab chemistry,wet-lab: field ther; chemistry: catalyst
+startup,carcinotech,Carcinotech,wet-lab,wet-lab: field tools
+startup,cc-biotech,CC Biotech,wet-lab,wet-lab: field tools
+startup,cci-photonics,CCI Photonics,wet-lab,wet-lab: field dx
+startup,cdotbio,CDotBio,wet-lab,wet-lab: field ind
+startup,cellestial-health,Cellestial Health,wet-lab,wet-lab: field ther
+startup,cellexcel,Cellexcel,wet-lab,wet-lab: field ind
+startup,cellinta,Cellinta,wet-lab,wet-lab: field ind
+startup,cellsway,Cellsway,wet-lab,wet-lab: field ind
+startup,cellular-origins,Cellular Origins,wet-lab cell-culture data-python,wet-lab: field tools; cell-culture: stem cells; data-python: digital
+startup,cfdx,CFDX,wet-lab molecular-biology ai-ml,wet-lab: field dx; molecular-biology: biomarkers; ai-ml: deep learning
+startup,change-bio,Change Bio,wet-lab molecular-biology,"wet-lab: field ind; molecular-biology: protein, proteins"
+startup,chestnut-bio-polymers,Chestnut Bio Polymers,wet-lab,wet-lab: field ind
+startup,clean-food-group,Clean Food Group,wet-lab,"wet-lab: field ind, fermentation"
+startup,coding-bio,Coding Bio,wet-lab cell-culture molecular-biology ai-ml,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene; ai-ml: machine learning
+startup,combinate-therapeutics,Combinate Therapeutics,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,concert-bio,Concert Bio,wet-lab,wet-lab: field ind
+startup,concr,CONCR,data-python,data-python: field ai
+startup,constructive-biology,Constructive Biology,wet-lab chemistry,wet-lab: field ind; chemistry: peptide
+startup,copner-biotech,Copner Biotech,wet-lab data-python,wet-lab: field tools; data-python: software
+startup,corryn-biotechnologies,Corryn Biotechnologies,,
+startup,cosyne-therapeutics,Cosyne Therapeutics,wet-lab,wet-lab: field ther
+startup,crane-biosciences,Crane Biosciences,wet-lab chemistry,wet-lab: field ther; chemistry: drug delivery
+startup,creasallis,Creasallis,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: antibody
+startup,cresco-biotech,Cresco Biotech,wet-lab,wet-lab: field ind
+startup,crobio,Crobio,wet-lab,wet-lab: field ind
+startup,crucible-therapeutics,Crucible Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: genetic
+startup,curve-therapeutics,Curve Therapeutics,wet-lab,wet-lab: field ther
+startup,cyclana-bio,Cyclana Bio,wet-lab molecular-biology,"wet-lab: field tools; molecular-biology: genetics, genomics"
+startup,cytecom,Cytecom,wet-lab,wet-lab: field dx
+startup,cytospire-therapeutics,Cytospire Therapeutics,wet-lab cell-culture,wet-lab: field ther; cell-culture: t-cell
+startup,daltontx,DaltonTx,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,dart-biosciences,Dart Biosciences,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,deep-blue-biotech,Deep Blue Biotech,wet-lab business,wet-lab: field ind; business: commercial
+startup,deliver-biosciences,Deliver Biosciences,wet-lab cell-culture molecular-biology chemistry,"wet-lab: field gene; cell-culture: field gene, cell therapy; molecular-biology: field gene; chemistry: nanoparticles"
+startup,demeter-bio,Demeter Bio,wet-lab,wet-lab: field ind
+startup,dia-beta-labs,Dia Beta Labs,wet-lab,wet-lab: field ther
+startup,dimension-biotechnologies,Dimension Biotechnologies,wet-lab business,wet-lab: field ther; business: commercial
+startup,disyn-biotec,Disyn Biotec,data-python ai-ml,"data-python: field ai; ai-ml: ai, machine learning"
+startup,draig-therapeutics,Draig Therapeutics,data-python,data-python: field ai
+startup,drishti-discoveries,Drishti Discoveries,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,e-v-a-biosystems,E.V.A Biosystems,wet-lab,wet-lab: field ind
+startup,econic-biosciences,Econic Biosciences,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,elastin-biosciences,Elastin Biosciences,wet-lab,wet-lab: field ther
+startup,empyrean-therapeutics,Empyrean Therapeutics,wet-lab,wet-lab: field ther
+startup,ena-biologics,Ena Biologics,wet-lab,wet-lab: field ind
+startup,ensilicated-technologies,Ensilicated Technologies,wet-lab,wet-lab: field ther
+startup,epiome-ai,Epiome AI,data-python,data-python: field ai
+startup,epitopea,Epitopea,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,epoch-biodesign,Epoch Biodesign,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: enzyme
+startup,erebagen,Erebagen,wet-lab molecular-biology chemistry,wet-lab: field ther; molecular-biology: genetics; chemistry: chemical
+startup,etcembly,Etcembly,data-python,data-python: field ai
+startup,evolution-therapeutics,EVolution Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: mrna
+startup,evolutor,Evolutor,wet-lab,"wet-lab: field ind, fermentation"
+startup,evoralis,Evoralis,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: enzymes
+startup,excellio-labs,Excellio Labs,wet-lab cell-culture,wet-lab: field ther; cell-culture: tissue
+startup,exogene,Exogene,wet-lab cell-culture molecular-biology ai-ml,"wet-lab: field gene; cell-culture: field gene, t-cell; molecular-biology: field gene; ai-ml: ai"
+startup,expressionedits,ExpressionEdits,data-python,"data-python: field ai, software"
+startup,extracellular,Extracellular,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: protein
+startup,fabricnano,FabricNano,wet-lab,wet-lab: field ind
+startup,fermentation-technologies,Fermentation Technologies,wet-lab,wet-lab: field ind
+startup,field-foundry,Field Foundry,wet-lab data-python,"wet-lab: field ind, bench; data-python: data"
+startup,figura-analytics,Figura Analytics,data-python,data-python: analytics
+startup,finaldose,FinalDose,wet-lab,wet-lab: field ther
+startup,flowbio,Flowbio,wet-lab,wet-lab: field dx
+startup,forth-therapeutics,Forth Therapeutics,wet-lab,wet-lab: field ther
+startup,fuse-diagnostics,Fuse Diagnostics,wet-lab molecular-biology,"wet-lab: field dx; molecular-biology: enzymes, molecular"
+startup,genenet-technology-uk,Genenet Technology (UK),data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,genome-diagnostics,GenoME Diagnostics,wet-lab,wet-lab: field dx
+startup,genomic-labs,Genomic Labs,wet-lab molecular-biology,"wet-lab: field dx, quality control; molecular-biology: sequencing"
+startup,glycos-biomedical,Glycos Biomedical,wet-lab,wet-lab: field dx
+startup,gran-lab,Gran Lab,,
+startup,gutsee-health,Gutsee Health,wet-lab ai-ml,wet-lab: field micro; ai-ml: ai
+startup,harness-therapeutics,Harness Therapeutics,wet-lab,wet-lab: field ther
+startup,hawkhill-therapeutics,Hawkhill Therapeutics,wet-lab,wet-lab: field ther
+startup,hck-bioscience,HCK Bioscience,wet-lab,wet-lab: field ther
+startup,herlab,HERlab,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: protein
+startup,horizon-bioreactors,Horizon Bioreactors,wet-lab,"wet-lab: field ind, fermentation"
+startup,hothouse-therapeutics,Hothouse Therapeutics,wet-lab,wet-lab: field ther
+startup,ibiotech,iBiotech,wet-lab,wet-lab: field ind
+startup,ifast-diagnostics,Ifast Diagnostics,wet-lab,wet-lab: field dx
+startup,ignota-labs,Ignota Labs,molecular-biology data-python ai-ml,molecular-biology: genomics; data-python: field ai; ai-ml: ai
+startup,ikarovec,Ikarovec,wet-lab cell-culture molecular-biology chemistry,"wet-lab: field gene, formulation, analytical; cell-culture: field gene; molecular-biology: field gene, aav; chemistry: formulation, analytical"
+startup,immunokey,Immunokey,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, stem cells; molecular-biology: field gene, genetics, genomics"
+startup,immunoserv,Immunoserv,wet-lab,wet-lab: field dx
+startup,immuone,ImmuONE,wet-lab chemistry,wet-lab: field ther; chemistry: small molecules
+startup,immutrin,Immutrin,wet-lab,wet-lab: field ther
+startup,infinitopes,Infinitopes,wet-lab,wet-lab: field ther
+startup,intelligent-bio,Intelligent Bio,wet-lab ai-ml,wet-lab: field ind; ai-ml: large language model
+startup,iona-therapeutics,Iona Therapeutics,wet-lab,wet-lab: field ind
+startup,isoform-oncology,Isoform Oncology,wet-lab,wet-lab: field ther
+startup,isogenix,ISOgenix,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: protein
+startup,jantomarna-therapeutics,Jantomarna Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: mrna
+startup,janus-biosciences,Janus Biosciences,cell-culture,cell-culture: tissue
+startup,kahu-siliconbio,Kāhu SiliconBio,wet-lab,wet-lab: field dx
+startup,kairos-biotech,Kairos Biotech,wet-lab,wet-lab: field ther
+startup,kalium-health,Kalium Health,wet-lab chemistry,wet-lab: field dx; chemistry: polymer
+startup,kargenera,Kargenera,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,katana-bioworks,Katana Bioworks,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: phage
+startup,keltic-pharma,Keltic Pharma,wet-lab,wet-lab: field ther
+startup,khott-biotech,Khott Biotech,,
+startup,kindling-bio,Kindling Bio,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,kinva-bio,Kinva Bio,wet-lab,wet-lab: field ind
+startup,kleis-therapeutics,Kleis Therapeutics,wet-lab chemistry,wet-lab: field ther; chemistry: small molecule
+startup,laverock-therapeutics,Laverock Therapeutics,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene"
+startup,linkgevity,LinkGevity,chemistry data-python,chemistry: small molecules; data-python: field ai
+startup,lir-therapeutics,Lir Therapeutics,data-python,data-python: field ai
+startup,luna-therapeutics,Luna Therapeutics,wet-lab cell-culture,wet-lab: field ind; cell-culture: cultivated meat
+startup,lypo,Lypo,wet-lab chemistry,"wet-lab: field ind; chemistry: chemicals, materials"
+startup,macomics,Macomics,wet-lab,wet-lab: field ther
+startup,magnitude-biosciences,Magnitude Biosciences,wet-lab,wet-lab: field tools
+startup,mana-biosystems,Mana Biosystems,wet-lab ai-ml,"wet-lab: field ind; ai-ml: ai, ai-driven"
+startup,mariposa-therapeutics,Mariposa Therapeutics,wet-lab,wet-lab: field ther
+startup,marrabio,Marrabio,wet-lab,wet-lab: field ind
+startup,matchbio,MatchBio,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, car-t, t cells; molecular-biology: field gene"
+startup,mechanome-bio,Mechanome Bio,molecular-biology data-python,"molecular-biology: biomarker; data-python: field ai, data"
+startup,medinect-bioservices,Medinect Bioservices,wet-lab data-python,wet-lab: field tools; data-python: data
+startup,medusa-pharmaceuticals,Medusa Pharmaceuticals,wet-lab,wet-lab: field ther
+startup,meomics-precision-medicine,Meomics Precision Medicine,wet-lab,wet-lab: field tools
+startup,mesenbio,Mesenbio,wet-lab,wet-lab: field ther
+startup,mestag-therapeutics,Mestag Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: antibody
+startup,metaguidex,MetaguideX,wet-lab chemistry,"wet-lab: field dx, assay; chemistry: polymers"
+startup,microfluidx,MicrofluidX,wet-lab,wet-lab: field tools
+startup,migration-biotherapeutics,Migration Biotherapeutics,wet-lab cell-culture molecular-biology business,"wet-lab: field gene; cell-culture: field gene, cell therapy; molecular-biology: field gene; business: market"
+startup,mintech-bio,Mintech-Bio,,
+startup,mitorx-therapeutics,MitoRx Therapeutics,wet-lab,wet-lab: field ther
+startup,mitotype-precision-labs,Mitotype Precision Labs,,
+startup,mitra-bio,Mitra Bio,wet-lab molecular-biology,wet-lab: field dx; molecular-biology: molecular
+startup,modern-synthesis,Modern Synthesis,wet-lab,wet-lab: field ind
+startup,momentous-therapeutics,Momentous Therapeutics,wet-lab,wet-lab: field ther
+startup,monument-therapeutics,Monument Therapeutics,wet-lab,wet-lab: field ther
+startup,morf-bio,Morf-Bio,,
+startup,multus-biotechnology,Multus Biotechnology,wet-lab molecular-biology business,"wet-lab: field ind, fermentation; molecular-biology: protein; business: commercial"
+startup,my-personal-therapeutics,My Personal Therapeutics,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,nanoforge-biologics,NanoForge Biologics,wet-lab,wet-lab: field ther
+startup,nanosyrinx,NanoSyrinx,wet-lab,wet-lab: field ther
+startup,nascent-therapeutics,Nascent Therapeutics,wet-lab,wet-lab: field ther
+startup,native-labs,Native Labs,cell-culture data-python ai-ml,cell-culture: cell culture; data-python: field ai; ai-ml: ai
+startup,navigate-precision-biology,Navigate Precision Biology,wet-lab cell-culture,wet-lab: field tools; cell-culture: stem cells
+startup,neo-fossil,Neo-Fossil,wet-lab,wet-lab: field ind
+startup,neurolane,Neurolane,wet-lab,wet-lab: field dx
+startup,neurone,Neurone,wet-lab,wet-lab: field ther
+startup,newrotex,Newrotex,,
+startup,nexokine-therapeutics,Nexokine Therapeutics,wet-lab,wet-lab: field ther
+startup,nrg-therapeutics,NRG Therapeutics,wet-lab,wet-lab: field ther
+startup,nuclearmedix,Nuclearmedix,wet-lab business,wet-lab: field dx; business: commercial
+startup,nucleome-therapeutics,Nucleome Therapeutics,wet-lab,wet-lab: field ther
+startup,occam-biosciences,Occam Biosciences,wet-lab,wet-lab: field ind
+startup,ochre-bio,Ochre Bio,molecular-biology data-python,"molecular-biology: genetics, genomics; data-python: field ai"
+startup,origin-peptides,Origin Peptides,wet-lab chemistry,wet-lab: field ind; chemistry: peptide
+startup,outfox-bio,Outfox Bio,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, car-t; molecular-biology: field gene, gene, gene editing"
+startup,ovo-biomanufacturing,Ovo Biomanufacturing,wet-lab,wet-lab: field ther
+startup,oxford-stemtech,Oxford StemTech,wet-lab,"wet-lab: field tools, assays"
+startup,oxford-target-therapeutics,Oxford Target Therapeutics,wet-lab,wet-lab: field ther
+startup,oyster-therapeutics,Oyster Therapeutics,wet-lab,wet-lab: field ther
+startup,pathfinder-bio,Pathfinder Bio,wet-lab chemistry,wet-lab: field ther; chemistry: chemical
+startup,pencil-biosciences,Pencil Biosciences,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, dna, gene, gene editing"
+startup,pfbio,PfBio,wet-lab,wet-lab: field ind
+startup,phase-biolabs,Phase Biolabs,wet-lab chemistry,wet-lab: field ind; chemistry: chemicals
+startup,phast,PHAsT,wet-lab chemistry,wet-lab: field ind; chemistry: materials
+startup,pheno-therapeutics,Pheno Therapeutics,wet-lab,wet-lab: field ther
+startup,phytovenomics,Phytovenomics,molecular-biology data-python,"molecular-biology: antibodies; data-python: field ai, in silico"
+startup,plantsea,PlantSea,wet-lab,wet-lab: field ind
+startup,polymer-bionics,Polymer Bionics,,
+startup,post-carbon-lab,Post Carbon Lab,wet-lab,wet-lab: field ind
+startup,profionics,Profionics,wet-lab,wet-lab: field ind
+startup,prometheus-regeneration-r-and-d,Prometheus Regeneration R&D,cell-culture,cell-culture: tissue
+startup,protalea-bio,Protalea Bio,wet-lab,wet-lab: field ther
+startup,proteotype-diagnostics,Proteotype Diagnostics,wet-lab chemistry business,"wet-lab: field dx, assay, analytical; chemistry: analytical; business: business"
+startup,prothea-technologies,Prothea Technologies,wet-lab,wet-lab: field dx
+startup,prozymi-biolabs,Prozymi Biolabs,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: enzymes
+startup,qv-bioelectronics,QV Bioelectronics,,
+startup,rapidx-bio,Rapidx Bio,wet-lab molecular-biology,wet-lab: field dx; molecular-biology: molecular
+startup,relation-therapeutics,Relation Therapeutics,wet-lab,wet-lab: field ther
+startup,replica-biomaterials,Replica Biomaterials,wet-lab,wet-lab: field ind
+startup,respire-diagnostics,Respire Diagnostics,wet-lab,wet-lab: field dx
+startup,resurrect-bio,Resurrect Bio,wet-lab molecular-biology,"wet-lab: field ind; molecular-biology: gene, gene editing"
+startup,revolver-therapeutics,Revolver Therapeutics,wet-lab chemistry,wet-lab: field ther; chemistry: peptide
+startup,rhino-therapeutics,Rhino Therapeutics,wet-lab,wet-lab: field ther
+startup,rhizocore-technologies,Rhizocore Technologies,wet-lab,wet-lab: field ind
+startup,ribogenyx,Ribogenyx,wet-lab,wet-lab: field ther
+startup,ringlet-therapeutics,Ringlet Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: proteins
+startup,rinri-therapeutics,RinRi Therapeutics,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, cell therapy, stem cell; molecular-biology: field gene"
+startup,rna-agribio,RNA Agribio,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: rna
+startup,rosettapath,RosettaPath,,
+startup,salient-labs,Salient Labs,wet-lab,wet-lab: field micro
+startup,samsara-therapeutics,Samsara Therapeutics,data-python ai-ml,data-python: field ai; ai-ml: artificial intelligence
+startup,sansanima,Sansanima,wet-lab cell-culture,"wet-lab: field tools, assay, quality control; cell-culture: cell-based"
+startup,santo-therapeutics,Santo Therapeutics,wet-lab,wet-lab: field ther
+startup,screenin3d,ScreenIn3D,wet-lab molecular-biology,wet-lab: field tools; molecular-biology: antibody
+startup,scripta-therapeutics,Scripta Therapeutics,data-python,data-python: field ai
+startup,scubatx,ScubaTx,,
+startup,senisca,Senisca,wet-lab cell-culture,wet-lab: field ther; cell-culture: cellular
+startup,sensible-biotechnologies,Sensible Biotechnologies,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: mrna
+startup,sentinal4d,Sentinal4D,wet-lab,wet-lab: field ther
+startup,sequential-skin,Sequential Skin,wet-lab,wet-lab: field dx
+startup,signacor-therapeutics,Signacor Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: epigenetic
+startup,silvibio,Silvibio,wet-lab,wet-lab: field ind
+startup,simplex-molecular,Simplex Molecular,wet-lab,wet-lab: field dx
+startup,smi-drug-discovery,Smi Drug Discovery,wet-lab molecular-biology,wet-lab: field dx; molecular-biology: biomarkers
+startup,solasta-bio,Solasta Bio,wet-lab chemistry,wet-lab: field ind; chemistry: peptide
+startup,solena-materials,Solena Materials,wet-lab,wet-lab: field ind
+startup,sortera-bio,Sortera Bio,wet-lab cell-culture,wet-lab: field ther; cell-culture: biologics
+startup,spectre-bio,Spectre Bio,wet-lab,wet-lab: field ther
+startup,spliceor,Spliceor,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene, gene, aav"
+startup,stembond-technologies,StemBond Technologies,wet-lab cell-culture,"wet-lab: field tools; cell-culture: cell therapy, t cell"
+startup,sterling-bio-machines,Sterling Bio Machines,wet-lab,wet-lab: field ind
+startup,stingray-bio,Stingray Bio,wet-lab,wet-lab: field ther
+startup,sun-bear-biofuture,Sun Bear Biofuture,wet-lab,"wet-lab: field ind, fermentation"
+startup,sundara-pharmaceuticals,Sundara Pharmaceuticals,wet-lab,wet-lab: field ther
+startup,swarm-oncology,Swarm Oncology,wet-lab cell-culture molecular-biology,wet-lab: field gene; cell-culture: field gene; molecular-biology: field gene
+startup,switch-biologics,Switch Biologics,wet-lab,wet-lab: field ther
+startup,symbiotic-blue,Symbiotic.blue,data-python ai-ml,data-python: field ai; ai-ml: ai
+startup,symphorna,SymphoRNA,data-python,data-python: field ai
+startup,synaptixbio,SynaptixBio,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: oligonucleotide
+startup,syngensys,SynGenSys,wet-lab molecular-biology,"wet-lab: field tools; molecular-biology: genetics, genomics"
+startup,synthistat,Synthistat,,
+startup,sysora-health,Sysora Health,wet-lab,wet-lab: field micro
+startup,t-therapeutics,T-Therapeutics,wet-lab cell-culture,wet-lab: field ther; cell-culture: t-cell
+startup,tailor-bio,Tailor Bio,wet-lab molecular-biology,"wet-lab: field dx; molecular-biology: genetics, genomics"
+startup,tay-therapeutics,Tay Therapeutics,wet-lab chemistry,wet-lab: field ther; chemistry: compounds
+startup,tesla-diagnostix,Tesla Diagnostix,wet-lab,wet-lab: field dx
+startup,tessellatebio,TessellateBio,wet-lab,wet-lab: field ther
+startup,thelior-bio,Thelior Bio,wet-lab,wet-lab: field ther
+startup,theraport,Theraport,wet-lab business,wet-lab: field ther; business: strategy
+startup,thirtyfivebio,Thirtyfivebio,wet-lab,wet-lab: field ther
+startup,transdermal-diagnostics,Transdermal Diagnostics,wet-lab,wet-lab: field dx
+startup,transition-bio,Transition Bio,wet-lab,wet-lab: field ther
+startup,trimtech-therapeutics,Trimtech Therapeutics,wet-lab molecular-biology,wet-lab: field ther; molecular-biology: protein
+startup,trogenix,Trogenix,wet-lab,wet-lab: field ther
+startup,tweidpharma,Tweidpharma,wet-lab,wet-lab: field ther
+startup,twig-bio,Twig Bio,wet-lab ai-ml,wet-lab: field ind; ai-ml: machine learning
+startup,uncommon-bio,Uncommon Bio,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: protein
+startup,unicorn-biotechnologies,Unicorn Biotechnologies,wet-lab cell-culture data-python,"wet-lab: field tools; cell-culture: stem cell; data-python: data, modelling"
+startup,univ8-genomics,Univ8 Genomics,wet-lab molecular-biology data-python,wet-lab: field dx; molecular-biology: sequencing; data-python: algorithm
+startup,unravel-health,Unravel Health,,
+startup,vactimmune,VacTimmune,wet-lab,"wet-lab: field ther, assay"
+startup,vacv-biotherapeutics-uk,Vacv Biotherapeutics (UK),wet-lab,wet-lab: field ther
+startup,valink-therapeutics,Valink Therapeutics,wet-lab cell-culture,wet-lab: field ther; cell-culture: biologics
+startup,vascversa,VascVersa,wet-lab cell-culture molecular-biology,"wet-lab: field gene; cell-culture: field gene, cell therapy; molecular-biology: field gene"
+startup,vasodynamics,VasoDynamics,data-python ai-ml,"data-python: field ai; ai-ml: ai, ai-powered"
+startup,vector-bioscience-cambridge,Vector Bioscience Cambridge,wet-lab molecular-biology chemistry,"wet-lab: field tools, formulation; molecular-biology: genetics, genomics; chemistry: formulation"
+startup,vectorisbio,VectorisBio,wet-lab,wet-lab: field ther
+startup,viridian-seeds,Viridian Seeds,wet-lab molecular-biology,wet-lab: field ind; molecular-biology: protein
+startup,virology-research-services,Virology Research Services,wet-lab,wet-lab: field tools
+startup,vitarka-therapeutics,Vitarka Therapeutics,wet-lab,wet-lab: field ther
+startup,vivid-dx,Vivid Dx,wet-lab,wet-lab: field dx
+startup,william-oak-diagnostics,William Oak Diagnostics,wet-lab,wet-lab: field dx
+startup,woven-bio,Woven Bio,wet-lab,wet-lab: field ind
+startup,xterna,Xterna,wet-lab,wet-lab: field ther
+startup,z7-biotech,Z7 Biotech,wet-lab,wet-lab: field tools
+programme,gsk-global-health-placement-2027,"GSK: Global Health (Multiple Roles) Industrial Placement, 2027",,
+programme,gsk-data-science-placement-2027,"GSK: Programming, Statistics & Data Science (Multiple Roles) Industrial Placement, 2027",data-python,"data-python: function Data & computational, data, computational, statistics, programming, biostatistics"
+programme,gsk-analytical-synthetic-chemistry-placement-2027,"GSK: Analytical and Synthetic Chemistry (Multiple Roles) Industrial Placement, 2027",wet-lab chemistry,"wet-lab: function R&D lab, lab, analytical; chemistry: chemistry, synthetic chemistry, analytical"
+programme,gsk-chemistry-placement-2027,"GSK: Chemistry (Multiple Roles) Industrial Placement, 2027",wet-lab chemistry,"wet-lab: function R&D lab, lab; chemistry: chemistry"
+programme,gsk-engineering-placement-2027,"GSK: Engineering (Multiple Roles and Locations) Industrial Placement, 2027",wet-lab,wet-lab: function Manufacturing & quality
+programme,gsk-biological-biomedical-placement-2027,"GSK: Biological & Biomedical Sciences (Multiple Roles) Industrial Placement, 2027",wet-lab,"wet-lab: function R&D lab, lab"
+programme,gsk-clinical-operations-placement-2027,"GSK: Global Clinical Operations (Multiple Roles and Locations) Industrial Placement, 2027",,
+programme,gsk-pharmaceutical-science-placement-2027,"GSK: Pharmaceutical Science (Multiple Roles and Locations) Industrial Placement, 2027",wet-lab,"wet-lab: function R&D lab, lab"
+programme,gsk-data-generation-scicomms-placement-2027,"GSK: Data Generation and Scientific Communication (Multiple Roles) Industrial Placement, UK 2027",data-python communication,"data-python: data; communication: communication, science communication"
+programme,astrazeneca-biosciences-uips-2027,AstraZeneca: 12 Month University Industrial Placement Student: Biosciences,wet-lab,"wet-lab: function R&D lab, lab"
+programme,astrazeneca-rd-uips-2027,AstraZeneca: R&D University Industrial Placement Students (UIPS),wet-lab,"wet-lab: function R&D lab, lab"
+programme,astrazeneca-ptd-placement-2027,AstraZeneca: Pharmaceutical Technology & Development 12-month Industrial Placement,wet-lab,wet-lab: function Manufacturing & quality
+programme,astrazeneca-uk-summer-internships-2027,AstraZeneca: UK Summer Internships,,
+programme,pfizer-undergraduate-placements-2027,Pfizer: Undergraduate Placements (September 2027 intake),ai-ml business,"ai-ml: ai; business: regulatory, finance"
+programme,pfizer-oncology-regulatory-strategist-placement-2027,Pfizer: Oncology Undergraduate Regulatory Strategist (Undergraduate Programme 2027–2028),business,"business: function Regulatory, regulatory"
+programme,pfizer-clinical-development-scientist-2027,Pfizer: Undergraduate Clinical Development Scientist,,
+programme,pfizer-public-private-partnerships-2027,"Pfizer: Undergraduate, Global Public-Private Partnerships",business communication,"business: function Commercial & business, commercial, business, partnerships; communication: function Commercial & business"
+programme,pfizer-summer-student-2027,Pfizer: Summer Student Programme 2027,,
+programme,roche-bioanalysis-placement-2027,Roche: Regulated Bioanalysis & Biosample Operations Placement Student,wet-lab,"wet-lab: function R&D lab, lab"
+programme,roche-data-science-placement-2027,"Roche: Data Science Industrial Placement (biostatistics, data management, real-world data and more)",data-python,"data-python: function Data & computational, data, computational, biostatistics"
+programme,sanofi-regulatory-affairs-placement-2027,Sanofi: Regulatory Affairs - Industrial Placement,business,"business: function Regulatory, regulatory"
+programme,sanofi-pharmacovigilance-placement-2027,Sanofi: Pharmacovigilance Industrial Placement,,
+programme,sanofi-clinical-project-assistant-2027,Sanofi: Industrial Placement Clinical Project Assistant (CPA),,
+programme,sanofi-supply-chain-placement-2027,Sanofi: Supply Chain Industrial Placement (Customer Fulfillment & Demand Planning),business communication,"business: function Commercial & business, commercial, business, supply chain; communication: function Commercial & business"
+programme,msd-clinical-research-placement-2027,MSD: Student Placement - Clinical Research,,
+programme,msd-corporate-affairs-placement-2027,MSD: Student Placement - Corporate Affairs,business communication,"business: function Commercial & business, commercial, business; communication: function Commercial & business, communications"
+programme,lilly-uk-student-placements,"Eli Lilly: UK Student Placements (science, business, technology and data)",data-python business communication,"data-python: data, statistics; business: business, marketing, regulatory, finance; communication: medical affairs, marketing"
+programme,jnj-clinical-trial-assistant-placement-2027,Johnson & Johnson: Clinical Trial Assistant - Student Placement,,
+programme,bayer-year-in-industry-2027,Bayer: Year in Industry (2027/28 intake),business,business: business
+programme,boehringer-supply-chain-intern-2027,Boehringer Ingelheim: University Intern - Supply Chain,business communication,"business: function Commercial & business, commercial, business, supply chain; communication: function Commercial & business"
+programme,boehringer-regulatory-affairs-intern-2027,"Boehringer Ingelheim: University Intern - Regulatory Affairs (UK, Ireland and Malta)",business,"business: function Regulatory, regulatory"
+programme,boehringer-real-world-evidence-intern-2027,Boehringer Ingelheim: University Intern - Real World Evidence (RWE),data-python,"data-python: function Data & computational, data, computational"
+programme,boehringer-trial-engagement-intern-2027,Boehringer Ingelheim: University Intern - Trial Patient and Site Engagement / Feasibility,communication,communication: engagement
+programme,takeda-uk-sandwich-placement,Takeda: Undergraduate one-year sandwich placement,business communication,"business: function Commercial & business, commercial, business, marketing, regulatory; communication: function Commercial & business, marketing"
+programme,haleon-product-development-placement-2027,"Haleon: Product Development Industrial Placement, 2027",wet-lab chemistry,"wet-lab: function R&D lab, lab; chemistry: chemistry"
+programme,haleon-medical-scientific-affairs-placement-2027,"Haleon: Medical & Scientific Affairs Industrial Placement, 2027",chemistry business,"chemistry: chemical; business: function Regulatory, regulatory"
+programme,haleon-commercial-marketing-placement-2027,"Haleon: Commercial Business & Marketing Industrial Placement Student, 2027",business communication,"business: function Commercial & business, commercial, business, marketing; communication: function Commercial & business, marketing"
+programme,oxford-nanopore-intern-programme-2027,Oxford Nanopore Technologies: 2027 Intern Programme,,
+programme,siemens-healthineers-industrial-placements,Siemens Healthineers: 12-month Industrial Placements,wet-lab data-python,wet-lab: function Manufacturing & quality; data-python: data
+programme,smith-nephew-year-in-industry,Smith+Nephew: Co-ops and Year in Industry placements,,
+programme,agilent-student-internships,Agilent: Student internships (3 to 12 months),,
+programme,unilever-rd-industrial-placement-2027,Unilever: UK&I Industrial Placement in Research and Development,wet-lab chemistry data-python,"wet-lab: function R&D lab, lab; chemistry: chemical, materials; data-python: data"
+programme,pg-rd-placement-bsc-2027,Procter & Gamble: Research & Development Industrial Placement (Associate Researcher - BSc) 2027,wet-lab chemistry,"wet-lab: function R&D lab, lab; chemistry: chemistry"
+programme,reckitt-year-in-industry-2027,Reckitt: Year in Industry Placement - Lab & Non-Lab Based,wet-lab chemistry,"wet-lab: function R&D lab, lab, microbiology; chemistry: chemistry"
+programme,croda-industrial-placements,Croda: Industrial Placements,wet-lab chemistry data-python,"wet-lab: function R&D lab, lab; chemistry: chemistry; data-python: data"
+programme,syngenta-uk-student-placements,Syngenta: Student placements (industrial placement and summer),,
+programme,crick-sandwich-students-2027,Francis Crick Institute: Sandwich student programme,wet-lab,"wet-lab: function R&D lab, lab"
+programme,crick-summer-students-2027,Francis Crick Institute: Summer Student Training Programme,wet-lab,"wet-lab: function R&D lab, lab"
+programme,jic-undergraduate-summer-school-2027,John Innes Centre: International Undergraduate Summer School 2027,wet-lab,"wet-lab: function R&D lab, lab, laboratory"
+programme,jic-year-in-industry-2027,John Innes Centre: Year in Industry,wet-lab,"wet-lab: function R&D lab, lab"
+programme,babraham-research-access-programme,Babraham Institute: Research Access Programme (summer placements),wet-lab,"wet-lab: function R&D lab, lab"
+programme,nhs-scientist-training-programme-2027,NHS (National School of Healthcare Science): NHS Scientist Training Programme (STP),,
+programme,clearview-summer-internship-london,ClearView Healthcare Partners: Summer internship for undergraduate and master's students,business communication,"business: function Commercial & business, commercial, business, strategy; communication: function Commercial & business"
+programme,zs-strategy-insights-intern-london-2027,ZS: Strategy Insights & Planning Associate Intern - London 2027,business communication,"business: function Commercial & business, commercial, business, strategy; communication: function Commercial & business"
+programme,carpmaels-spring-open-day-2027,Carpmaels & Ransford: Spring open day (patent attorney careers),communication,communication: writing
+programme,dehns-summer-placement-scheme,Dehns: Summer placement scheme (patent attorney),,
+programme,vertex-industrial-placement-2027,Vertex Pharmaceuticals: Vertex Industrial Placement Program,wet-lab,"wet-lab: function R&D lab, lab"
+programme,lonza-slough-industrial-placement-2027,Lonza: Industrial Placement Program (Slough),wet-lab cell-culture chemistry,"wet-lab: function Manufacturing & quality, lab, analytical, quality control; cell-culture: biologics; chemistry: analytical"
+programme,almac-industrial-placement-2027,Almac Group: Industrial Placement Programme 2027/28,wet-lab chemistry,"wet-lab: function Manufacturing & quality, analytical; chemistry: chemistry, analytical"
+programme,pharmaron-analytical-chemistry-placement-2027,"Pharmaron: Undergraduate Industrial Placement Student, Analytical Chemistry",wet-lab chemistry,"wet-lab: function Manufacturing & quality, analytical; chemistry: chemistry, analytical"
+programme,pharmaron-synthetic-chemistry-placement-2027,"Pharmaron: Undergraduate Industrial Placement Student, Synthetic Chemistry",wet-lab chemistry,"wet-lab: function R&D lab, lab; chemistry: chemistry, synthetic chemistry, process chemistry"
+programme,pharmaron-automation-chemistry-placement-2027,"Pharmaron: Undergraduate Industrial Placement Student, Automation in Chemistry",wet-lab chemistry,"wet-lab: function R&D lab, lab; chemistry: chemistry, chemical, process chemistry"
+programme,pharmaron-analytical-product-development-placement-2027,"Pharmaron: Undergraduate Industrial Placement Student, Analytical Chemistry (Product Development)",wet-lab chemistry,"wet-lab: function Manufacturing & quality, analytical; chemistry: chemistry, analytical"
+programme,pharmaron-dmpk-placement-2027,Pharmaron: Undergraduate Industrial Placement Student - Drug metabolism and pharmacokinetics (DMPK),wet-lab chemistry,"wet-lab: function R&D lab, lab; chemistry: chemistry"
+programme,pharmaron-metabolism-rushden-placement-2027,Pharmaron: Undergraduate Industrial Placement Student - Metabolism,wet-lab chemistry,"wet-lab: function R&D lab, lab, biochemistry; chemistry: chemistry"
+programme,concept-life-sciences-year-in-industry,Concept Life Sciences: Year in Industry placements,wet-lab,"wet-lab: function R&D lab, lab"
+programme,lgc-year-in-industry-placements,LGC: Year-in-industry placements,wet-lab chemistry,"wet-lab: function R&D lab, lab, analytical; chemistry: chemistry, analytical"
+programme,revvity-euroimmun-assay-development-placement-2027,Revvity (Euroimmun): ASD Technician (Industrial Placement),wet-lab,"wet-lab: function R&D lab, lab, assay, biochemistry"
+programme,immunocore-yii-bioinformatics-cmc-analytical-development-2027,"Immunocore: Year in industry placement | Bioinformatics, CMC (Analytical Development)",wet-lab chemistry data-python business,"wet-lab: biochemistry, analytical; chemistry: chemistry, analytical; data-python: function Data & computational, data, computational, bioinformatics, statistics; business: commercial"
+programme,immunocore-yii-cmc-analytical-development-bioassay-automation-2027,"Immunocore: Year in industry placement | CMC, Analytical Development, Bioassay Automation",wet-lab chemistry business,"wet-lab: function R&D lab, lab, biochemistry, analytical; chemistry: analytical; business: commercial"
+programme,immunocore-yii-cmc-process-development-2027,"Immunocore: Year in industry placement | CMC, Process Development",wet-lab chemistry business,"wet-lab: function Manufacturing & quality, biochemistry; chemistry: chemical; business: commercial"
+programme,immunocore-yii-cmc-qc-stability-2027,"Immunocore: Year in industry placement | CMC, QC Stability",wet-lab chemistry business,"wet-lab: function Manufacturing & quality, biochemistry; chemistry: chemistry; business: commercial"
+programme,immunocore-yii-engager-evaluation-protein-engineering-2027,"Immunocore: Year in industry placement | Engager Evaluation, Protein Engineering",wet-lab molecular-biology business,"wet-lab: function R&D lab, lab; molecular-biology: protein engineering, protein; business: commercial"
+programme,immunocore-yii-exploratory-diagnostics-translational-medicine-2027,"Immunocore: Year in industry placement | Exploratory Diagnostics, Translational Medicine",wet-lab business,"wet-lab: function R&D lab, lab; business: commercial"
+programme,immunocore-yii-in-silico-biologics-protein-engineering-2027,"Immunocore: Year in industry placement | In Silico Biologics, Protein Engineering",wet-lab cell-culture molecular-biology data-python business,"wet-lab: biochemistry; cell-culture: biologics; molecular-biology: protein engineering, protein; data-python: function Data & computational, data, computational, in silico; business: commercial"
+programme,immunocore-yii-infectious-diseases-research-2027,"Immunocore: Year in industry placement | Infectious Diseases, Research",wet-lab molecular-biology business,"wet-lab: function R&D lab, lab, biochemistry; molecular-biology: molecular; business: commercial"
+programme,immunocore-yii-inflammation-and-autoimmunity-research-2027,Immunocore: Year in industry placement | Inflammation & Autoimmunity Research,wet-lab business,"wet-lab: function R&D lab, lab, biochemistry; business: commercial"
+programme,immunocore-yii-protein-tools-and-targets-protein-engineering-2027,"Immunocore: Year in industry placement | Protein Tools & Targets, Protein Engineering",wet-lab molecular-biology chemistry business,"wet-lab: function R&D lab, lab; molecular-biology: protein engineering, protein; chemistry: chemistry; business: commercial"
+programme,immunocore-yii-target-identification-and-validation-research-2027,"Immunocore: Year in industry placement | Target Identification & Validation, Research",data-python ai-ml business,"data-python: function Data & computational, data, computational, bioinformatics; ai-ml: machine learning; business: commercial"
+programme,immunocore-yii-translational-medicine-2027,Immunocore: Year in industry placement | Translational Medicine,wet-lab data-python business,"wet-lab: function R&D lab, lab; data-python: computational; business: commercial"
+programme,immunocore-yii-quality-assurance-2027,Immunocore: Year in industry placement | Quality Assurance,wet-lab data-python business,"wet-lab: function Manufacturing & quality; data-python: data, statistics; business: commercial"
+programme,immunocore-yii-research-operations-and-programme-management-2027,Immunocore: Year in industry placement | Research Operations & Programme Management,wet-lab business,wet-lab: lab; business: commercial
+programme,immunocore-yii-programme-and-portfolio-management-2027,Immunocore: Year in industry placement | Programme & Portfolio Management,data-python business,"data-python: data; business: commercial, business"
+programme,church-dwight-rd-intern-2027,Church & Dwight UK: R&D Intern (placement),wet-lab chemistry business,"wet-lab: function R&D lab, lab; chemistry: chemistry; business: business, consumer, supply chain"
+programme,earlham-year-in-industry-2027,Earlham Institute: Year in Industry Programme,wet-lab molecular-biology data-python ai-ml,"wet-lab: lab, biochemistry; molecular-biology: genomics; data-python: function Data & computational, data, computational; ai-ml: machine learning"
+programme,pirbright-undergraduate-internship-2027,The Pirbright Institute: Undergraduate internships (placement year),wet-lab,"wet-lab: function R&D lab, lab"
+programme,dstl-industrial-placement,Dstl: Undergraduate industrial placement (1 year),wet-lab,"wet-lab: function R&D lab, lab"
+programme,lifearc-industrial-placement,LifeArc: Industrial placement programme,wet-lab molecular-biology chemistry data-python,"wet-lab: function R&D lab, lab, biochemistry, microbiology; molecular-biology: antibody, molecular; chemistry: chemistry, small-molecule, medicinal chemistry; data-python: bioinformatics"
+programme,stfc-isis-industrial-placements,STFC (ISIS Neutron and Muon Source): Industrial placements,wet-lab communication,"wet-lab: function R&D lab, lab; communication: communications"
+programme,fortrea-business-development-placement-2027,Fortrea: Placement year - Business Development,business communication,"business: function Commercial & business, commercial, business, marketing; communication: function Commercial & business, marketing"
+programme,fortrea-global-proposals-placement-2027,Fortrea: University Student Internship – Global Proposals,wet-lab business communication,"wet-lab: biochemistry; business: function Commercial & business, commercial, business; communication: function Commercial & business"
+programme,fortrea-pricing-placement-2027,Fortrea: University Student Internship – Pricing,business communication,"business: function Commercial & business, commercial, business; communication: function Commercial & business"
+programme,fortrea-strategic-pricing-placement-2027,Fortrea: Strategic Pricing Intern (Leeds),business communication,"business: function Commercial & business, commercial, business, finance; communication: function Commercial & business"
+programme,afbi-student-placements,Agri-Food and Biosciences Institute (AFBI): Student work placements (up to one year),wet-lab,"wet-lab: function R&D lab, lab"

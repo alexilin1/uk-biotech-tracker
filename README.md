@@ -25,6 +25,12 @@ Company data comes from public funding announcements, university and incubator p
   - Star a company to track it from "Not contacted" to "Emailed", "Replied", "Call / interview", "Offer" or "No", with the date of the last change and a note.
   - A "Follow up" badge appears when a company has been "Emailed" for 7+ days with no change.
   - "Export my list" and "Import" move the list between browsers as CSV.
+- **For you** (`#/for-you`, linked from the hero and the menu): a quiz that takes under 30 seconds (course, year, placement year, skills, fields, places, timing, visa sponsorship), then one ranked list of startups and programmes together.
+  - Each result is labelled Startup or with its programme type, and says why it matches, e.g. "Cell culture · Cambridge · Seed-funded in the last 6 months · Internship chance 43%".
+  - Startups whose founders have confirmed they're open to interns get a boost and a badge.
+  - Closed programmes, and ones that don't fit (year group, placement degree, visa), are hidden behind "Show closed and not-eligible", with the reason.
+  - Star startups and save programmes from the list. "Edit my answers" and "Clear". The answers stay in this browser and, when signed in, in the account.
+  - Scores are a ranking aid built in `match.js`, not a probability.
 - **Internships & placements** (`#/programmes`): a separate section for structured programmes at established companies and institutes (summer internships, years in industry, spring weeks, insight days), for UCL students first and UK life science students in general.
   - The deadline badge comes first on every row, worked out from today's date: "Closing in X days", "Open", "Opens soon", "Expected (not confirmed)", "Rolling", "Dates not published" or "Closed". The default order is closing soon, open, opening soon or expected, no dates, then closed (greyed out, kept for next year).
   - Filters for type, kind of work, sector, location, year of study, "Paid (published)", "International students eligible (stated)" and "Confirmed dates only", plus search. All kept in the URL (`#/programmes?type=Year+in+industry&confirmed=1`).
@@ -84,6 +90,7 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
   - `bt-tracker`: status, date and note per company. It is filled in from `bt-stars` on first load, so older shortlists carry over.
   - `bt-applications`: saved programmes, with stage, date and note. Separate from the startup tracker.
   - `bt-me`: email details.
+  - `bt-profile`: the "For you" answers and when they were last changed (newest wins when syncing with the account).
   - `bt-theme` and `bt-density`: display choices.
 - `theme.js`: applies a saved light or dark theme before the page draws.
 - `cells.js`: the glowing cells: the home hero (every startup as a cell, clustered by field) and the Fields page bubble chart. One canvas each; it pauses off screen or in a hidden tab and stands still with reduced motion.
@@ -92,6 +99,8 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
 - `programmes.js`: one object per programme (internships and placements). The field list is at the top of the file. `programmes-model.js` works out status badges, sorting, filters and the timeline; `applications.js` holds the application stages, the CSV and the `.ics` calendar; `programme-links.js` finds startups linked to an organisation; `app-programmes.js`, `views-programmes.js` and `views-guide.js` are the section's events and pages.
 - `fonts/`: Inter and Space Grotesk, served from the site itself (SIL Open Font License, `fonts/SPACE-GROTESK-OFL.txt`), and the Lucide icon licence.
 - `og-image.png`: the picture shown when the site is shared. `scripts/make-og-image.mjs` redraws it from the data.
+- `match.js`: the "For you" scoring (pure functions); `app-for-you.js`: the quiz and results page.
+- `data/skill-keywords.json` and `scripts/tag-skills.mjs`: the `skills` tags on each startup and programme (wet lab, cell culture, molecular biology, chemistry, data/Python, AI/ML, business, communication). The script matches the keyword map against each record's field, description, kinds of work and programme text, writes the tags into `data.js` and `programmes.js`, and writes `research/skills/skill-tags-review.csv` for a human check. Run `node scripts/tag-skills.mjs` after adding records; `--check` fails if any tag is out of date. Edit the keyword map, not the tags.
 - `scripts/check-data.mjs`: the data check (below). `scripts/link-check.mjs` opens one link and says what it found; the check uses it for every link.
 - `tests/e2e.mjs`: browser tests (below). `tests/link-check.mjs`: tests for the link checker, against a local server.
 - `research/`: the research database and how it was built (see `research/README.md`). `.vercelignore` leaves the working files out of the deployed site.
@@ -178,7 +187,7 @@ node tests/e2e.mjs
 
 The backend has its own tests (they also run in GitHub Actions on every push):
 
-- `node --test tests/unit/*.test.mjs`: pure functions (e.g. applying corrections to `data.js`).
+- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`).
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 

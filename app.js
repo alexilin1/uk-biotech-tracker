@@ -25,7 +25,8 @@ import { suggestionIssueUrl } from './suggest.js';
 import { investorIndex } from './investors.js';
 import { renderInvestorsView } from './views-investors.js';
 import { companyCsvRows } from './export.js';
-import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes } from './app-programmes.js';
+import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved } from './app-programmes.js';
+import { setupForYou, showForYou } from './app-for-you.js';
 import { startBackend } from './backend.js';
 import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
@@ -396,6 +397,7 @@ const VIEWS = {
     return 'Method';
   },
   company: ({ slug }) => renderCompanyView(slug),
+  'for-you': () => showForYou(),
   privacy: () => 'Privacy',
   admin: () => showAdmin(),
 };
@@ -429,6 +431,7 @@ function parseHash() {
   if (parts[0] === 'programmes') return parseProgrammesHash(parts, query);
   if (parts[0] === 'investors') return { view: 'investors' };
   if (parts[0] === 'method') return { view: 'method', section: parts[1] };
+  if (parts[0] === 'for-you') return { view: 'for-you' };
   if (parts[0] === 'privacy') return { view: 'privacy', section: parts[1] };
   if (parts[0] === 'admin') return { view: 'admin' };
   return { view: 'list', query };
@@ -935,6 +938,7 @@ renderFieldChips();
 watchFilterBar();
 watchBackToTop();
 setupProgrammes(companies);
+setupForYou({ companies, isStarred: slug => shortlist.has(slug), isSaved: isApplicationSaved });
 showShortlistCount();
 updateSuggestionLink();
 showDensity(loadDensity());

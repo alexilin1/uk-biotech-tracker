@@ -25,6 +25,9 @@ const option = (value, label) => `<option value="${escapeHtml(value)}">${escapeH
 
 const applications = loadApplications();
 
+// For other pages (For you) that show save buttons.
+export const isApplicationSaved = id => Boolean(applications[id]);
+
 // Select inputs, keyed by their URL parameter.
 const SELECTS = {
   type: 'prog-type', function: 'prog-function', sector: 'prog-sector', location: 'prog-location', year: 'prog-year', sort: 'prog-sort',

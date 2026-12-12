@@ -133,12 +133,21 @@ export async function signIn(page, env, email) {
   await page.keyboard.press('Escape');
 }
 
+// A local user's id by email. The admin list comes 50 to a page.
+async function localUserId(email) {
+  for (let page = 1; page < 200; page += 1) {
+    const { users } = await (await fetch(`${process.env.SUPABASE_URL}/auth/v1/admin/users?page=${page}&per_page=50`, { headers: { apikey: process.env.SUPABASE_SECRET_KEY } })).json();
+    const user = users.find(item => item.email === email);
+    if (user) return user.id;
+    if (users.length < 50) break;
+  }
+  throw new Error(`No local user ${email}`);
+}
+
 export async function makeAdmin(env, email) {
   if (env.mode === 'mock') return env.fake.setRole(email, 'admin');
   const { rest } = await import('./backend/helpers.mjs');
-  const users = await (await fetch(`${process.env.SUPABASE_URL}/auth/v1/admin/users?per_page=1000`, { headers: { apikey: process.env.SUPABASE_SECRET_KEY } })).json();
-  const user = users.users.find(item => item.email === email);
-  await rest('service', `profiles?id=eq.${user.id}`, { method: 'PATCH', body: { role: 'admin' } });
+  await rest('service', `profiles?id=eq.${await localUserId(email)}`, { method: 'PATCH', body: { role: 'admin' } });
 }
 
 export const fitsScreen = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
@@ -277,8 +286,122 @@ async function foundationOn(browser, env, check) {
   }
 }
 
+/* ---------- Step 1: "For you" ---------- */
+
+const QUIZ_PICKS = [['course', 'biochem'], ['year', 'first'], ['skills', 'cell-culture'], ['interests', 'gene'], ['places', 'London'], ['timing', 'summer'], ['visa', 'no']];
+
+async function answerQuiz(page) {
+  for (const [question, answer] of QUIZ_PICKS) await page.click(`[data-question="${question}"] [data-answer="${answer}"]`);
+  await page.click('#quiz-form button[type="submit"]');
+  await page.waitForSelector('.match-row');
+}
+
+// Everything works without a backend: the quiz, results, toggle, stars, Clear.
+async function forYouOff(browser, env, check) {
+  for (const [width, scheme] of [[1280, 'light'], [390, 'dark']]) {
+    const tag = `${width} off: for you`;
+    const { page, errors, context } = await newPage(browser, env, { width, scheme, state: freshState(), reducedMotion: width < 600 });
+    await page.goto(env.base);
+    await page.click('.hero-for-you');
+    await page.waitForSelector('#quiz-form');
+    check(`${tag}: the hero link opens the quiz`, page.url().endsWith('#/for-you'));
+    const started = Date.now();
+    await answerQuiz(page);
+    check(`${tag}: answered in well under 30 seconds of clicks`, Date.now() - started < 30000);
+    check(`${tag}: results say why each one matches`, /Why it matches:/.test(await page.textContent('.match-row')));
+    const kinds = await page.evaluate(() => [...document.querySelectorAll('.match-row .match-kind')].map(el => (/^Startup/.test(el.textContent.trim()) ? 'startup' : 'programme')));
+    check(`${tag}: one mixed list of startups and programmes`, kinds.includes('startup') && kinds.includes('programme'), kinds.slice(0, 10).join());
+    const muted = () => page.locator('.match-row.is-muted').count();
+    check(`${tag}: closed and not-eligible are hidden by default`, await muted() === 0);
+    await page.click('[data-show-all]');
+    check(`${tag}: the toggle shows them, with the reason`, await page.locator('[data-show-all][aria-pressed="true"]').count() === 1
+      && (await muted() > 0 ? /Not for you right now/.test(await page.locator('.match-row.is-muted').first().textContent()) : true));
+    await page.click('[data-show-all]');
+    await page.locator('.match-row .star-button').first().click();
+    check(`${tag}: a result can be starred`, (await page.textContent('[data-shortlist-count]')).trim() === '1');
+    await page.reload();
+    await page.waitForSelector('.match-row');
+    check(`${tag}: answers kept in this browser`, /1st year/.test(await page.textContent('.for-you-summary')));
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('bt-profile')));
+    check(`${tag}: stored under bt-profile`, stored?.answers?.course === 'biochem' && stored.updatedAt > 0);
+    await page.click('[data-quiz-edit]');
+    check(`${tag}: "Edit my answers" keeps the picks`, await page.locator('[data-question="course"] [data-answer="biochem"][aria-pressed="true"]').count() === 1);
+    await page.click('[data-quiz-cancel]');
+    await page.click('[data-quiz-clear]');
+    check(`${tag}: Clear empties the answers`, await page.locator('#quiz-form').count() === 1 && await page.evaluate(() => !localStorage.getItem('bt-profile')));
+    check(`${tag}: fits the screen`, await fitsScreen(page));
+    check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+
+  // Keyboard only.
+  const { page, context } = await newPage(browser, env, { state: freshState() });
+  await page.goto(`${env.base}#/for-you`);
+  await page.waitForSelector('#quiz-form');
+  await page.focus('[data-question="course"] [data-answer="biology"]');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  const pressed = await page.locator('[data-question="course"] [aria-pressed="true"]').count();
+  check('off: for you: keyboard picks one answer per single question', pressed === 1);
+  await page.focus('#quiz-form button[type="submit"]');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.match-row');
+  check('off: for you: keyboard submits and focus moves to the heading', await page.evaluate(() => document.activeElement?.id) === 'for-you-title');
+  await context.close();
+}
+
+async function prefsRow(env, email) {
+  if (env.mode === 'mock') {
+    const user = env.fake.users.get(email);
+    return env.fake.tables.student_prefs.find(row => row.user_id === user.id) || null;
+  }
+  const { rest } = await import('./backend/helpers.mjs');
+  const { data } = await rest('service', `student_prefs?user_id=eq.${await localUserId(email)}`);
+  return data[0] || null;
+}
+
+// Signed in: answers sync to student_prefs and follow the student to a new browser.
+async function forYouOn(browser, env, check) {
+  const email = testEmail('foryou');
+  const first = await newPage(browser, env, { state: freshState() });
+  await first.page.goto(env.base);
+  await signIn(first.page, env, email);
+  await first.page.goto(`${env.base}#/for-you`);
+  await first.page.waitForSelector('#quiz-form');
+  check(`${env.mode}: for you: the quiz says answers also go to the account`, /and your account/.test(await first.page.textContent('#quiz-form')));
+  await answerQuiz(first.page);
+  let row = null;
+  for (let i = 0; i < 20 && !row; i++) {
+    row = await prefsRow(env, email);
+    if (!row) await first.page.waitForTimeout(150);
+  }
+  check(`${env.mode}: for you: answers saved to student_prefs`, row?.answers?.course === 'biochem');
+
+  // A new browser with nothing stored gets the answers after signing in.
+  const second = await newPage(browser, env, { state: freshState() });
+  await second.page.goto(`${env.base}#/for-you`);
+  await second.page.waitForSelector('#quiz-form');
+  await signIn(second.page, env, email);
+  await second.page.waitForSelector('.for-you-summary', { timeout: 5000 }).catch(() => {});
+  check(`${env.mode}: for you: answers follow the student to another browser`, /1st year/.test(await second.page.textContent('#for-you-content')));
+
+  // Clear removes them from the account too.
+  await second.page.click('[data-quiz-clear]');
+  let gone = false;
+  for (let i = 0; i < 20 && !gone; i++) {
+    gone = !(await prefsRow(env, email));
+    if (!gone) await second.page.waitForTimeout(150);
+  }
+  check(`${env.mode}: for you: Clear deletes them from the account`, gone);
+  check(`${env.mode}: for you: no console errors`, first.errors.length + second.errors.length === 0, [...first.errors, ...second.errors].join(' | '));
+  await first.context.close();
+  await second.context.close();
+}
+
 export const FLOWS = [
   ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
+  ['for you', { off: forYouOff, mock: forYouOn, local: forYouOn }],
 ];
 
 export async function checks(browser, env, check) {
@@ -288,7 +411,7 @@ export async function checks(browser, env, check) {
     try {
       await flow(browser, env, check);
     } catch (error) {
-      check(`${env.mode}: ${name} flow ran to the end`, false, error.message.split('\n')[0]);
+      check(`${env.mode}: ${name} flow ran to the end`, false, error.message.split('\n')[0] + ' @ ' + (error.stack.split('\n').find(l => l.includes('flows.mjs')) || ''));
     }
   }
 }

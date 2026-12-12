@@ -1,0 +1,53 @@
+{
+  "_about": "The one keyword map for scripts/tag-skills.mjs. A record gets a skill when its text matches one of the skill's keywords (whole words, case ignored), or for startups its field is in `fields`, or for programmes its function is in `functions`. Edit this file, rerun the script, and check research/skills/skill-tags-review.csv.",
+  "skills": {
+    "wet-lab": {
+      "label": "Wet lab",
+      "fields": ["ther", "gene", "dx", "micro", "ind", "tools"],
+      "functions": ["R&D lab", "Manufacturing & quality"],
+      "keywords": ["lab", "laboratory", "assay", "assays", "bench", "wet lab", "biochemistry", "microbiology", "fermentation", "bioprocess", "bioprocessing", "formulation", "analytical", "quality control"]
+    },
+    "cell-culture": {
+      "label": "Cell culture",
+      "fields": ["gene"],
+      "functions": [],
+      "keywords": ["cell therapy", "cell therapies", "car-t", "car t", "stem cell", "stem cells", "ipsc", "ipscs", "organoid", "organoids", "cell line", "cell lines", "cell culture", "cultured meat", "cultivated meat", "cell-based", "t cell", "t cells", "t-cell", "nk cell", "nk cells", "immune cells", "tissue engineering", "tissue", "bioprocess", "bioprocessing", "biologics", "cell biology", "cellular"]
+    },
+    "molecular-biology": {
+      "label": "Molecular biology",
+      "fields": ["gene"],
+      "functions": [],
+      "keywords": ["dna", "rna", "mrna", "sirna", "gene", "genes", "genetic", "genetics", "genomic", "genomics", "crispr", "gene editing", "sequencing", "pcr", "protein engineering", "protein", "proteins", "antibody", "antibodies", "plasmid", "synthetic biology", "enzyme", "enzymes", "molecular", "biomarker", "biomarkers", "oligonucleotide", "viral vector", "aav", "epigenetic", "epigenetics", "phage"]
+    },
+    "chemistry": {
+      "label": "Chemistry",
+      "fields": [],
+      "functions": [],
+      "keywords": ["chemistry", "chemical", "chemicals", "small molecule", "small molecules", "small-molecule", "synthesis", "synthetic chemistry", "medicinal chemistry", "peptide", "peptides", "compound", "compounds", "radiopharmaceutical", "radiopharmaceuticals", "radioligand", "materials", "catalyst", "catalysis", "polymer", "polymers", "formulation", "drug delivery", "nanoparticle", "nanoparticles", "analytical", "process chemistry"]
+    },
+    "data-python": {
+      "label": "Data / Python",
+      "fields": ["ai"],
+      "functions": ["Data & computational"],
+      "keywords": ["data", "computational", "bioinformatics", "software", "algorithm", "algorithms", "analytics", "modelling", "modeling", "simulation", "statistics", "statistical", "programming", "python", "digital", "database", "in silico", "biostatistics"]
+    },
+    "ai-ml": {
+      "label": "AI / ML",
+      "fields": [],
+      "functions": [],
+      "keywords": ["ai", "a.i.", "artificial intelligence", "machine learning", "deep learning", "neural network", "neural networks", "generative", "large language model", "llm", "foundation model", "ai-driven", "ai-powered", "ai-designed", "ml"]
+    },
+    "business": {
+      "label": "Business / market research",
+      "fields": [],
+      "functions": ["Commercial & business", "Regulatory"],
+      "keywords": ["commercial", "business", "market", "markets", "marketing", "sales", "customers", "consumer", "launch", "launched", "regulatory", "market access", "strategy", "finance", "procurement", "supply chain", "consultancy", "partnerships", "licensing"]
+    },
+    "communication": {
+      "label": "Communication",
+      "fields": [],
+      "functions": ["Commercial & business"],
+      "keywords": ["communication", "communications", "science communication", "outreach", "engagement", "public engagement", "medical affairs", "marketing", "education", "patient engagement", "writing", "medical writing", "events"]
+    }
+  }
+}
