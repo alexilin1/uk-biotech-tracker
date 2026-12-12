@@ -506,10 +506,94 @@ async function syncOn(browser, env, check) {
   await b.context.close();
 }
 
+/* ---------- Step 3: What's new, RSS and the email digest ---------- */
+
+async function newOff(browser, env, check) {
+  for (const [width, scheme] of [[1280, 'light'], [390, 'dark']]) {
+    const tag = `${width} off: what's new`;
+    const { page, errors, context } = await newPage(browser, env, { width, scheme, state: freshState(), reducedMotion: width < 600 });
+    await page.goto(`${env.base}#/new`);
+    await page.waitForSelector('.new-week');
+    check(`${tag}: changes are grouped by week`, /^Week of \d+ \w+ \d{4}$/.test((await page.textContent('.new-week-title')).trim()));
+    check(`${tag}: each change links to its page`, /^#\/(company|programmes)\//.test(await page.getAttribute('.new-title', 'href')));
+    const more = page.locator('.new-more summary').first();
+    if (await more.count()) {
+      await more.click();
+      check(`${tag}: "Show more" opens the rest`, await page.locator('.new-more[open]').count() === 1);
+    }
+    check(`${tag}: the email signup says it's unavailable, with RSS instead`, /unavailable right now/.test(await page.textContent('#digest-content')));
+    check(`${tag}: RSS is linked in the head and the footer`, await page.locator('head link[rel="alternate"][type="application/rss+xml"][href="feed.xml"]').count() === 1
+      && await page.locator('.site-footer a[href="feed.xml"]').count() === 1);
+    check(`${tag}: fits the screen`, await fitsScreen(page));
+    check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+  const feed = await fetch(`${env.base}feed.xml`);
+  const xml = await feed.text();
+  check('off: feed.xml is served as RSS 2.0', feed.ok && /<rss version="2.0"/.test(xml) && (xml.match(/<item>/g) || []).length > 0);
+  // The menu link is there and works from the keyboard.
+  const { page, context } = await newPage(browser, env, { state: freshState() });
+  await page.goto(env.base);
+  await page.focus('[data-nav="new"]');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.new-week');
+  check('off: what\'s new: reached from the menu by keyboard', page.url().endsWith('#/new'));
+  await context.close();
+}
+
+async function newMock(browser, env, check) {
+  const state = freshState();
+  const received = [];
+  state.extra = {
+    subscribe: (request, user, body, json) => {
+      received.push(body);
+      if (!/@/.test(body.email)) return json(422, { error: 'Please check the form.', fields: { email: 'Enter an email address.' } });
+      return json(200, { ok: true });
+    },
+  };
+  const { page, errors, context } = await newPage(browser, env, { state });
+  await page.goto(`${env.base}#/new`);
+  await page.waitForSelector('#digest-form');
+  await page.fill('#digest-email', 'nope');
+  await page.click('#digest-form button[type="submit"]');
+  check('mock: digest: a bad address is caught before sending', await page.getAttribute('#digest-email', 'aria-invalid') === 'true' && received.length === 0);
+  await page.fill('#digest-email', 'student@example.test');
+  await page.click('#digest-form button[type="submit"]');
+  await page.waitForFunction(() => /Check your inbox/.test(document.getElementById('digest-status').textContent));
+  check('mock: digest: signing up asks you to confirm by email', received[0]?.email === 'student@example.test' && received[0]?.captchaToken?.startsWith('pass-'));
+  await page.goto(`${env.base}#/new?email=confirmed`);
+  await page.waitForSelector('.digest-notice');
+  check('mock: digest: the confirmation notice shows after the link', /You’re subscribed/.test(await page.textContent('.digest-notice')));
+  check('mock: digest: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function newLocal(browser, env, check) {
+  const { sentEmails } = await import('./backend/api-harness.mjs');
+  const { page, errors, context } = await newPage(browser, env, { state: freshState() });
+  const email = testEmail('digest');
+  await page.goto(`${env.base}#/new`);
+  await page.waitForSelector('#digest-form');
+  await page.fill('#digest-email', email);
+  await page.click('#digest-form button[type="submit"]');
+  await page.waitForFunction(() => /Check your inbox/.test(document.getElementById('digest-status').textContent));
+  const mail = sentEmails.find(item => item.to === email);
+  check('local: digest: the confirmation email was sent', Boolean(mail));
+  const link = /(http\S+confirm=[0-9a-f]+)/.exec(mail?.text || '')?.[1];
+  await page.goto(link);
+  check('local: digest: the link opens a page with a button (nothing confirmed yet)', await page.locator('button[type="submit"]').count() === 1);
+  await page.click('button[type="submit"]');
+  await page.waitForSelector('.digest-notice');
+  check('local: digest: the button confirms and returns to What\'s new', /You’re subscribed/.test(await page.textContent('.digest-notice')));
+  check('local: digest: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export const FLOWS = [
   ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
   ['for you', { off: forYouOff, mock: forYouOn, local: forYouOn }],
   ['tracker sync', { off: syncOff, mock: syncOn, local: syncOn }],
+  ['what\'s new', { off: newOff, mock: newMock, local: newLocal }],
 ];
 
 export async function checks(browser, env, check) {

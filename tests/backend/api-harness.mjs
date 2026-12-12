@@ -55,11 +55,14 @@ export async function startApi(extraEnv = {}) {
   const { createServer } = await import('../../scripts/dev-server.mjs');
   const site = createServer();
   const base = await listen(site);
+  // Links in emails and redirects point back at this server.
+  if (!extraEnv.SITE_URL) process.env.SITE_URL = base;
   return {
     base,
     async call(path, { method = 'GET', body, token, headers = {}, raw } = {}) {
       const response = await fetch(`${base}${path}`, {
         method,
+        redirect: 'manual',
         headers: {
           ...(body !== undefined || raw !== undefined ? { 'content-type': 'application/json' } : {}),
           ...(token ? { authorization: `Bearer ${token}` } : {}),

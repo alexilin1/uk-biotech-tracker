@@ -32,6 +32,9 @@ Company data comes from public funding announcements, university and incubator p
   - Closed programmes, and ones that don't fit (year group, placement degree, visa), are hidden behind "Show closed and not-eligible", with the reason.
   - Star startups and save programmes from the list. "Edit my answers" and "Clear". The answers stay in this browser and, when signed in, in the account.
   - Scores are a ranking aid built in `match.js`, not a probability.
+- **What’s new** (`#/new`): what changed on the tracker, week by week: new startups and funding rounds, hiring news, confirmed websites and careers pages, new internships and placements, opened applications, confirmed dates and adverts taken down. Each links to its page and its source.
+  - Follow it by RSS (`feed.xml`, linked in the page head and the footer) or by a weekly email (double opt-in, unsubscribe link in every email, sent only in weeks with news).
+  - Nothing is written by hand: `scripts/build-changes.mjs` compares each commit to `data.js` and `programmes.js` since launch with the one before, and reads confirmed opening dates.
 - **Internships & placements** (`#/programmes`): a separate section for structured programmes at established companies and institutes (summer internships, years in industry, spring weeks, insight days), for UCL students first and UK life science students in general.
   - The deadline badge comes first on every row, worked out from today's date: "Closing in X days", "Open", "Opens soon", "Expected (not confirmed)", "Rolling", "Dates not published" or "Closed". The default order is closing soon, open, opening soon or expected, no dates, then closed (greyed out, kept for next year).
   - Filters for type, kind of work, sector, location, year of study, "Paid (published)", "International students eligible (stated)" and "Confirmed dates only", plus search. All kept in the URL (`#/programmes?type=Year+in+industry&confirmed=1`).
@@ -101,6 +104,7 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
 - `programmes.js`: one object per programme (internships and placements). The field list is at the top of the file. `programmes-model.js` works out status badges, sorting, filters and the timeline; `applications.js` holds the application stages, the CSV and the `.ics` calendar; `programme-links.js` finds startups linked to an organisation; `app-programmes.js`, `views-programmes.js` and `views-guide.js` are the section's events and pages.
 - `fonts/`: Inter and Space Grotesk, served from the site itself (SIL Open Font License, `fonts/SPACE-GROTESK-OFL.txt`), and the Lucide icon licence.
 - `og-image.png`: the picture shown when the site is shared. `scripts/make-og-image.mjs` redraws it from the data.
+- `changes-model.js`: the kinds of change and grouping by week; `app-new.js`: the `#/new` page and email signup. `scripts/build-changes.mjs` writes `data/changes.json` and `feed.xml` (run by `.github/workflows/whats-new.yml` every Monday and after data changes; it needs the full git history). The digest email is built in `api/_lib/digest.js` and sent by the daily cron on Mondays to Wednesdays (at most 250 a day, inside Brevo's 300).
 - `match.js`: the "For you" scoring (pure functions); `app-for-you.js`: the quiz and results page.
 - `data/skill-keywords.json` and `scripts/tag-skills.mjs`: the `skills` tags on each startup and programme (wet lab, cell culture, molecular biology, chemistry, data/Python, AI/ML, business, communication). The script matches the keyword map against each record's field, description, kinds of work and programme text, writes the tags into `data.js` and `programmes.js`, and writes `research/skills/skill-tags-review.csv` for a human check. Run `node scripts/tag-skills.mjs` after adding records; `--check` fails if any tag is out of date. Edit the keyword map, not the tags.
 - `scripts/check-data.mjs`: the data check (below). `scripts/link-check.mjs` opens one link and says what it found; the check uses it for every link.
@@ -189,7 +193,7 @@ node tests/e2e.mjs
 
 The backend has its own tests (they also run in GitHub Actions on every push):
 
-- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge).
+- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`).
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 

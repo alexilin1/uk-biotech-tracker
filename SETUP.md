@@ -88,14 +88,17 @@ Then **Deployments → … → Redeploy** so the functions pick them up.
 
 Check: `https://uk-biotech-tracker.vercel.app/api/config` shows `"configured": true`.
 
-## 7. Set up the GitHub Action for corrections
+## 7. Set up the GitHub Actions (corrections and What’s new)
 
 In GitHub: the repository → **Settings**:
 
 1. **Secrets and variables → Actions → New repository secret**:
    - `SITE_URL` = `https://uk-biotech-tracker.vercel.app`
    - `UPDATES_TOKEN` = the same value as in Vercel
-2. **Actions → General → Workflow permissions**: tick **Allow GitHub Actions to create and approve pull requests**.
+2. **Actions → General → Workflow permissions**: choose **Read and write permissions** and tick **Allow GitHub Actions to create and approve pull requests**.
+   - `apply-updates.yml` opens a pull request with approved corrections.
+   - `whats-new.yml` rebuilds `data/changes.json` and `feed.xml` on Mondays (04:47 UTC, before the digest) and after data changes, and pushes them to `main` (only those two files). If `main` is protected, allow GitHub Actions to push to it, or let it open a pull request instead.
+3. Run **Actions → What's new → Run workflow** once to check it works.
 
 ## 8. Make yourself an admin
 

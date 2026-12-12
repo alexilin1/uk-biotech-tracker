@@ -1,0 +1,49 @@
+# Rebuilds data/changes.json and feed.xml ("What's new"), weekly and whenever
+# the data changes on main, and commits them if they changed. The weekly run
+# matters even without new commits: "Applications opened" follows the calendar.
+# It runs before the Monday email digest (Vercel cron, 06:17 UTC).
+#
+# It pushes to main with the workflow's own token, touching only those two files.
+# If main is protected, allow GitHub Actions to push, or change the last step to
+# open a pull request (as apply-updates.yml does).
+
+name: What's new
+
+on:
+  schedule:
+    - cron: '47 4 * * 1'   # Mondays, 04:47 UTC
+  push:
+    branches: [main]
+    paths: [data.js, programmes.js]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: whats-new
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build-changes.mjs reads the history of data.js and programmes.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build data/changes.json and feed.xml
+        run: node scripts/build-changes.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/changes.json feed.xml; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/changes.json feed.xml
+          git commit -m "What's new: rebuild for $(date -u '+%d %b %Y')"
+          git push

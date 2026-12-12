@@ -6,6 +6,7 @@
 <title>UK Biotech Tracker: early-stage UK biotech startups</title>
 <meta name="description" content="370 early-stage UK biotech startups, each with an estimated internship chance. Search by field, city, university or investor, track your outreach and draft an email to the founders.">
 <link rel="canonical" href="https://uk-biotech-tracker.vercel.app/">
+<link rel="alternate" type="application/rss+xml" title="UK Biotech Tracker: what’s new" href="feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UK Biotech Tracker">
 <meta property="og:title" content="UK Biotech Tracker: find the UK biotech startups worth writing to">
@@ -46,6 +47,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
       <a href="#/for-you" data-nav="for-you">For you</a>
+      <a href="#/new" data-nav="new">What’s new</a>
       <a href="#/programmes" data-nav="programmes">Internships<span class="nav-long">&nbsp;&amp; placements</span></a>
       <a class="nav-fields" href="#/fields" data-nav="fields">Fields</a>
       <a href="#/investors" data-nav="investors">Investors</a>
@@ -343,6 +345,24 @@
     </div>
   </section>
 
+  <section class="view" data-view="new" aria-labelledby="new-title" hidden>
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow">Week by week</p>
+        <h1 class="display" id="new-title" tabindex="-1">What’s new</h1>
+        <p class="page-intro">New startups and funding rounds, internships and placements, opening dates and confirmed links, from the changes to our data. Follow by <a href="feed.xml">RSS</a> or email.</p>
+      </div>
+      <div class="new-layout">
+        <div id="new-content"></div>
+        <aside class="digest-box" aria-labelledby="digest-title">
+          <h2 id="digest-title">Weekly email</h2>
+          <div id="digest-content"></div>
+          <p class="digest-rss"><a href="feed.xml">RSS feed</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section class="view" data-view="for-you" aria-labelledby="for-you-title" hidden>
     <div class="container">
       <div class="page-head">
@@ -432,7 +452,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a> · <a href="#/privacy">Privacy</a></p>
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a> · <a href="#/new">What’s new</a> · <a href="feed.xml">RSS</a> · <a href="#/privacy">Privacy</a></p>
     <p>Visits are counted with Vercel Web Analytics, which uses no cookies and stores nothing on your device. Your shortlist, notes and email details stay in your browser unless you sign in to sync them.</p>
   </div>
 </footer>

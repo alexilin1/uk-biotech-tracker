@@ -1,11 +1,13 @@
 // GET /api/cron: daily housekeeping, run by Vercel Cron (vercel.json). Vercel
 // sends "Authorization: Bearer <CRON_SECRET>"; anything else is refused.
-// It also keeps the free Supabase project from pausing after a quiet week.
+// It also keeps the free Supabase project from pausing after a quiet week,
+// and sends the weekly email digest on Mondays.
 
 import { handler, send, bearer, HttpError } from './_lib/http.js';
 import { settings } from './_lib/env.js';
 import { remove, update } from './_lib/db.js';
 import { sameSecret } from './_lib/guard.js';
+import { sendDigest } from './_lib/digest.js';
 
 export const DAILY_TASKS = [
   ['clear old rate limits', async () => {
@@ -23,6 +25,11 @@ export const DAILY_TASKS = [
   ['expire openings', async () => {
     const today = new Date().toISOString().slice(0, 10);
     return (await update('intern_openings', { status: 'eq.live', valid_until: `lt.${today}` }, { status: 'expired' })).length;
+  }],
+  // Mondays to Wednesdays only (see _lib/digest.js). Tests may set ?today= outside production.
+  ['weekly digest', async req => {
+    const today = settings().production ? undefined : new URL(req.url, 'http://x').searchParams.get('today') || undefined;
+    return sendDigest({ today });
   }],
 ];
 

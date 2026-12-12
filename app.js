@@ -28,6 +28,7 @@ import { companyCsvRows } from './export.js';
 import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications } from './app-programmes.js';
 import { setupForYou, showForYou } from './app-for-you.js';
 import { setupTrackerSync } from './sync.js';
+import { showNew } from './app-new.js';
 import { startBackend } from './backend.js';
 import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
@@ -399,6 +400,7 @@ const VIEWS = {
   },
   company: ({ slug }) => renderCompanyView(slug),
   'for-you': () => showForYou(),
+  new: ({ query }) => showNew({ notice: new URLSearchParams(query).get('email') }),
   privacy: () => 'Privacy',
   admin: () => showAdmin(),
 };
@@ -433,6 +435,7 @@ function parseHash() {
   if (parts[0] === 'investors') return { view: 'investors' };
   if (parts[0] === 'method') return { view: 'method', section: parts[1] };
   if (parts[0] === 'for-you') return { view: 'for-you' };
+  if (parts[0] === 'new') return { view: 'new', query };
   if (parts[0] === 'privacy') return { view: 'privacy', section: parts[1] };
   if (parts[0] === 'admin') return { view: 'admin' };
   return { view: 'list', query };
