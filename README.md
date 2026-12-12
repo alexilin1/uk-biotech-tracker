@@ -41,6 +41,11 @@ Company data comes from public funding announcements, university and incubator p
   - Events that have ended are hidden automatically (shown greyed out with "Show past events").
   - "Student friendly" always says why, from the organiser's page. A startup page lists an event only when its source names that startup (`companySlugs`).
   - "Suggest an event" (with the backend set up) goes to the admin's Events queue and appears once approved.
+- **For founders** (`#/for-founders`, and "Is this your company? Update it" on every company page, which opens `#/manage/<slug>`):
+  - A founder signs in with their work email. The claim is verified at once ONLY if the email's domain is the company's confirmed website domain (or a subdomain), the domain isn't a free email provider, and it isn't a shared domain (universities, NHS, gov.uk, site builders) or one used by two companies (`api/_lib/claims.js`). Otherwise it goes to the admin queue as "Manual check needed", and the founder sees the reason and the status.
+  - Verified founders can say whether they're **open to interns**: roles (lab, data, business, other), timing, paid (with a short minimum-wage explanation linking GOV.UK), how to apply, and a valid-until date of at most 6 months. It's live at once, logged in the audit log, and an admin can withdraw it; it expires by itself.
+  - A live "yes" shows the badge "Open to interns · confirmed by the founders, Mar 2027", the details on the company page, a quick filter "Open to interns (confirmed)" (shown once there's one), the sort "Open to interns first", and +30 points to the internship chance, capped at 65% (shown in "Why X%" and on the Method page).
+  - **Corrections**, each with a source link, go to the admin's Corrections queue; approved ones are written into `data.js` by the "Apply company updates" action as a pull request.
 - **Internships & placements** (`#/programmes`): a separate section for structured programmes at established companies and institutes (summer internships, years in industry, spring weeks, insight days), for UCL students first and UK life science students in general.
   - The deadline badge comes first on every row, worked out from today's date: "Closing in X days", "Open", "Opens soon", "Expected (not confirmed)", "Rolling", "Dates not published" or "Closed". The default order is closing soon, open, opening soon or expected, no dates, then closed (greyed out, kept for next year).
   - Filters for type, kind of work, sector, location, year of study, "Paid (published)", "International students eligible (stated)" and "Confirmed dates only", plus search. All kept in the URL (`#/programmes?type=Year+in+industry&confirmed=1`).
@@ -200,7 +205,7 @@ node tests/e2e.mjs
 
 The backend has its own tests (they also run in GitHub Actions on every push):
 
-- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`).
+- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`). `E2E_ONLY=events` runs just the flows whose name contains that word.
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 

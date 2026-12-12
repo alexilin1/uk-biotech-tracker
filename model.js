@@ -33,6 +33,8 @@ export const CARTA_TEAM = { 'Seed': 5.3, 'Series A': 15.6 };
 export const INTERN_MIN = 5;
 export const INTERN_MAX = 65;
 export const CONFIDENCE_MAX = 75;
+// Founders confirmed they're open to interns (a live answer on the site).
+export const CONFIRMED_OPEN_POINTS = 30;
 
 const UNIVERSITY = /UCL|Cambridge|Oxford|Imperial|King|Manchester|Edinburgh|Glasgow|Bristol|Dundee|Birmingham|Sheffield|Nottingham|Newcastle|Liverpool|Leeds|Bangor|Cardiff|Institute|University|College|MRC/;
 const TRACTION = /trial|launched|first product|commercial|patients/i;
@@ -85,7 +87,11 @@ function joinWithAnd(phrases) {
   return phrases.length > 1 ? `${phrases.slice(0, -1).join(', ')} and ${phrases[phrases.length - 1]}` : phrases[0];
 }
 
-export function estimate(company, typicalRaised) {
+// opening: a live "open to interns" answer from the company's verified founders
+// (from /api/live), or undefined. Only an answer of "yes" that hasn't expired counts.
+export const isOpenToInterns = (opening, today = new Date().toISOString().slice(0, 10)) => Boolean(opening?.open && opening.valid_until >= today);
+
+export function estimate(company, typicalRaised, { opening, today } = {}) {
   const raised = amountRaised(company);
   const amountAssumed = raised == null;
   const amountUsed = raised ?? typicalRaised[company.stage];
@@ -117,6 +123,8 @@ export function estimate(company, typicalRaised) {
   if (fundedRecently) internFactors.push({ key: 'recent', label: 'Funded in the last 12 months', points: 10 });
   if (spinout) internFactors.push({ key: 'spinout', label: 'University spinout', points: 5 });
   if (fundingIsOld) internFactors.push({ key: 'old', label: 'Last funding over two years ago', points: -5 });
+  const confirmedOpen = isOpenToInterns(opening, today);
+  if (confirmedOpen) internFactors.push({ key: 'open', label: 'Open to interns, confirmed by the founders', points: CONFIRMED_OPEN_POINTS });
   const internTotal = sumPoints(internFactors);
   const internChance = Math.max(INTERN_MIN, Math.min(INTERN_MAX, internTotal));
 
@@ -132,6 +140,7 @@ export function estimate(company, typicalRaised) {
     reasons.push('no published funding date');
   }
   if (spinout) reasons.push('a university spinout, close to students');
+  if (confirmedOpen) reasons.unshift('founders who have confirmed they’re open to interns');
 
   // Confidence: how much published information the estimate rests on.
   const dateKnown = company.roundDate.includes('-') ? 20 : company.roundDate ? 10 : 0;
@@ -186,6 +195,7 @@ export function estimate(company, typicalRaised) {
     team,
     internChance,
     internTotal,
+    confirmedOpen,
     internFactors,
     internReason: joinWithAnd(reasons),
     internLow,

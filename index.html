@@ -123,6 +123,7 @@
             <select class="input" id="sort" aria-label="Sort by">
               <option value="date">Newest funding</option>
               <option value="intern">Internship chance</option>
+              <option value="open">Open to interns first</option>
               <option value="potential">Potential</option>
               <option value="conf">Confidence</option>
               <option value="team">Team size</option>
@@ -288,7 +289,8 @@
         <p>Early-stage biotechs spend about $20,000 per person per month, including lab space and consumables (Pillar VC). We assume a round lasts 24 months, so team ≈ money raised ÷ ($20k × 24). The range uses 30 and 18 months. Teams are at least 2, and at most 12 at pre-seed, 25 at seed and 35 at Series A. If the amount isn't public, we use the median round for that stage in this list. Grant-funded companies, and those whose stage isn't stated, are treated as pre-seed.</p>
 
         <h2 id="method-internship">Internship chance</h2>
-        <p>A base set by team size: 10% for 2–4 people, 18% for 5–9, 28% for 10–19 and 38% for 20 or more. Then +15 for public hiring or team-growth news (including hosting a UKRI-funded student placement), +10 for funding in the last 12 months, +5 for a university spinout and −5 if the last funding is over two years old. The result stays between 5% and 65%.</p>
+        <p>A base set by team size: 10% for 2–4 people, 18% for 5–9, 28% for 10–19 and 38% for 20 or more. Then +15 for public hiring or team-growth news (including hosting a UKRI-funded student placement), +10 for funding in the last 12 months, +5 for a university spinout and −5 if the last funding is over two years old. If the company's verified founders have said on this site that they're open to interns (and the answer hasn't expired), +30. The result stays between 5% and 65%, so the +30 is capped: a company already near the top gains less.</p>
+        <p>The +30 is the only factor that comes from the companies themselves. It is a confirmation for up to 6 months, given by a founder who signed in with an email at the company's website domain (or was checked by hand), and it shows as “Open to interns · confirmed by the founders” with the month. When it expires or is withdrawn, the estimate goes back to the public signals alone. <a href="#/for-founders">For founders</a></p>
         <p>It's a guide to how likely a well-written request is to succeed, not a job listing. Startups rarely say whether they take interns, so always ask. For scale, 59% of UK employers polled by the Sutton Trust offer internships, and small firms are about half as likely to as large ones.</p>
 
         <h2 id="method-confidence">Confidence</h2>
@@ -390,6 +392,71 @@
     </div>
   </section>
 
+  <section class="view" data-view="for-founders" aria-labelledby="for-founders-title" hidden>
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow">For startup teams</p>
+        <h1 class="display" id="for-founders-title" tabindex="-1">For founders</h1>
+        <p class="page-intro">Students use this site to find UK biotech startups to write to about internships. If one of them is yours, you can say whether you take interns and fix what we’ve got wrong. It’s free.</p>
+      </div>
+      <div class="founder-layout">
+        <div class="prose">
+          <h2 id="founders-what">What you can do</h2>
+          <ul>
+            <li><strong>Say whether you’re open to interns.</strong> Roles (lab, data, business or other), timing, whether it’s paid and how to apply, for up to 6 months at a time. It goes live at once as “Open to interns · confirmed by the founders” with the month, and you can end it whenever you like.</li>
+            <li><strong>Correct your company’s page.</strong> What you do, city, website, careers page, LinkedIn, team size, founding year, hiring news and funding. Each change needs a public source. We check it, then it goes into the site’s data through a reviewed pull request.</li>
+          </ul>
+
+          <h2 id="founders-effect">What “open to interns” changes</h2>
+          <ul>
+            <li>A badge on your row in the list and on your company page, with your roles, timing, pay and how to apply.</li>
+            <li>Students can filter to “Open to interns (confirmed)” and sort with these companies first. “For you” ranks you higher for students whose skills fit.</li>
+            <li>Our estimated internship chance for you gets +30 points, capped at 65%. <a href="#/method/internship">How the estimate works</a></li>
+            <li>When it expires (6 months at most), all of this goes away until you confirm again, so students never see a stale “yes”.</li>
+          </ul>
+
+          <h2 id="founders-verify">How we check it’s you</h2>
+          <ol>
+            <li>Open your company’s page here and click <strong>Is this your company? Update it</strong>, or find it below.</li>
+            <li>Sign in with your <strong>work email</strong>. We send a 6-digit code; there’s no password.</li>
+            <li>If your email’s domain is your company’s website domain (for example you@yourcompany.bio for yourcompany.bio), you’re confirmed straight away.</li>
+            <li>Otherwise (a personal address such as Gmail, a different domain, or a company whose website we haven’t confirmed yet) your claim says <strong>Manual check needed</strong>, and an admin checks by hand. The page shows you the status.</li>
+          </ol>
+          <p>Every claim, answer and change is logged. An admin can withdraw an answer or revoke a claim if something looks wrong.</p>
+
+          <h2 id="founders-privacy">What’s public</h2>
+          <p>Only your answers, with the month you gave them. Never your name or email address. We store your email to sign you in and the domain of your work email with your claim. Details on the <a href="#/privacy">privacy page</a>; you can download or delete everything from the account menu.</p>
+
+          <h2 id="founders-pay">Paying interns</h2>
+          <p>In the UK, an intern who counts as a “worker” (set hours, real tasks) is entitled to at least the National Minimum Wage. The main exceptions are placements that are a required part of a UK university course, of up to a year, and work shadowing with no real work. See GOV.UK: <a href="https://www.gov.uk/employment-rights-for-interns" target="_blank" rel="noopener">employment rights and pay for interns</a>.</p>
+        </div>
+        <aside class="panel founder-find">
+          <h2 id="founder-find-title">Find your company</h2>
+          <form id="founder-find" novalidate>
+            <label for="founder-company">Company name</label>
+            <input class="input" id="founder-company" list="founder-companies" autocomplete="off" required>
+            <datalist id="founder-companies"></datalist>
+            <p class="form-actions"><button class="button primary" type="submit">Continue</button></p>
+            <p class="form-message" id="founder-find-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="digest-small">Not listed? <a href="#/method/suggest">Suggest your startup</a> with a public source.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="manage" aria-labelledby="manage-title" hidden>
+    <div class="container">
+      <p class="back-row"><a class="back-link" id="manage-back" href="#/">← Company page</a></p>
+      <div class="page-head">
+        <p class="eyebrow">For founders</p>
+        <h1 class="display" id="manage-title" tabindex="-1">Update your company</h1>
+        <p class="page-intro">Say whether you take interns and correct your page. <a href="#/for-founders">How this works</a></p>
+      </div>
+      <div id="manage-content" class="manage-content"></div>
+    </div>
+  </section>
+
   <section class="view" data-view="privacy" aria-labelledby="privacy-title" hidden>
     <div class="container">
       <div class="page-head">
@@ -468,7 +535,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a> · <a href="#/new">What’s new</a> · <a href="#/events">Events</a> · <a href="feed.xml">RSS</a> · <a href="#/privacy">Privacy</a></p>
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a> · <a href="#/new">What’s new</a> · <a href="#/events">Events</a> · <a href="feed.xml">RSS</a> · <a href="#/for-founders">For founders</a> · <a href="#/privacy">Privacy</a></p>
     <p>Visits are counted with Vercel Web Analytics, which uses no cookies and stores nothing on your device. Your shortlist, notes and email details stay in your browser unless you sign in to sync them.</p>
   </div>
 </footer>

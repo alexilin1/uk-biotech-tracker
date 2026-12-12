@@ -26,6 +26,8 @@ export const QUICK_FILTERS = {
   intern30: { label: 'Internship chance ≥ 30%', test: company => company.estimate.internChance >= 30 },
   website: { label: 'Has website', test: company => Boolean(company.website) },
   careers: { label: 'Has careers page', test: company => Boolean(company.careersUrl) },
+  // Live answers from verified founders (see app-founder.js); hidden while none are live.
+  open: { label: 'Open to interns (confirmed)', test: company => Boolean(company.estimate.confirmedOpen), live: true },
 };
 
 // Universities and institutes companies came out of, matched in the origin
@@ -97,6 +99,9 @@ export const SORTS = {
   city: (a, b) => regionRank(a) - regionRank(b) || cityKey(a.city).localeCompare(cityKey(b.city)) || byName(a, b),
   area: (a, b) => fieldLabel(a).localeCompare(fieldLabel(b)) || byName(a, b),
   intern: (a, b) => b.estimate.internChance - a.estimate.internChance || byName(a, b),
+  // Founder-confirmed "open to interns" first, then by internship chance.
+  open: (a, b) => Number(Boolean(b.estimate.confirmedOpen)) - Number(Boolean(a.estimate.confirmedOpen))
+    || b.estimate.internChance - a.estimate.internChance || byName(a, b),
   conf: (a, b) => b.estimate.confidence - a.estimate.confidence
     || b.estimate.internChance - a.estimate.internChance || byName(a, b),
   potential: (a, b) => b.estimate.potential - a.estimate.potential || byName(a, b),

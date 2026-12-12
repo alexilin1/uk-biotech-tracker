@@ -30,7 +30,8 @@ import { setupForYou, showForYou } from './app-for-you.js';
 import { setupTrackerSync } from './sync.js';
 import { showNew } from './app-new.js';
 import { setupEvents, showEvents, showCompanyEvents } from './app-events.js';
-import { startBackend } from './backend.js';
+import { startBackend, loadLive } from './backend.js';
+import { setupFounders, showForFounders, showManage } from './app-founder.js';
 import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
@@ -112,6 +113,7 @@ function renderList() {
   renderedListKey = listKey();
   const list = visibleCompanies();
   showShortlistCount();
+  refreshLiveChips();
   byId('result-count').textContent = list.length === companies.length
     ? `${companies.length} companies`
     : `${list.length} of ${companies.length} companies`;
@@ -406,6 +408,8 @@ const VIEWS = {
   new: ({ query }) => showNew({ notice: new URLSearchParams(query).get('email') }),
   privacy: () => 'Privacy',
   admin: () => showAdmin(),
+  'for-founders': () => showForFounders(),
+  manage: ({ slug }) => showManage({ slug }),
 };
 
 /* ---------- Routing ---------- */
@@ -442,6 +446,8 @@ function parseHash() {
   if (parts[0] === 'events') return { view: 'events', query };
   if (parts[0] === 'privacy') return { view: 'privacy', section: parts[1] };
   if (parts[0] === 'admin') return { view: 'admin' };
+  if (parts[0] === 'for-founders') return { view: 'for-founders' };
+  if (parts[0] === 'manage') return { view: 'manage', slug: decodeURIComponent(parts[1] || '') };
   return { view: 'list', query };
 }
 
@@ -910,10 +916,45 @@ function originOptions() {
 
 function quickFilterButtons() {
   const now = new Date();
-  return Object.entries(QUICK_FILTERS).map(([key, { label, test }]) => {
+  return Object.entries(QUICK_FILTERS).map(([key, { label, test, live }]) => {
     const count = companies.filter(company => test(company, now)).length;
-    return `<button class="quick-chip" type="button" data-quick="${key}" aria-pressed="false">${escapeHtml(label)}<span class="chip-count">${count}</span></button>`;
+    return `<button class="quick-chip" type="button" data-quick="${key}" aria-pressed="false"${live && !count ? ' hidden' : ''}>${escapeHtml(label)}<span class="chip-count">${count}</span></button>`;
   }).join('');
+}
+
+// Chips for live data (founders' answers) show once there's something to filter, or when pressed.
+function refreshLiveChips() {
+  const now = new Date();
+  for (const [key, { test, live }] of Object.entries(QUICK_FILTERS)) {
+    if (!live) continue;
+    const button = document.querySelector(`[data-quick="${key}"]`);
+    if (!button) continue;
+    const count = companies.filter(company => test(company, now)).length;
+    button.querySelector('.chip-count').textContent = count;
+    button.hidden = !count && button.getAttribute('aria-pressed') !== 'true';
+  }
+}
+
+// Founders' live "open to interns" answers (from /api/live) feed the estimate,
+// the badge, the quick filter and the sort. Without the backend nothing changes.
+function applyOpenings(live) {
+  if (!live) return;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+  const bySlug = new Map((live.openings || []).map(opening => [opening.company_slug, opening]));
+  const changed = new Set();
+  for (const company of companies) {
+    const opening = bySlug.get(company.slug);
+    if (!opening && !company.opening) continue;
+    company.opening = opening;
+    company.estimate = estimate(company, typicalRaised, { opening, today });
+    changed.add(company.slug);
+  }
+  refreshLiveChips();
+  if (!changed.size) return;
+  renderedListKey = null;
+  // Redraw only what's on screen, without moving focus.
+  if (currentPage.view === 'list') renderList();
+  if (currentPage.view === 'company' && changed.has(currentPage.slug)) renderCompanyView(currentPage.slug);
 }
 
 function fillFilterOptions() {
@@ -958,6 +999,7 @@ watchFilterBar();
 watchBackToTop();
 setupProgrammes(companies);
 setupEvents(companies);
+setupFounders(companies);
 setupForYou({ companies, isStarred: slug => shortlist.has(slug), isSaved: isApplicationSaved });
 showShortlistCount();
 updateSuggestionLink();
@@ -972,3 +1014,4 @@ setupAccount();
 setupSuggestionSend();
 setupTrackerSync({ onChange: reloadLists });
 startBackend();
+loadLive().then(applyOpenings);

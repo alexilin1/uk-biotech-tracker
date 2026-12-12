@@ -6,9 +6,10 @@ import { escapeHtml, formatDate, formatUsd, sourceHost } from './format.js';
 import { icon } from './icons.js';
 import {
   placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderConfidenceMarker,
-  renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge, renderNewBadge,
+  renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge, renderNewBadge, renderOpenBadge,
 } from './ui.js';
 import { updatedLabel } from './freshness.js';
+import { renderOpeningDetails } from './app-founder.js';
 import { blankEntry, formatDay } from './tracker.js';
 import { OFFERS, DEFAULT_OFFER, HOOK_MAX_LENGTH } from './email.js';
 
@@ -296,8 +297,9 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
           <div class="company-title">
             <h1 class="display" id="company-title" tabindex="-1">${escapeHtml(company.name)}</h1>
             <p class="company-tags">${renderNewBadge(company)}${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span></p>
+            ${renderOpenBadge(company)}
             ${renderCompanyLinks(company)}
-            <p class="company-updated updated">${icon('clock')}${updatedLabel(company)}</p>
+            <p class="company-updated updated">${icon('clock')}${updatedLabel(company)} · <a class="claim-link" href="#/manage/${escapeHtml(company.slug)}">Is this your company? Update it</a></p>
           </div>
           <div class="company-actions">
             ${renderStarButton(company, starred, true)}
@@ -308,6 +310,7 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
       </div>
     </div>
     <div class="container company-sections">
+      ${renderOpeningDetails(company)}
       ${renderAbout(company)}
       ${renderFunding(company)}
       ${renderPeople(company)}

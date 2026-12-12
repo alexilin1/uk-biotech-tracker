@@ -150,6 +150,16 @@ export async function makeAdmin(env, email) {
   await rest('service', `profiles?id=eq.${await localUserId(email)}`, { method: 'PATCH', body: { role: 'admin' } });
 }
 
+// E2E_SHOTS=dir saves full-page screenshots of the new pages (for reviews and the README).
+export async function shot(page, name) {
+  const dir = process.env.E2E_SHOTS;
+  if (!dir) return;
+  const { mkdirSync } = await import('node:fs');
+  mkdirSync(dir, { recursive: true });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
+}
+
 export const fitsScreen = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 /* ---------- Step 0: the backend foundation ---------- */
@@ -620,6 +630,7 @@ async function eventsOff(browser, env, check) {
     check(`${tag}: the count says one past event is hidden`, /1 past hidden/.test(await page.textContent('#events-content .result-count')));
     check(`${tag}: each card has register, organiser and calendar links`, await page.locator('.event-card').first().locator('a[href^="http"]').count() >= 1
       && await page.locator('.event-card [data-event-ics]').count() === upcoming);
+    await shot(page, `events-${width}-${scheme}`);
     check(`${tag}: suggesting an event is unavailable`, /unavailable right now/.test(await page.textContent('#event-suggest-body')));
     check(`${tag}: fits the screen`, await fitsScreen(page));
     check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
@@ -746,12 +757,206 @@ async function eventsLocal(browser, env, check) {
   await context.close();
 }
 
+/* ---------- Step 5: founders ---------- */
+
+const OPEN_SLUG = 'houdini-bio';
+const CLAIM_SLUG = 'octopath-ai'; // website octopath.ai, confirmed
+const liveOpening = (slug, extra = {}) => ({ id: `opening-${slug}`, company_slug: slug, open: true, roles: ['lab', 'data'], timing: 'Summer 2027, 8–10 weeks', paid: true, how_to_apply: 'Email careers with a CV', valid_until: inDays(60), confirmed_at: '2027-03-04T10:00:00Z', ...extra });
+
+async function founderOff(browser, env, check) {
+  for (const [width, scheme] of [[1280, 'light'], [390, 'dark']]) {
+    const tag = `${width} off: founders`;
+    const { page, errors, context } = await newPage(browser, env, { width, scheme, state: freshState(), reducedMotion: width < 600 });
+    await page.goto(`${env.base}#/for-founders`);
+    await page.waitForSelector('#founder-find');
+    await shot(page, `for-founders-${width}-${scheme}`);
+    check(`${tag}: the page explains checking and pay`, /work email/.test(await page.textContent('[data-view="for-founders"]')) && /National Minimum Wage/.test(await page.textContent('[data-view="for-founders"]')));
+    check(`${tag}: fits the screen`, await fitsScreen(page));
+    await page.fill('#founder-company', 'No Such Company');
+    await page.click('#founder-find button[type="submit"]');
+    check(`${tag}: an unknown company is caught`, await page.getAttribute('#founder-company', 'aria-invalid') === 'true');
+    await page.fill('#founder-company', 'Octopath AI');
+    await page.click('#founder-find button[type="submit"]');
+    await page.waitForFunction(() => location.hash === '#/manage/octopath-ai');
+    await page.waitForFunction(() => /unavailable right now/.test(document.getElementById('manage-content').textContent));
+    check(`${tag}: managing a company says it's unavailable`, true);
+    check(`${tag}: manage fits the screen`, await fitsScreen(page));
+    await page.goto(`${env.base}#/company/${CLAIM_SLUG}`);
+    await page.waitForSelector('.claim-link');
+    check(`${tag}: the company page links to "Is this your company? Update it"`, await page.getAttribute('.claim-link', 'href') === `#/manage/${CLAIM_SLUG}`);
+    check(`${tag}: no open-to-interns badge without the backend`, await page.locator('.open-badge').count() === 0);
+    await page.goto(`${env.base}#/`);
+    await page.waitForSelector('.company-row');
+    check(`${tag}: the "Open to interns" chip is hidden while none are live`, await page.locator('[data-quick="open"]').isHidden());
+    check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+}
+
+// A stand-in for /api/founder with the same rules as the real one.
+function founderApi(state) {
+  const mine = new Map();
+  return (request, user, body, json) => {
+    if (!user) return json(401, { error: 'Please sign in first.' });
+    const domain = user.email.split('@')[1];
+    const data = mine.get(user.id) || { email: user.email, emailDomain: domain, claims: [], updates: [], openings: [] };
+    mine.set(user.id, data);
+    if (request.method() === 'GET') return json(200, data);
+    state.founderCalls = [...(state.founderCalls || []), body];
+    const claim = data.claims.find(item => item.company_slug === body.companySlug);
+    if (body.action === 'claim') {
+      if (claim) return json(200, { ok: true, status: claim.status, existing: true });
+      const verified = domain === 'octopath.ai' && body.companySlug === CLAIM_SLUG;
+      data.claims.push({ company_slug: body.companySlug, company_name: body.companySlug, work_email_domain: domain, status: verified ? 'verified' : 'pending', review_note: verified ? 'Verified automatically: your email domain matches the company website (octopath.ai).' : `Manual check needed: ${domain} is a personal email provider, so it can’t prove you work at the company.`, created_at: new Date().toISOString() });
+      return json(200, { ok: true });
+    }
+    if (claim?.status !== 'verified') return json(403, { error: 'Only a verified founder of this company can do that.' });
+    if (body.action === 'opening') {
+      if (body.open && !body.roles?.length) return json(422, { error: 'Please check the form.', fields: { roles: 'Pick at least one kind of role.' } });
+      data.openings.forEach(item => { item.status = 'expired'; });
+      data.openings.unshift({ company_slug: body.companySlug, open: body.open, roles: body.roles || [], timing: body.timing || '', paid: body.paid ?? null, how_to_apply: body.howToApply || '', valid_until: body.validUntil, status: 'live', created_at: new Date().toISOString() });
+      return json(200, { ok: true });
+    }
+    if (body.action === 'end-opening') {
+      data.openings.forEach(item => { if (item.status === 'live') item.status = 'withdrawn'; });
+      return json(200, { ok: true, ended: 1 });
+    }
+    if (body.action === 'correction') {
+      data.updates.unshift({ company_slug: body.companySlug, changes: body.changes, status: 'pending', created_at: new Date().toISOString() });
+      return json(200, { ok: true });
+    }
+    return json(400, { error: 'Unknown action.' });
+  };
+}
+
+async function founderMock(browser, env, check) {
+  const state = freshState();
+  state.live.openings = [liveOpening(OPEN_SLUG), liveOpening('cambiotics', { valid_until: inDays(-1) })];
+  state.extra = { founder: founderApi(state) };
+  const { page, errors, context } = await newPage(browser, env, { state });
+  await page.goto(`${env.base}#/`);
+  await page.waitForSelector(`.company-row .open-badge`);
+  const badges = await page.locator('.company-row .open-badge').allTextContents();
+  check('mock: founders: the badge shows on the confirmed company only (expired ignored)', badges.length === 1 && /Open to interns · confirmed by the founders, Mar 2027/.test(badges[0]), badges.join(' | '));
+  const chip = page.locator('[data-quick="open"]');
+  check('mock: founders: the "Open to interns (confirmed)" chip appears with its count', await chip.isVisible() && (await chip.textContent()).includes('1'));
+  await chip.click();
+  await shot(page, 'list-open-filter-1280-light');
+  check('mock: founders: the chip filters the list and goes in the URL', await page.locator('.company-row').count() === 1 && /open=1/.test(page.url()));
+  await chip.click();
+  await page.selectOption('#sort', 'open');
+  await page.waitForFunction(slug => document.querySelector('.company-row .company-open')?.getAttribute('href') === `#/company/${slug}`, OPEN_SLUG);
+  check('mock: founders: "Open to interns first" puts it at the top', /sort=open/.test(page.url()));
+  // The company page: badge, details and +30 in "Why X%".
+  await page.goto(`${env.base}#/company/${OPEN_SLUG}`);
+  await page.waitForSelector('.opening-panel');
+  const panel = await page.textContent('.opening-panel');
+  check('mock: founders: the company page lists roles, timing, pay and how to apply', /Lab, Data and computational/.test(panel) && /Summer 2027/.test(panel) && /Paid\s*Yes/.test(panel) && /Email careers/.test(panel));
+  await shot(page, 'company-open-to-interns-1280-light');
+  const why = await page.textContent('.estimates-panel');
+  check('mock: founders: "Why X%" shows the +30 founders’ factor', /Open to interns, confirmed by the founders\s*\+30/.test(why));
+
+  // Manage: sign in with a work email at the website's domain, claim, answer, correct.
+  await page.goto(`${env.base}#/manage/${CLAIM_SLUG}`);
+  await page.waitForSelector('[data-founder-sign-in]');
+  check('mock: founders: manage asks you to sign in with an address at the website domain', /octopath\.ai/.test(await page.textContent('#manage-content')));
+  await signIn(page, env, `founder-${Date.now()}@octopath.ai`);
+  await page.waitForSelector('[data-claim]');
+  check('mock: founders: it says the domain matches', /matches the company’s website/.test(await page.textContent('#manage-content')));
+  await page.click('[data-claim]');
+  await page.waitForSelector('#opening-form');
+  check('mock: founders: a matching domain is verified at once', /verified founder/.test(await page.textContent('.manage-status')));
+  await page.uncheck('[name="opening-role"][value="lab"]').catch(() => {});
+  await page.click('#opening-form button[type="submit"]');
+  check('mock: founders: at least one role is required', /at least one/.test(await page.textContent('#opening-status')));
+  await page.check('[name="opening-role"][value="lab"]');
+  await page.fill('#opening-timing', 'Summer 2027');
+  await page.fill('#opening-apply', 'Email careers@octopath.ai');
+  await page.check('[name="opening-paid"][value="true"]');
+  check('mock: founders: valid until is limited to 6 months', (await page.getAttribute('#opening-until', 'max')) <= new Date(Date.now() + 186 * 86400000).toISOString().slice(0, 10));
+  await page.click('.wage-note summary');
+  check('mock: founders: the minimum-wage note opens and links GOV.UK', await page.locator('.wage-note[open] a[href="https://www.gov.uk/employment-rights-for-interns"]').count() === 1);
+  await page.click('#opening-form button[type="submit"]');
+  await page.waitForFunction(() => /Saved and live/.test(document.getElementById('opening-status')?.textContent || ''));
+  const sent = state.founderCalls.at(-1);
+  check('mock: founders: the answer is sent with roles, pay and an end date', sent.action === 'opening' && sent.open === true && sent.roles.join() === 'lab' && sent.paid === true && /^\d{4}-\d{2}-\d{2}$/.test(sent.validUntil));
+  check('mock: founders: it shows as live with "End it now"', /Live now/.test(await page.textContent('.manage-current')));
+  await page.check('[name="opening-open"][value="false"]');
+  check('mock: founders: "Not right now" hides the details', await page.locator('.opening-details').isHidden());
+  await page.check('[name="opening-open"][value="true"]');
+  // A correction: each change needs a source.
+  await page.fill('.change-row [data-change-to]', 'Cambridge');
+  await page.selectOption('.change-row [data-change-field]', 'city');
+  await page.click('#corrections-form button[type="submit"]');
+  check('mock: founders: a correction without a source is caught', await page.getAttribute('.change-row [data-change-source]', 'aria-invalid') === 'true');
+  await page.fill('.change-row [data-change-source]', 'https://octopath.ai/about');
+  await page.click('#corrections-form button[type="submit"]');
+  await page.waitForSelector('.manage-sent');
+  await shot(page, 'manage-verified-1280-light');
+  check('mock: founders: the correction is listed as waiting for review', /Waiting for review/.test(await page.textContent('.manage-sent')) && /City → “Cambridge”/.test(await page.textContent('.manage-sent')));
+  check('mock: founders: fits the screen', await fitsScreen(page));
+  check('mock: founders: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+
+  // A personal email: manual check, with the status shown.
+  const other = await newPage(browser, env, { width: 390, scheme: 'dark', state });
+  await other.page.goto(`${env.base}#/manage/${CLAIM_SLUG}`);
+  await other.page.waitForSelector('[data-founder-sign-in]');
+  await signIn(other.page, env, `someone-${Date.now()}@gmail.com`);
+  await other.page.waitForSelector('[data-claim]');
+  await other.page.click('[data-claim]');
+  await other.page.waitForSelector('.manage-status.is-pending');
+  check('mock: founders: a personal email shows "Manual check needed" and why', /Manual check needed/.test(await other.page.textContent('.manage-status')) && /personal email/.test(await other.page.textContent('.manage-status')));
+  await shot(other.page, 'manage-pending-390-dark');
+  check('mock: founders: no forms until verified', await other.page.locator('#opening-form').count() === 0);
+  check('mock: founders: 390 dark fits the screen', await fitsScreen(other.page));
+  check('mock: founders: 390 no console errors', other.errors.length === 0, other.errors.join(' | '));
+  await other.context.close();
+}
+
+async function founderLocal(browser, env, check) {
+  const { page, errors, context } = await newPage(browser, env, { state: freshState() });
+  await page.goto(`${env.base}#/manage/${CLAIM_SLUG}`);
+  await page.waitForSelector('[data-founder-sign-in]');
+  await signIn(page, env, testEmail('founder').replace('@example.test', '@octopath.ai'));
+  await page.waitForSelector('[data-claim]');
+  await page.click('[data-claim]');
+  await page.waitForSelector('#opening-form');
+  check('local: founders: a work email at the website domain is verified at once', /verified founder/.test(await page.textContent('.manage-status')));
+  await page.check('[name="opening-role"][value="data"]');
+  await page.fill('#opening-timing', 'Any time, part-time');
+  await page.click('#opening-form button[type="submit"]');
+  await page.waitForFunction(() => /Saved and live/.test(document.getElementById('opening-status')?.textContent || ''));
+  check('local: founders: the answer is live', /Live now/.test(await page.textContent('.manage-current')));
+  await page.fill('.change-row [data-change-to]', 'Cambridge');
+  await page.selectOption('.change-row [data-change-field]', 'city');
+  await page.fill('.change-row [data-change-source]', 'https://octopath.ai/');
+  await page.click('#corrections-form button[type="submit"]');
+  await page.waitForSelector('.manage-sent');
+  check('local: founders: the correction waits for review', /Waiting for review/.test(await page.textContent('.manage-sent')));
+  // Students see it straight away on a new visit.
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(`${env.base}#/company/${CLAIM_SLUG}`);
+  await page.reload();
+  await page.waitForSelector('.company-title .open-badge');
+  check('local: founders: the badge and details show on the company page', /Data and computational/.test(await page.textContent('.opening-panel')));
+  // End it, so other runs start clean.
+  await page.goto(`${env.base}#/manage/${CLAIM_SLUG}`);
+  await page.waitForSelector('[data-end-opening]');
+  await page.click('[data-end-opening]');
+  await page.waitForFunction(() => /Ended/.test(document.getElementById('opening-status')?.textContent || ''));
+  check('local: founders: the founder can end it', true);
+  check('local: founders: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export const FLOWS = [
   ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
   ['for you', { off: forYouOff, mock: forYouOn, local: forYouOn }],
   ['tracker sync', { off: syncOff, mock: syncOn, local: syncOn }],
   ['what\'s new', { off: newOff, mock: newMock, local: newLocal }],
   ['events', { off: eventsOff, mock: eventsMock, local: eventsLocal }],
+  ['founders', { off: founderOff, mock: founderMock, local: founderLocal }],
 ];
 
 export async function checks(browser, env, check) {

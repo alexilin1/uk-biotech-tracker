@@ -10,6 +10,25 @@ import { isNew } from './freshness.js';
 // For companies added in the last 30 days (see freshness.js).
 export const renderNewBadge = company => (isNew(company) ? '<span class="new-badge">New</span>' : '');
 
+// "octopath.ai" for a company whose website is confirmed (has its source), else ''.
+export function siteDomainOf(company) {
+  if (!company?.website || !company.websiteSource) return '';
+  try {
+    return new URL(company.website).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+// "Mar 2027": when the founders' answer was given.
+export const openingMonth = opening => new Date(opening.confirmed_at || opening.created_at || Date.now())
+  .toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'Europe/London' });
+
+// For companies whose verified founders say they're open to interns (see model.js).
+export const renderOpenBadge = company => (company.estimate?.confirmedOpen
+  ? `<span class="open-badge">${icon('check')}Open to interns · confirmed by the founders, ${escapeHtml(openingMonth(company.opening))}</span>`
+  : '');
+
 export const fieldLabel = company => FIELDS[company.field].label;
 
 // Stages in reading order, with "not stated" last.

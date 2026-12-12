@@ -4,7 +4,7 @@ import { FIELDS, stageLabel } from './model.js';
 import { escapeHtml, formatDate, sourceHost } from './format.js';
 import { icon } from './icons.js';
 import {
-  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge,
+  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge, renderOpenBadge,
 } from './ui.js';
 
 /* ---------- Hero: field chips ---------- */
@@ -66,6 +66,7 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
       ${renderMonogram(company)}
       <div class="company-text">
         <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}${renderWebsiteLink(company)}</h${headingLevel}>
+        ${renderOpenBadge(company)}
         <span class="row-status" data-row-status="${company.slug}">${starred ? renderStatusBadges(entry) : ''}</span>
         <p class="company-description">${escapeHtml(company.description)}</p>
       </div>

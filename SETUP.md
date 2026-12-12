@@ -111,6 +111,10 @@ In GitHub: the repository → **Settings**:
    ```
 
 3. Reload the site. The account menu now has **Admin: review queues** (`#/admin`).
+4. What waits for you there:
+   - **Company claims** marked “Manual check needed” (the founder’s email domain didn’t match the company’s confirmed website, or it was a personal address). Check the person on the company’s website, LinkedIn or Companies House, then **Verify** or **Reject** with a short reason; the founder sees it. **Revoke** a verified claim if someone leaves; it also withdraws their live “open to interns” answer.
+   - **Corrections** from verified founders. **Approve** sends them to the “Apply company updates” action, which opens a pull request changing `data.js`; merge it to publish.
+   - **Open to interns**: answers go live at once; **Withdraw** one that looks wrong. Every decision is in the **Audit log**.
 
 Nobody can make themselves an admin from the site: the role column can't be changed from the browser.
 
