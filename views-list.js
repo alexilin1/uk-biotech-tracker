@@ -94,9 +94,6 @@ const LIST_HEAD = `<div class="list-head" aria-hidden="true">
   <span class="figure-head">Internship chance</span><span class="figure-head">Potential</span><span class="figure-head">Confidence</span><span></span>
 </div>`;
 
-const renderRows = (list, shortlist, headingLevel, tracker = {}) => `<ol class="company-rows">${list
-  .map(company => renderCompanyRow(company, shortlist.has(company.slug), headingLevel, tracker[company.slug])).join('')}</ol>`;
-
 // Consecutive companies with the same label, e.g. a region when sorted by location.
 function groupRuns(list, groupLabel) {
   const groups = [];
@@ -125,11 +122,40 @@ export function renderEmptyState(total) {
 }
 
 // With groupLabel, the list is split under headings (it must already be sorted by that label).
-export function renderCompanyList(list, shortlist, { groupLabel, total, tracker } = {}) {
+// The list, or its first `count` rows when it is drawn in pieces (renderListSlice
+// adds the rest).
+export function renderCompanyList(list, shortlist, { groupLabel, total, tracker } = {}, count = list.length) {
   if (!list.length) return renderEmptyState(total);
-  if (!groupLabel) return LIST_HEAD + renderRows(list, shortlist, 3, tracker);
-  return LIST_HEAD + groupRuns(list, groupLabel).map(group => `<section class="list-group">
+  return LIST_HEAD + renderListSlice(list, shortlist, { groupLabel, tracker }, 0, count).html;
+}
+
+// Rows from..to of the same list, for drawing a long list in pieces (the first
+// screen at once, the rest in later tasks). `rows` continues the last open list
+// (a group that started in an earlier piece); `html` holds whole new groups.
+// Group headings always show the group's full count.
+export function renderListSlice(list, shortlist, { groupLabel, tracker } = {}, from, to) {
+  const end = Math.min(to, list.length);
+  if (!groupLabel) {
+    const rows = list.slice(from, end).map(company => renderCompanyRow(company, shortlist.has(company.slug), 3, tracker?.[company.slug])).join('');
+    return from === 0 ? { rows: '', html: `<ol class="company-rows">${rows}</ol>` } : { rows, html: '' };
+  }
+  let rows = '';
+  let html = '';
+  let start = 0;
+  for (const group of groupRuns(list, groupLabel)) {
+    const stop = start + group.members.length;
+    if (stop > from && start < end) {
+      const members = group.members.slice(Math.max(0, from - start), end - start);
+      const items = members.map(company => renderCompanyRow(company, shortlist.has(company.slug), 4, tracker?.[company.slug])).join('');
+      if (start < from) rows += items;
+      else {
+        html += `<section class="list-group">
       <h3 class="group-head">${escapeHtml(group.label)}<span class="count">${group.members.length}</span></h3>
-      ${renderRows(group.members, shortlist, 4, tracker)}
-    </section>`).join('');
+      <ol class="company-rows">${items}</ol>
+    </section>`;
+      }
+    }
+    start = stop;
+  }
+  return { rows, html };
 }

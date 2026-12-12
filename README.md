@@ -80,14 +80,16 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
  │        │ HTTPS (RLS: own rows only)          │ GET /api/live (cached 5 min)
  │        ▼                                     │ POST /api/* (checked forms)
  │   Supabase (London) ◄─── secret key ─── Vercel functions /api (London)
- │   Postgres + Auth                        config · live · submit · founder ·
+ │   Postgres + Auth                        config · live · submit · founder · reports ·
  │   tables with RLS, public views          admin · account · subscribe · cron · updates
+ │                                          (cron daily: expire openings, load events, digest)
  │                                               │            │
  │                              Cloudflare Turnstile   Brevo (email)
  │
  GitHub Actions
  ├─ Tests (every push): unit, browser (backend off + mocked), RLS + API on a local Supabase
- ├─ Weekly data check (links, Companies House)
+ ├─ Weekly data check (links, Companies House, events)
+ ├─ What's new (Mondays + data pushes): git history → data/changes.json + feed.xml
  └─ Apply company updates (daily): approved corrections → data.js → pull request
 ```
 
@@ -114,7 +116,7 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
   - `bt-sync-meta` and `bt-sync-queue`: when each list item last changed here, and the changes still to send to the account (`sync.js`; the merge rules are in `tracker-sync.js`).
   - `bt-profile`: the "For you" answers and when they were last changed (newest wins when syncing with the account).
   - `bt-theme` and `bt-density`: display choices.
-- `theme.js`: applies a saved light or dark theme before the page draws.
+- An inline script at the top of `index.html` applies a saved light or dark theme before the page draws.
 - `cells.js`: the glowing cells: the home hero (every startup as a cell, clustered by field) and the Fields page bubble chart. One canvas each; it pauses off screen or in a hidden tab and stands still with reduced motion.
 - `design/style-tile.html`: the style tile for the current look (palette with contrast ratios, type, buttons, chips, rows, rings). Open it through the local server; add `?theme=dark` for dark mode.
 - `data.js`: one object per company. The field list is at the top of the file. Every value needs a public source; leave a field empty rather than guess.
@@ -211,7 +213,7 @@ node tests/e2e.mjs
 
 The backend has its own tests (they also run in GitHub Actions on every push):
 
-- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor, outcome months, the 14-day nudge, summaries, bands and `calibrate.mjs`).
+- `node --test tests/unit/*.test.mjs`: pure functions (the list drawn in pieces matching the whole list, applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor, outcome months, the 14-day nudge, summaries, bands and `calibrate.mjs`).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`). `E2E_ONLY=events` runs just the flows whose name contains that word.
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 
@@ -225,7 +227,17 @@ The tests serve the site themselves and run at 1440px and 390px, in light and da
 - the Website, Careers and LinkedIn buttons on a company page (and none for a company without links);
 - the "Has website" and "Has careers page" chips: the counts, the list, the URL, a reload, that the website icon in a row can be clicked, and the links in "Export view";
 - internships & placements, with the clock fixed at 5 January 2027: status badges and their order, a taken-down advert linking to a live careers page, filters kept in a shared URL, the timeline, saved programmes with stage and note surviving a reload (without touching the startup tracker), the applications CSV, the `.ics` files (one programme and all saved), and the cross-links;
+- that the whole company list arrives (the first screen is drawn at once, the rest just after), with every group complete;
 - that no page logs a console error or scrolls sideways.
+
+`E2E_SHOTS=<folder>` with `tests/e2e-backend.mjs` saves full-page screenshots of the new pages.
+
+### Lighthouse
+
+Mobile, measured 12 Dec 2026 on a local HTTP/2 + gzip server standing in for Vercel, with the backend not set up (as on a fresh deploy): every page scores 92–98 for performance and 100 for accessibility, best practices and SEO (home, For you, Events, What's new, For founders, Manage, a company, Tracker, Account, Admin, Privacy, Method, Fields, Investors, Programmes). Two things keep it there:
+
+- the 370-row list is drawn in pieces on first load (`renderListSlice` in `views-list.js`), so the page isn't blocked while every row is built;
+- pages whose content loads later hold their space (`.is-loading`, and `main` is at least a screen tall), so nothing jumps.
 
 The link checker has its own tests, which need no browser or internet:
 

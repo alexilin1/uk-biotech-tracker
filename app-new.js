@@ -133,7 +133,7 @@ export function showNew({ notice } = {}) {
   });
   if (changes) content.innerHTML = renderWeeks();
   else {
-    content.innerHTML = '<p class="empty-state">Loading…</p>';
+    content.innerHTML = '<p class="empty-state is-loading">Loading…</p>';
     loadChanges().then(() => {
       content.innerHTML = renderWeeks();
     });

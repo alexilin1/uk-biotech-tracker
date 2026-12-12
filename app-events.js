@@ -79,7 +79,7 @@ function renderEvent(event, today) {
       <p class="event-actions">
         ${event.registrationUrl ? `<a class="button small primary" href="${escapeHtml(event.registrationUrl)}" target="_blank" rel="noopener">Register${icon('external-link')}</a>` : ''}
         <a class="button small" href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener">Organiser’s page${icon('external-link')}</a>
-        <button class="button small" type="button" data-event-ics="${escapeHtml(event.id)}" aria-label="Add ${escapeHtml(event.title)} to your calendar (.ics)">${icon('calendar')}Add to calendar</button>
+        <button class="button small" type="button" data-event-ics="${escapeHtml(event.id)}" aria-label="Add to calendar: ${escapeHtml(event.title)} (.ics)">${icon('calendar')}Add to calendar</button>
       </p>
       <p class="event-checked">Checked on the organiser’s page${event.lastVerified ? ` on ${escapeHtml(new Date(`${event.lastVerified}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}` : ''}.</p>
     </div>
@@ -228,7 +228,7 @@ export function showEvents({ query = '' } = {}) {
   }
   if (researched) render(current);
   else {
-    content.innerHTML = '<p class="empty-state">Loading…</p>';
+    content.innerHTML = '<p class="empty-state is-loading">Loading…</p>';
     loadEvents().then(() => render(current));
   }
   return 'Events';

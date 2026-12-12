@@ -12,7 +12,7 @@ import { escapeHtml, cityKey } from './format.js';
 import { icon } from './icons.js';
 import { DEFAULT_SORT, GROUP_LABELS, ORIGINS, QUICK_FILTERS, filterAndSort, matchesOrigin } from './filters.js';
 import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
-import { renderFieldLegend, renderRecentCards, renderCompanyList } from './views-list.js';
+import { renderFieldLegend, renderRecentCards, renderCompanyList, renderListSlice } from './views-list.js';
 import { layoutCells, startCells } from './cells.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
@@ -123,9 +123,34 @@ function renderList() {
   byId('investor-chip').innerHTML = investor
     ? `<button class="quick-chip" type="button" aria-pressed="true" data-clear-investor title="Remove this filter">Backed by ${escapeHtml(investorsByKey.get(investor)?.name || investor)}${icon('x')}</button>`
     : '';
-  byId('company-list').innerHTML = renderCompanyList(list, shortlist, { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker });
+  const options = { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker };
+  // The first time, draw what fits the first screens at once and the rest in
+  // short tasks after, so the page responds while 370 rows are built. Later
+  // redraws (filters, stars) draw everything at once, so focus stays put.
+  const first = listDrawn ? list.length : FIRST_ROWS;
+  listDrawn = true;
+  const generation = ++listGeneration;
+  byId('company-list').innerHTML = renderCompanyList(list, shortlist, options, first);
   showFieldChips();
   watchBars(byId('company-list'));
+  if (first < list.length) setTimeout(() => drawMoreRows(list, options, first, generation), 0);
+}
+
+const FIRST_ROWS = 30;
+const MORE_ROWS = 50;
+let listDrawn = false;
+let listGeneration = 0;
+
+function drawMoreRows(list, options, from, generation) {
+  if (generation !== listGeneration) return; // redrawn since: this piece is stale
+  const container = byId('company-list');
+  const { rows, html } = renderListSlice(list, shortlist, options, from, from + MORE_ROWS);
+  const before = container.querySelectorAll('.company-row').length;
+  const lists = container.querySelectorAll('.company-rows');
+  if (rows) lists[lists.length - 1].insertAdjacentHTML('beforeend', rows);
+  if (html) container.insertAdjacentHTML('beforeend', html);
+  watchBars(container, before);
+  if (from + MORE_ROWS < list.length) setTimeout(() => drawMoreRows(list, options, from + MORE_ROWS, generation), 0);
 }
 
 /* ---------- List motion ---------- */
@@ -139,13 +164,14 @@ const barObserver = 'IntersectionObserver' in window ? new IntersectionObserver(
   }
 }, { rootMargin: '0px 0px -40px 0px' }) : null;
 
-function watchBars(container) {
-  const rows = container.querySelectorAll('.company-row');
+// `skip`: rows already watched (when more rows were added to the list).
+function watchBars(container, skip = 0) {
+  const rows = [...container.querySelectorAll('.company-row')].slice(skip);
   if (!barObserver || reducedMotion()) {
     rows.forEach(row => row.classList.add('is-seen'));
     return;
   }
-  barObserver.disconnect();
+  if (!skip) barObserver.disconnect();
   rows.forEach(row => barObserver.observe(row));
 }
 

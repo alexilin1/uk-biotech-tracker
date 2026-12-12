@@ -86,7 +86,7 @@ export function saveSender(sender) {
   write(SENDER_KEY, sender);
 }
 
-// '' follows the system; 'light' or 'dark' overrides it (applied early by theme.js).
+// '' follows the system; 'light' or 'dark' overrides it (applied early by the inline script in index.html).
 export function loadTheme() {
   const theme = read(THEME_KEY, '');
   return theme === 'light' || theme === 'dark' ? theme : '';

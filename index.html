@@ -29,7 +29,14 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script src="theme.js"></script>
+<script>
+// Applies a saved light or dark theme before the page draws, so it doesn't flash.
+// With nothing saved, the page follows the system setting.
+try {
+  const theme = JSON.parse(localStorage.getItem('bt-theme'));
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+} catch {}
+</script>
 <script type="module" src="app.js"></script>
 <!-- Vercel Web Analytics: counts page views without cookies. Turn it on in the Vercel project's Analytics tab. -->
 <script defer src="/_vercel/insights/script.js"></script>
@@ -359,7 +366,7 @@
         <h1 class="display" id="events-title" tabindex="-1">Events</h1>
         <p class="page-intro">UK life science careers fairs, networking evenings, talks and conferences where you can meet people from startups. Every date is checked on the organiser’s own page; past events drop off by themselves.</p>
       </div>
-      <div id="events-content"></div>
+      <div id="events-content"><p class="empty-state is-loading">Loading…</p></div>
       <details class="event-suggest" id="event-suggest">
         <summary>Suggest an event</summary>
         <div id="event-suggest-body"></div>
@@ -375,7 +382,7 @@
         <p class="page-intro">New startups and funding rounds, internships and placements, opening dates and confirmed links, from the changes to our data. Follow by <a href="feed.xml">RSS</a> or email.</p>
       </div>
       <div class="new-layout">
-        <div id="new-content"></div>
+        <div id="new-content"><p class="empty-state is-loading">Loading…</p></div>
         <aside class="digest-box" aria-labelledby="digest-title">
           <h2 id="digest-title">Weekly email</h2>
           <div id="digest-content"></div>
@@ -457,7 +464,7 @@
         <h1 class="display" id="manage-title" tabindex="-1">Update your company</h1>
         <p class="page-intro">Say whether you take interns and correct your page. <a href="#/for-founders">How this works</a></p>
       </div>
-      <div id="manage-content" class="manage-content"></div>
+      <div id="manage-content" class="manage-content"><p class="empty-state is-loading">Loading…</p></div>
     </div>
   </section>
 

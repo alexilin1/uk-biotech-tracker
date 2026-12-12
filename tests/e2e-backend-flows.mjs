@@ -156,6 +156,8 @@ export async function shot(page, name) {
   if (!dir) return;
   const { mkdirSync } = await import('node:fs');
   mkdirSync(dir, { recursive: true });
+  // From the top, so the sticky header isn't drawn mid-page in the full-page shot.
+  await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
 }
@@ -179,6 +181,7 @@ async function foundationOff(browser, env, check) {
     await page.goto(`${env.base}#/privacy`);
     await page.waitForTimeout(300);
     check(`${width} off: privacy page fits the screen`, await fitsScreen(page));
+    await shot(page, `privacy-${width}-light`);
     // The tracker still works in localStorage.
     await page.goto(`${env.base}#/`);
     await page.locator('.company-row .star-button').first().click();
@@ -317,6 +320,7 @@ async function forYouOff(browser, env, check) {
     check(`${tag}: the hero link opens the quiz`, page.url().endsWith('#/for-you'));
     const started = Date.now();
     await answerQuiz(page);
+    await shot(page, `for-you-${width}-${scheme}`);
     check(`${tag}: answered in well under 30 seconds of clicks`, Date.now() - started < 30000);
     check(`${tag}: results say why each one matches`, /Why it matches:/.test(await page.textContent('.match-row')));
     const kinds = await page.evaluate(() => [...document.querySelectorAll('.match-row .match-kind')].map(el => (/^Startup/.test(el.textContent.trim()) ? 'startup' : 'programme')));
@@ -524,6 +528,7 @@ async function newOff(browser, env, check) {
     const { page, errors, context } = await newPage(browser, env, { width, scheme, state: freshState(), reducedMotion: width < 600 });
     await page.goto(`${env.base}#/new`);
     await page.waitForSelector('.new-week');
+    await shot(page, `new-${width}-${scheme}`);
     check(`${tag}: changes are grouped by week`, /^Week of \d+ \w+ \d{4}$/.test((await page.textContent('.new-week-title')).trim()));
     check(`${tag}: each change links to its page`, /^#\/(company|programmes)\//.test(await page.getAttribute('.new-title', 'href')));
     const more = page.locator('.new-more summary').first();

@@ -188,7 +188,7 @@ async function renderManage() {
     return;
   }
   if (state.status === 'loading') {
-    content.innerHTML = '<p class="empty-state">Loading…</p>';
+    content.innerHTML = '<p class="empty-state is-loading">Loading…</p>';
     return;
   }
   if (!state.user) {
@@ -196,7 +196,7 @@ async function renderManage() {
     return;
   }
   if (!mine) {
-    content.innerHTML = '<p class="empty-state">Loading…</p>';
+    content.innerHTML = '<p class="empty-state is-loading">Loading…</p>';
     const result = await api('founder');
     if (!result.ok) {
       content.innerHTML = `<p class="unavailable">${escapeHtml(result.status === 0 || result.status >= 500 ? 'Updating company pages is unavailable right now. Please try again later.' : result.data?.error || 'Something went wrong.')}</p>`;

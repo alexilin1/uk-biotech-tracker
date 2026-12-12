@@ -79,7 +79,12 @@ async function run(width, scheme) {
 
   // Hero search.
   await page.goto(base, { waitUntil: 'networkidle' });
+  // The first screen of rows is drawn at once, the rest just after.
+  await page.waitForFunction(() => document.querySelectorAll('.company-row').length === Number.parseInt(document.querySelector('#result-count').textContent, 10));
   const total = await rows();
+  const groupsOk = await page.evaluate(() => [...document.querySelectorAll('.list-group')]
+    .every(group => group.querySelectorAll('.company-row').length === Number(group.querySelector('.count').textContent)));
+  check(`${tag}: the whole list is drawn, every group complete`, total > 300 && groupsOk, `${total} rows`);
   await page.fill('#search', 'oxford');
   await page.press('#search', 'Enter');
   await page.waitForFunction(() => location.hash.includes('q=oxford'));
