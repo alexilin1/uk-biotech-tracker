@@ -3,6 +3,7 @@
 import { escapeHtml, plural } from './format.js';
 import { icon } from './icons.js';
 import { STATUSES, blankEntry, formatDay, needsFollowUp, trackerOrder } from './tracker.js';
+import { canReport, needsReportNudge } from './outcomes-model.js';
 import { companyHref, renderFieldChip, renderMonogram, renderFollowUpBadge, renderStarButton, renderStatusSelect } from './ui.js';
 
 export function changedLabel(entry) {
@@ -38,6 +39,9 @@ export function renderTrackerRow(company, entry, now) {
     <div class="tracker-status">
       ${renderStatusSelect(company, entry)}
       <p class="tracker-changed"><span data-changed>${changedLabel(entry)}</span>${renderFollowUpBadge(entry, now)}</p>
+      ${needsReportNudge(entry, now)
+        ? `<p class="report-nudge">${icon('info')}<span>No reply after 2 weeks? <a href="#/company/${escapeHtml(company.slug)}?report=1">Report it</a> to help other students (anonymous).</span></p>`
+        : canReport(entry) ? `<p class="tracker-report"><a href="#/company/${escapeHtml(company.slug)}?report=1">Report what happened</a></p>` : ''}
     </div>
     <div class="tracker-note">
       <label class="visually-hidden" for="${id}">Note on ${escapeHtml(company.name)}</label>

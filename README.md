@@ -46,6 +46,12 @@ Company data comes from public funding announcements, university and incubator p
   - Verified founders can say whether they're **open to interns**: roles (lab, data, business, other), timing, paid (with a short minimum-wage explanation linking GOV.UK), how to apply, and a valid-until date of at most 6 months. It's live at once, logged in the audit log, and an admin can withdraw it; it expires by itself.
   - A live "yes" shows the badge "Open to interns · confirmed by the founders, Mar 2027", the details on the company page, a quick filter "Open to interns (confirmed)" (shown once there's one), the sort "Open to interns first", and +30 points to the internship chance, capped at 65% (shown in "Why X%" and on the Method page).
   - **Corrections**, each with a source link, go to the admin's Corrections queue; approved ones are written into `data.js` by the "Apply company updates" action as a pull request.
+- **Outcome reports** ("What students report" on every company page):
+  - Signed-in students report what happened when they wrote to a company: no reply after 2+ weeks, "not now", a call or interview, or an internship or project; the month, how they made contact (email, LinkedIn, event, careers page), their year group and an optional one-line tip.
+  - The form is on the company page, and My list links to it for any company past "Not contacted". After 14 days in "Emailed" the tracker nudges: "No reply after 2 weeks? Report it".
+  - Reports are stored under a salted hash of the user id, never the id; they go to the admin queue (tips are approved separately) and their author can delete them. One report per company and month per student.
+  - A company's summary (counts and shares, approved tips) appears only once it has 3 approved reports. Once there are 30 in all, the Method page compares predicted with reported by band (bands under 3 reports show no figures); this is computed on the server so no smaller counts leave it.
+  - `node scripts/calibrate.mjs` (with `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the environment, or `--file reports.json`) prints the same comparison and suggested weights from a ridge-regularised least-squares fit. It changes nothing: a person decides.
 - **Internships & placements** (`#/programmes`): a separate section for structured programmes at established companies and institutes (summer internships, years in industry, spring weeks, insight days), for UCL students first and UK life science students in general.
   - The deadline badge comes first on every row, worked out from today's date: "Closing in X days", "Open", "Opens soon", "Expected (not confirmed)", "Rolling", "Dates not published" or "Closed". The default order is closing soon, open, opening soon or expected, no dates, then closed (greyed out, kept for next year).
   - Filters for type, kind of work, sector, location, year of study, "Paid (published)", "International students eligible (stated)" and "Confirmed dates only", plus search. All kept in the URL (`#/programmes?type=Year+in+industry&confirmed=1`).
@@ -205,7 +211,7 @@ node tests/e2e.mjs
 
 The backend has its own tests (they also run in GitHub Actions on every push):
 
-- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor).
+- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor, outcome months, the 14-day nudge, summaries, bands and `calibrate.mjs`).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`). `E2E_ONLY=events` runs just the flows whose name contains that word.
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 

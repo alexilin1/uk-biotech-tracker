@@ -32,6 +32,7 @@ import { showNew } from './app-new.js';
 import { setupEvents, showEvents, showCompanyEvents } from './app-events.js';
 import { startBackend, loadLive } from './backend.js';
 import { setupFounders, showForFounders, showManage } from './app-founder.js';
+import { showCompanyOutcomes, showCalibration } from './app-outcomes.js';
 import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
@@ -332,7 +333,7 @@ function wireEmailForm(company) {
   });
 }
 
-function renderCompanyView(slug) {
+function renderCompanyView(slug, { report = false } = {}) {
   const company = companiesBySlug.get(slug);
   const content = byId('company-content');
   if (!company) {
@@ -345,6 +346,7 @@ function renderCompanyView(slug) {
   wireEmailForm(company);
   revealOnSight(content.querySelector('.estimates-panel'));
   showCompanyEvents(slug);
+  showCompanyOutcomes(slug, { open: report });
   return company.name;
 }
 
@@ -400,9 +402,10 @@ const VIEWS = {
   },
   method: () => {
     byId('method-checks-content').innerHTML = renderMethodChecks(companies);
+    showCalibration();
     return 'Method';
   },
-  company: ({ slug }) => renderCompanyView(slug),
+  company: ({ slug, report }) => renderCompanyView(slug, { report }),
   'for-you': () => showForYou(),
   events: ({ query }) => showEvents({ query }),
   new: ({ query }) => showNew({ notice: new URLSearchParams(query).get('email') }),
@@ -435,7 +438,7 @@ function parseHash() {
   const hash = location.hash || '#/';
   const [path, query = ''] = hash.slice(1).split('?');
   const parts = path.split('/').filter(Boolean);
-  if (parts[0] === 'company') return { view: 'company', slug: decodeURIComponent(parts[1] || '') };
+  if (parts[0] === 'company') return { view: 'company', slug: decodeURIComponent(parts[1] || ''), report: new URLSearchParams(query).get('report') === '1' };
   if (parts[0] === 'fields') return { view: 'fields' };
   if (parts[0] === 'tracker') return { view: 'tracker', tab: parts[1] === 'programmes' ? 'programmes' : 'startups' };
   if (parts[0] === 'programmes') return parseProgrammesHash(parts, query);

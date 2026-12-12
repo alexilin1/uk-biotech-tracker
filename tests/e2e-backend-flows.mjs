@@ -950,6 +950,136 @@ async function founderLocal(browser, env, check) {
   await context.close();
 }
 
+/* ---------- Step 6: outcome reports ---------- */
+
+const REPORT_SLUG = 'cambiotics';
+const daysAgo = days => new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+// A tracker with one company emailed 20 days ago (nudge) and one emailed 3 days ago.
+const trackerStorage = () => ({
+  'bt-stars': [REPORT_SLUG, 'octopath-ai'],
+  'bt-tracker': { [REPORT_SLUG]: { status: 'emailed', changed: daysAgo(20), note: '' }, 'octopath-ai': { status: 'emailed', changed: daysAgo(3), note: '' } },
+});
+
+async function outcomesOff(browser, env, check) {
+  for (const [width, scheme] of [[1280, 'light'], [390, 'dark']]) {
+    const tag = `${width} off: reports`;
+    const { page, errors, context } = await newPage(browser, env, { width, scheme, state: freshState(), storage: trackerStorage(), reducedMotion: width < 600 });
+    await page.goto(`${env.base}#/tracker`);
+    await page.waitForSelector('[data-view="tracker"] .tracker-row');
+    const nudge = page.locator(`[data-tracker-row="${REPORT_SLUG}"] .report-nudge`);
+    check(`${tag}: the tracker nudges after 14+ days in Emailed`, await nudge.count() === 1 && await page.locator('[data-tracker-row="octopath-ai"] .report-nudge').count() === 0);
+    check(`${tag}: other contacted companies get a plain "Report what happened" link`, await page.locator('[data-tracker-row="octopath-ai"] .tracker-report a').count() === 1);
+    await nudge.locator('a').click();
+    await page.waitForSelector('#report-details[open]');
+    await page.waitForFunction(() => /unavailable right now/.test(document.getElementById('report-body')?.textContent || ''));
+    check(`${tag}: the link opens the report form, which says it's unavailable`, true);
+    await page.waitForFunction(() => /unavailable/.test(document.getElementById('outcome-summary')?.textContent || ''));
+    check(`${tag}: the summary says it's unavailable`, true);
+    check(`${tag}: fits the screen`, await fitsScreen(page));
+    await page.goto(`${env.base}#/method`);
+    await page.waitForFunction(() => /Unavailable right now/.test(document.getElementById('method-calibration-content')?.textContent || ''));
+    check(`${tag}: the Method page explains predicted vs reported needs the backend`, true);
+    check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+}
+
+// A stand-in for /api/reports.
+function reportsApi(state) {
+  state.reports = [];
+  return (request, user, body, json, url) => {
+    if (!user) return json(401, { error: 'Please sign in first.' });
+    if (request.method() === 'GET') return json(200, { reports: state.reports.filter(row => !url.searchParams.get('company') || row.company_slug === url.searchParams.get('company')) });
+    if (request.method() === 'DELETE') {
+      state.reports = state.reports.filter(row => row.id !== body.id);
+      return json(200, { ok: true, deleted: true });
+    }
+    if (state.reports.some(row => row.company_slug === body.companySlug && row.month === body.month)) return json(409, { error: 'You’ve already reported this company for that month. Delete that report first to change it.' });
+    const row = { id: `00000000-0000-4000-8000-00000000000${state.reports.length}`, company_slug: body.companySlug, outcome: body.outcome, month: body.month, contact_method: body.contactMethod, year_bucket: body.yearBucket, tip: body.tip || null, status: 'pending', created_at: new Date().toISOString() };
+    state.reports.push(row);
+    state.lastReport = body;
+    return json(201, { ok: true, id: row.id, status: 'pending' });
+  };
+}
+
+async function outcomesMock(browser, env, check) {
+  const state = freshState();
+  state.live.outcomes = [{ company_slug: REPORT_SLUG, reports: 4, no_reply: 2, not_now: 1, call: 1, internship: 0, first_month: '2026-10', last_month: '2026-12', tips: ['Ask about their fermentation work'] }];
+  state.live.stats = { approved_reports: 12 };
+  state.extra = { reports: reportsApi(state) };
+  const { page, errors, context } = await newPage(browser, env, { state, storage: trackerStorage() });
+  await page.goto(`${env.base}#/company/${REPORT_SLUG}`);
+  await page.waitForSelector('.outcome-bars');
+  const summary = await page.textContent('#outcome-summary');
+  check('mock: reports: the summary shows counts and shares, anonymously', /4 reports/.test(summary) && /No reply after 2\+ weeks\s*2\s*\(50%\)/.test(summary) && /fermentation/.test(summary));
+  await page.goto(`${env.base}#/company/octopath-ai`);
+  await page.waitForFunction(() => /Fewer than 3 reports/.test(document.getElementById('outcome-summary')?.textContent || ''));
+  check('mock: reports: a company with fewer than 3 shows no figures', await page.locator('.outcome-bars').count() === 0);
+  await page.goto(`${env.base}#/company/${REPORT_SLUG}?report=1`);
+  await page.waitForSelector('[data-report-sign-in]');
+  check('mock: reports: signed out, the form asks you to sign in', /anonymous/.test(await page.textContent('#report-body')));
+  await signIn(page, env, testEmail('reporter'));
+  await page.waitForSelector('#report-form');
+  await page.click('#report-form button[type="submit"]');
+  check('mock: reports: outcome and year are required', await page.getAttribute('#report-outcome', 'aria-invalid') === 'true' && !state.lastReport);
+  await page.selectOption('#report-outcome', 'no_reply');
+  await page.selectOption('#report-year', 'second');
+  await page.selectOption('#report-contact', 'linkedin');
+  await page.fill('#report-tip', 'Try LinkedIn after a week');
+  await page.click('#report-form button[type="submit"]');
+  await page.waitForSelector('.my-reports');
+  check('mock: reports: sent with the fields chosen', state.lastReport.outcome === 'no_reply' && state.lastReport.contactMethod === 'linkedin' && state.lastReport.yearBucket === 'second' && /^\d{4}-\d{2}$/.test(state.lastReport.month));
+  check('mock: reports: your report is listed as waiting for review', /Waiting for review/.test(await page.textContent('.my-reports')));
+  await shot(page, 'company-report-1280-light');
+  await page.click('[data-delete-report]');
+  await page.waitForFunction(() => /Deleted/.test(document.getElementById('report-status')?.textContent || ''));
+  check('mock: reports: the reporter can delete it', state.reports.length === 0 && await page.locator('.my-reports').count() === 0);
+  await page.goto(`${env.base}#/method`);
+  await page.waitForFunction(() => /So far: 12/.test(document.getElementById('method-calibration-content')?.textContent || ''));
+  check('mock: reports: under 30 reports the Method page says how many so far', true);
+  check('mock: reports: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+
+  // 30+: the table by band.
+  const full = freshState();
+  full.live.calibration = { total: 34, bands: [{ band: '5–19%', reports: 12, predicted: 12, reported: 8, replied: 33 }, { band: '20–34%', reports: 19, predicted: 26, reported: 21, replied: 47 }, { band: '35–49%', reports: 'fewer than 3', predicted: null, reported: null, replied: null }, { band: '50–65%', reports: 0, predicted: null, reported: null, replied: null }] };
+  const method = await newPage(browser, env, { width: 390, scheme: 'dark', state: full });
+  await method.page.goto(`${env.base}#/method`);
+  await method.page.waitForSelector('.calibration-table');
+  const table = await method.page.textContent('.calibration-table');
+  check('mock: reports: from 30 reports the Method page shows predicted vs reported by band', /20–34%\s*19\s*26%\s*21%\s*47%/.test(table) && /fewer than 3/.test(table));
+  check('mock: reports: the table fits at 390', await fitsScreen(method.page));
+  await shot(method.page, 'method-calibration-390-dark');
+  check('mock: reports: 390 no console errors', method.errors.length === 0, method.errors.join(' | '));
+  await method.context.close();
+}
+
+async function outcomesLocal(browser, env, check) {
+  const { page, errors, context } = await newPage(browser, env, { state: freshState(), storage: trackerStorage() });
+  await page.goto(`${env.base}#/tracker`);
+  await page.waitForSelector(`[data-tracker-row="${REPORT_SLUG}"] .report-nudge a`);
+  await signIn(page, env, testEmail('reporter'));
+  await page.click(`[data-tracker-row="${REPORT_SLUG}"] .report-nudge a`);
+  await page.waitForSelector('#report-form');
+  await page.selectOption('#report-outcome', 'not_now');
+  await page.selectOption('#report-year', 'final');
+  await page.selectOption('#report-month', { index: 1 });
+  await page.click('#report-form button[type="submit"]');
+  await page.waitForSelector('.my-reports');
+  check('local: reports: sent from the tracker nudge and listed', /Replied: not now/.test(await page.textContent('.my-reports')));
+  await page.selectOption('#report-outcome', 'call');
+  await page.selectOption('#report-year', 'final');
+  await page.selectOption('#report-month', { index: 1 });
+  await page.click('#report-form button[type="submit"]');
+  await page.waitForFunction(() => /already reported/.test(document.getElementById('report-status')?.textContent || ''));
+  check('local: reports: a second report for the same month is refused', true);
+  await page.click('[data-delete-report]');
+  await page.waitForFunction(() => /Deleted/.test(document.getElementById('report-status')?.textContent || ''));
+  check('local: reports: deleted by its author', await page.locator('.my-reports').count() === 0);
+  check('local: reports: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export const FLOWS = [
   ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
   ['for you', { off: forYouOff, mock: forYouOn, local: forYouOn }],
@@ -957,6 +1087,7 @@ export const FLOWS = [
   ['what\'s new', { off: newOff, mock: newMock, local: newLocal }],
   ['events', { off: eventsOff, mock: eventsMock, local: eventsLocal }],
   ['founders', { off: founderOff, mock: founderMock, local: founderLocal }],
+  ['reports', { off: outcomesOff, mock: outcomesMock, local: outcomesLocal }],
 ];
 
 export async function checks(browser, env, check) {

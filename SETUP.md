@@ -115,6 +115,8 @@ In GitHub: the repository → **Settings**:
    - **Company claims** marked “Manual check needed” (the founder’s email domain didn’t match the company’s confirmed website, or it was a personal address). Check the person on the company’s website, LinkedIn or Companies House, then **Verify** or **Reject** with a short reason; the founder sees it. **Revoke** a verified claim if someone leaves; it also withdraws their live “open to interns” answer.
    - **Corrections** from verified founders. **Approve** sends them to the “Apply company updates” action, which opens a pull request changing `data.js`; merge it to publish.
    - **Open to interns**: answers go live at once; **Withdraw** one that looks wrong. Every decision is in the **Audit log**.
+   - **Outcome reports**: approve or reject each report; a tip needs its own yes or no (approve "report and tip" or "report, not tip"). Reject tips that name people, include contact details or are unkind.
+5. Once there are 30 or more approved reports, run `node scripts/calibrate.mjs` on your own computer with `SUPABASE_URL` and `SUPABASE_SECRET_KEY` set in the shell (never in a file in the repo) to see suggested model weights. Change `model.js` by hand only if you agree, and say so on the Method page.
 
 Nobody can make themselves an admin from the site: the role column can't be changed from the browser.
 

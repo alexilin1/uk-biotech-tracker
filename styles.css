@@ -5104,12 +5104,15 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .privacy-table,
 .audit-table,
-.diff-table {
+.diff-table,
+.calibration-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--text-s);
 }
 
+.calibration-table th,
+.calibration-table td,
 .privacy-table th,
 .privacy-table td,
 .audit-table th,
@@ -6189,5 +6192,149 @@ button.field-chip[aria-pressed="true"] .dot {
 
   .change-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Outcome reports ---------- */
+
+.company-outcomes,
+#company-events {
+  grid-column: 1 / -1;
+}
+
+#company-events:empty,
+.company-outcomes:empty {
+  display: none;
+}
+
+.outcomes-panel h2 {
+  margin-top: 0;
+}
+
+.outcomes-panel h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-m);
+}
+
+.outcome-bars {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.outcome-bar {
+  display: grid;
+  grid-template-columns: minmax(150px, 240px) 1fr;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.outcome-bar dt {
+  font-size: var(--text-s);
+}
+
+.outcome-bar dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.outcome-track {
+  flex: 1;
+  max-width: 360px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--colour-data-track);
+  overflow: hidden;
+}
+
+.outcome-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--colour-data);
+}
+
+.outcome-fill.is-call,
+.outcome-fill.is-internship {
+  background: var(--colour-brand);
+}
+
+.outcome-tips {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.report-details {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--colour-rule);
+  padding-top: var(--space-2);
+}
+
+.report-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+  color: var(--colour-brand);
+}
+
+.report-form {
+  margin-top: var(--space-3);
+}
+
+.my-reports {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.my-reports li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--colour-rule);
+}
+
+.my-reports .text-button {
+  min-height: 44px;
+}
+
+.report-nudge,
+.tracker-report {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-s);
+}
+
+.report-nudge {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-2);
+  border-radius: var(--radius-s, 8px);
+  background: var(--colour-brand-subtle);
+  color: var(--colour-brand-strong);
+}
+
+.report-nudge .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+@media (max-width: 559px) {
+  .outcome-bar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
   }
 }

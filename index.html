@@ -293,6 +293,10 @@
         <p>The +30 is the only factor that comes from the companies themselves. It is a confirmation for up to 6 months, given by a founder who signed in with an email at the company's website domain (or was checked by hand), and it shows as “Open to interns · confirmed by the founders” with the month. When it expires or is withdrawn, the estimate goes back to the public signals alone. <a href="#/for-founders">For founders</a></p>
         <p>It's a guide to how likely a well-written request is to succeed, not a job listing. Startups rarely say whether they take interns, so always ask. For scale, 59% of UK employers polled by the Sutton Trust offer internships, and small firms are about half as likely to as large ones.</p>
 
+        <h2 id="method-reported">Predicted vs reported</h2>
+        <p>Students can report what happened when they wrote to a company: no reply after two weeks, “not now”, a call or interview, or an internship or project. Reports are anonymous and checked before they count. A company’s own summary appears once it has 3 checked reports. Once there are 30 in total, this table compares our estimate with what students reported, band by band. <code>scripts/calibrate.mjs</code> uses the same reports to suggest new weights; we change the model by hand, and say so here.</p>
+        <div id="method-calibration-content"><p class="muted">Loading…</p></div>
+
         <h2 id="method-confidence">Confidence</h2>
         <p>How much published information the internship estimate rests on, from 0 to 100: 10 to start, +25 for a published funding amount, +20 for a funding date (+10 if only the year), +25 for a published team size, +15 for hiring news and +5 for a founding year. It's capped at 75, because no company here publishes intern numbers, so the model can't be fully checked. High is 60 or more, medium 40–59, low under 40.</p>
         <p>Low confidence doesn't lower the chance. It widens the likely range shown next to it.</p>

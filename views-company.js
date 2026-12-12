@@ -10,6 +10,7 @@ import {
 } from './ui.js';
 import { updatedLabel } from './freshness.js';
 import { renderOpeningDetails } from './app-founder.js';
+import { canReport } from './outcomes-model.js';
 import { blankEntry, formatDay } from './tracker.js';
 import { OFFERS, DEFAULT_OFFER, HOOK_MAX_LENGTH } from './email.js';
 
@@ -285,7 +286,7 @@ export function renderCompanyOutreach(company, starred, entry) {
   const current = entry || blankEntry();
   const changed = current.changed ? `Set ${formatDay(current.changed)}` : 'Not changed yet';
   return `<div class="outreach-line">${renderStatusSelect(company, current)}${renderFollowUpBadge(current)}</div>
-    <p class="outreach-hint">${changed} · <a href="#/tracker">Notes in My list</a></p>`;
+    <p class="outreach-hint">${changed} · <a href="#/tracker">Notes in My list</a>${canReport(current) ? ` · <a href="#/company/${escapeHtml(company.slug)}?report=1" data-open-report>Report what happened</a>` : ''}</p>`;
 }
 
 export function renderCompanyPage(company, { sender, starred, entry, backHref }) {
@@ -317,6 +318,7 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
       <div id="company-events"></div>
       ${renderEstimates(company)}
       ${renderEmail(company, sender)}
+      <div id="company-outcomes" class="company-outcomes"></div>
     </div>`;
 }
 
