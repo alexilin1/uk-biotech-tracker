@@ -37,7 +37,11 @@ export function startFakeSupabase() {
   // PostgREST-style filters: only eq.<value>, which is all the site uses.
   function matches(row, params) {
     for (const [key, value] of params) {
-      if (['select', 'order', 'limit', 'on_conflict', 'columns'].includes(key)) continue;
+      if (['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(key)) continue;
+      if (value.startsWith('in.(')) {
+        if (!value.slice(4, -1).split(',').map(item => item.replace(/^"|"$/g, '')).includes(String(row[key]))) return false;
+        continue;
+      }
       if (!value.startsWith('eq.')) continue;
       if (String(row[key]) !== value.slice(3)) return false;
     }

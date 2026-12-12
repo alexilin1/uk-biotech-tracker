@@ -399,9 +399,117 @@ async function forYouOn(browser, env, check) {
   await second.context.close();
 }
 
+/* ---------- Step 2: tracker sync ---------- */
+
+const SYNC_A = 'octopath-ai';
+const SYNC_B = 'epilepsygtx';
+
+async function trackCompany(page, env, slug, status, note) {
+  await page.goto(`${env.base}#/company/${slug}`);
+  const star = page.locator(`[data-view="company"] [data-star="${slug}"]`).first();
+  await star.waitFor();
+  if (await star.getAttribute('aria-pressed') !== 'true') await star.click();
+  await page.goto(`${env.base}#/tracker`);
+  await page.selectOption(`[data-view="tracker"] [data-status="${slug}"]`, status);
+  if (note != null) await page.fill(`[data-view="tracker"] [data-note="${slug}"]`, note);
+  await page.waitForTimeout(400);
+}
+
+async function remoteTracker(env, email) {
+  if (env.mode === 'mock') {
+    const user = env.fake.users.get(email);
+    return env.fake.tables.tracker_items.filter(row => row.user_id === user.id);
+  }
+  const { rest } = await import('./backend/helpers.mjs');
+  return (await rest('service', `tracker_items?user_id=eq.${await localUserId(email)}`)).data;
+}
+
+async function waitFor(test, page, tries = 30) {
+  for (let i = 0; i < tries; i += 1) {
+    const value = await test();
+    if (value) return value;
+    await page.waitForTimeout(150);
+  }
+  return null;
+}
+
+const syncText = page => page.evaluate(() => document.getElementById('account-sync')?.textContent || '');
+
+// Signed out, changes are stamped and queued for later, and nothing breaks.
+async function syncOff(browser, env, check) {
+  const { page, errors, context } = await newPage(browser, env, { state: freshState() });
+  await page.goto(env.base);
+  await trackCompany(page, env, SYNC_A, 'emailed', 'Sent my CV');
+  const queued = await page.evaluate(() => JSON.parse(localStorage.getItem('bt-sync-queue') || '[]'));
+  check('off: sync: changes are queued in this browser for a later sign-in', queued.includes(`startup:${SYNC_A}`));
+  await page.reload();
+  check('off: sync: the tracker still works from localStorage', await page.inputValue(`[data-view="tracker"] [data-status="${SYNC_A}"]`) === 'emailed');
+  check('off: sync: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function syncOn(browser, env, check) {
+  const email = testEmail('sync');
+  const tag = `${env.mode}: sync`;
+
+  // Browser A: track a company signed out, then sign in.
+  const a = await newPage(browser, env, { state: freshState() });
+  await a.page.goto(env.base);
+  await trackCompany(a.page, env, SYNC_A, 'emailed', 'Sent my CV');
+  await signIn(a.page, env, email);
+  const first = await waitFor(async () => (await remoteTracker(env, email)).find(row => row.item_id === SYNC_A), a.page);
+  check(`${tag}: signing in sends this browser's tracker to the account`, first?.status === 'emailed' && first.note === 'Sent my CV' && first.starred === true);
+  await a.page.click('#account-button');
+  check(`${tag}: the account menu says the lists are synced`, /synced with your account/.test(await syncText(a.page)), await syncText(a.page));
+  await a.page.keyboard.press('Escape');
+
+  // Browser B: its own, newer change to the same company, plus another one.
+  const b = await newPage(browser, env, { state: freshState() });
+  await b.page.goto(env.base);
+  await trackCompany(b.page, env, SYNC_A, 'replied', 'They replied on LinkedIn');
+  await trackCompany(b.page, env, SYNC_B, 'none', null);
+  await signIn(b.page, env, email);
+  await b.page.goto(`${env.base}#/tracker`);
+  await b.page.waitForSelector(`[data-view="tracker"] [data-status="${SYNC_A}"]`);
+  const merged = await waitFor(async () => (await remoteTracker(env, email)).find(row => row.item_id === SYNC_A && row.status === 'replied'), b.page);
+  check(`${tag}: the newest status wins`, merged?.status === 'replied');
+  check(`${tag}: both notes are kept`, /They replied on LinkedIn/.test(merged?.note) && /Sent my CV/.test(merged?.note), merged?.note);
+  check(`${tag}: this browser shows the merged note`, /Sent my CV/.test(await b.page.inputValue(`[data-view="tracker"] [data-note="${SYNC_A}"]`)));
+  check(`${tag}: items from both browsers are in the account`, (await remoteTracker(env, email)).some(row => row.item_id === SYNC_B));
+
+  // Offline: the change waits in a queue and goes when the browser is back online.
+  await b.context.setOffline(true);
+  await b.page.selectOption(`[data-view="tracker"] [data-status="${SYNC_B}"]`, 'emailed');
+  await b.page.waitForTimeout(600);
+  await b.page.click('#account-button');
+  check(`${tag}: offline, the account menu says the change will sync later`, /offline.*1 change will sync/i.test(await syncText(b.page)), await syncText(b.page));
+  await b.page.keyboard.press('Escape');
+  await b.context.setOffline(false);
+  const sent = await waitFor(async () => (await remoteTracker(env, email)).find(row => row.item_id === SYNC_B && row.status === 'emailed'), b.page);
+  check(`${tag}: back online, the queued change is sent`, Boolean(sent));
+
+  // Browser A picks up B's changes when it reloads.
+  await a.page.goto(`${env.base}#/tracker`);
+  await a.page.reload();
+  await waitFor(async () => (await a.page.locator(`[data-view="tracker"] [data-status="${SYNC_B}"]`).count()) > 0, a.page);
+  check(`${tag}: the other browser gets the changes`, await a.page.inputValue(`[data-view="tracker"] [data-status="${SYNC_A}"]`) === 'replied'
+    && await a.page.inputValue(`[data-view="tracker"] [data-status="${SYNC_B}"]`) === 'emailed');
+
+  // Signing out keeps the local copy.
+  await b.page.click('#account-button');
+  await b.page.click('[data-sign-out]');
+  await b.page.waitForSelector('#account-button:not(.is-signed-in)');
+  await b.page.reload();
+  check(`${tag}: signing out keeps this browser's copy`, (await b.page.textContent('[data-shortlist-count]')).trim() === '2');
+  check(`${tag}: no console errors`, a.errors.length + b.errors.length === 0, [...a.errors, ...b.errors].join(' | '));
+  await a.context.close();
+  await b.context.close();
+}
+
 export const FLOWS = [
   ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
   ['for you', { off: forYouOff, mock: forYouOn, local: forYouOn }],
+  ['tracker sync', { off: syncOff, mock: syncOn, local: syncOn }],
 ];
 
 export async function checks(browser, env, check) {

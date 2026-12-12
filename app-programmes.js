@@ -28,6 +28,13 @@ const applications = loadApplications();
 // For other pages (For you) that show save buttons.
 export const isApplicationSaved = id => Boolean(applications[id]);
 
+// After a sync wrote the account's changes into this browser.
+export function reloadApplications() {
+  for (const id of Object.keys(applications)) delete applications[id];
+  Object.assign(applications, loadApplications());
+  showApplicationsCount();
+}
+
 // Select inputs, keyed by their URL parameter.
 const SELECTS = {
   type: 'prog-type', function: 'prog-function', sector: 'prog-sector', location: 'prog-location', year: 'prog-year', sort: 'prog-sort',

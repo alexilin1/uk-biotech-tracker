@@ -1,7 +1,8 @@
 // What the site remembers in this browser: the shortlist (bt-stars), the
 // outreach tracker (bt-tracker), the student's details for the email draft
 // (bt-me), saved internship and placement applications (bt-applications) and
-// display choices. Nothing leaves the browser.
+// display choices. Nothing leaves the browser unless the student signs in:
+// then sync.js copies the three lists to the account (see onListsSaved).
 
 import { blankEntry, cleanEntry } from './tracker.js';
 import { cleanApplication } from './applications.js';
@@ -55,8 +56,25 @@ export function loadShortlist() {
   return new Set(slugs);
 }
 
+// sync.js listens for changes to the lists (shortlist, tracker, applications).
+let listsListener = null;
+export function onListsSaved(listener) {
+  listsListener = listener;
+}
+const listsSaved = () => listsListener?.();
+
+// The three lists as stored, without filling anything in.
+export function readLists() {
+  const shortlist = loadShortlist();
+  const stored = read(TRACKER_KEY, {});
+  const tracker = {};
+  for (const [slug, entry] of Object.entries(stored && typeof stored === 'object' ? stored : {})) tracker[slug] = cleanEntry(entry);
+  return { shortlist, tracker, applications: loadApplications() };
+}
+
 export function saveShortlist(slugs) {
   write(SHORTLIST_KEY, [...slugs]);
+  listsSaved();
 }
 
 export function loadSender() {
@@ -104,12 +122,16 @@ export function loadTracker(shortlist) {
       added = true;
     }
   }
-  if (added) write(TRACKER_KEY, tracker);
+  if (added) {
+    write(TRACKER_KEY, tracker);
+    listsSaved();
+  }
   return tracker;
 }
 
 export function saveTracker(tracker) {
   write(TRACKER_KEY, tracker);
+  listsSaved();
 }
 
 // Saved programmes: { programmeId: { stage, changed, note, added } }. Separate
@@ -125,4 +147,5 @@ export function loadApplications() {
 
 export function saveApplications(applications) {
   write(APPLICATIONS_KEY, applications);
+  listsSaved();
 }

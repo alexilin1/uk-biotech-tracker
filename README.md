@@ -25,6 +25,7 @@ Company data comes from public funding announcements, university and incubator p
   - Star a company to track it from "Not contacted" to "Emailed", "Replied", "Call / interview", "Offer" or "No", with the date of the last change and a note.
   - A "Follow up" badge appears when a company has been "Emailed" for 7+ days with no change.
   - "Export my list" and "Import" move the list between browsers as CSV.
+  - Signed in (optional), the shortlist, tracker and saved programmes sync with the account. On sign-in this browser and the account are merged: for each company or programme the newest change wins, and notes from both sides are kept. Changes made offline wait in a queue and go when the browser is back online. Signing out keeps the copy in this browser. The account menu shows the sync status.
 - **For you** (`#/for-you`, linked from the hero and the menu): a quiz that takes under 30 seconds (course, year, placement year, skills, fields, places, timing, visa sponsorship), then one ranked list of startups and programmes together.
   - Each result is labelled Startup or with its programme type, and says why it matches, e.g. "Cell culture · Cambridge · Seed-funded in the last 6 months · Internship chance 43%".
   - Startups whose founders have confirmed they're open to interns get a boost and a badge.
@@ -90,6 +91,7 @@ Everything you add (shortlist, tracker, email details, theme, row density) stays
   - `bt-tracker`: status, date and note per company. It is filled in from `bt-stars` on first load, so older shortlists carry over.
   - `bt-applications`: saved programmes, with stage, date and note. Separate from the startup tracker.
   - `bt-me`: email details.
+  - `bt-sync-meta` and `bt-sync-queue`: when each list item last changed here, and the changes still to send to the account (`sync.js`; the merge rules are in `tracker-sync.js`).
   - `bt-profile`: the "For you" answers and when they were last changed (newest wins when syncing with the account).
   - `bt-theme` and `bt-density`: display choices.
 - `theme.js`: applies a saved light or dark theme before the page draws.
@@ -187,7 +189,7 @@ node tests/e2e.mjs
 
 The backend has its own tests (they also run in GitHub Actions on every push):
 
-- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring).
+- `node --test tests/unit/*.test.mjs`: pure functions (applying corrections to `data.js`, the "For you" scoring, the tracker merge).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`).
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 

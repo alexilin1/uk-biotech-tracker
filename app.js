@@ -25,8 +25,9 @@ import { suggestionIssueUrl } from './suggest.js';
 import { investorIndex } from './investors.js';
 import { renderInvestorsView } from './views-investors.js';
 import { companyCsvRows } from './export.js';
-import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved } from './app-programmes.js';
+import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications } from './app-programmes.js';
 import { setupForYou, showForYou } from './app-for-you.js';
+import { setupTrackerSync } from './sync.js';
 import { startBackend } from './backend.js';
 import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
@@ -595,6 +596,17 @@ document.addEventListener('keydown', event => {
 /* ---------- Events ---------- */
 
 // Star buttons are updated in place, so keyboard focus stays where it was.
+// The account's changes were merged into this browser: reload and redraw.
+function reloadLists() {
+  shortlist = loadShortlist();
+  for (const slug of Object.keys(tracker)) delete tracker[slug];
+  Object.assign(tracker, loadTracker(shortlist));
+  reloadApplications();
+  trackerVersion += 1;
+  showShortlistCount();
+  routeNow(false);
+}
+
 function showShortlistCount() {
   document.querySelectorAll('[data-shortlist-count]').forEach(element => {
     element.textContent = shortlist.size;
@@ -950,4 +962,5 @@ route();
 setupNav();
 setupAccount();
 setupSuggestionSend();
+setupTrackerSync({ onChange: reloadLists });
 startBackend();
