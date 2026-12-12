@@ -118,6 +118,10 @@ Nobody can make themselves an admin from the site: the role column can't be chan
 
 The daily cron copies `data/events.json` into the database. To do it at once, open **Vercel → your project → Settings → Cron Jobs** and click **Run** next to `/api/cron`.
 
+- The events page reads `data/events.json` directly, so researched events show even before this step, or if the backend is down. The database copy is for the admin queue and for approved suggestions.
+- To change or remove a researched event (for example, it was cancelled), edit `data/events.json` and run `node scripts/check-data.mjs --no-links`. The site shows the change as soon as Vercel deploys it; the database copy is unpublished at the next cron run. Rejecting a researched event in **Admin** changes only the database copy, not the page.
+- Suggested events wait in **Admin → Events** until you check the organiser's page and approve them.
+
 ## 10. Check it all
 
 - `/api/config` says `"configured": true`.

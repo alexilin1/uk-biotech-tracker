@@ -33,6 +33,10 @@
 //      and not before sourceRemoved,
 //      the application cycle not already over, and an early-careers page
 //      (careersHubUrl) with its source for every employer.
+//   6. Events (data/events.json): required fields, known types, dates in order, a
+//      reason for the "student-friendly" label, known company slugs, unique ids; past
+//      events are reported as worth a look (the site hides them automatically). Their
+//      sourceUrl and registrationUrl are link-checked with everything else.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { COMPANIES } from '../data.js';
@@ -40,6 +44,9 @@ import { FIELDS } from '../model.js';
 import { PROGRAMMES, PROGRAMME_SECTORS, PROGRAMME_TYPES, PROGRAMME_FUNCTIONS } from '../programmes.js';
 import { programmeStatus } from '../programmes-model.js';
 import { inspectLink, isJobSystem, siteOf } from './link-check.mjs';
+import { EVENT_TYPES } from '../events-model.js';
+
+const EVENTS = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url), 'utf8')).events;
 
 const args = process.argv.slice(2);
 // --today YYYY-MM-DD checks dates as if it were that day (used by the tests).
@@ -187,7 +194,7 @@ async function inBatches(items, fn, size = CONCURRENCY, perHost = Infinity, host
 //   website   a company's own site          advert    a programme's live advert
 //   careers   a company's careers page      hub       an employer's early-careers page
 //   source    any page cited as a source    removed   an advert marked sourceRemoved
-function collectLinks(companies, programmes) {
+function collectLinks(companies, programmes, events = []) {
   const links = [];
   let linkedin = 0;
   for (const company of companies) {
@@ -217,6 +224,11 @@ function collectLinks(companies, programmes) {
     if (programme.careersHubSource && programme.careersHubSource !== programme.careersHubUrl) {
       links.push({ owner: employer, key: 'careersHubSource', url: programme.careersHubSource, kind: 'source' });
     }
+  }
+  for (const event of events) {
+    const owner = { name: `Event: ${event.title}` };
+    if (event.sourceUrl) links.push({ owner, key: 'sourceUrl', url: event.sourceUrl, kind: 'source' });
+    if (event.registrationUrl && event.registrationUrl !== event.sourceUrl) links.push({ owner, key: 'registrationUrl', url: event.registrationUrl, kind: 'source' });
   }
   return { links, linkedin };
 }
@@ -279,8 +291,8 @@ function judge(link, result) {
   return null;
 }
 
-async function checkAllLinks(companies, programmes) {
-  const { links, linkedin } = collectLinks(companies, programmes);
+async function checkAllLinks(companies, programmes, events) {
+  const { links, linkedin } = collectLinks(companies, programmes, events);
   // Each address is opened once, however many records share it.
   const unique = [...new Set(links.map(link => link.url))];
   const index = new Map(unique.map((url, i) => [url, i]));
@@ -447,15 +459,58 @@ function grouped(items) {
     .join('\n\n');
 }
 
+/* ---------- 6. Events ---------- */
+
+const EVENT_REQUIRED = ['id', 'title', 'organiser', 'type', 'startDate', 'sourceUrl', 'lastVerified'];
+
+function checkEvents(events, companies) {
+  const slugs = new Set(companies.map(company => company.slug));
+  const ids = new Set();
+  const today = TODAY.toISOString().slice(0, 10);
+  for (const event of events) {
+    const owner = { name: `Event: ${event.title || event.id || '?'}` };
+    for (const key of EVENT_REQUIRED) {
+      if (typeof event[key] !== 'string' || !event[key].trim()) error(owner, `missing \`${key}\``);
+    }
+    if (!event.online && !event.city?.trim()) error(owner, 'missing `city` (needed unless the event is online)');
+    if (event.id) {
+      if (ids.has(event.id)) error(owner, `id \`${event.id}\` is used twice`);
+      ids.add(event.id);
+    }
+    if (event.type && !EVENT_TYPES.includes(event.type)) error(owner, `unknown type \`${event.type}\` (use one of ${EVENT_TYPES.join(', ')})`);
+    for (const key of ['startDate', 'endDate', 'lastVerified']) {
+      if (event[key] && !isIsoDate(event[key])) error(owner, `\`${key}\` should be YYYY-MM-DD, not \`${event[key]}\``);
+    }
+    if (event.endDate && event.startDate && event.endDate < event.startDate) error(owner, '`endDate` is before `startDate`');
+    for (const key of ['sourceUrl', 'registrationUrl']) {
+      if (event[key] && !isUrl(event[key])) error(owner, `\`${key}\` is not a web address`);
+    }
+    if (typeof event.online !== 'boolean') error(owner, '`online` should be true or false');
+    if (typeof event.studentFriendly !== 'boolean') error(owner, '`studentFriendly` should be true or false');
+    else if (!event.studentFriendlyWhy?.trim()) error(owner, '`studentFriendlyWhy` should say why (or why not), from the organiser’s page');
+    if (!Array.isArray(event.companySlugs)) error(owner, '`companySlugs` should be a list');
+    for (const slug of event.companySlugs || []) {
+      if (!slugs.has(slug)) error(owner, `unknown company slug \`${slug}\``);
+    }
+    const last = event.endDate || event.startDate;
+    if (isIsoDate(last) && last < today) warn(owner, `ended on ${last}: the site hides it; remove it from data/events.json when convenient`);
+    if (isIsoDate(event.lastVerified)) {
+      const ageDays = (TODAY - Date.parse(event.lastVerified)) / 86400000;
+      if (ageDays > VERIFIED_MAX_DAYS && !(isIsoDate(last) && last < today)) warn(owner, `last checked ${event.lastVerified}: check the organiser’s page again`);
+    }
+  }
+}
+
 async function main() {
   const started = TODAY;
-  const summary = [`Companies: ${COMPANIES.length}`, `Programmes: ${PROGRAMMES.length}`];
+  const summary = [`Companies: ${COMPANIES.length}`, `Programmes: ${PROGRAMMES.length}`, `Events: ${EVENTS.length}`];
   COMPANIES.forEach(checkFields);
   checkDuplicates(COMPANIES);
   checkProgrammes(PROGRAMMES);
+  checkEvents(EVENTS, COMPANIES);
 
   if (checkLinks) {
-    const { checked, linkedin, found } = await checkAllLinks(COMPANIES, PROGRAMMES);
+    const { checked, linkedin, found } = await checkAllLinks(COMPANIES, PROGRAMMES, EVENTS);
     const counts = [['dead', 'dead'], ['parked', 'parked'], ['gone', 'gone'], ['redirect', 'redirecting to another site'], ['refused', 'refused'], ['back', 'taken-down adverts back online']]
       .map(([key, words]) => `${found[key] || 0} ${words}`).join(', ');
     summary.push(`Links checked: ${checked} (${counts})`);

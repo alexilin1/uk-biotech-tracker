@@ -29,6 +29,7 @@ import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications
 import { setupForYou, showForYou } from './app-for-you.js';
 import { setupTrackerSync } from './sync.js';
 import { showNew } from './app-new.js';
+import { setupEvents, showEvents, showCompanyEvents } from './app-events.js';
 import { startBackend } from './backend.js';
 import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
@@ -341,6 +342,7 @@ function renderCompanyView(slug) {
   });
   wireEmailForm(company);
   revealOnSight(content.querySelector('.estimates-panel'));
+  showCompanyEvents(slug);
   return company.name;
 }
 
@@ -400,6 +402,7 @@ const VIEWS = {
   },
   company: ({ slug }) => renderCompanyView(slug),
   'for-you': () => showForYou(),
+  events: ({ query }) => showEvents({ query }),
   new: ({ query }) => showNew({ notice: new URLSearchParams(query).get('email') }),
   privacy: () => 'Privacy',
   admin: () => showAdmin(),
@@ -436,6 +439,7 @@ function parseHash() {
   if (parts[0] === 'method') return { view: 'method', section: parts[1] };
   if (parts[0] === 'for-you') return { view: 'for-you' };
   if (parts[0] === 'new') return { view: 'new', query };
+  if (parts[0] === 'events') return { view: 'events', query };
   if (parts[0] === 'privacy') return { view: 'privacy', section: parts[1] };
   if (parts[0] === 'admin') return { view: 'admin' };
   return { view: 'list', query };
@@ -953,6 +957,7 @@ renderFieldChips();
 watchFilterBar();
 watchBackToTop();
 setupProgrammes(companies);
+setupEvents(companies);
 setupForYou({ companies, isStarred: slug => shortlist.has(slug), isSaved: isApplicationSaved });
 showShortlistCount();
 updateSuggestionLink();

@@ -54,9 +54,9 @@ export function applicationRows(programmes, applications) {
 /* ---------- Calendar (.ics) ---------- */
 
 // RFC 5545 text: escape \ ; , and newlines, then fold lines at 75 octets.
-const icsText = value => String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+export const icsText = value => String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
-function foldLine(line) {
+export function foldLine(line) {
   const bytes = new TextEncoder().encode(line);
   if (bytes.length <= 75) return line;
   const parts = [];
@@ -72,7 +72,7 @@ function foldLine(line) {
 }
 
 const icsDate = time => new Date(time).toISOString().slice(0, 10).replace(/-/g, '');
-const icsStamp = now => now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+export const icsStamp = now => now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
 // One all-day event. A month-only date ("2027-03") becomes the 1st of the
 // month for an opening and the last day for a closing, and says so.

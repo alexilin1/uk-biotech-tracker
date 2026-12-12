@@ -1,9 +1,12 @@
 // The forms anyone can send (through /api/submit), each with its schema and
 // what happens to a valid submission. Later features add their forms here.
 
+import { randomBytes } from 'node:crypto';
 import { HttpError } from './http.js';
 import { insert } from './db.js';
 import { COMPANY_SLUGS } from './site-data.js';
+
+export const EVENT_TYPES = ['Networking', 'Careers fair', 'Talk', 'Hackathon', 'Demo day', 'Open day', 'Conference'];
 
 export const FORMS = {
   // "Suggest a startup": goes to the admin's suggestions queue.
@@ -34,4 +37,38 @@ export const FORMS = {
       return { id: row.id };
     },
   },
+  // "Suggest an event" (#/events): saved as a pending event for an admin to
+  // check against the organiser's page; published only when approved.
+  event: {
+    signIn: false,
+    schema: {
+      title: { type: 'text', max: 160, required: true, min: 3 },
+      organiser: { type: 'text', max: 120, required: true, min: 2 },
+      type: { type: 'enum', values: EVENT_TYPES, required: true },
+      startDate: { type: 'date', required: true },
+      endDate: { type: 'date' },
+      city: { type: 'text', max: 60 },
+      online: { type: 'bool' },
+      sourceUrl: { type: 'url', required: true },
+      notes: { type: 'text', max: 500 },
+    },
+    async save(values, user) {
+      const today = new Date().toISOString().slice(0, 10);
+      const latest = new Date(Date.now() + 400 * 86400000).toISOString().slice(0, 10);
+      if (values.startDate < today || values.startDate > latest) throw new HttpError(422, 'Please check the form.', { fields: { startDate: 'Pick a date in the next 13 months.' } });
+      if (values.endDate && (values.endDate < values.startDate || values.endDate > latest)) throw new HttpError(422, 'Please check the form.', { fields: { endDate: 'The end date must be on or after the start date.' } });
+      const id = `${slugify(values.title).slice(0, 80)}-${values.startDate}-${randomBytes(3).toString('hex')}`;
+      const [row] = await insert('events', {
+        id, title: values.title, organiser: values.organiser, type: values.type, start_date: values.startDate,
+        end_date: values.endDate || null, city: values.city || null, online: Boolean(values.online),
+        source_url: values.sourceUrl, notes: values.notes || null, source: 'submitted', status: 'pending',
+        submitted_by: user?.id || null,
+      });
+      return { id: row.id };
+    },
+  },
 };
+
+function slugify(text) {
+  return text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'event';
+}

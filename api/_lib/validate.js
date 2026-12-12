@@ -70,7 +70,9 @@ function checkField(name, rule, raw) {
     case 'slug':
       return typeof raw === 'string' && SLUG.test(raw) ? { value: raw } : fail('Not a known id.');
     case 'date':
-      return typeof raw === 'string' && DATE.test(raw) && !Number.isNaN(Date.parse(raw)) ? { value: raw } : fail('Use a date like 2027-03-14.');
+      // A real calendar day: Date.parse accepts 2027-02-30, so the date must read back the same.
+      return typeof raw === 'string' && DATE.test(raw) && !Number.isNaN(Date.parse(raw)) && new Date(`${raw}T00:00:00Z`).toISOString().slice(0, 10) === raw
+        ? { value: raw } : fail('Use a date like 2027-03-14.');
     case 'month':
       return typeof raw === 'string' && MONTH.test(raw) ? { value: raw } : fail('Use a month like 2027-03.');
     case 'email': {

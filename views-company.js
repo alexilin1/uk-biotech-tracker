@@ -311,6 +311,7 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
       ${renderAbout(company)}
       ${renderFunding(company)}
       ${renderPeople(company)}
+      <div id="company-events"></div>
       ${renderEstimates(company)}
       ${renderEmail(company, sender)}
     </div>`;

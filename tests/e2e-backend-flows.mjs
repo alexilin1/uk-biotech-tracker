@@ -589,15 +589,176 @@ async function newLocal(browser, env, check) {
   await context.close();
 }
 
+/* ---------- Step 4: events ---------- */
+
+// The researched file plus one event that ended yesterday, so the past toggle has something to show.
+async function withPastEvent(context, base) {
+  const file = await (await fetch(`${base}data/events.json`)).json();
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  file.events.unshift({ ...file.events[0], id: 'test-past-event', title: 'A test event that has ended', startDate: yesterday, endDate: '', cost: '£10', type: 'Talk', city: 'Leeds' });
+  await context.route(/\/data\/events\.json/, route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(file) }));
+  return file.events;
+}
+
+const readDownload = async download => {
+  const stream = await download.createReadStream();
+  let text = '';
+  for await (const chunk of stream) text += chunk;
+  return text;
+};
+
+async function eventsOff(browser, env, check) {
+  for (const [width, scheme] of [[1280, 'light'], [390, 'dark']]) {
+    const tag = `${width} off: events`;
+    const { page, errors, context } = await newPage(browser, env, { width, scheme, state: freshState(), reducedMotion: width < 600 });
+    const events = await withPastEvent(context, env.base);
+    await page.goto(`${env.base}#/events`);
+    await page.waitForSelector('.event-card');
+    const upcoming = events.length - 1;
+    check(`${tag}: every upcoming event is listed, the past one hidden`, await page.locator('.event-card').count() === upcoming && await page.locator('#event-test-past-event').count() === 0);
+    check(`${tag}: grouped under month headings`, /^[A-Z][a-z]+ \d{4}$/.test((await page.textContent('.event-month-title')).trim()));
+    check(`${tag}: the count says one past event is hidden`, /1 past hidden/.test(await page.textContent('#events-content .result-count')));
+    check(`${tag}: each card has register, organiser and calendar links`, await page.locator('.event-card').first().locator('a[href^="http"]').count() >= 1
+      && await page.locator('.event-card [data-event-ics]').count() === upcoming);
+    check(`${tag}: suggesting an event is unavailable`, /unavailable right now/.test(await page.textContent('#event-suggest-body')));
+    check(`${tag}: fits the screen`, await fitsScreen(page));
+    check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+
+  const { page, errors, context } = await newPage(browser, env, { state: freshState() });
+  const events = await withPastEvent(context, env.base);
+  await page.goto(`${env.base}#/events`);
+  await page.waitForSelector('.event-card');
+  // Filters go in the URL and survive a reload.
+  await page.selectOption('#event-type', 'Careers fair');
+  const fairs = events.filter(event => event.type === 'Careers fair' && event.id !== 'test-past-event').length;
+  check('off: events: the type filter narrows the list', await page.locator('.event-card').count() === fairs && fairs > 0);
+  check('off: events: the type filter is in the URL', /#\/events\?type=Careers(\+|%20)fair/.test(page.url()));
+  await page.reload();
+  await page.waitForSelector('.event-card');
+  check('off: events: filters survive a reload', await page.locator('.event-card').count() === fairs && await page.inputValue('#event-type') === 'Careers fair');
+  await page.selectOption('#event-type', '');
+  await page.click('[data-event-toggle="online"]');
+  const online = events.filter(event => event.online).length;
+  check('off: events: online only', await page.locator('.event-card').count() === online && /online=1/.test(page.url()));
+  await page.click('[data-event-toggle="online"]');
+  await page.click('[data-event-toggle="free"]');
+  const free = events.filter(event => /^free\b/i.test(event.cost) && event.id !== 'test-past-event').length;
+  check('off: events: free only', await page.locator('.event-card').count() === free && free > 0);
+  await page.click('[data-event-toggle="free"]');
+  await page.selectOption('#event-city', 'London');
+  check('off: events: city filter', (await page.locator('.event-card .event-facts').allTextContents()).every(text => /London/.test(text)));
+  await page.selectOption('#event-city', '');
+  // Past events come back with the toggle, marked as past; by keyboard.
+  await page.focus('[data-event-toggle="past"]');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#event-test-past-event');
+  check('off: events: the past toggle shows ended events, marked Past', /Past/.test(await page.textContent('#event-test-past-event .event-date')) && /past=1/.test(page.url()));
+  check('off: events: focus stays on the toggle after it re-renders', await page.evaluate(() => document.activeElement?.dataset.eventToggle) === 'past');
+  await page.keyboard.press('Enter');
+  // Calendar files.
+  let [download] = await Promise.all([page.waitForEvent('download'), page.locator('.event-card [data-event-ics]').first().click()]);
+  let ics = await readDownload(download);
+  check('off: events: one event downloads as .ics', /\.ics$/.test(download.suggestedFilename()) && (ics.match(/BEGIN:VEVENT/g) || []).length === 1 && /DTSTART;VALUE=DATE:\d{8}/.test(ics));
+  await page.click('[data-event-toggle="free"]');
+  [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-events-ics]')]);
+  ics = await readDownload(download);
+  check('off: events: "Add these" downloads only the filtered events', (ics.match(/BEGIN:VEVENT/g) || []).length === free);
+  // Reached from the menu.
+  await page.goto(env.base);
+  await page.focus('[data-nav="events"]');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.event-card');
+  check('off: events: reached from the menu by keyboard', page.url().endsWith('#/events'));
+  check('off: events: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+const EVENT_FORM = { title: 'E2E careers evening', organiser: 'Example Society', type: 'Careers fair', city: 'Leeds', source: 'https://example.org/events/e2e' };
+const inDays = days => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+
+async function fillEventForm(page, title) {
+  if (!await page.locator('#event-suggest[open]').count()) await page.click('#event-suggest summary');
+  await page.waitForSelector('#event-suggest-form');
+  await page.fill('#event-s-title', title);
+  await page.fill('#event-s-organiser', EVENT_FORM.organiser);
+  await page.selectOption('#event-s-type', EVENT_FORM.type);
+  await page.fill('#event-s-start', inDays(40));
+  await page.fill('#event-s-city', EVENT_FORM.city);
+  await page.fill('#event-s-source', EVENT_FORM.source);
+}
+
+async function eventsMock(browser, env, check) {
+  const state = freshState();
+  state.live.events = [{ id: 'approved-suggestion', title: 'An approved suggestion', organiser: 'Example Society', type: 'Talk', start_date: inDays(20), end_date: null, city: 'Bristol', online: false, source_url: 'https://example.org/talk', company_slugs: [] }];
+  const { page, errors, context } = await newPage(browser, env, { width: 390, state });
+  await page.goto(`${env.base}#/events`);
+  await page.waitForSelector('#event-approved-suggestion');
+  check('mock: events: approved suggestions from the backend are listed', /Bristol/.test(await page.textContent('#event-approved-suggestion')));
+  await page.click('#event-suggest summary');
+  await page.waitForSelector('#event-suggest-form');
+  await page.click('#event-suggest-form button[type="submit"]');
+  check('mock: events: an empty form is caught before sending', /Add the name/.test(await page.textContent('#event-s-status')) && !state.calls.some(call => call.name === 'submit'));
+  await fillEventForm(page, EVENT_FORM.title);
+  await page.fill('#event-s-source', 'not a link');
+  await page.click('#event-suggest-form button[type="submit"]');
+  await page.waitForFunction(() => document.getElementById('event-s-source').getAttribute('aria-invalid') === 'true');
+  check('mock: events: a bad link is marked on the field', true);
+  await page.fill('#event-s-source', EVENT_FORM.source);
+  await page.click('#event-suggest-form button[type="submit"]');
+  await page.waitForFunction(() => /Thanks/.test(document.getElementById('event-s-status').textContent));
+  const sent = state.suggestions.at(-1)?.payload;
+  check('mock: events: the suggestion is sent with a captcha', sent?.form === 'event' && sent.title === EVENT_FORM.title && sent.captchaToken?.startsWith('pass-') && sent.online === false && !('endDate' in sent));
+  check('mock: events: fits the screen at 390', await fitsScreen(page));
+  check('mock: events: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function eventsLocal(browser, env, check) {
+  const { page, errors, context } = await newPage(browser, env, { state: freshState() });
+  const title = `E2E careers evening ${Date.now()}`;
+  await page.goto(`${env.base}#/events`);
+  await page.waitForSelector('.event-card');
+  await fillEventForm(page, title);
+  await page.click('#event-suggest-form button[type="submit"]');
+  await page.waitForFunction(() => /Thanks/.test(document.getElementById('event-s-status').textContent));
+  check('local: events: a signed-out suggestion is accepted', true);
+  // An admin approves it and it appears on the page.
+  const email = testEmail('events-admin');
+  await signIn(page, env, email);
+  await makeAdmin(env, email);
+  await page.goto(`${env.base}#/admin`);
+  await page.reload();
+  await page.waitForSelector('[data-queue="events"]');
+  await page.click('[data-queue="events"]');
+  const item = page.locator('.admin-item', { hasText: title });
+  await item.waitFor();
+  await item.locator('[data-decide="approve"]').click();
+  await page.waitForFunction(() => /Saved/.test(document.getElementById('admin-message')?.textContent || ''));
+  await page.goto(`${env.base}#/events`);
+  // Live data is cached for five minutes in the tab; a new visit sees it at once.
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await page.waitForSelector('.event-card');
+  check('local: events: once approved, the suggestion is listed', await page.locator('.event-card', { hasText: title }).count() === 1);
+  check('local: events: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export const FLOWS = [
   ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
   ['for you', { off: forYouOff, mock: forYouOn, local: forYouOn }],
   ['tracker sync', { off: syncOff, mock: syncOn, local: syncOn }],
   ['what\'s new', { off: newOff, mock: newMock, local: newLocal }],
+  ['events', { off: eventsOff, mock: eventsMock, local: eventsLocal }],
 ];
 
 export async function checks(browser, env, check) {
+  // E2E_ONLY=events runs just the flows whose name contains that text.
+  const only = process.env.E2E_ONLY;
   for (const [name, byMode] of FLOWS) {
+    if (only && !name.includes(only)) continue;
     const flow = byMode[env.mode];
     if (!flow) continue;
     try {
