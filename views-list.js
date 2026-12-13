@@ -1,10 +1,12 @@
 // The home page: hero visual, "Recently funded" cards and the company list.
 
 import { FIELDS, stageLabel } from './model.js';
-import { escapeHtml, formatDate, sourceHost } from './format.js';
-import { icon } from './icons.js';
+import { escapeHtml, formatDate, sourceHost, specimenLabel } from './format.js';
+import { EMPTY_GEL, icon } from './icons.js';
+
+export { EMPTY_GEL };
 import {
-  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge, renderOpenBadge,
+  placeLabel, companyHref, renderFieldChip, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge, renderOpenBadge,
 } from './ui.js';
 
 /* ---------- Hero: field chips ---------- */
@@ -36,19 +38,19 @@ export function recentlyFunded(companies, count = 10) {
 // "£2.1M pre-seed" -> "£2.1M"; the round's own words when there's no amount.
 const roundAmount = company => (company.latestRound.match(/[£$€]\s?[\d.]+\s?[MmKk]?/) || [company.latestRound])[0].replace(/\s/g, '');
 
-function renderFundedCard(company, copy) {
-  // The second copy only makes the strip loop seamlessly: hidden from screen readers and the keyboard.
-  const link = copy ? ' tabindex="-1"' : '';
-  return `<li class="funded-card field-${company.field}"${copy ? ' aria-hidden="true"' : ''}>
-    ${renderMonogram(company)}
-    <span class="funded-text"><a class="card-link" href="${companyHref(company)}"${link}>${escapeHtml(company.name)}</a><span class="funded-date">${formatDate(company.roundDate)} · ${company.estimate.internChance}% internship chance</span></span>
-    <span class="funded-amount">${escapeHtml(roundAmount(company))}</span>
+// A ledger line: date, company, amount, internship chance. Static: the old
+// scrolling strip is gone (nothing on the page moves by itself).
+function renderFundedLine(company) {
+  return `<li class="ledger-line field-${company.field}">
+    <span class="ledger-date">${formatDate(company.roundDate)}</span>
+    <span class="ledger-name"><a href="${companyHref(company)}">${escapeHtml(company.name)}</a><span class="ledger-meta"><span class="swatch" aria-hidden="true"></span>${escapeHtml(FIELDS[company.field].label)} · ${escapeHtml(company.city)}</span></span>
+    <span class="ledger-amount">${escapeHtml(roundAmount(company))}</span>
+    <span class="ledger-chance"><span class="visually-hidden">Internship chance </span>${company.estimate.internChance}%</span>
   </li>`;
 }
 
 export function renderRecentCards(companies) {
-  const recent = recentlyFunded(companies);
-  return recent.map(company => renderFundedCard(company, false)).join('') + recent.map(company => renderFundedCard(company, true)).join('');
+  return recentlyFunded(companies, 6).map(renderFundedLine).join('');
 }
 
 /* ---------- Company list ---------- */
@@ -63,12 +65,12 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
   const { estimate } = company;
   return `<li class="company-row field-${company.field}">
     <div class="company-cell">
-      ${renderMonogram(company)}
       <div class="company-text">
         <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}${renderWebsiteLink(company)}</h${headingLevel}>
         ${renderOpenBadge(company)}
         <span class="row-status" data-row-status="${company.slug}">${starred ? renderStatusBadges(entry) : ''}</span>
         <p class="company-description">${escapeHtml(company.description)}</p>
+        <p class="specimen" aria-label="Companies House number, city and field">${escapeHtml(specimenLabel(company))}</p>
       </div>
     </div>
     <div class="cell-stack place-cell">
@@ -89,10 +91,26 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
   </li>`;
 }
 
-const LIST_HEAD = `<div class="list-head" aria-hidden="true">
-  <span>Company</span><span>Field and place</span><span class="round-head">Latest round</span>
-  <span class="figure-head">Internship chance</span><span class="figure-head">Potential</span><span class="figure-head">Confidence</span><span></span>
-</div>`;
+// Column heads sort the list (Jakob's law: click a heading, get an arrow).
+// Each column has one direction: the useful one.
+const SORT_HEADS = [
+  ['name', 'Company', 'A–Z', 'company-head'],
+  ['area', 'Field and place', 'by field', ''],
+  ['date', 'Latest round', 'newest first', 'round-head'],
+  ['intern', 'Internship', 'highest first', 'figure-head'],
+  ['potential', 'Potential', 'highest first', 'figure-head'],
+  ['conf', 'Confidence', 'highest first', 'figure-head'],
+];
+
+function renderListHead(sort) {
+  const heads = SORT_HEADS.map(([key, label, direction, className]) => {
+    const on = sort === key;
+    return `<button class="sort-head ${className}" type="button" data-sort-key="${key}" aria-pressed="${on}" title="Sort by ${label.toLowerCase()}, ${direction}">`
+      + `<span>${label}</span><span class="sort-arrow" aria-hidden="true">${on ? (key === 'name' || key === 'area' ? '↑' : '↓') : '↕'}</span>`
+      + `<span class="visually-hidden">, sort ${direction}</span></button>`;
+  }).join('');
+  return `<div class="list-head" role="group" aria-label="Sort the list">${heads}<span></span></div>`;
+}
 
 // Consecutive companies with the same label, e.g. a region when sorted by location.
 function groupRuns(list, groupLabel) {
@@ -105,18 +123,13 @@ function groupRuns(list, groupLabel) {
   return groups;
 }
 
+// An empty lane: a gel with nothing on it.
+
 export function renderEmptyState(total) {
   return `<div class="empty-state">
-    <svg class="empty-cell" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
-      <circle class="empty-cell-halo" cx="80" cy="60" r="44"/>
-      <circle class="empty-cell-membrane" cx="80" cy="60" r="30"/>
-      <circle class="empty-cell-nucleus" cx="73" cy="55" r="10"/>
-      <circle class="empty-cell-dot" cx="93" cy="70" r="3.5"/>
-      <circle class="empty-cell-dot faint" cx="26" cy="24" r="2.5"/>
-      <circle class="empty-cell-dot faint" cx="138" cy="96" r="2"/>
-    </svg>
-    <h3>A lonely cell: no companies match</h3>
-    <p>Try a shorter search, or clear the filters to see all ${total}.</p>
+    ${EMPTY_GEL}
+    <h3>Nothing ran in this lane</h3>
+    <p>No company matches all of these filters. Try a shorter search, or clear the filters to see all ${total}.</p>
     <button class="button primary" type="button" data-clear-filters>${icon('funnel-x')}Clear filters</button>
   </div>`;
 }
@@ -124,9 +137,9 @@ export function renderEmptyState(total) {
 // With groupLabel, the list is split under headings (it must already be sorted by that label).
 // The list, or its first `count` rows when it is drawn in pieces (renderListSlice
 // adds the rest).
-export function renderCompanyList(list, shortlist, { groupLabel, total, tracker } = {}, count = list.length) {
+export function renderCompanyList(list, shortlist, { groupLabel, total, tracker, sort } = {}, count = list.length) {
   if (!list.length) return renderEmptyState(total);
-  return LIST_HEAD + renderListSlice(list, shortlist, { groupLabel, tracker }, 0, count).html;
+  return renderListHead(sort) + renderListSlice(list, shortlist, { groupLabel, tracker }, 0, count).html;
 }
 
 // Rows from..to of the same list, for drawing a long list in pieces (the first

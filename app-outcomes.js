@@ -9,7 +9,7 @@ import { reportExtras } from './outreach-stats.js';
 import { VARIANTS } from './outreach-rules.js';
 import { OUTCOMES, OUTCOME_LABELS, CONTACT_METHODS, YEAR_BUCKETS, SUMMARY_MIN_REPORTS, CALIBRATION_MIN_REPORTS, OUTREACH_RESULTS_MIN, reportMonths, monthLabel, summaryParts } from './outcomes-model.js';
 import { escapeHtml, plural } from './format.js';
-import { setBusy } from './motion.js';
+import { setBusy, shake, toast } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const IDS = { outcome: 'report-outcome', month: 'report-month', contactMethod: 'report-contact', yearBucket: 'report-year', tip: 'report-tip' };
@@ -76,7 +76,7 @@ async function renderReportBody() {
     return;
   }
   if (state.status === 'loading') {
-    body.innerHTML = '<p class="empty-state">Loading…</p>';
+    body.innerHTML = '<p class="empty-state" data-loading>Loading…</p>';
     return;
   }
   if (!state.user) {
@@ -106,6 +106,7 @@ async function onSubmit(event) {
     for (const field of missing) byId(IDS[field]).setAttribute('aria-invalid', 'true');
     status.textContent = 'Choose what happened and your year.';
     byId(IDS[missing[0]]).focus();
+    shake(byId(IDS[missing[0]]));
     return;
   }
   const extras = reportExtras(sentRecord);
@@ -114,14 +115,25 @@ async function onSubmit(event) {
     if (extras.wordCount) body.wordCount = extras.wordCount;
     body.followUp = extras.followUp;
   }
-  status.textContent = 'Sending…';
+  // Optimistic: say thanks at once and lock the form; if the send fails,
+  // unlock it with the answers still in place and say why.
+  const form = event.target;
+  const submit = form.querySelector('[type="submit"]');
+  form.classList.add('is-pending');
+  form.querySelectorAll('input, select, textarea, button').forEach(control => { control.disabled = true; });
+  status.textContent = 'Sent. Thanks.';
   const result = await api('reports', { method: 'POST', body });
   if (!result.ok) {
+    form.classList.remove('is-pending');
+    form.querySelectorAll('input, select, textarea, button').forEach(control => { control.disabled = false; });
     for (const field of Object.keys(result.data?.fields || {})) byId(IDS[field])?.setAttribute('aria-invalid', 'true');
-    status.textContent = result.status === 0 || result.status >= 500 ? 'Reporting is unavailable right now. Please try again later.'
-      : result.data?.fields ? Object.values(result.data.fields).join(' ') : result.data?.error || 'That didn’t send.';
+    status.textContent = `Not sent: ${result.status === 0 || result.status >= 500 ? 'reporting is unavailable right now. Your answers are still here; please try again later.'
+      : result.data?.fields ? Object.values(result.data.fields).join(' ') : result.data?.error || 'that didn’t go through. Your answers are still here.'}`;
+    shake(submit);
+    toast('Report not sent', { kind: 'error' });
     return;
   }
+  toast('Report sent');
   mine = null;
   await renderReportBody();
   byId('report-status').textContent = 'Thanks. It’s anonymous and will count once it’s been checked. You can delete it below.';
@@ -169,8 +181,8 @@ export async function showCompanyOutcomes(companySlug, { open = false, outcome =
     });
   }
   slot.innerHTML = `<section class="panel outcomes-panel" aria-labelledby="outcomes-title">
-    <h2 id="outcomes-title">What students report</h2>
-    <div id="outcome-summary"><p class="muted">Loading…</p></div>
+    <h2 class="section-title" id="outcomes-title">What students report</h2>
+    <div id="outcome-summary"><p class="muted" data-loading>Loading…</p></div>
     <details class="report-details" id="report-details"${open ? ' open' : ''}>
       <summary>Report what happened</summary>
       <div id="report-body"></div>
@@ -207,7 +219,7 @@ export async function showCalibration() {
     return;
   }
   slot.innerHTML = `<p>From ${calibration.total} checked reports. “Reported” is the share that led to a call, interview, internship or project; “any reply” includes “not now”. Bands with fewer than ${SUMMARY_MIN_REPORTS} reports aren’t shown, so no single company can be picked out.</p>
-    <div class="table-scroll"><table class="calibration-table">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Estimates against reports, scrolls sideways"><table class="calibration-table">
       <thead><tr><th scope="col">Our estimate</th><th scope="col">Reports</th><th scope="col">Average estimate</th><th scope="col">Reported</th><th scope="col">Any reply</th></tr></thead>
       <tbody>${calibration.bands.map(band => `<tr><th scope="row">${escapeHtml(band.band)}</th><td>${escapeHtml(String(band.reports))}</td><td>${band.predicted == null ? '–' : `${band.predicted}%`}</td><td>${band.reported == null ? '–' : `${band.reported}%`}</td><td>${band.replied == null ? '–' : `${band.replied}%`}</td></tr>`).join('')}</tbody>
     </table></div>

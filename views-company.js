@@ -3,8 +3,8 @@
 // mounted into #outreach-slot by app-outreach.js).
 
 import { MONTHLY_SPEND_PER_PERSON, stageLabel } from './model.js';
-import { escapeHtml, formatDate, formatUsd, sourceHost } from './format.js';
-import { icon } from './icons.js';
+import { capitalise, escapeHtml, formatDate, formatUsd, groupDigits, sourceHost, specimenLabel } from './format.js';
+import { EMPTY_GEL, icon } from './icons.js';
 import {
   placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderConfidenceMarker,
   renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge, renderNewBadge, renderOpenBadge,
@@ -78,7 +78,7 @@ function renderAbout(company) {
         ['Location', renderPlace(company)],
         company.origin && ['Origin', escapeHtml(company.origin)],
         ['Founded', escapeHtml(company.founded || 'Not stated')],
-        company.companyNumber && ['Companies House', externalLink(COMPANIES_HOUSE + company.companyNumber, company.companyNumber)],
+        company.companyNumber && ['Companies House', `<span class="mono">${externalLink(COMPANIES_HOUSE + company.companyNumber, groupDigits(company.companyNumber))}</span>`],
         ['Team size', escapeHtml(teamSizeLabel(company)) + note(teamSizeNote(company))],
         company.hiringSignal && ['Hiring', escapeHtml(company.hiringSignal)],
         company.careersUrl && ['Careers', externalLink(company.careersUrl, sourceHost(company.careersUrl)) + sourceNote(company.careersUrl, company.careersSource)],
@@ -150,33 +150,31 @@ function renderEstimates(company) {
 
 /* ---------- Header ---------- */
 
-// A ring that fills to the value (0–100). Its stroke animates in from empty; see styles.css.
-function renderRing(value, kind) {
-  return `<svg class="ring ring-${kind}" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-      <circle class="ring-track" cx="22" cy="22" r="19" pathLength="100"></circle>
-      <circle class="ring-value" cx="22" cy="22" r="19" pathLength="100" style="--ring-offset: ${100 - Math.max(0, Math.min(100, value))}"></circle>
-    </svg>`;
-}
-
-function renderStat(label, value, caption, ring, extraClass = '') {
-  return `<div class="stat ${extraClass}">
-      ${ring}
-      <div class="stat-text">
-        <p class="stat-label">${label}</p>
-        <p class="stat-value">${value}</p>
-        <p class="stat-caption">${caption}</p>
-      </div>
+// The three figures as a ruled readout: internship chance in the signal colour,
+// then potential and confidence, each with its range or scale underneath.
+function renderReadoutCell(label, value, caption, extraClass = '') {
+  return `<div class="readout-cell ${extraClass}">
+      <dt>${label}</dt>
+      <dd><span class="readout-value">${value}</span><span class="readout-caption">${caption}</span></dd>
     </div>`;
 }
 
 function renderStats(company) {
   const { estimate } = company;
-  return `<div class="stats">
-      ${renderStat('Internship chance', `${estimate.internChance}%`,
-        `Likely ${estimate.internLow}–${estimate.internHigh}% ${renderConfidenceMarker(estimate.confidenceLabel)}`,
-        renderRing(estimate.internChance, 'brand'), 'main')}
-      ${renderStat('Potential', estimate.potential, 'Out of 100', renderRing(estimate.potential, 'potential'))}
-      ${renderStat('Confidence', estimate.confidence, `Out of 100 · ${estimate.confidenceLabel}`, renderRing(estimate.confidence, 'confidence'))}
+  return `<dl class="readout" aria-label="Estimates">
+      ${renderReadoutCell('Internship chance', `${estimate.internChance}%`,
+        `Likely ${estimate.internLow}–${estimate.internHigh}% ${renderConfidenceMarker(estimate.confidenceLabel)}`, 'main')}
+      ${renderReadoutCell('Potential', `${estimate.potential}<small>/100</small>`, 'Public signals of momentum')}
+      ${renderReadoutCell('Confidence', `${estimate.confidence}<small>/100</small>`, `${capitalise(estimate.confidenceLabel)}: how much is published`)}
+    </dl>`;
+}
+
+// The specimen tile: the field-stained monogram with its label, like a sample
+// tube. It tilts a few degrees under a fine pointer (motion.js setupTilt).
+function renderSpecimenTile(company) {
+  return `<div class="specimen-tile" data-tilt>
+      ${renderMonogram(company, 'large')}
+      <p class="specimen">${escapeHtml(specimenLabel(company))}</p>
     </div>`;
 }
 
@@ -209,7 +207,7 @@ export function renderCompanyPage(company, { starred, entry, backHref }) {
       <div class="container">
         ${renderBackLink(backHref)}
         <header class="company-head">
-          ${renderMonogram(company, 'large')}
+          ${renderSpecimenTile(company)}
           <div class="company-title">
             <h1 class="display" id="company-title" tabindex="-1">${escapeHtml(company.name)}</h1>
             <p class="company-tags">${renderNewBadge(company)}${renderFieldChip(company.field)}<span>${escapeHtml(placeLabel(company))}</span><span>${stageLabel(company.stage)}</span></p>
@@ -234,15 +232,23 @@ export function renderCompanyPage(company, { starred, entry, backHref }) {
       ${renderEstimates(company)}
       <div class="outreach-slot" id="outreach-slot"></div>
       <div id="company-outcomes" class="company-outcomes"></div>
+    </div>
+    <div class="action-bar" aria-label="Actions">
+      ${renderStarButton(company, starred, true)}
+      <a class="button primary" href="#outreach-builder" data-jump-email>${icon('send')}Write email</a>
     </div>`;
 }
 
 export function renderCompanyNotFound(backHref) {
   return `<div class="container">
       ${renderBackLink(backHref)}
-      <div class="page-head">
+      <div class="empty-state not-found">
+        ${EMPTY_GEL}
+        <p class="label">Error 404 · no such company</p>
         <h1 class="display" id="company-title" tabindex="-1">Company not found</h1>
-        <p class="page-intro">No company has this address. It may have been renamed or taken off the list.</p>
+        <p>No company has this address. It may have been renamed or taken off the list.</p>
+        <p class="empty-actions"><a class="button primary" href="${escapeHtml(backHref)}">${icon('arrow-left')}All companies</a>
+          <button class="button" type="button" data-open-palette>${icon('search')}Search for it</button></p>
       </div>
     </div>`;
 }

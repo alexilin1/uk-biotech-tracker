@@ -28,6 +28,12 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
+// "More filters" holds the filters past the first four (Hick's law): open it first.
+async function openMoreFilters(page) {
+  if (await page.getAttribute('#more-filters', 'aria-expanded') !== 'true') await page.click('#more-filters');
+}
+
+
 const root = fileURLToPath(new URL('..', import.meta.url));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml' };
 
@@ -73,7 +79,11 @@ async function run(width, scheme) {
   const errors = [];
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
   page.on('pageerror', error => errors.push(error.message));
-  const rows = () => page.locator('.company-row').count();
+  // Long lists are drawn in pieces (aria-busy until done): count once complete.
+  const rows = async () => {
+    await page.waitForFunction(() => !document.querySelector('#company-list[aria-busy="true"]'));
+    return page.locator('.company-row').count();
+  };
 
   // Hero search.
   await page.goto(base, { waitUntil: 'networkidle' });
@@ -92,7 +102,8 @@ async function run(width, scheme) {
 
   // Tracker statuses survive a reload.
   await page.goto(`${base}#/company/helical`, { waitUntil: 'networkidle' });
-  await page.click('.company-head .star-button');
+  // On a phone, Shortlist lives in the bottom action bar (Fitts); on a desktop, in the header.
+  await page.locator('[data-star="helical"]:visible').first().click();
   await page.selectOption('#company-outreach [data-status]', 'emailed');
   await page.goto(`${base}#/tracker`, { waitUntil: 'networkidle' });
   await page.fill('[data-note="helical"]', 'Wrote to the CSO, "send CV", =1+1');
@@ -115,13 +126,16 @@ async function run(width, scheme) {
 
   // Shared filtered URL.
   await page.goto(base, { waitUntil: 'networkidle' });
+  await openMoreFilters(page);
   await page.selectOption('#filter-origin', 'cambridge');
   await page.click('[data-quick=spinout]');
   await page.selectOption('#sort', 'intern');
   const shared = page.url();
+  await rows();
   const list = await page.$$eval('.company-open', links => links.map(link => link.textContent));
   const fresh = await (await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme })).newPage();
   await fresh.goto(shared, { waitUntil: 'networkidle' });
+  await fresh.waitForFunction(() => !document.querySelector('#company-list[aria-busy="true"]'));
   const freshList = await fresh.$$eval('.company-open', links => links.map(link => link.textContent));
   check(`${tag}: shared filtered URL shows the same list`, list.length > 0 && JSON.stringify(list) === JSON.stringify(freshList), `${list.length} companies`);
   await fresh.context().close();
@@ -149,13 +163,15 @@ async function run(width, scheme) {
 
   // "Has website" and "Has careers page", and the website icon in each row.
   await page.goto(base, { waitUntil: 'networkidle' });
+  await openMoreFilters(page);
   await page.click('[data-quick=website]');
   await page.waitForFunction(() => location.hash.includes('website=1'));
+  await rows();
   const siteRows = await page.$$eval('.company-row', all => all.map(row => row.querySelector('.row-website')?.getAttribute('href') || ''));
   const siteCount = Number(await page.textContent('[data-quick=website] .chip-count'));
   const iconOnTop = await page.evaluate(() => {
     const link = document.querySelector('.company-row .row-website');
-    link.scrollIntoView({ block: 'center' });
+    link.scrollIntoView({ block: 'center', behavior: 'instant' });
     const box = link.getBoundingClientRect();
     return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
   });
@@ -163,6 +179,7 @@ async function run(width, scheme) {
   await page.waitForFunction(() => location.hash.includes('careers=1'));
   const bothRows = await rows();
   await page.reload({ waitUntil: 'networkidle' });
+  await openMoreFilters(page);
   const kept = await page.getAttribute('[data-quick=website]', 'aria-pressed') === 'true'
     && await page.getAttribute('[data-quick=careers]', 'aria-pressed') === 'true' && (await rows()) === bothRows;
   check(`${tag}: "Has website" and "Has careers page" filter the list`, siteRows.length > 0 && siteRows.length === siteCount

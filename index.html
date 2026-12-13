@@ -25,9 +25,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0b1220">
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1b19" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>
 // Applies a saved light or dark theme before the page draws, so it doesn't flash.
@@ -43,28 +44,41 @@ try {
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- The signature gradient for SVG bars and rings (its stops switch with light and dark mode). -->
-<svg class="svg-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="figure-gradient" x1="0" y1="0" x2="1" y2="0"><stop class="gradient-stop-a" offset="0"/><stop class="gradient-stop-b" offset=".55"/><stop class="gradient-stop-c" offset="1"/></linearGradient><linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1"><stop class="gradient-stop-a" offset="0"/><stop class="gradient-stop-b" offset=".55"/><stop class="gradient-stop-c" offset="1"/></linearGradient></defs></svg>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-membrane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="logo-nucleus"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f3fc"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="#141f3a"/><circle cx="16" cy="16" r="10" fill="none" stroke="url(#logo-membrane)" stroke-width="2.4"/><circle cx="13.5" cy="14.5" r="4.6" fill="url(#logo-nucleus)"/><circle cx="20" cy="19" r="1.7" fill="#f472b6"/><circle cx="19" cy="11.5" r="1.1" fill="#a78bfa"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
+    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker, home"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="6" width="4" height="1.6" fill="currentColor"/><rect x="14" y="6" width="4" height="1.6" fill="currentColor"/><rect x="6" y="10" width="4" height="1.6" fill="currentColor"/><rect x="14" y="13" width="4" height="1.6" class="logo-band"/><rect x="6" y="16" width="4" height="1.6" fill="currentColor"/><rect x="14" y="17.5" width="4" height="1.6" fill="currentColor"/></svg><span class="wordmark-text">UK Biotech Tracker</span><span class="issue-line" data-issue-line>Vol. 2026 · No. 12</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
-      <a href="#/for-you" data-nav="for-you">For you</a>
-      <a href="#/new" data-nav="new">What’s new</a>
+      <a href="#/programmes" data-nav="programmes">Placements</a>
       <a href="#/events" data-nav="events">Events</a>
-      <a href="#/programmes" data-nav="programmes">Internships<span class="nav-long">&nbsp;&amp; placements</span></a>
-      <a class="nav-fields" href="#/fields" data-nav="fields">Fields</a>
-      <a href="#/investors" data-nav="investors">Investors</a>
-      <a class="nav-method" href="#/method" data-nav="method">Method</a>
-      <a href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
+      <a href="#/for-you" data-nav="for-you">For you</a>
+      <div class="nav-more">
+        <button class="nav-more-button" id="nav-more-button" type="button" aria-expanded="false" aria-controls="nav-more-menu">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></button>
+        <div class="nav-more-menu menu" id="nav-more-menu">
+          <a href="#/new" data-nav="new">What’s new</a>
+          <a href="#/fields" data-nav="fields">Fields</a>
+          <a href="#/investors" data-nav="investors">Investors</a>
+          <a href="#/outreach" data-nav="outreach">Cold email guide</a>
+          <a href="#/programmes/guide">Placement guide</a>
+          <a href="#/method" data-nav="method">Method</a>
+          <a href="#/for-founders" data-nav="for-founders">For founders</a>
+        </div>
+      </div>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
-    <button class="theme-toggle account-button" id="account-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog" aria-label="Sign in" title="Sign in (optional)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg><span class="account-dot" aria-hidden="true"></span></button>
-    <button class="theme-toggle nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    <button class="search-trigger" id="palette-button" type="button" aria-haspopup="dialog" aria-controls="palette" aria-keyshortcuts="Control+K Meta+K"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><span class="search-trigger-label">Search</span><kbd class="kbd" data-mod-key>Ctrl K</kbd></button>
+    <a class="my-list-link" href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
+    <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
+    <button class="icon-button theme-toggle account-button" id="account-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog" aria-label="Sign in" title="Sign in (optional)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg><span class="account-dot" aria-hidden="true"></span></button>
+    <button class="icon-button theme-toggle nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </header>
+
+<dialog class="palette" id="palette" aria-label="Search the tracker">
+  <div class="palette-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><input id="palette-input" type="search" placeholder="Company, placement, field or page" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-results" aria-autocomplete="list"><kbd class="kbd">Esc</kbd></div>
+  <ul class="palette-results" id="palette-results" role="listbox" aria-label="Results"></ul>
+  <p class="palette-hint"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> move</span><span><kbd class="kbd">Enter</kbd> open</span><span>Typos and short forms are fine: “cambs”, “gene therapy”, “ucl spinout”.</span></p>
+</dialog>
 
 <dialog class="sheet" id="account-dialog" aria-labelledby="account-title">
   <button class="sheet-close" type="button" data-close-sheet aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
@@ -75,72 +89,91 @@ try {
 <main id="main">
 
   <section class="view view-home" data-view="list" aria-labelledby="list-title">
-    <div class="hero">
-      <!-- Every startup as a glowing cell, coloured and clustered by field. Decorative:
-           the list below has the same companies as links. -->
-      <canvas class="hero-cells" id="hero-cells" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <p class="cell-tip" id="cell-tip" aria-hidden="true" hidden></p>
-      <div class="container hero-inner">
-        <h1 class="display hero-title" id="list-title" tabindex="-1">Find the UK biotech startups <span class="hero-highlight">worth knocking on.</span></h1>
-        <p class="hero-pitch">Early-stage companies, each with an estimated internship chance, so you know where to start. Updated December 2026.</p>
-        <form class="hero-search" id="hero-search" role="search" aria-label="Companies">
-          <label class="visually-hidden" for="search">Search companies</label>
-          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-          <input class="search-input" id="search" type="search" placeholder="e.g. cancer, Oxford, seed" autocomplete="off" enterkeyhint="search">
-          <button class="button primary" type="submit">Search</button>
-        </form>
-        <p class="hero-for-you"><a class="text-link" href="#/for-you">Not sure where to start? Answer 8 quick questions for your matches<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></p>
-        <dl class="hero-stats">
-          <div><dt>startups tracked</dt><dd><span class="hero-count" id="hero-count" data-company-count></span></dd></div>
-          <div><dt>raised in 2026 rounds</dt><dd id="hero-raised"></dd></div>
-          <div><dt>cities</dt><dd id="hero-cities"></dd></div>
-        </dl>
-        <ul class="field-legend" id="field-legend" aria-label="Show one field"></ul>
+    <div class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="label hero-kicker">An index of UK early-stage biotech</p>
+          <h1 class="display hero-title" id="list-title" tabindex="-1">Find the UK biotech startups worth knocking on.</h1>
+          <p class="hero-pitch">Early-stage companies, each with an estimated internship chance, so you know where to start. Updated December 2026.</p>
+          <form class="hero-search" id="hero-search" role="search" aria-label="Companies">
+            <label class="visually-hidden" for="search">Search companies</label>
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+            <input class="search-input" id="search" type="search" placeholder="Try “cambs” or “gene therapy”" autocomplete="off" enterkeyhint="search" aria-keyshortcuts="/">
+            <kbd class="kbd search-kbd" aria-hidden="true">/</kbd>
+            <button class="button primary" type="submit">Search</button>
+          </form>
+          <p class="hero-for-you"><a class="text-link" href="#/for-you">Not sure where to start? Answer 8 quick questions for your matches<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></p>
+          <dl class="hero-stats">
+            <div><dt>startups tracked</dt><dd><span class="hero-count" id="hero-count" data-company-count></span></dd></div>
+            <div><dt>raised in 2026 rounds</dt><dd id="hero-raised"></dd></div>
+            <div><dt>cities</dt><dd id="hero-cities"></dd></div>
+          </dl>
+        </div>
+        <figure class="gel" id="gel" aria-labelledby="gel-caption">
+          <div id="field-legend"></div>
+          <p class="gel-result" id="gel-result"></p>
+          <figcaption class="figure-caption" id="gel-caption"><b>Fig. 1</b> Every startup as a band, one lane per field. Like a gel, bigger runs travel less: Series A sits near the wells, early-stage companies run furthest. Choose a lane to show only that field.</figcaption>
+        </figure>
       </div>
     </div>
 
-    <section class="just-funded" aria-labelledby="recent-title">
-      <div class="container just-funded-head">
-        <h2 class="just-funded-title" id="recent-title"><span class="pulse" aria-hidden="true"></span>Just funded</h2>
-        <a class="text-link" href="#/?sort=date" data-show-newest>Newest first<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+    <section class="just-funded container" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 class="section-title" id="recent-title"><span class="section-number">01</span>Just funded</h2>
+        <a class="text-link" href="#/?sort=date" data-show-newest>All, newest first<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
       </div>
-      <div class="marquee" id="recent-marquee"><ol class="marquee-track" id="recent-cards"></ol></div>
+      <ol class="ledger" id="recent-cards"></ol>
     </section>
 
     <div class="container">
       <section class="home-section" id="companies" aria-labelledby="companies-title">
         <div class="section-head">
-          <h2 class="section-title" id="companies-title">All companies</h2>
+          <h2 class="section-title" id="companies-title"><span class="section-number">02</span>All companies</h2>
           <p class="estimate-note">Internship chance is our estimate from public data. <a href="#/method/internship">How we estimate this</a></p>
         </div>
         <p class="crosslink">Looking for a structured programme at a big company? <a href="#/programmes">Internships &amp; placements<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></p>
 
         <div class="filter-bar" id="filter-bar">
-          <div class="field-chips" id="field-chips" role="group" aria-label="Field"></div>
-          <!-- The field menu stays as the filter's value (the chips set it); hidden from view. -->
-          <select id="filter-field" aria-label="Field" hidden><option value="">All fields</option></select>
-          <div class="toolbar" aria-label="Filter and sort companies" role="group">
-            <select class="input" id="filter-location" aria-label="Location"><option value="">All locations</option></select>
-            <select class="input" id="filter-origin" aria-label="University or institute"><option value="">All universities</option></select>
-            <select class="input" id="filter-stage" aria-label="Stage"><option value="">All stages</option></select>
-            <input type="hidden" id="filter-investor">
-            <select class="input" id="sort" aria-label="Sort by">
-              <option value="date">Newest funding</option>
-              <option value="intern">Internship chance</option>
-              <option value="open">Open to interns first</option>
-              <option value="potential">Potential</option>
-              <option value="conf">Confidence</option>
-              <option value="team">Team size</option>
-              <option value="name">Name, A–Z</option>
-              <option value="city">Location, by region</option>
-              <option value="area">Field</option>
-            </select>
+          <div class="filter-row">
+            <div class="quick-filters" role="group" aria-label="Quick filters"><span class="quick-filters-chips" id="quick-filters"></span><span id="investor-chip"></span></div>
+            <button class="toggle more-filters-button" id="more-filters" type="button" aria-expanded="false" aria-controls="more-filters-panel"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>More filters <span class="toggle-count" id="more-filters-count"></span></button>
+            <label class="sort-control"><span class="label">Sort</span>
+              <select class="input" id="sort">
+                <option value="date">Newest funding</option>
+                <option value="intern">Internship chance</option>
+                <option value="open">Open to interns first</option>
+                <option value="potential">Potential</option>
+                <option value="conf">Confidence</option>
+                <option value="team">Team size</option>
+                <option value="name">Name, A–Z</option>
+                <option value="city">Location, by region</option>
+                <option value="area">Field</option>
+              </select>
+            </label>
+          </div>
+          <div class="more-filters-panel" id="more-filters-panel" hidden>
+            <div class="more-filters-group">
+              <p class="label" id="field-chips-label">Field</p>
+              <div class="field-chips" id="field-chips" role="group" aria-labelledby="field-chips-label"></div>
+              <!-- The field menu stays as the filter's value (the chips and the gel set it); hidden from view. -->
+              <select id="filter-field" aria-label="Field" hidden><option value="">All fields</option></select>
+            </div>
+            <div class="toolbar" role="group" aria-label="Place, origin and stage">
+              <label><span class="label">Location</span><select class="input" id="filter-location"><option value="">All locations</option></select></label>
+              <label><span class="label">University or institute</span><select class="input" id="filter-origin"><option value="">All universities</option></select></label>
+              <label><span class="label">Stage</span><select class="input" id="filter-stage"><option value="">All stages</option></select></label>
+              <input type="hidden" id="filter-investor">
+            </div>
+            <div class="more-filters-group">
+              <p class="label" id="more-quick-label">Also</p>
+              <div class="quick-filters" role="group" aria-labelledby="more-quick-label" id="more-quick-filters"></div>
+            </div>
           </div>
         </div>
 
-        <div class="toolbar-secondary">
-          <div class="quick-filters" role="group" aria-label="Quick filters"><span class="quick-filters-chips" id="quick-filters"></span><span id="investor-chip"></span></div>
+        <div class="results-panel">
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <div class="active-filters" id="active-filters" aria-label="Filters on"></div>
           <div class="toolbar-end">
             <button class="toggle" id="export-view" type="button" title="Download the companies shown as a CSV file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><span>Export view</span></button>
             <button class="toggle" id="shortlist-only" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>Shortlist <span class="toggle-count" id="shortlist-count" data-shortlist-count>0</span></button>
@@ -150,8 +183,6 @@ try {
             </div>
           </div>
         </div>
-
-        <p class="result-count" id="result-count" aria-live="polite"></p>
 
         <div class="company-list" id="company-list">
           <ol class="skeleton-rows" aria-hidden="true"><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li></ol>
@@ -265,14 +296,9 @@ try {
         <h1 class="display" id="fields-title" tabindex="-1">By field</h1>
         <p class="page-intro">Every company, grouped by field.</p>
       </div>
-      <figure class="field-chart" aria-labelledby="field-chart-caption">
-        <div class="field-chart-stage">
-          <canvas id="field-cells" aria-hidden="true"></canvas>
-          <div class="cluster-labels" id="field-cluster-labels" aria-hidden="true"></div>
-          <p class="cell-tip" id="field-cell-tip" hidden></p>
-        </div>
-        <figcaption id="field-chart-caption">One bubble per company, sized by the money it has raised (companies with no published total are the smallest). Hover for the name; click to open it.</figcaption>
-        <ul class="field-chart-legend" id="field-chart-legend" aria-label="Fields"></ul>
+      <figure class="gel gel-wide" aria-labelledby="field-gel-caption">
+        <div id="field-gel"></div>
+        <figcaption class="figure-caption" id="field-gel-caption"><b>Fig. 2</b> The same gel, larger. Every startup is a band in its field’s lane: Series A sits near the wells, early-stage companies run furthest. Choose a lane to open its companies.</figcaption>
       </figure>
       <div id="fields-content"></div>
     </div>
@@ -499,7 +525,7 @@ try {
         <p>Your shortlist and outreach tracker, saved internships and placements, “For you” answers, email details for drafts, and display choices (theme, row density) are kept in your browser’s local storage. They never leave your device unless you sign in and they sync. While you’re signed in and offline, changes wait in a small queue in your browser until you’re back online. Clear your browser’s site data to remove them. Use <strong>Download what this browser holds</strong> in the account menu for a copy.</p>
 
         <h2 id="privacy-features">If you sign in or send a form</h2>
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="privacy-features">
         <table class="privacy-table">
           <thead><tr><th scope="col">Feature</th><th scope="col">What we store</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
           <tbody>
@@ -557,7 +583,12 @@ try {
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a> · <a href="#/outreach">Cold email guide</a> · <a href="#/new">What’s new</a> · <a href="#/events">Events</a> · <a href="feed.xml">RSS</a> · <a href="#/for-founders">For founders</a> · <a href="#/privacy">Privacy</a></p>
+    <div class="footer-cols">
+      <div><p class="label">Find</p><ul><li><a href="#/">Companies</a></li><li><a href="#/programmes">Internships &amp; placements</a></li><li><a href="#/events">Events</a></li><li><a href="#/for-you">For you</a></li><li><a href="#/tracker">My list</a></li></ul></div>
+      <div><p class="label">Read</p><ul><li><a href="#/new">What’s new</a></li><li><a href="#/fields">Fields</a></li><li><a href="#/investors">Investors</a></li><li><a href="#/outreach">Cold email guide</a></li><li><a href="#/programmes/guide">Placement guide</a></li></ul></div>
+      <div><p class="label">About</p><ul><li><a href="#/method">Method</a></li><li><a href="#/method/suggest">Suggest a startup</a></li><li><a href="#/for-founders">For founders</a></li><li><a href="#/privacy">Privacy</a></li><li><a href="feed.xml">RSS</a></li></ul></div>
+    </div>
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice.</p>
     <p>No analytics and no tracking cookies. Your shortlist, notes and email details stay in your browser unless you sign in to sync them.</p>
   </div>
 </footer>

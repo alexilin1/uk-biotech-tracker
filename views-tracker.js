@@ -1,7 +1,7 @@
 // "My list": the outreach tracker for shortlisted companies.
 
 import { escapeHtml, plural } from './format.js';
-import { icon } from './icons.js';
+import { EMPTY_GEL, icon } from './icons.js';
 import { STATUSES, blankEntry, formatDay, needsFollowUp, trackerOrder } from './tracker.js';
 import { canReport, needsReportNudge } from './outcomes-model.js';
 import { outreachState } from './outreach-followups.js';
@@ -72,7 +72,7 @@ export function renderTrackerRow(company, entry, now) {
 
 function renderEmpty() {
   return `<div class="empty-state">
-    <span class="empty-icon">${icon('star')}</span>
+    ${EMPTY_GEL}
     <h2>Your list is empty</h2>
     <p>Star companies in the list to track each one here, from first email to offer.</p>
     <a class="button primary" href="#/">${icon('arrow-left')}Browse companies</a>

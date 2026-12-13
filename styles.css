@@ -1,53 +1,63 @@
 /* UK Biotech Tracker
-   One stylesheet: fonts, tokens, base elements, then one section per component. */
+   One stylesheet: fonts, tokens, base elements, then one section per component.
+   Direction: the lab notebook. Warm paper, near-black ink, graphite at night,
+   one signal orange for actions and the internship %, field stains as small
+   swatches only. See design/style-tile.html. */
 
-/* ---------- Fonts ---------- */
+/* ---------- Fonts (IBM Plex, OFL, self-hosted) ---------- */
 
 @font-face {
-  font-family: "Inter";
+  font-family: "IBM Plex Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 100 700;
   font-display: swap;
-  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  src: url("fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Inter";
+  font-family: "IBM Plex Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 100 700;
   font-display: swap;
-  src: url("fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  src: url("fonts/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Display face, for headings and big figures only. */
+/* Numbers, IDs and labels. */
 @font-face {
-  font-family: "Space Grotesk";
+  font-family: "IBM Plex Mono";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
 }
 
-/* Local fonts sized to match Inter and Space Grotesk, so text doesn't reflow
-   (and shift the page) when the web fonts arrive. */
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* Local fonts sized to match Plex, so text doesn't reflow (and shift the page)
+   when the web fonts arrive. */
+@font-face {
+  font-family: "Plex Sans Fallback";
   src: local("Arial"), local("Liberation Sans"), local("Helvetica");
-  size-adjust: 104.33%;
-  ascent-override: 92.85%;
-  descent-override: 23.12%;
+  size-adjust: 101.1%;
+  ascent-override: 101.4%;
+  descent-override: 27.2%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Space Grotesk Fallback";
-  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
-  size-adjust: 101.02%;
-  ascent-override: 97.4%;
-  descent-override: 28.9%;
+  font-family: "Plex Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono"), local("Menlo");
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
   line-gap-override: 0%;
 }
 
@@ -56,92 +66,103 @@
 :root {
   color-scheme: light dark;
 
-  /* "Bioluminescent lab": a calm, faintly violet page with white cards; deep ink
-     (#0b1220) for the header, the hero and dark mode. */
-  --colour-page: light-dark(#f6f6fb, #0b1220);
-  --colour-surface: light-dark(#ffffff, #111a2e);
-  --colour-subtle: light-dark(#eeeef8, #18233b);
-  --colour-rule: light-dark(#e2e2ee, #222e48);
-  --colour-rule-strong: light-dark(#c9c9db, #33415f);
+  /* Paper and graphite. Every text pair is WCAG AA (ink-3 is 5.5:1 on paper). */
+  --colour-page: light-dark(#f4f1ea, #1b1b19);
+  --colour-surface: light-dark(#fbf9f4, #232321);
+  --colour-subtle: light-dark(#eae5d9, #2d2d2a);
+  --colour-rule: light-dark(#d8d1c2, #3a3a36);
+  --colour-rule-strong: light-dark(#8f8778, #6e6a62);
 
-  /* Text */
-  --colour-ink: light-dark(#0e1424, #eef1fb);
-  --colour-ink-2: light-dark(#3b4258, #b9c0d6);
-  --colour-ink-3: light-dark(#5a6178, #8e97b0);
+  /* Ink */
+  --colour-ink: light-dark(#17150f, #eeebe4);
+  --colour-ink-2: light-dark(#47433a, #c2bdb2);
+  --colour-ink-3: light-dark(#666054, #9e998e);
 
-  /* Brand: violet on the light page, cyan on ink, for links, focus and selection. */
-  --colour-brand: light-dark(#6d28d9, #67e8f9);
-  --colour-brand-strong: light-dark(#5b21b6, #a5f3fc);
-  --colour-brand-subtle: light-dark(#efe9fe, #0f3039);
-  --colour-on-brand: light-dark(#ffffff, #04121a);
-  /* The glowing cyan of the logo's nucleus. */
-  --colour-highlight: #22d3ee;
+  /* The one signal colour: lab-safety orange, for primary actions and the
+     internship %. --colour-signal is a fill (ink text on it); on paper, text
+     uses --colour-signal-ink, which keeps AA. */
+  --colour-signal: light-dark(#ff4f00, #ff6a26);
+  --colour-signal-ink: light-dark(#b33800, #ff8a55);
+  --colour-on-signal: #17150f;
 
-  /* The ink band (header, hero, Fields chart): dark in both modes. */
-  --colour-band: #0b1220;
-  --colour-band-2: #141f3a;
-  --colour-on-band: #eef1fb;
-  --colour-on-band-2: #aab3cc;
+  /* "Brand" is ink: links, focus, selected states. Links are underlined. */
+  --colour-brand: var(--colour-ink);
+  --colour-brand-strong: var(--colour-ink);
+  --colour-brand-subtle: var(--colour-subtle);
+  --colour-on-brand: var(--colour-page);
+  --colour-highlight: var(--colour-signal);
 
-  /* The signature gradient, used sparingly: logo, hero highlight, primary buttons,
-     internship figures and bars. "Signal" is bright, for ink; "deep" keeps white
-     text and light pages at WCAG AA (white on each stop: 5.4, 7.1, 6.0). */
-  --gradient-signal: linear-gradient(100deg, #22d3ee, #a78bfa 52%, #f472b6);
-  --gradient-deep: linear-gradient(100deg, #0e7490, #6d28d9 55%, #be185d);
-  --gradient-figure: var(--gradient-deep);
+  /* The old ink band (header, hero) is now plain paper. */
+  --colour-band: var(--colour-page);
+  --colour-band-2: var(--colour-subtle);
+  --colour-on-band: var(--colour-ink);
+  --colour-on-band-2: var(--colour-ink-2);
 
-  /* Data: internship uses the gradient; potential and confidence their own colours. */
-  --colour-data: light-dark(#5a6178, #8e97b0);
-  --colour-data-track: light-dark(#e6e6f2, #222e48);
-  --colour-data-range: light-dark(#c9c9db, #3a4766);
-  --colour-potential: light-dark(#c2410c, #fb923c);
-  --colour-confidence: light-dark(#2563eb, #60a5fa);
-  --colour-tooltip: light-dark(#0e1424, #eef1fb);
-  --colour-on-tooltip: light-dark(#eef1fb, #0e1424);
+  /* No gradients: these names now hold flat colours. */
+  --gradient-signal: var(--colour-signal);
+  --gradient-deep: var(--colour-signal-ink);
+  --gradient-figure: var(--colour-signal-ink);
 
-  /* Fields, as fluorescent stains. Each has: the stain (dots, bars, glows), an ink
-     for text (AA on the page, cards and its own tint), a tint for chips, and a solid
-     for monograms (white initials at AA). */
-  --field-ther: light-dark(#8b5cf6, #a78bfa);
-  --field-ther-ink: light-dark(#6d28d9, #c4b5fd);
-  --field-ther-tint: light-dark(#efe9fe, #2a1f4d);
-  --field-ther-solid: #7c3aed;
-  --field-gene: light-dark(#ec4899, #f472b6);
-  --field-gene-ink: light-dark(#be185d, #f9a8d4);
-  --field-gene-tint: light-dark(#fde7f1, #3d1630);
-  --field-gene-solid: #db2777;
-  --field-ai: light-dark(#3b82f6, #60a5fa);
-  --field-ai-ink: light-dark(#1d4ed8, #93c5fd);
-  --field-ai-tint: light-dark(#e6eefe, #162a4f);
-  --field-ai-solid: #2563eb;
-  --field-dx: light-dark(#f97316, #fb923c);
-  --field-dx-ink: light-dark(#b93d0b, #fdba74);
-  --field-dx-tint: light-dark(#fdece3, #3b2018);
-  --field-dx-solid: #c2410c;
-  --field-micro: light-dark(#eab308, #facc15);
-  --field-micro-ink: light-dark(#8a5a00, #fde047);
-  --field-micro-tint: light-dark(#fdf4d6, #352c12);
-  --field-micro-solid: #a16207;
-  --field-ind: light-dark(#84cc16, #a3e635);
-  --field-ind-ink: light-dark(#47720d, #bef264);
-  --field-ind-tint: light-dark(#eef8dc, #23300f);
-  --field-ind-solid: #4d7c0f;
-  --field-tools: light-dark(#06b6d4, #22d3ee);
-  --field-tools-ink: light-dark(#0e7490, #67e8f9);
-  --field-tools-tint: light-dark(#e1f5f9, #0f3039);
-  --field-tools-solid: #0e7490;
-  --field-other: light-dark(#94a3b8, #94a3b8);
-  --field-other-ink: light-dark(#525b6e, #cbd5e1);
-  --field-other-tint: light-dark(#edeff3, #232a38);
-  --field-other-solid: #64748b;
+  /* Data: internship is the signal; potential is ink, confidence graphite. */
+  --colour-data: var(--colour-ink-3);
+  --colour-data-track: light-dark(#e2dccf, #34342f);
+  --colour-data-range: light-dark(#c9c1b1, #4a4943);
+  --colour-potential: var(--colour-ink);
+  --colour-confidence: var(--colour-ink-3);
+  --colour-tooltip: var(--colour-ink);
+  --colour-on-tooltip: var(--colour-page);
 
-  /* Depth: soft coloured glows rather than grey drop shadows. */
-  --shadow-card: 0 1px 2px light-dark(#0e14240a, #0006);
-  --glow-brand: 0 10px 30px -12px light-dark(#6d28d966, #22d3ee55);
+  /* Field stains, as small swatches. The stain itself is AA as text on paper
+     (4.8:1 or more) and holds white initials at AA. */
+  --stain-ther: light-dark(#5e4b91, #b9a8ec);
+  --stain-gene: light-dark(#ae3d63, #f09ab8);
+  --stain-ai: light-dark(#2b66a0, #8dbdf0);
+  --stain-dx: light-dark(#80620a, #e2c25a);
+  --stain-micro: light-dark(#4c7434, #a6d48a);
+  --stain-ind: light-dark(#23756c, #7fd3c7);
+  --stain-tools: light-dark(#71563f, #d4b394);
+  --stain-other: light-dark(#666158, #b9b4aa);
+  --field-ther: var(--stain-ther);
+  --field-ther-ink: var(--stain-ther);
+  --field-ther-tint: transparent;
+  --field-ther-solid: #5e4b91;
+  --field-gene: var(--stain-gene);
+  --field-gene-ink: var(--stain-gene);
+  --field-gene-tint: transparent;
+  --field-gene-solid: #ae3d63;
+  --field-ai: var(--stain-ai);
+  --field-ai-ink: var(--stain-ai);
+  --field-ai-tint: transparent;
+  --field-ai-solid: #2b66a0;
+  --field-dx: var(--stain-dx);
+  --field-dx-ink: var(--stain-dx);
+  --field-dx-tint: transparent;
+  --field-dx-solid: #80620a;
+  --field-micro: var(--stain-micro);
+  --field-micro-ink: var(--stain-micro);
+  --field-micro-tint: transparent;
+  --field-micro-solid: #4c7434;
+  --field-ind: var(--stain-ind);
+  --field-ind-ink: var(--stain-ind);
+  --field-ind-tint: transparent;
+  --field-ind-solid: #23756c;
+  --field-tools: var(--stain-tools);
+  --field-tools-ink: var(--stain-tools);
+  --field-tools-tint: transparent;
+  --field-tools-solid: #71563f;
+  --field-other: var(--stain-other);
+  --field-other-ink: var(--stain-other);
+  --field-other-tint: transparent;
+  --field-other-solid: #666158;
 
-  /* Urgent: only for deadlines that are days away. */
-  --colour-urgent: light-dark(#c92a2a, #ff8787);
-  --colour-on-urgent: light-dark(#ffffff, #2b0707);
+  /* Depth comes from hairlines, not shadows. One shadow, for floating sheets. */
+  --shadow-card: none;
+  --shadow-sheet: 0 12px 32px -12px light-dark(#17150f40, #000a);
+  --glow-brand: none;
+
+  /* Urgent deadlines use the signal ink too. */
+  --colour-urgent: var(--colour-signal-ink);
+  --colour-on-urgent: light-dark(#ffffff, #17150f);
 
   /* Spacing */
   --space-1: 4px;
@@ -153,14 +174,16 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Radius: controls, cards, and pills for chips. */
-  --radius-control: 12px;
-  --radius-card: 20px;
-  --radius-pill: 999px;
+  /* Two radii only: 2px for controls and tags, 8px for sheets, dialogs and toasts. */
+  --radius-control: 2px;
+  --radius-card: 2px;
+  --radius-pill: 2px;
+  --radius-sheet: 8px;
 
-  /* Type: Inter for reading and numbers in tables, Space Grotesk for headings and big figures. */
-  --font: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", "Space Grotesk Fallback", "Inter", system-ui, sans-serif;
+  /* Type: Plex Sans for reading and headings, Plex Mono for numbers, IDs and labels. */
+  --font: "IBM Plex Sans", "Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font);
+  --font-mono: "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --text-xs: 12px;
   --text-s: 13px;
   --text-m: 15px;
@@ -168,26 +191,33 @@
   --text-xl: 24px;
   --text-2xl: 32px;
   --text-3xl: 44px;
-  --text-hero: clamp(40px, 5.6vw, 72px);
+  --text-hero: clamp(36px, 4.6vw, 60px);
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold: 700;
+  --weight-bold: 600;
 
-  /* Motion: short and only where it helps. Turned off with reduced motion. */
-  /* Things ease in and out, never at a constant speed: --ease settles (for
-     arrivals), --ease-in-out for moves from A to B, --ease-spring overshoots a
-     touch and settles (follow-through). Anything you wait on stays under 300 ms. */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Motion (motion.js reads the same values). Ease-out for entering, ease-in for
+     leaving, ease-in-out for moving; linear only for progress bars. Durations
+     are 100/150/200/250 ms; nothing in normal UI goes over 300 ms. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --fast: 150ms;
-  --medium: 220ms;
-  --slow: 300ms;
+  --ease-settle: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: 100ms;
+  --dur-2: 150ms;
+  --dur-3: 200ms;
+  --dur-4: 250ms;
+  /* Older names, kept so every rule reads the same tokens. */
+  --ease: var(--ease-out);
+  --ease-spring: var(--ease-settle);
+  --fast: var(--dur-2);
+  --medium: var(--dur-3);
+  --slow: var(--dur-4);
 
   --container: 1200px;
-  --control-height: 40px;
-  --header-height: 64px;
+  --control-height: 44px;
+  --header-height: 56px;
 }
 
 :root[data-theme="light"] {
@@ -196,14 +226,6 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --gradient-figure: var(--gradient-signal);
-}
-
-/* Gradients can't use light-dark(), so dark mode swaps the figure gradient here. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --gradient-figure: var(--gradient-signal);
-  }
 }
 
 /* ---------- Base ---------- */
@@ -228,7 +250,7 @@ body {
   font-family: var(--font);
   font-size: var(--text-m);
   line-height: 1.55;
-  font-feature-settings: "cv11";
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -266,22 +288,32 @@ h4 {
   font-size: var(--text-m);
 }
 
-/* Headings and big figures in the display face. */
+/* Headings: tight and plain. */
 .display,
 .section-title {
   font-family: var(--font-display);
-  font-weight: var(--weight-bold);
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.025em;
 }
 
+/* Links look like links: ink, underlined; the underline thickens on hover. */
 a {
-  color: var(--colour-brand);
+  color: var(--colour-ink);
+  text-decoration-line: underline;
   text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--colour-brand-strong);
+  color: var(--colour-ink);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+::selection {
+  background: light-dark(#ffd2bd, #6a2a0c);
+  color: var(--colour-ink);
 }
 
 button,
@@ -297,7 +329,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--colour-brand);
+  outline: 2px solid var(--colour-ink);
   outline-offset: 2px;
 }
 
@@ -328,9 +360,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  color: var(--colour-ink);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
-  text-decoration: none;
 }
 
 .text-link .icon {
@@ -343,12 +375,18 @@ button {
   transform: translateX(2px);
 }
 
+/* Reduced motion: nothing travels, but every piece of feedback still lands.
+   Animations and transitions finish at once (so a tick is drawn, a toast is
+   shown, a filled bar is full) instead of being switched off. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -455,23 +493,22 @@ button {
   top: var(--space-2);
 }
 
-/* ---------- Header: sticky deep ink, in light and dark mode ---------- */
+/* ---------- Header: the masthead ----------
+   Logo top left (home), five links, search, My list top right (Jakob's law).
+   The rest of the pages sit under "More" and in the footer (Hick's law). */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid #ffffff14;
-  background: color-mix(in srgb, var(--colour-band) 90%, transparent);
-  color-scheme: dark;
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
+  border-bottom: 1px solid var(--colour-ink);
+  background: var(--colour-page);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-2);
   height: var(--header-height);
 }
 
@@ -479,110 +516,235 @@ button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  margin-right: auto;
-  font-family: var(--font-display);
-  font-weight: var(--weight-bold);
+  min-height: 44px;
+  margin-right: var(--space-4);
+  color: var(--colour-ink);
+  font-weight: var(--weight-semibold);
   letter-spacing: -0.01em;
-  color: var(--colour-on-band);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .wordmark:hover {
-  color: var(--colour-on-band);
+  color: var(--colour-ink);
 }
 
-/* "Tracker" in the signature gradient. */
-.wordmark-end {
-  background: var(--gradient-signal);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Logo: a cell in a well, with a gradient membrane and a glowing nucleus. */
 .logo {
   flex: none;
-  width: 32px;
-  height: 32px;
-  transition: filter var(--medium) var(--ease);
+  width: 24px;
+  height: 24px;
 }
 
-.wordmark:hover .logo {
-  filter: drop-shadow(0 0 8px #22d3ee99);
+/* One band in the mark is the signal colour: the lane you're looking for. */
+.logo-band {
+  fill: var(--colour-signal);
+}
+
+.issue-line {
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--colour-rule);
+  color: var(--colour-ink-3);
+  font: var(--weight-regular) 11px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .site-nav {
   display: flex;
-  gap: var(--space-1);
+  align-items: center;
+  gap: 0;
+  margin-right: auto;
 }
 
-.site-nav a {
+.site-nav a,
+.nav-more-button,
+.my-list-link {
   display: inline-flex;
   align-items: center;
-  height: 34px;
+  gap: 4px;
+  min-height: 44px;
   padding-inline: var(--space-3);
   position: relative;
-  border-radius: var(--radius-control);
-  color: var(--colour-on-band-2);
-  font-size: var(--text-s);
-  font-weight: var(--weight-medium);
+  border: 0;
+  background: none;
+  color: var(--colour-ink-2);
+  font: var(--weight-medium) var(--text-s) var(--font);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease-out);
 }
 
-.site-nav a:hover {
-  color: var(--colour-on-band);
-  background: #ffffff12;
+.site-nav a:hover,
+.nav-more-button:hover,
+.my-list-link:hover {
+  color: var(--colour-ink);
 }
 
-.site-nav a[aria-current="page"] {
-  color: var(--colour-on-band);
+.nav-more-button .icon {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
-/* The current page: a glowing gradient underline. */
-.site-nav a[aria-current="page"]::after {
+.nav-more-button[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.site-nav a[aria-current="page"],
+.my-list-link[aria-current="page"],
+.nav-more:has([aria-current="page"]) .nav-more-button {
+  color: var(--colour-ink);
+}
+
+/* The current page: an ink rule on the header's bottom line. */
+.site-nav > a[aria-current="page"]::after,
+.my-list-link[aria-current="page"]::after,
+.nav-more:has([aria-current="page"]) .nav-more-button::after {
   content: "";
   position: absolute;
   left: var(--space-3);
   right: var(--space-3);
-  bottom: 1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--gradient-signal);
-  box-shadow: 0 0 10px #a78bfa99;
+  bottom: calc((var(--header-height) - 44px) / -2 - 1px);
+  height: 3px;
+  background: var(--colour-ink);
 }
 
-.site-header :focus-visible {
-  outline-color: #67e8f9;
+.nav-more {
+  position: relative;
 }
 
-/* Light/dark switch: a moon in light mode, a sun in dark mode. */
-.theme-toggle {
+/* Menus and the palette grow from 0.98 (anticipation) and settle with a tiny
+   overshoot (follow-through). */
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 220px;
+  padding: var(--space-1) 0;
+  border: 1px solid var(--colour-ink);
+  border-radius: var(--radius-sheet);
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-sheet);
+  transform-origin: top left;
+}
+
+.nav-more-menu:not(.is-open) {
+  display: none;
+}
+
+.menu.is-open {
+  animation: menu-in var(--dur-3) var(--ease-settle);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(-4px);
+  }
+}
+
+.site-nav .menu a {
+  min-height: 44px;
+  padding-inline: var(--space-4);
+}
+
+.site-nav .menu a:hover,
+.site-nav .menu a:focus-visible {
+  background: var(--colour-subtle);
+}
+
+.site-nav .menu a[aria-current="page"] {
+  font-weight: var(--weight-semibold);
+  box-shadow: inset 3px 0 var(--colour-ink);
+}
+
+/* Search is one click or ⌘K away. */
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  height: 44px;
+  padding: 0 6px 0 var(--space-3);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  color: var(--colour-ink-2);
+  font: var(--text-s) var(--font);
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+
+.search-trigger:hover {
+  border-color: var(--colour-ink);
+  color: var(--colour-ink);
+}
+
+.search-trigger .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.search-trigger-label {
+  min-width: 9ch;
+  text-align: left;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--colour-rule);
+  border-radius: var(--radius-control);
+  background: var(--colour-page);
+  color: var(--colour-ink-3);
+  font: 11px/1.4 var(--font-mono);
+}
+
+.my-list-link {
+  margin-left: var(--space-2);
+  color: var(--colour-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.nav-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 4px;
+  padding-inline: 5px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
+  color: inherit;
+  font: var(--weight-medium) 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icon buttons (theme, account, menu, close, sort): 44 × 44 to hit. */
+.icon-button {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-control);
   background: none;
-  color: var(--colour-on-band-2);
-  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  color: var(--colour-ink-2);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 
-.theme-toggle:hover {
-  color: var(--colour-on-band);
-  background: #ffffff12;
+.icon-button:hover {
+  color: var(--colour-ink);
+  background: var(--colour-subtle);
 }
 
-.theme-toggle:active {
-  transform: scale(0.94);
-}
-
-.theme-toggle .icon {
+.icon-button .icon {
   width: 18px;
   height: 18px;
 }
@@ -596,69 +758,262 @@ button {
   display: block;
 }
 
-@media (max-width: 640px) {
-  .header-inner {
-    gap: var(--space-2);
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle .icon-close,
+.nav-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+@media (max-width: 1099px) {
+  .issue-line {
+    display: none;
+  }
+}
+
+/* Below 900px the links fold into a menu under the header; search, My list
+   and the menu stay in reach. */
+@media (max-width: 899px) {
+  .nav-toggle {
+    display: inline-grid;
   }
 
-  .site-nav a {
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-2) var(--space-4) var(--space-4);
+    border-bottom: 1px solid var(--colour-ink);
+    background: var(--colour-page);
+    box-shadow: var(--shadow-sheet);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+    animation: menu-in var(--dur-3) var(--ease-settle);
+  }
+
+  .site-nav a,
+  .nav-more-button {
+    min-height: 48px;
+    padding-inline: var(--space-2);
+    border-bottom: 1px solid var(--colour-rule);
+    font-size: var(--text-m);
+  }
+
+  .site-nav > a[aria-current="page"]::after {
+    display: none;
+  }
+
+  .site-nav > a[aria-current="page"] {
+    box-shadow: inset 3px 0 var(--colour-ink);
+    padding-left: var(--space-4);
+  }
+
+  /* In the mobile menu, "More" is simply the rest of the list. */
+  .nav-more-button {
+    display: none;
+  }
+
+  .nav-more-menu:not(.is-open) {
+    display: grid;
+  }
+
+  .nav-more-menu {
+    position: static;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .site-nav .menu a {
+    padding-inline: var(--space-2);
+  }
+
+  .search-trigger {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 559px) {
+  .header-inner {
+    gap: 0;
+  }
+
+  .wordmark {
+    margin-right: var(--space-2);
+  }
+
+  .search-trigger .kbd {
+    display: none;
+  }
+
+  /* Still the button's name for screen readers. */
+  .search-trigger-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .search-trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    border: 0;
+    background: none;
+  }
+
+  .my-list-link {
+    margin-left: 0;
     padding-inline: var(--space-2);
   }
 }
 
-/* Phones: the logo mark alone leaves room for the nav and the light/dark switch. */
-@media (max-width: 559px) {
+@media (max-width: 399px) {
   .wordmark-text {
     display: none;
   }
+}
 
-  /* Method is also linked from the footer and from every estimate. */
-  .site-nav .nav-method {
+/* ---------- Search palette (⌘K / Ctrl K) ---------- */
+
+.palette {
+  width: min(640px, calc(100vw - 2 * var(--space-4)));
+  max-height: min(560px, calc(100vh - 120px));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--colour-ink);
+  border-radius: var(--radius-sheet);
+  background: var(--colour-surface);
+  color: var(--colour-ink);
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+.palette[open] {
+  display: flex;
+  flex-direction: column;
+  animation: menu-in var(--dur-3) var(--ease-settle);
+}
+
+.palette::backdrop {
+  background: light-dark(#17150f33, #00000080);
+}
+
+.palette-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--colour-rule);
+}
+
+.palette-field .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--colour-ink-3);
+}
+
+.palette-field input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  background: none;
+  color: var(--colour-ink);
+  font: var(--text-l) var(--font);
+  outline: none;
+}
+
+.palette-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.palette-results {
+  flex: 1;
+  margin: 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.palette-group {
+  padding: var(--space-3) var(--space-4) var(--space-1);
+  color: var(--colour-ink-3);
+  font: var(--weight-medium) 11px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.palette-option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+}
+
+.palette-option[aria-selected="true"] {
+  background: var(--colour-subtle);
+  box-shadow: inset 3px 0 var(--colour-signal);
+}
+
+.palette-option-title {
+  font-weight: var(--weight-medium);
+}
+
+.palette-option-meta {
+  color: var(--colour-ink-3);
+  font: 12px var(--font-mono);
+  white-space: nowrap;
+}
+
+.palette-empty {
+  padding: var(--space-5) var(--space-4);
+  color: var(--colour-ink-2);
+}
+
+.palette-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--colour-rule);
+  color: var(--colour-ink-3);
+  font-size: var(--text-xs);
+}
+
+.palette-hint .kbd + .kbd {
+  margin-left: 2px;
+}
+
+@media (max-width: 559px) {
+  .palette {
+    margin-top: var(--space-4);
+  }
+
+  .palette-hint span:last-child {
     display: none;
-  }
-}
-
-@media (max-width: 419px) {
-  .nav-count {
-    margin-left: 3px;
-  }
-
-  .header-inner {
-    gap: var(--space-1);
-  }
-
-  .site-nav {
-    gap: 0;
-  }
-
-  .theme-toggle {
-    margin-right: calc(-1 * var(--space-2));
-  }
-}
-
-@media (max-width: 419px) {
-  .site-nav a {
-    padding-inline: 6px;
-    font-size: var(--text-xs);
-  }
-}
-
-@media (max-width: 389px) {
-
-  .logo {
-    width: 28px;
-    height: 28px;
-  }
-}
-
-/* The smallest phones: the count stays in the list toolbar. */
-@media (max-width: 339px) {
-  .site-nav .nav-count {
-    display: none;
-  }
-
-  .site-nav a {
-    padding-inline: 4px;
   }
 }
 
@@ -691,70 +1046,61 @@ select.input {
   background-position: right 12px center;
 }
 
+/* Buttons. Secondary: a 1px ink outline. Primary: the signal fill with ink
+   text (5.5:1, and 6.4:1 in dark mode). Pressed: scale to 0.96 (squash). */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  position: relative;
   height: var(--control-height);
   padding: 0 var(--space-4);
-  border: 1px solid var(--colour-rule-strong);
+  border: 1px solid var(--colour-ink);
   border-radius: var(--radius-control);
-  background: var(--colour-surface);
+  background: transparent;
   font-size: var(--text-s);
   font-weight: var(--weight-semibold);
   color: var(--colour-ink);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
+  transition: background-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 
 .button:hover {
-  border-color: var(--colour-brand);
+  background: var(--colour-subtle);
   color: var(--colour-ink);
-  box-shadow: var(--glow-brand);
+  text-decoration: none;
 }
 
 .button:active,
 .toggle:active,
 .field-chip:active,
+.quick-chip:active,
 .segmented button:active,
-.star-button:active {
-  transform: scale(0.97);
+.star-button:active,
+.icon-button:active,
+.search-trigger:active,
+.save-button:active {
+  transform: scale(0.96);
 }
 
-/* Primary: the deep gradient (white text passes AA on every stop), with a soft
-   coloured glow and a sweep of light on hover. */
 .button.primary {
-  position: relative;
-  overflow: hidden;
-  border-color: transparent;
-  background: var(--gradient-deep);
-  background-size: 160% 100%;
-  color: #ffffff;
-  box-shadow: 0 6px 18px -6px #6d28d999;
-  transition: background-position var(--slow) var(--ease), box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
-}
-
-.button.primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform var(--slow) var(--ease-in-out);
-  pointer-events: none;
+  border-color: var(--colour-signal);
+  background: var(--colour-signal);
+  color: var(--colour-on-signal);
 }
 
 .button.primary:hover {
-  border-color: transparent;
-  background-position: 100% 0;
-  color: #ffffff;
-  box-shadow: 0 10px 26px -8px #be185dab;
+  border-color: color-mix(in srgb, var(--colour-signal) 85%, var(--colour-ink));
+  background: color-mix(in srgb, var(--colour-signal) 85%, var(--colour-ink));
+  color: var(--colour-on-signal);
 }
 
-.button.primary:hover::after {
-  transform: translateX(120%);
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* A two-state button, such as the shortlist filter. */
@@ -766,20 +1112,20 @@ select.input {
   padding: 0 var(--space-3);
   border: 1px solid var(--colour-rule-strong);
   border-radius: var(--radius-control);
-  background: var(--colour-surface);
+  background: transparent;
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
-  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 
 .toggle:hover {
-  border-color: var(--colour-ink-3);
+  border-color: var(--colour-ink);
 }
 
 .toggle[aria-pressed="true"] {
-  border-color: var(--colour-brand);
-  background: var(--colour-brand-subtle);
-  color: var(--colour-brand);
+  border-color: var(--colour-ink);
+  background: var(--colour-ink);
+  color: var(--colour-page);
 }
 
 .toggle[aria-pressed="true"] .icon {
@@ -787,7 +1133,7 @@ select.input {
 }
 
 .toggle-count {
-  font-variant-numeric: tabular-nums;
+  font: 12px var(--font-mono);
   color: var(--colour-ink-3);
 }
 
@@ -798,25 +1144,27 @@ select.input {
 /* Comfortable / Compact */
 .segmented {
   display: inline-flex;
-  padding: 2px;
   border: 1px solid var(--colour-rule-strong);
   border-radius: var(--radius-control);
-  background: var(--colour-surface);
 }
 
 .segmented button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
+  height: calc(var(--control-height) - 2px);
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   background: none;
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
-  color: var(--colour-ink-3);
-  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  color: var(--colour-ink-2);
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--colour-rule-strong);
 }
 
 .segmented button:hover {
@@ -824,8 +1172,8 @@ select.input {
 }
 
 .segmented button[aria-pressed="true"] {
-  background: var(--colour-brand-subtle);
-  color: var(--colour-brand);
+  background: var(--colour-ink);
+  color: var(--colour-page);
 }
 
 .form-message {
@@ -833,25 +1181,26 @@ select.input {
   color: var(--colour-ink-3);
 }
 
-/* ---------- Field chip, dot and monogram ---------- */
+/* ---------- Field tag, swatch and monogram ----------
+   Fields are stains: a small square swatch beside plain text, never a pill. */
 
-.field-ther { --field: var(--field-ther); --field-ink: var(--field-ther-ink); --field-tint: var(--field-ther-tint); --field-solid: var(--field-ther-solid); }
-.field-gene { --field: var(--field-gene); --field-ink: var(--field-gene-ink); --field-tint: var(--field-gene-tint); --field-solid: var(--field-gene-solid); }
-.field-ai { --field: var(--field-ai); --field-ink: var(--field-ai-ink); --field-tint: var(--field-ai-tint); --field-solid: var(--field-ai-solid); }
-.field-dx { --field: var(--field-dx); --field-ink: var(--field-dx-ink); --field-tint: var(--field-dx-tint); --field-solid: var(--field-dx-solid); }
-.field-micro { --field: var(--field-micro); --field-ink: var(--field-micro-ink); --field-tint: var(--field-micro-tint); --field-solid: var(--field-micro-solid); }
-.field-ind { --field: var(--field-ind); --field-ink: var(--field-ind-ink); --field-tint: var(--field-ind-tint); --field-solid: var(--field-ind-solid); }
-.field-tools { --field: var(--field-tools); --field-ink: var(--field-tools-ink); --field-tint: var(--field-tools-tint); --field-solid: var(--field-tools-solid); }
-.field-other { --field: var(--field-other); --field-ink: var(--field-other-ink); --field-tint: var(--field-other-tint); --field-solid: var(--field-other-solid); }
+.field-ther { --field: var(--stain-ther); --field-ink: var(--stain-ther); --field-tint: transparent; --field-solid: var(--field-ther-solid); }
+.field-gene { --field: var(--stain-gene); --field-ink: var(--stain-gene); --field-tint: transparent; --field-solid: var(--field-gene-solid); }
+.field-ai { --field: var(--stain-ai); --field-ink: var(--stain-ai); --field-tint: transparent; --field-solid: var(--field-ai-solid); }
+.field-dx { --field: var(--stain-dx); --field-ink: var(--stain-dx); --field-tint: transparent; --field-solid: var(--field-dx-solid); }
+.field-micro { --field: var(--stain-micro); --field-ink: var(--stain-micro); --field-tint: transparent; --field-solid: var(--field-micro-solid); }
+.field-ind { --field: var(--stain-ind); --field-ink: var(--stain-ind); --field-tint: transparent; --field-solid: var(--field-ind-solid); }
+.field-tools { --field: var(--stain-tools); --field-ink: var(--stain-tools); --field-tint: transparent; --field-solid: var(--field-tools-solid); }
+.field-other { --field: var(--stain-other); --field-ink: var(--stain-other); --field-tint: transparent; --field-solid: var(--field-other-solid); }
 
-.dot {
+.dot,
+.swatch {
   display: inline-block;
   flex: none;
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-pill);
+  border-radius: 1px;
   background: var(--field, var(--colour-ink-3));
-  box-shadow: 0 0 6px color-mix(in srgb, var(--field, transparent) 70%, transparent);
 }
 
 .field-chip {
@@ -859,24 +1208,29 @@ select.input {
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  padding: 2px var(--space-2) 2px 7px;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--field-tint);
-  color: var(--field-ink);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--colour-ink-2);
+  font-size: var(--text-s);
+  font-weight: var(--weight-regular);
   line-height: 1.5;
   white-space: nowrap;
 }
 
+/* As a filter button: a 2px-radius tag with a hairline. */
 button.field-chip {
-  padding-block: var(--space-1);
-  transition: box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--colour-rule-strong);
+  color: var(--colour-ink);
+  cursor: pointer;
+  transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
 }
 
 button.field-chip:hover {
-  box-shadow: 0 0 0 1px var(--field), 0 4px 14px color-mix(in srgb, var(--field) 30%, transparent);
+  border-color: var(--colour-ink);
 }
 
 button.field-chip:active {
@@ -884,20 +1238,22 @@ button.field-chip:active {
 }
 
 button.field-chip[aria-pressed="true"] {
-  background: var(--field-solid);
-  color: #ffffff;
+  border-color: var(--colour-ink);
+  background: var(--colour-ink);
+  color: var(--colour-page);
 }
 
 button.field-chip[aria-pressed="true"] .dot {
-  background: #ffffff;
-  box-shadow: none;
+  outline: 1px solid var(--colour-page);
 }
 
 .chip-count {
-  font-weight: var(--weight-regular);
-  font-variant-numeric: tabular-nums;
+  color: inherit;
+  font: 12px var(--font-mono);
+  opacity: 0.75;
 }
 
+/* The monogram: flat stain, mono initials (white on every stain passes AA). */
 .monogram {
   display: inline-grid;
   place-items: center;
@@ -905,480 +1261,634 @@ button.field-chip[aria-pressed="true"] .dot {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-control);
-  /* Solid field colour, lit from the top left; white initials pass AA on every solid. */
-  background: linear-gradient(140deg, color-mix(in srgb, var(--field-solid) 72%, #ffffff) -30%, var(--field-solid) 62%);
-  box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--field) 45%, transparent);
+  background: var(--field-solid);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: var(--text-s);
-  font-weight: var(--weight-bold);
-  line-height: 1;
+  font: var(--weight-medium) var(--text-s)/1 var(--font-mono);
+  letter-spacing: 0.02em;
 }
 
 .monogram.large {
   width: 72px;
   height: 72px;
-  border-radius: 24px;
-  box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--field) 60%, transparent);
-  font-size: var(--text-2xl);
+  border-radius: var(--radius-control);
+  font-size: var(--text-xl);
 }
 
-/* ---------- Hero: a dark ink band with every startup as a glowing cell ---------- */
+/* Specimen label: the company's ID line, in mono, like a tube label. */
+.specimen {
+  color: var(--colour-ink-3);
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sections are numbered like a paper; figures carry captions. */
+.section-number {
+  display: inline-block;
+  min-width: 2.6em;
+  color: var(--colour-ink-3);
+  font: var(--weight-regular) 0.6em/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  vertical-align: 0.3em;
+}
+
+.figure-caption {
+  max-width: 62ch;
+  margin-top: var(--space-3);
+  color: var(--colour-ink-2);
+  font-size: var(--text-s);
+  line-height: 1.5;
+}
+
+.figure-caption b {
+  margin-right: 6px;
+  color: var(--colour-ink);
+  font: var(--weight-medium) 12px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Hero: the figure, the headline, the search ---------- */
 
 .hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color-scheme: dark;
-  background:
-    radial-gradient(70% 90% at 82% 35%, #1b2550 0%, transparent 65%),
-    radial-gradient(40% 60% at 100% 100%, #2a1240 0%, transparent 70%),
-    var(--colour-band);
-  color: var(--colour-on-band);
+  border-bottom: 1px solid var(--colour-rule);
 }
 
-/* A faint film grain, like a microscope image. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.07;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.hero-cells {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Text never sits on the moving cells: solid ink fades out behind the copy. */
-.hero-scrim {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: max(52%, calc(50% + 40px));
-  background: linear-gradient(90deg, var(--colour-band) 0, var(--colour-band) calc(100% - 200px), transparent);
-  pointer-events: none;
-}
-
-.cell-tip {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 2;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: #eef1fb;
-  color: #0b1220;
-  font-size: var(--text-s);
-  font-weight: var(--weight-semibold);
-  white-space: nowrap;
-  pointer-events: none;
-  box-shadow: 0 8px 24px #0009;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
+.hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  max-width: var(--container);
-  padding-block: 88px 56px;
-  pointer-events: none;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+  padding-block: var(--space-7) var(--space-6);
 }
 
-.hero-inner > * {
-  max-width: 600px;
-  pointer-events: auto;
-}
-
-.hero-inner > .hero-title {
-  max-width: 680px;
+.hero-kicker {
+  margin-bottom: var(--space-4);
 }
 
 .hero-title {
   font-size: var(--text-hero);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: var(--weight-semibold);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.hero-highlight {
-  background: var(--gradient-signal);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .hero-pitch {
-  max-width: 34em;
-  margin-top: var(--space-5);
+  max-width: 36em;
+  margin-top: var(--space-4);
+  color: var(--colour-ink-2);
   font-size: var(--text-l);
   line-height: 1.5;
-  color: var(--colour-on-band-2);
 }
 
 .hero-search {
-  position: relative;
   display: flex;
+  align-items: center;
   gap: var(--space-2);
-  width: 100%;
-  margin-top: var(--space-6);
-  padding: 6px;
-  border: 1px solid #ffffff26;
-  border-radius: 16px;
-  background: #ffffff0f;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: border-color var(--medium) var(--ease), box-shadow var(--medium) var(--ease);
+  max-width: 560px;
+  margin-top: var(--space-5);
+  padding: 4px 4px 4px var(--space-4);
+  border: 1px solid var(--colour-ink);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
 }
 
-/* The search box glows when it has focus. */
 .hero-search:focus-within {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 4px #a78bfa38, 0 0 36px #22d3ee44;
+  outline: 2px solid var(--colour-ink);
+  outline-offset: 2px;
 }
 
 .search-icon {
-  position: absolute;
-  left: 20px;
-  top: 50%;
+  flex: none;
   width: 18px;
   height: 18px;
-  color: var(--colour-on-band-2);
-  transform: translateY(-50%);
-  pointer-events: none;
+  color: var(--colour-ink-3);
 }
 
 .search-input {
   flex: 1;
   min-width: 0;
-  height: 46px;
-  padding: 0 var(--space-3) 0 44px;
+  height: 44px;
   border: 0;
-  border-radius: var(--radius-control);
   background: none;
-  color: var(--colour-on-band);
-  font-size: 16px;
-}
-
-.search-input::placeholder {
-  color: #8e97b0;
-}
-
-.search-input:focus-visible {
+  color: var(--colour-ink);
+  font: var(--text-m) var(--font);
   outline: none;
 }
 
-.hero-search .button {
-  height: 46px;
-  padding-inline: var(--space-5);
+.search-input::placeholder {
+  color: var(--colour-ink-3);
 }
 
-/* Three live figures, counted up on load. */
+.search-kbd {
+  flex: none;
+}
+
+.hero-search .button {
+  height: 44px;
+}
+
+.hero-for-you {
+  margin-top: var(--space-4);
+}
+
 .hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-7);
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 0;
   margin-top: var(--space-6);
+  border-top: 1px solid var(--colour-rule);
 }
 
 .hero-stats div {
   display: flex;
   flex-direction: column-reverse;
+  padding: var(--space-3) var(--space-6) 0 0;
+}
+
+.hero-stats div + div {
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--colour-rule);
 }
 
 .hero-stats dt {
-  margin-top: var(--space-1);
+  color: var(--colour-ink-3);
   font-size: var(--text-s);
-  color: var(--colour-on-band-2);
 }
 
 .hero-stats dd {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: var(--weight-bold);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  font: var(--weight-medium) var(--text-2xl)/1.1 var(--font-mono);
+  letter-spacing: -0.03em;
 }
 
 .hero-stats dd:empty::before,
 .hero-count:empty::before {
-  content: "\00a0";
+  content: "\2007\2007\2007";
 }
 
-/* Field chips on ink: the dark-mode tints, whatever the page's mode. */
-.field-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-6);
-  padding: 0;
-  list-style: none;
+/* ---------- Fig. 1: the gel ---------- */
+
+.gel {
+  margin: 0;
 }
 
-.hero .field-chip {
-  --field-ink: color-mix(in srgb, var(--field-stain-band) 55%, #ffffff);
-  background: color-mix(in srgb, var(--field-stain-band) 16%, #0b1220);
-  color: var(--field-ink);
+/* The gel is drawn by script: hold its space so nothing below jumps. */
+.gel-plate {
+  height: 340px;
 }
 
-.hero .field-ther,
-.cluster-labels .field-ther { --field-stain-band: #a78bfa; }
-.hero .field-gene,
-.cluster-labels .field-gene { --field-stain-band: #f472b6; }
-.hero .field-ai,
-.cluster-labels .field-ai { --field-stain-band: #60a5fa; }
-.hero .field-dx,
-.cluster-labels .field-dx { --field-stain-band: #fb923c; }
-.hero .field-micro,
-.cluster-labels .field-micro { --field-stain-band: #facc15; }
-.hero .field-ind,
-.cluster-labels .field-ind { --field-stain-band: #a3e635; }
-.hero .field-tools,
-.cluster-labels .field-tools { --field-stain-band: #22d3ee; }
-.hero .field-other,
-.cluster-labels .field-other { --field-stain-band: #94a3b8; }
-
-.hero .field-chip .dot {
-  background: var(--field-stain-band);
-  box-shadow: 0 0 8px var(--field-stain-band);
+/* The gel is drawn by script: until then, hold its space (plate and key) so
+   nothing below jumps. */
+#field-legend:empty {
+  min-height: 391px;
 }
 
 @media (max-width: 959px) {
-  /* The cells sit in a band above the headline. */
-  .hero-inner {
-    padding-top: 228px;
-  }
-
-  .hero-scrim {
-    inset: 0;
-    width: auto;
-    background: linear-gradient(180deg, transparent 0, transparent 190px, var(--colour-band) 236px);
+  #field-legend:empty {
+    min-height: 291px;
   }
 }
 
-@media (max-width: 640px) {
-  .hero-inner {
-    padding-bottom: var(--space-6);
+@media (max-width: 559px) {
+  #field-legend:empty {
+    min-height: 220px;
+  }
+}
+
+.gel-plate {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  padding: var(--space-3) var(--space-3) 0 0;
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: light-dark(#ece6da, #141412);
+}
+
+.gel-ladder {
+  position: relative;
+  margin: 0 var(--space-2) 34px 0;
+}
+
+.gel-ladder .gel-well {
+  left: auto;
+  right: 0;
+  width: 18px;
+}
+
+.gel-rung {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  margin-top: 14px;
+  padding-right: 26px;
+  color: var(--colour-ink-3);
+  font: 10px/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.gel-rung::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: var(--colour-ink-3);
+}
+
+.gel-lanes {
+  display: flex;
+  gap: 6px;
+}
+
+.gel-lane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--colour-ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+
+.gel-lane:hover,
+.gel-lane:focus-visible {
+  background: light-dark(#17150f0d, #ffffff0d);
+}
+
+.gel-lane:focus-visible {
+  outline: 2px solid var(--colour-ink);
+  outline-offset: 0;
+}
+
+.gel-well {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  right: 4px;
+  display: block;
+  height: 8px;
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: 1px;
+  background: var(--colour-page);
+}
+
+.gel-bands {
+  position: absolute;
+  inset: 22px 4px 34px;
+  transform-origin: top center;
+}
+
+.gel-bands i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--field);
+  opacity: 0.6;
+  transition: opacity var(--dur-3) var(--ease-in-out);
+}
+
+.gel-bands i.is-out {
+  opacity: 0.08;
+}
+
+.gel-lane[aria-pressed="true"] .gel-well {
+  border-color: var(--colour-ink);
+  background: var(--colour-signal);
+}
+
+.gel-lane[aria-pressed="true"] {
+  background: light-dark(#17150f12, #ffffff12);
+}
+
+.gel-lane-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  justify-items: center;
+  padding-bottom: 4px;
+  font: 10px/1.35 var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.gel-lane-name {
+  color: var(--colour-ink);
+  font-weight: var(--weight-medium);
+}
+
+.gel-lane-count {
+  color: var(--colour-ink-3);
+}
+
+/* On a chosen lane's tint, the count needs the darker ink to stay AA. */
+.gel-lane[aria-pressed="true"] .gel-lane-count {
+  color: var(--colour-ink-2);
+}
+
+.gel-lane.is-empty .gel-lane-name {
+  color: var(--colour-ink-3);
+}
+
+.gel-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-4);
+  margin: var(--space-3) 0 0;
+  color: var(--colour-ink-2);
+  font-size: var(--text-xs);
+}
+
+.gel-key div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gel-key dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--colour-ink);
+  font: var(--weight-medium) 10px var(--font-mono);
+}
+
+.gel-key dt::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--field);
+}
+
+.gel-key dd {
+  margin: 0;
+}
+
+.gel-result {
+  min-height: 1.5em;
+  margin-top: var(--space-3);
+  font-size: var(--text-s);
+}
+
+.gel-result .mono {
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 959px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
   }
 
+  .gel-plate {
+    height: 240px;
+  }
+}
+
+@media (max-width: 559px) {
   .hero-pitch {
     font-size: var(--text-m);
   }
 
-  .hero-search .button {
-    padding-inline: var(--space-4);
+  .hero-search {
+    padding-left: var(--space-3);
+  }
+
+  .search-kbd {
+    display: none;
   }
 
   .hero-stats {
-    gap: var(--space-4) var(--space-5);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-stats div {
+    padding-right: var(--space-2);
+  }
+
+  .hero-stats div + div {
+    padding-left: var(--space-3);
   }
 
   .hero-stats dd {
-    font-size: 28px;
-  }
-}
-
-/* ---------- Just funded: a slow, looping strip of the latest rounds ---------- */
-
-.just-funded {
-  padding-block: var(--space-5) var(--space-2);
-}
-
-.just-funded-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-3);
-}
-
-.just-funded-title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-display);
-  font-size: var(--text-l);
-  font-weight: var(--weight-bold);
-}
-
-/* A small live dot, glowing in the signature colours. */
-.pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22d3ee;
-  box-shadow: 0 0 0 0 #22d3ee80;
-  animation: pulse 2.4s var(--ease) infinite;
-}
-
-@keyframes pulse {
-  70% {
-    box-shadow: 0 0 0 8px #22d3ee00;
+    font-size: var(--text-xl);
   }
 
-  100% {
-    box-shadow: 0 0 0 0 #22d3ee00;
-  }
-}
-
-.marquee {
-  overflow: hidden;
-  padding-block: var(--space-2);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  gap: var(--space-3);
-  width: max-content;
-  margin: 0;
-  padding: 0 var(--space-3);
-  list-style: none;
-  animation: marquee 60s linear infinite;
-}
-
-/* Pauses on hover and while a card has keyboard focus. */
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-/* The track holds the cards twice, so moving it by half loops seamlessly. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.funded-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 300px;
-  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
-  border: 1px solid var(--colour-rule);
-  border-radius: 16px;
-  background: var(--colour-surface);
-  transition: transform var(--medium) var(--ease), box-shadow var(--medium) var(--ease), border-color var(--medium) var(--ease);
-}
-
-.funded-card:hover,
-.funded-card:focus-within {
-  border-color: color-mix(in srgb, var(--field) 50%, var(--colour-rule));
-  box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--field) 70%, transparent);
-  transform: translateY(-2px);
-}
-
-.funded-card:focus-within {
-  outline: 2px solid var(--colour-brand);
-  outline-offset: 2px;
-}
-
-.funded-text {
-  display: grid;
-  min-width: 0;
-}
-
-.funded-text .card-link {
-  overflow: hidden;
-  font-weight: var(--weight-semibold);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.funded-date {
-  font-size: var(--text-xs);
-  color: var(--colour-ink-3);
-  white-space: nowrap;
-}
-
-.funded-amount {
-  margin-left: auto;
-  padding-left: var(--space-2);
-  font-family: var(--font-display);
-  font-weight: var(--weight-bold);
-  color: var(--field-ink);
-  white-space: nowrap;
-}
-
-/* The name's link covers the whole card. */
-.card-link {
-  color: var(--colour-ink);
-  text-decoration: none;
-}
-
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.card-link:focus-visible {
-  outline: none;
-}
-
-/* With reduced motion the strip stands still and scrolls sideways by hand; the
-   repeated cards are hidden. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
+  .gel-plate {
+    height: 220px;
   }
 
-  .funded-card[aria-hidden="true"] {
+  .gel-plate {
+    grid-template-columns: 64px 1fr;
+  }
+
+  .gel-lanes {
+    gap: 3px;
+  }
+
+  .gel-rung {
+    padding-right: 20px;
+    font-size: 9px;
+  }
+
+  .gel-rung::after {
+    width: 14px;
+  }
+
+  .gel-lane-label {
+    font-size: 9px;
+  }
+
+  .gel-key {
     display: none;
   }
 }
 
-/* ---------- Toolbar ---------- */
+/* ---------- Just funded: a ledger of the latest rounds ---------- */
 
-/* Field chips and the menus. On wide screens the bar sticks under the header,
-   frosted, once the list scrolls under it. */
+.just-funded {
+  padding-block: var(--space-6) var(--space-2);
+}
+
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--colour-ink);
+}
+
+.ledger-line {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto 48px;
+  align-items: baseline;
+  gap: var(--space-3);
+  position: relative;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--colour-rule);
+}
+
+.ledger-date,
+.ledger-amount,
+.ledger-chance {
+  font: var(--text-s) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledger-date {
+  color: var(--colour-ink-3);
+}
+
+.ledger-name {
+  display: grid;
+  min-width: 0;
+}
+
+.ledger-name a {
+  color: var(--colour-ink);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+/* The whole line is the link's hit area. */
+.ledger-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ledger-line:hover .ledger-name a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ledger-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--colour-ink-3);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ledger-chance {
+  color: var(--colour-signal-ink);
+  font-weight: var(--weight-medium);
+  text-align: right;
+}
+
+@media (max-width: 799px) {
+  .ledger {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 419px) {
+  .ledger-line {
+    grid-template-columns: minmax(0, 1fr) auto 40px;
+  }
+
+  .ledger-date {
+    display: none;
+  }
+}
+
+/* ---------- Toolbar: four quick filters, "More filters", sort ----------
+   Hick's law: four choices in sight, the rest one click away. */
+
 .filter-bar {
   display: grid;
   gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--colour-ink);
+  border-bottom: 1px solid var(--colour-rule);
 }
 
-.filter-bar-sentinel {
-  height: 1px;
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
 }
 
-@media (min-width: 960px) {
-  .filter-bar {
-    position: sticky;
-    top: var(--header-height);
-    z-index: 3;
-    margin-inline: calc(-1 * var(--space-4));
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid transparent;
-    border-radius: 0 0 var(--radius-card) var(--radius-card);
-    background: color-mix(in srgb, var(--colour-page) 82%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
-    transition: background-color var(--medium) var(--ease), box-shadow var(--medium) var(--ease), border-color var(--medium) var(--ease);
-  }
+.filter-row > .quick-filters {
+  flex: 1 1 auto;
+}
 
-  .filter-bar.is-stuck {
-    border-color: var(--colour-rule);
-    border-top-color: transparent;
-    box-shadow: 0 12px 30px -18px light-dark(#0e142440, #000000aa);
-  }
+.more-filters-button[aria-expanded="true"] {
+  border-color: var(--colour-ink);
+  background: var(--colour-subtle);
+}
 
-  .list-head {
-    --filter-bar-stuck-height: var(--filter-bar-height, 0px);
-  }
+.more-filters-button .toggle-count:empty {
+  display: none;
+}
+
+.more-filters-button .toggle-count {
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: var(--radius-control);
+  background: var(--colour-ink);
+  color: var(--colour-page);
+  text-align: center;
+}
+
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort-control .input {
+  width: auto;
+  min-width: 190px;
+}
+
+.more-filters-panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) 0 var(--space-2);
+  border-top: 1px dashed var(--colour-rule);
+  transform-origin: top;
+  animation: menu-in var(--dur-3) var(--ease-out);
+}
+
+.more-filters-group {
+  display: grid;
+  gap: var(--space-2);
 }
 
 .field-chips {
@@ -1387,43 +1897,15 @@ button.field-chip[aria-pressed="true"] .dot {
   gap: var(--space-2);
 }
 
-.field-chips .field-chip {
-  padding: 6px var(--space-3) 6px 10px;
-  font-size: var(--text-s);
-}
-
-/* "All fields": a neutral chip; selected, it takes the brand colour. */
-.field-chip.all-fields {
-  --field: var(--colour-brand);
-  --field-tint: var(--colour-subtle);
-  --field-ink: var(--colour-ink-2);
-  padding-left: var(--space-3);
-}
-
-.field-chip.all-fields[aria-pressed="true"] {
-  background: var(--colour-brand);
-  color: var(--colour-on-brand);
-}
-
-@media (max-width: 640px) {
-  /* One scrolling line of chips on phones. */
-  .field-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--space-4));
-    padding: 2px var(--space-4) var(--space-1);
-    scrollbar-width: none;
-  }
-
-  .field-chips .field-chip {
-    flex: none;
-  }
-}
-
 .toolbar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.toolbar label {
+  display: grid;
+  gap: var(--space-1);
 }
 
 .toolbar .input {
@@ -1432,45 +1914,32 @@ button.field-chip[aria-pressed="true"] .dot {
   text-overflow: ellipsis;
 }
 
-.toolbar-secondary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-}
-
-.toolbar-end {
-  display: flex;
-  gap: var(--space-2);
-}
-
-/* Quick filters: on/off chips under the menus. */
 .quick-filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
+.quick-filters-chips,
+#investor-chip {
+  display: contents;
+}
+
+/* A quick filter: a 2px tag with a hairline; on, it fills with ink. */
 .quick-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
+  position: relative;
+  min-height: 36px;
   padding-inline: var(--space-3);
   border: 1px solid var(--colour-rule-strong);
-  border-radius: var(--radius-pill);
-  background: var(--colour-surface);
-  color: var(--colour-ink-2);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--colour-ink);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
-  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
-}
-
-.quick-filters-chips,
-#investor-chip {
-  display: contents;
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 
 .quick-chip .icon {
@@ -1479,28 +1948,21 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .quick-chip:hover {
-  border-color: var(--colour-ink-3);
-  color: var(--colour-ink);
-}
-
-.quick-chip:active {
-  transform: scale(0.97);
+  border-color: var(--colour-ink);
 }
 
 .quick-chip[aria-pressed="true"] {
-  border-color: var(--colour-brand);
-  background: var(--colour-brand);
-  color: var(--colour-on-brand);
+  border-color: var(--colour-ink);
+  background: var(--colour-ink);
+  color: var(--colour-page);
 }
 
-.quick-chip[aria-pressed="true"]::before {
+/* Bigger hit area than it looks: 44px tall. */
+.quick-chip::after,
+button.field-chip::after {
   content: "";
-  width: 6px;
-  height: 10px;
-  margin: -3px 2px 0 0;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+  position: absolute;
+  inset: -4px 0;
 }
 
 .estimate-note {
@@ -1508,39 +1970,103 @@ button.field-chip[aria-pressed="true"] .dot {
   color: var(--colour-ink-3);
 }
 
+/* The results panel: the count, the filters that are on (each removable),
+   and what you can do with the result. */
+.results-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+}
+
 .result-count {
-  margin-top: var(--space-4);
-  font-size: var(--text-s);
+  font: var(--weight-medium) var(--text-s) var(--font-mono);
+  color: var(--colour-ink);
+}
+
+.active-filters {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.active-filters:empty {
+  display: none;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 6px 0 var(--space-2);
+  border: 1px solid var(--colour-ink);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  font-variant-numeric: tabular-nums;
-  color: var(--colour-ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+
+.filter-tag:hover {
+  background: var(--colour-subtle);
+}
+
+.filter-tag .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.filter-clear {
+  font-size: var(--text-xs);
+}
+
+.toolbar-end {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
 }
 
 @media (max-width: 899px) {
   .toolbar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
-
 }
 
 @media (max-width: 640px) {
-
-  .segmented span {
+  .segmented span,
+  .toolbar-end .toggle > span:not(.toggle-count) {
     display: none;
+  }
+
+  .sort-control {
+    width: 100%;
+  }
+
+  .sort-control .input {
+    flex: 1;
+  }
+
+  .filter-row > .quick-filters {
+    flex-basis: 100%;
   }
 }
 
-/* ---------- Company list ---------- */
+/* ---------- Company table ----------
+   Hairline rows, mono numbers, the whole row opens the company. */
 
-/* Columns: company | field and place | latest round | internship chance | potential | confidence | star */
 .company-list {
-  --list-columns: minmax(0, 1fr) 176px 160px 156px 72px 84px 36px;
+  --list-columns: minmax(0, 1fr) 172px 158px 150px 76px 90px 44px;
   --row-padding: var(--space-4);
-  margin-top: var(--space-2);
+  margin-top: 0;
 }
 
 .company-list.compact {
-  --row-padding: 6px;
+  --row-padding: var(--space-2);
 }
 
 .list-head,
@@ -1548,105 +2074,124 @@ button.field-chip[aria-pressed="true"] .dot {
   display: grid;
   grid-template-columns: var(--list-columns);
   column-gap: var(--space-4);
-  align-items: center;
-  padding-inline: var(--space-4);
+  align-items: start;
+  padding-inline: var(--space-2);
 }
 
-/* Column labels stay in view under the header (and the filter bar) while the list scrolls. */
 .list-head {
   position: sticky;
-  top: calc(var(--header-height) + var(--filter-bar-stuck-height, 0px));
+  top: var(--header-height);
   z-index: 2;
-  margin-bottom: var(--space-1);
-  padding-block: var(--space-2);
-  border: 1px solid transparent;
-  background: color-mix(in srgb, var(--colour-page) 88%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  align-items: stretch;
+  border-bottom: 1px solid var(--colour-ink);
+  background: var(--colour-page);
+}
+
+/* Sortable column heads: 44px tall, an arrow on the sorted one. */
+.sort-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--colour-ink-3);
+  font: var(--weight-medium) 11px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
-.list-head .figure-head {
-  text-align: right;
+.sort-head:hover {
+  color: var(--colour-ink);
 }
 
+.sort-head[aria-pressed="true"] {
+  color: var(--colour-ink);
+}
+
+.sort-head.figure-head {
+  justify-content: flex-end;
+}
+
+.sort-arrow {
+  display: inline-block;
+  width: 1em;
+  color: var(--colour-ink-3);
+  font-size: 12px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.sort-head[aria-pressed="true"] .sort-arrow {
+  color: var(--colour-signal-ink);
+  opacity: 1;
+}
+
+.sort-head:hover .sort-arrow {
+  opacity: 1;
+}
+
+/* Long lists are grouped (by month, field, place or status): a mono label
+   on a hairline, with the group's size. */
 .group-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-2);
-  padding: var(--space-5) var(--space-1) var(--space-2);
-  font-family: var(--font-display);
-  font-size: var(--text-l);
-  font-weight: var(--weight-bold);
+  padding: var(--space-5) var(--space-2) var(--space-2);
+  border-bottom: 1px solid var(--colour-rule);
+  color: var(--colour-ink);
+  font: var(--weight-medium) 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .group-head .count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 24px;
-  height: 22px;
-  padding-inline: 7px;
-  border-radius: var(--radius-pill);
-  background: var(--colour-brand-subtle);
-  color: var(--colour-brand);
-  font-family: var(--font);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  color: var(--colour-ink-3);
+  font-weight: var(--weight-regular);
+}
+
+.group-head .count::before {
+  content: "· ";
 }
 
 .company-rows {
   display: grid;
-  gap: var(--space-2);
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-/* Each company is its own card on the page. On hover it lifts a little, with a
-   soft glow in its field's colour. */
 .company-row {
   position: relative;
   padding-block: var(--row-padding);
-  border: 1px solid var(--colour-rule);
-  border-radius: 16px;
-  background: var(--colour-surface);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--medium) var(--ease), box-shadow var(--medium) var(--ease), border-color var(--medium) var(--ease);
-  /* Rows off screen skip layout and paint until scrolled to. */
+  border-bottom: 1px solid var(--colour-rule);
+  transition: background-color var(--dur-1) var(--ease-out), opacity var(--dur-3) var(--ease-out);
   content-visibility: auto;
-  contain-intrinsic-size: auto 84px;
+  contain-intrinsic-size: auto 96px;
 }
 
 .company-row:hover {
-  z-index: 1;
-  border-color: color-mix(in srgb, var(--field, var(--colour-brand)) 45%, var(--colour-rule));
-  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--field, var(--colour-brand)) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--field, var(--colour-brand)) 16%, transparent);
-  transform: translateY(-2px);
+  background: var(--colour-subtle);
 }
 
-/* After a filter change the first rows arrive one after another. */
-.company-row.is-arriving {
-  animation: row-in 260ms var(--ease) both;
-  animation-delay: calc(var(--stagger, 0) * 18ms);
-}
-
-@keyframes row-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+/* Staging: the row you press stays; the rest dim while it opens. */
+.is-dimming > :not(.is-chosen) {
+  opacity: 0.45;
+  transition: opacity var(--dur-2) var(--ease-out);
 }
 
 .company-cell {
   display: flex;
-  align-items: center;
   gap: var(--space-3);
   min-width: 0;
 }
 
 .company-text {
+  display: grid;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -1656,12 +2201,12 @@ button.field-chip[aria-pressed="true"] .dot {
   line-height: 1.3;
 }
 
-/* The name is the row's link: its ::after stretches over the whole row. */
 .company-open {
   color: var(--colour-ink);
   text-decoration: none;
 }
 
+/* The whole row is the link. */
 .company-open::after {
   content: "";
   position: absolute;
@@ -1674,30 +2219,26 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .company-open:focus-visible::after {
-  outline: 2px solid var(--colour-brand);
+  outline: 2px solid var(--colour-ink);
   outline-offset: -2px;
 }
 
 .company-row:hover .company-open {
-  color: var(--field-ink, var(--colour-brand));
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .company-description {
   overflow: hidden;
+  color: var(--colour-ink-2);
+  font-size: var(--text-s);
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--text-s);
-  color: var(--colour-ink-2);
 }
 
-.compact .company-description {
+.compact .company-description,
+.compact .company-text .specimen {
   display: none;
-}
-
-.compact .monogram {
-  width: 28px;
-  height: 28px;
-  font-size: var(--text-xs);
 }
 
 .cell-stack {
@@ -1720,6 +2261,11 @@ button.field-chip[aria-pressed="true"] .dot {
   color: var(--colour-ink-3);
 }
 
+.round-cell .secondary {
+  font: 12px var(--font-mono);
+  text-transform: uppercase;
+}
+
 .compact .cell-stack {
   display: flex;
   align-items: center;
@@ -1731,13 +2277,12 @@ button.field-chip[aria-pressed="true"] .dot {
   display: none;
 }
 
-/* The website link after a company's name in the list. */
 .row-website {
   display: inline-flex;
   align-items: center;
   margin-left: 6px;
   padding: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   color: var(--colour-ink-3);
   vertical-align: -0.1em;
 }
@@ -1749,37 +2294,37 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .row-website:hover,
 .row-website:focus-visible {
-  color: var(--field-ink, var(--colour-brand));
+  color: var(--colour-ink);
 }
 
-/* Buttons inside a row sit above the stretched link. */
+/* Controls inside a row sit above the row's link. */
 .company-row button:not(.company-open),
 .company-row a:not(.company-open) {
   position: relative;
   z-index: 1;
 }
 
-/* Shortlist star: quiet until the row is hovered or focused, or the company is starred. */
+/* The star: 44 × 44 to hit. */
 .star-button {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
+  margin: -10px -6px 0 0;
   padding: 0;
   border: 0;
   border-radius: var(--radius-control);
   background: none;
   color: var(--colour-ink-3);
-  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), opacity var(--fast) var(--ease), transform var(--fast) var(--ease);
+  transition: color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 
 .star-button:hover {
   color: var(--colour-ink);
-  background: var(--colour-subtle);
 }
 
 .star-button[aria-pressed="true"] {
-  color: var(--colour-brand);
+  color: var(--colour-signal-ink);
 }
 
 .star-button .icon {
@@ -1791,49 +2336,30 @@ button.field-chip[aria-pressed="true"] .dot {
   fill: currentColor;
 }
 
-@media (hover: hover) {
-  .company-row .star-button[aria-pressed="false"] {
-    opacity: 0.35;
-  }
-
-  .company-row:hover .star-button,
-  .company-row:focus-within .star-button {
-    opacity: 1;
-  }
-}
-
 .mobile-label {
   display: none;
 }
 
-/* Figures */
 .figure-cell {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 .figure-value {
-  font-family: var(--font-display);
-  font-size: var(--text-m);
-  font-weight: var(--weight-bold);
+  font: var(--weight-medium) var(--text-m) var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .figure-value.main {
   font-size: var(--text-xl);
   line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
-/* The internship figure, the number that matters most, in the signature gradient. */
-.why-button.figure-value.main,
-.stat.main .stat-value {
-  background: var(--gradient-figure);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.why-button.figure-value.main {
+  color: var(--colour-signal-ink);
 }
 
-/* "35%  25–45%  ▂▄▆": the figure, its likely range and the confidence level. */
 .figure-line {
   display: flex;
   align-items: baseline;
@@ -1842,9 +2368,8 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .figure-range {
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
   color: var(--colour-ink-3);
+  font: 11px var(--font-mono);
   white-space: nowrap;
 }
 
@@ -1855,18 +2380,18 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .confidence-marker .on {
-  fill: var(--colour-data);
+  fill: var(--colour-ink-2);
 }
 
 .confidence-marker .off {
   fill: var(--colour-data-track);
 }
 
-/* Slim 0–100 bar under each figure. */
+/* Bars: a 3px hairline scale. Internship in the signal; the rest in ink. */
 .figure-bar {
   display: block;
   width: 100%;
-  height: 5px;
+  height: 3px;
   margin-top: 6px;
   overflow: visible;
 }
@@ -1876,47 +2401,19 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .bar-value {
-  fill: var(--colour-data);
-  transform-box: fill-box;
-  transform-origin: left;
-  transition: transform 450ms var(--ease);
+  fill: var(--colour-ink-3);
 }
 
-/* Internship: the signature gradient. Potential and confidence: their own colours. */
 .figure-bar.brand .bar-value {
-  fill: url("#figure-gradient");
+  fill: var(--colour-signal);
 }
 
 .figure-bar.potential .bar-value {
-  fill: var(--colour-potential);
+  fill: var(--colour-ink);
 }
 
 .figure-bar.confidence .bar-value {
-  fill: var(--colour-confidence);
-}
-
-/* In the company list, bars fill from zero when their row first scrolls into view. */
-#company-list .company-row:not(.is-seen) .bar-value {
-  transform: scaleX(0);
-}
-
-.svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
-.gradient-stop-a {
-  stop-color: light-dark(#0e7490, #22d3ee);
-}
-
-.gradient-stop-b {
-  stop-color: light-dark(#6d28d9, #a78bfa);
-}
-
-.gradient-stop-c {
-  stop-color: light-dark(#be185d, #f472b6);
+  fill: var(--colour-ink-3);
 }
 
 .compact .figure-bar {
@@ -1927,7 +2424,6 @@ button.field-chip[aria-pressed="true"] .dot {
   font-size: var(--text-l);
 }
 
-/* On wide screens the three figures are columns of the row; on phones, one line. */
 .figures {
   display: contents;
 }
@@ -1940,46 +2436,45 @@ button.field-chip[aria-pressed="true"] .dot {
   cursor: help;
 }
 
-/* Loading: grey rows in place of the list until the data is in. */
-.skeleton-rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.why-button::after {
+  content: "";
+  position: absolute;
+  inset: -9px -2px;
 }
 
+/* Skeletons only if the list takes more than 400 ms (sooner, they flicker). */
 .skeleton-rows {
   display: grid;
-  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: appear 1ms 400ms both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
 }
 
 .skeleton-row {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) 160px 120px;
+  grid-template-columns: minmax(0, 1fr) 160px 120px;
   gap: var(--space-4);
   align-items: center;
-  padding: var(--space-4);
-  border: 1px solid var(--colour-rule);
-  border-radius: 16px;
-  background: var(--colour-surface);
+  padding: var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--colour-rule);
 }
 
 .skeleton {
   display: block;
-  height: 12px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--colour-subtle) 25%, color-mix(in srgb, var(--colour-brand) 10%, var(--colour-subtle)) 50%, var(--colour-subtle) 75%) 0 0 / 300% 100%;
-  animation: shimmer 1.4s linear infinite;
-}
-
-@keyframes shimmer {
-  to {
-    background-position: -150% 0;
-  }
+  height: 10px;
+  border-radius: 1px;
+  background: var(--colour-subtle);
 }
 
 .skeleton.monogram-shape {
-  height: 36px;
-  border-radius: var(--radius-control);
+  display: none;
 }
 
 .skeleton.short {
@@ -1987,77 +2482,85 @@ button.field-chip[aria-pressed="true"] .dot {
   justify-self: end;
 }
 
+/* Empty: a gel with nothing in the lane. */
 .empty-state {
   display: grid;
   justify-items: center;
   gap: var(--space-2);
   padding: var(--space-7) var(--space-4) var(--space-8);
-  border: 1px dashed var(--colour-rule-strong);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  border-bottom: 1px solid var(--colour-rule);
   text-align: center;
   color: var(--colour-ink-2);
 }
 
-/* A lonely cell, drifting gently (still with reduced motion). */
-.empty-cell {
-  width: 160px;
-  height: 120px;
-  margin-bottom: var(--space-2);
-  overflow: visible;
+.empty-state.not-found {
+  justify-items: start;
+  max-width: 560px;
+  padding-inline: 0;
+  border-bottom: 0;
+  text-align: left;
 }
 
-.empty-cell-halo {
-  fill: color-mix(in srgb, var(--field-ther) 14%, transparent);
+.empty-state.not-found h1,
+.empty-state h3 {
+  color: var(--colour-ink);
 }
 
-.empty-cell-membrane {
-  fill: color-mix(in srgb, var(--field-ther) 10%, var(--colour-surface));
-  stroke: url("#ring-gradient");
-  stroke-width: 3;
-  animation: wobble 6s ease-in-out infinite alternate;
-  transform-origin: 80px 60px;
+.empty-state.not-found h1 {
+  font-size: var(--text-3xl);
 }
 
-.empty-cell-nucleus {
-  fill: var(--field-tools);
-  filter: drop-shadow(0 0 8px var(--field-tools));
+.empty-state.is-error .empty-gel-band {
+  stroke: var(--colour-signal-ink);
 }
 
-.empty-cell-dot {
-  fill: var(--field-gene);
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
-.empty-cell-dot.faint {
-  fill: var(--colour-rule-strong);
+.empty-gel {
+  width: 120px;
+  height: 80px;
+  margin-bottom: var(--space-3);
 }
 
-@keyframes wobble {
-  to {
-    transform: scale(1.04, 0.97);
-  }
+.empty-gel-plate {
+  fill: light-dark(#ece6da, #141412);
+  stroke: var(--colour-rule-strong);
 }
 
-.empty-icon {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--colour-brand-subtle);
-  color: var(--colour-brand);
+.empty-gel-well {
+  fill: var(--colour-page);
+  stroke: var(--colour-rule-strong);
 }
 
-.empty-icon .icon {
-  width: 26px;
-  height: 26px;
+.empty-gel-well.is-chosen {
+  fill: var(--colour-signal);
+  stroke: var(--colour-ink);
+}
+
+.empty-gel-band {
+  stroke: var(--colour-ink-3);
+  stroke-width: 2;
+  opacity: 0.5;
+}
+
+.empty-gel-lane {
+  stroke: var(--colour-ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
 }
 
 .empty-state h3 {
-  font-family: var(--font-display);
-  font-size: var(--text-l);
   color: var(--colour-ink);
+  font-size: var(--text-l);
+}
+
+.empty-state p {
+  max-width: 44ch;
 }
 
 .empty-state .button {
@@ -2066,7 +2569,7 @@ button.field-chip[aria-pressed="true"] .dot {
 
 @media (max-width: 1079px) {
   .company-list {
-    --list-columns: minmax(0, 1fr) 168px 148px 64px 80px 36px;
+    --list-columns: minmax(0, 1fr) 160px 140px 64px 84px 44px;
   }
 
   .round-cell,
@@ -2075,32 +2578,30 @@ button.field-chip[aria-pressed="true"] .dot {
   }
 }
 
-/* Phones: each company becomes a short block; figures sit in a row underneath. */
+/* Phones: each company is a short block; figures sit in a row underneath. */
 @media (max-width: 719px) {
   .list-head {
     display: none;
   }
 
   .company-row {
-    contain-intrinsic-size: auto 180px;
-    grid-template-columns: minmax(0, 1fr) 36px;
+    contain-intrinsic-size: auto 190px;
+    grid-template-columns: minmax(0, 1fr) 44px;
     grid-template-areas:
       "company star"
       "place place"
       "figures figures";
     row-gap: var(--space-2);
-    align-items: start;
-    padding-inline: var(--space-3);
+    padding-inline: 0;
   }
 
   .company-cell {
     grid-area: company;
-    align-items: flex-start;
   }
 
   .company-description {
-    white-space: normal;
     display: -webkit-box;
+    white-space: normal;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
   }
@@ -2115,24 +2616,16 @@ button.field-chip[aria-pressed="true"] .dot {
     flex-wrap: wrap;
     align-items: center;
     gap: 0 var(--space-3);
-    padding-left: 48px;
   }
 
   .figures {
     grid-area: figures;
     display: flex;
     gap: var(--space-2) var(--space-5);
-    padding-left: 48px;
-  }
-
-  .compact .figures,
-  .compact .place-cell {
-    padding-left: 40px;
   }
 
   .star-cell {
     grid-area: star;
-    margin-top: -6px;
   }
 
   .figure-cell {
@@ -2151,9 +2644,10 @@ button.field-chip[aria-pressed="true"] .dot {
 
   .mobile-label {
     display: block;
-    font-size: var(--text-xs);
-    font-weight: var(--weight-regular);
     color: var(--colour-ink-3);
+    font: 10px var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .compact .mobile-label {
@@ -2161,11 +2655,11 @@ button.field-chip[aria-pressed="true"] .dot {
   }
 
   .group-head {
-    padding-inline: var(--space-1);
+    padding-inline: 0;
   }
 
   .skeleton-row {
-    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .skeleton-row .skeleton.line:not(.long) {
@@ -2223,10 +2717,8 @@ button.field-chip[aria-pressed="true"] .dot {
   width: 44px;
   height: 44px;
   border: 1px solid var(--colour-rule-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--colour-surface) 85%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   color: var(--colour-ink);
   box-shadow: var(--shadow-card);
   cursor: pointer;
@@ -2257,124 +2749,53 @@ button.field-chip[aria-pressed="true"] .dot {
   stroke-linejoin: round;
 }
 
-/* ---------- Fields page chart ---------- */
+/* ---------- Fields page figure ---------- */
 
-/* Bubbles on an ink panel, in both themes: the stains glow best on dark. */
-.field-chart {
+/* The gel again, taller and full width, with lanes that are links. */
+.gel-wide {
   margin: 0 0 var(--space-7);
 }
 
-.field-chart-stage {
-  position: relative;
-  height: clamp(340px, 44vw, 560px);
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background:
-    radial-gradient(80% 70% at 50% 40%, var(--colour-band-2), var(--colour-band) 75%);
-  border: 1px solid light-dark(transparent, var(--colour-rule));
-  box-shadow: var(--shadow-card);
+.gel-wide .gel-plate {
+  height: clamp(320px, 34vw, 460px);
 }
 
-.field-chart-stage canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.cluster-labels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.cluster-label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #0b1220cc;
-  color: var(--field-stain-band, #eef1fb);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  white-space: nowrap;
-  transition: opacity var(--medium) var(--ease);
-}
-
-.cluster-label.is-dimmed {
-  opacity: 0.3;
-}
-
-.field-chart figcaption {
+.gel-wide .figure-caption {
   margin-top: var(--space-3);
-  font-size: var(--text-s);
-  color: var(--colour-ink-3);
 }
 
-.field-chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-  padding: 0;
-  list-style: none;
-}
-
-.field-chart-legend .field-chip {
+a.gel-lane {
+  color: inherit;
   text-decoration: none;
-}
-
-@media (max-width: 640px) {
-  .field-chart-stage {
-    height: 560px;
-  }
 }
 
 /* ---------- Company page ---------- */
 
-/* A band of the company's field colour behind the header, with a faint
-   pattern of cells that fades out towards the text. */
+/* The header: a specimen tile, the name and tags, the actions, then the readout.
+   No band of colour: a hairline closes it, as on a journal's title page. */
 .company-band {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: var(--space-5) var(--space-7);
+  padding-block: var(--space-5) var(--space-6);
   border-bottom: 1px solid var(--colour-rule);
-  background:
-    radial-gradient(60% 90% at 88% 0%, color-mix(in srgb, var(--field) 30%, transparent), transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--field) 18%, var(--colour-page)), var(--colour-page) 96%);
-}
-
-.company-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--field) 55%, transparent) 0 3px, transparent 4px) 0 0 / 46px 46px,
-    radial-gradient(circle, color-mix(in srgb, var(--field) 35%, transparent) 0 6px, transparent 7px) 23px 23px / 46px 46px;
-  opacity: 0.35;
-  -webkit-mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
-  mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
-  pointer-events: none;
-}
-
-.company-band .monogram.large {
-  box-shadow: 0 10px 34px -8px color-mix(in srgb, var(--field) 70%, transparent);
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  margin-bottom: var(--space-5);
+  min-height: 44px;
+  margin-bottom: var(--space-3);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
+  color: var(--colour-ink-2);
   text-decoration: none;
 }
 
+.back-link:hover {
+  color: var(--colour-ink);
+}
+
 .back-link .icon {
-  transition: transform var(--fast) var(--ease);
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .back-link:hover .icon {
@@ -2382,18 +2803,48 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .company-head {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
   gap: var(--space-5);
 }
 
-.company-title {
-  flex: 1;
-  min-width: 0;
+/* The specimen tile: the stained monogram over its label, in a ruled frame.
+   It tilts up to 4 degrees under a fine pointer (motion.js setupTilt). */
+.specimen-tile {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  display: grid;
+  gap: var(--space-2);
+  width: 132px;
+  padding: var(--space-2);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  transform: perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+.specimen-tile.is-tilting {
+  transition-duration: var(--dur-1);
+}
+
+.specimen-tile .monogram.large {
+  width: 100%;
+  height: 76px;
+  font-size: var(--text-2xl);
+}
+
+.specimen-tile .specimen {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 10.5px;
 }
 
 .company-title h1 {
   font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -2407,11 +2858,18 @@ button.field-chip[aria-pressed="true"] .dot {
   color: var(--colour-ink-2);
 }
 
+.company-tags span:not(.field-chip, .dot, .new-badge) + span::before {
+  content: "·";
+  margin-right: var(--space-2);
+  color: var(--colour-ink-3);
+}
+
 .company-updated {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-size: var(--text-xs);
   color: var(--colour-ink-3);
 }
@@ -2421,12 +2879,12 @@ button.field-chip[aria-pressed="true"] .dot {
   height: 13px;
 }
 
-/* Website, Careers and LinkedIn under the company name. */
+/* Website, Careers and LinkedIn: plain underlined links with an icon. */
 .company-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+  gap: 0 var(--space-4);
+  margin-top: var(--space-2);
   padding: 0;
   list-style: none;
 }
@@ -2435,49 +2893,38 @@ button.field-chip[aria-pressed="true"] .dot {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--colour-rule-strong);
-  border-radius: var(--radius-pill);
-  background: var(--colour-surface);
+  min-height: 44px;
   color: var(--colour-ink);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
-  text-decoration: none;
-  transition: border-color var(--fast) var(--ease), box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
+  text-decoration: underline;
+  text-decoration-color: var(--colour-rule-strong);
+  text-underline-offset: 3px;
+}
+
+.link-chip:hover {
+  text-decoration-color: currentColor;
 }
 
 .link-chip .icon {
   width: 15px;
   height: 15px;
-  color: var(--field-ink, var(--colour-brand));
-}
-
-.link-chip:hover {
-  border-color: var(--field-ink, var(--colour-brand));
-  box-shadow: var(--glow-brand);
-}
-
-.link-chip:active {
-  transform: scale(0.97);
-}
-
-.company-tags span:not(.field-chip, .dot, .new-badge) + span::before {
-  content: "·";
-  margin-right: var(--space-2);
   color: var(--colour-ink-3);
 }
 
 .star-button.labelled {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   flex: none;
   width: auto;
   gap: var(--space-2);
   height: var(--control-height);
+  min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--colour-rule-strong);
-  background: var(--colour-surface);
+  border: 1px solid var(--colour-ink);
+  border-radius: var(--radius-control);
+  background: transparent;
   font-size: var(--text-s);
   font-weight: var(--weight-semibold);
   color: var(--colour-ink);
@@ -2488,118 +2935,80 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .star-button.labelled[aria-pressed="true"] {
-  border-color: var(--colour-brand);
-  background: var(--colour-brand-subtle);
-  color: var(--colour-brand);
+  background: var(--colour-ink);
+  color: var(--colour-page);
 }
 
 .star-button.labelled[aria-pressed="true"] .icon {
-  color: inherit;
+  color: var(--colour-signal);
+  fill: var(--colour-signal);
 }
 
-/* The three key figures: a ring and the number beside it. */
-.stats {
+/* The readout: three figures between two rules, divided by hairlines. */
+.readout {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
-  gap: var(--space-3);
   margin-top: var(--space-6);
+  border-block: 1px solid var(--colour-ink);
+  border-top-width: 2px;
 }
 
-.stat {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--colour-surface) 88%, transparent);
-  box-shadow: var(--shadow-card);
+.readout-cell {
+  padding: var(--space-3) var(--space-4) var(--space-4);
 }
 
-.stat-text {
-  min-width: 0;
+.readout-cell:first-child {
+  padding-left: 0;
 }
 
-.stat-label {
-  font-size: var(--text-s);
-  font-weight: var(--weight-semibold);
-  color: var(--colour-ink-2);
+.readout-cell + .readout-cell {
+  border-left: 1px solid var(--colour-rule);
 }
 
-.stat-value {
-  margin-top: var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-bold);
+.readout-cell dt {
+  color: var(--colour-ink-3);
+  font: var(--weight-medium) 11px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.readout-cell dd {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.readout-value {
+  font: var(--weight-medium) var(--text-3xl)/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
-  line-height: 1;
 }
 
-.stat-caption {
+.readout-value small {
+  margin-left: 2px;
+  font-size: var(--text-s);
+  letter-spacing: 0;
+  color: var(--colour-ink-3);
+}
+
+.readout-cell.main .readout-value {
+  font-size: calc(var(--text-3xl) * 1.35);
+  color: var(--colour-signal-ink);
+}
+
+.readout-caption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-2);
   font-size: var(--text-s);
   color: var(--colour-ink-3);
 }
 
-.ring {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  transform: rotate(-90deg);
-}
-
-.stat.main .ring {
-  width: 88px;
-  height: 88px;
-}
-
-.ring circle {
-  fill: none;
-  stroke-width: 5;
-}
-
-.stat.main .ring circle {
-  stroke-width: 5.5;
-}
-
-.ring-track {
-  stroke: var(--colour-data-track);
-}
-
-.ring-value {
-  stroke-linecap: round;
-  stroke-dasharray: 100 100;
-  stroke-dashoffset: var(--ring-offset);
-  animation: ring-fill 600ms var(--ease) 80ms backwards;
-}
-
-.ring-brand .ring-value {
-  stroke: url(#ring-gradient);
-}
-
-.ring-potential .ring-value {
-  stroke: var(--colour-potential);
-}
-
-.ring-confidence .ring-value {
-  stroke: var(--colour-confidence);
-}
-
-@keyframes ring-fill {
-  from {
-    stroke-dashoffset: 100;
-  }
-}
-
-/* The "why" rows slide in one after another when the estimates come into view. */
+/* The "why" rows rise one after another when the estimates come into view. */
 .estimates-panel.is-seen .points > div {
-  animation: why-in var(--slow) var(--ease) backwards;
-  animation-delay: calc(var(--why-index, 0) * 40ms);
+  animation: why-in var(--dur-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--why-index, 0) * 30ms);
 }
 
 .points > div:nth-child(2) { --why-index: 1; }
@@ -2612,13 +3021,14 @@ button.field-chip[aria-pressed="true"] .dot {
 @keyframes why-in {
   from {
     opacity: 0;
-    transform: translateX(-8px);
+    transform: translateY(4px);
   }
 }
 
-/* List to company page: the monogram and the name glide between the two. */
-.company-band .monogram.large {
+/* List to company page: the specimen label and the name glide between the two. */
+.company-band .specimen-tile .specimen {
   view-transition-name: company-mark;
+  width: fit-content;
 }
 
 .company-band h1 {
@@ -2628,16 +3038,17 @@ button.field-chip[aria-pressed="true"] .dot {
 
 ::view-transition-group(company-mark),
 ::view-transition-group(company-name) {
-  animation-duration: var(--slow);
-  animation-timing-function: var(--ease);
+  animation-duration: var(--dur-4);
+  animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 200ms;
+  animation-duration: var(--dur-3);
 }
 
-/* Sections: About and Funding/People side by side, then Estimates and the email. */
+/* Sections: numbered like a paper's, each opened by a rule, no boxes.
+   About beside Funding and People, then Estimates and the email. */
 .company-sections {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -2646,16 +3057,28 @@ button.field-chip[aria-pressed="true"] .dot {
     "about people"
     "estimates estimates"
     "email email";
-  gap: var(--space-4);
+  gap: var(--space-6) var(--space-7);
   margin-top: var(--space-6);
   align-items: start;
+  counter-reset: section;
 }
 
 .panel {
-  padding: var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--colour-ink);
+}
+
+.company-sections .panel {
+  counter-increment: section;
+}
+
+.company-sections .panel > .section-title::before,
+.company-sections .panel > * > .section-title::before {
+  content: counter(section, decimal-leading-zero);
+  margin-right: var(--space-3);
+  color: var(--colour-ink-3);
+  font: var(--weight-medium) var(--text-s)/1 var(--font-mono);
+  vertical-align: 0.15em;
 }
 
 .panel.about {
@@ -2681,19 +3104,21 @@ button.field-chip[aria-pressed="true"] .dot {
 .panel .section-title {
   margin-bottom: var(--space-4);
   font-size: var(--text-l);
+  font-weight: var(--weight-semibold);
 }
 
 .notice {
   margin-bottom: var(--space-4);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--field-dx) 14%, var(--colour-surface));
-  color: var(--field-dx-ink);
+  border-left: 2px solid var(--stain-dx);
+  background: var(--colour-subtle);
+  color: var(--colour-ink);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
 }
 
 .about-description {
+  max-width: 62ch;
   margin-bottom: var(--space-4);
   font-size: var(--text-l);
   line-height: 1.5;
@@ -2717,6 +3142,11 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .facts dt {
   color: var(--colour-ink-3);
+}
+
+/* A fact's note sits far enough below it that stacked links are 24px+ apart. */
+.facts dd .fact-note {
+  margin-top: var(--space-2);
 }
 
 .fact-note {
@@ -2767,7 +3197,8 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .points dd {
-  font-weight: var(--weight-semibold);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -2784,7 +3215,7 @@ button.field-chip[aria-pressed="true"] .dot {
 .check-mark {
   width: 14px;
   height: 14px;
-  color: var(--colour-brand);
+  color: var(--colour-ink);
 }
 
 .inputs .unknown,
@@ -2792,41 +3223,56 @@ button.field-chip[aria-pressed="true"] .dot {
   color: var(--colour-ink-3);
 }
 
+/* Fitts: on a phone the two things you came to do sit under your thumb. */
+.action-bar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4) calc(var(--space-2) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--colour-ink);
+    background: var(--colour-page);
+  }
+
+  .action-bar > * {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .view:has(.action-bar) {
+    padding-bottom: 72px;
+  }
+
+  body:has(.view:not([hidden]) .action-bar) .back-to-top {
+    bottom: 84px;
+  }
+
+  .company-head .company-actions .star-button,
+  .programme-actions .save-button.labelled {
+    display: none;
+  }
+
+  .action-bar .save-button.labelled {
+    justify-content: center;
+    padding-inline: var(--space-2);
+    border: 1px solid var(--colour-ink);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .action-bar:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Write my email */
-.email-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: var(--space-6);
-  align-items: start;
-}
-
-.who-to-email {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--colour-rule);
-}
-
-.who-to-email .fact-note {
-  display: block;
-  margin-top: var(--space-2);
-}
-
-.contact-people {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contact-people li {
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--colour-subtle);
-  font-size: var(--text-s);
-  font-weight: var(--weight-medium);
-}
 
 .contact-links {
   display: grid;
@@ -2850,90 +3296,10 @@ button.field-chip[aria-pressed="true"] .dot {
   color: var(--colour-ink-3);
 }
 
-.contact-links .contact-missing {
-  color: var(--colour-ink-3);
-}
-
-.offer-picker {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.offer-picker legend {
-  margin-bottom: var(--space-2);
-  padding: 0;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--colour-ink-2);
-}
-
-.offer-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.offer-option {
-  position: relative;
-}
-
-.offer-option input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-}
-
-.offer-option span {
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--colour-rule-strong);
-  border-radius: var(--radius-control);
-  background: var(--colour-surface);
-  font-size: var(--text-s);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
-}
-
-.offer-option span:hover {
-  border-color: var(--colour-ink-3);
-}
-
-.offer-option input:checked + span {
-  border-color: var(--colour-brand);
-  background: var(--colour-brand-subtle);
-  color: var(--colour-brand-strong);
-  font-weight: var(--weight-semibold);
-}
-
-.offer-option input:focus-visible + span {
-  outline: 2px solid var(--colour-brand);
-  outline-offset: 2px;
-}
-
-.hook-field {
-  margin-top: var(--space-3);
-}
-
-.hook-field .fact-note {
-  font-weight: var(--weight-regular);
-}
-
 .word-count {
   font-size: var(--text-xs);
   color: var(--colour-ink-3);
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 899px) {
-  .email-layout {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-  }
 }
 
 .tips {
@@ -2944,27 +3310,6 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .tips li + li {
   margin-top: var(--space-1);
-}
-
-.sender-fields {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-.sender-field {
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--colour-ink-2);
-}
-
-.sender-field .input {
-  width: 100%;
-  min-width: 0;
-  font-weight: var(--weight-regular);
 }
 
 .email-draft {
@@ -3007,70 +3352,50 @@ button.field-chip[aria-pressed="true"] .dot {
 
 @media (max-width: 640px) {
   .company-head {
-    flex-wrap: wrap;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-4);
   }
 
-  .monogram.large {
-    width: 56px;
-    height: 56px;
-    font-size: var(--text-xl);
+  .specimen-tile {
+    width: 96px;
   }
 
-  .company-title {
-    flex-basis: calc(100% - 72px);
+  .specimen-tile .monogram.large {
+    height: 56px;
+    font-size: var(--text-xl);
   }
 
   .company-title h1 {
     font-size: var(--text-2xl);
   }
 
-  .company-actions {
-    margin-left: 72px;
+  .company-head .company-actions {
+    grid-column: 1 / -1;
     align-items: flex-start;
   }
 
-  .stats {
+  .readout {
     grid-template-columns: 1fr 1fr;
   }
 
-  .stat.main {
+  .readout-cell.main {
     grid-column: 1 / -1;
+    padding-inline: 0;
+    border-bottom: 1px solid var(--colour-rule);
   }
 
-  .stat {
-    padding: var(--space-3) var(--space-4);
+  .readout-cell.main + .readout-cell {
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .stat-value {
+  .readout-value {
     font-size: var(--text-2xl);
-  }
-
-  .stat {
-    gap: var(--space-3);
-  }
-
-  .stat:not(.main) .ring {
-    width: 44px;
-    height: 44px;
-  }
-
-  .stat.main .ring {
-    width: 72px;
-    height: 72px;
-  }
-
-  .panel {
-    padding: var(--space-4);
   }
 
   .facts > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-  }
-
-  .sender-fields {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3154,30 +3479,6 @@ button.field-chip[aria-pressed="true"] .dot {
   display: block;
   position: relative;
   margin-top: 2px;
-}
-
-.nav-count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  margin-left: 6px;
-  padding-inline: 5px;
-  border-radius: var(--radius-pill);
-  background: var(--colour-subtle);
-  color: var(--colour-ink-2);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.site-nav .nav-count {
-  background: #ffffff1a;
-  color: var(--colour-on-band);
-}
-
-.site-nav a[aria-current="page"] .nav-count {
-  background: #67e8f9;
-  color: #04121a;
 }
 
 /* On a company page, next to Shortlist. */
@@ -3417,10 +3718,8 @@ button.field-chip[aria-pressed="true"] .dot {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-rule);
 }
 
 .investor-card[hidden] {
@@ -3482,7 +3781,7 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .investor-card .text-link {
   margin-top: auto;
-  padding-top: var(--space-1);
+  margin-bottom: -6px;
   align-self: flex-start;
 }
 
@@ -3535,18 +3834,14 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .table-scroll {
   overflow-x: auto;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  border-top: 2px solid var(--colour-ink);
+  border-bottom: 1px solid var(--colour-ink);
 }
 
 .field-group {
   margin-top: var(--space-5);
-  padding: var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-ink);
 }
 
 .field-group-head {
@@ -3775,7 +4070,7 @@ button.field-chip[aria-pressed="true"] .dot {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  border-top: 1px solid var(--colour-rule);
+  border-top: 1px solid var(--colour-ink);
   padding-block: var(--space-6) var(--space-7);
   font-size: var(--text-s);
   color: var(--colour-ink-3);
@@ -3783,6 +4078,48 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .footer-inner p {
   max-width: 80ch;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.footer-cols ul {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--colour-ink-2);
+}
+
+.footer-cols a:hover {
+  color: var(--colour-ink);
+}
+
+@media (max-width: 559px) {
+  .footer-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-cols a {
+    min-height: 44px;
+  }
+}
+
+/* Small mono labels: section kickers, table heads, specimen IDs. */
+.label {
+  color: var(--colour-ink-3);
+  font: var(--weight-medium) 11px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .footer-inner p + p {
@@ -3811,22 +4148,6 @@ button.field-chip[aria-pressed="true"] .dot {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--colour-brand);
-}
-
-.site-nav .nav-long {
-  display: inline;
-}
-
-@media (max-width: 1023px) {
-  .site-nav .nav-long {
-    display: none;
-  }
-}
-
-@media (max-width: 559px) {
-  .site-nav .nav-fields {
-    display: none;
-  }
 }
 
 .crosslink {
@@ -4018,9 +4339,7 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .programme-rows.card-list {
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  border-top: 1px solid var(--colour-ink);
 }
 
 .programme-row {
@@ -4213,7 +4532,7 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .timeline:focus-visible {
-  outline: 2px solid var(--colour-brand);
+  outline: 2px solid var(--colour-ink);
   outline-offset: 2px;
 }
 
@@ -4326,7 +4645,7 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .tl-cell.in-window.is-open-ended::before {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--colour-brand) 55%, var(--colour-surface)), transparent);
+  background: color-mix(in srgb, var(--colour-brand) 25%, var(--colour-surface));
 }
 
 .tl-cell.in-window.is-expected::before {
@@ -4382,7 +4701,7 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .tl-swatch.is-open-ended {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--colour-brand) 55%, var(--colour-surface)), transparent);
+  background: color-mix(in srgb, var(--colour-brand) 25%, var(--colour-surface));
 }
 
 .tl-swatch.is-expected {
@@ -4440,10 +4759,8 @@ button.field-chip[aria-pressed="true"] .dot {
   align-items: center;
   gap: var(--space-2) var(--space-4);
   margin-top: var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-ink);
 }
 
 .deadline-panel.tone-closing {
@@ -4530,28 +4847,37 @@ button.field-chip[aria-pressed="true"] .dot {
   display: grid;
   gap: var(--space-5);
   padding-block: var(--space-6) var(--space-8);
+  counter-reset: section;
+}
+
+.company-body > .detail-section {
+  counter-increment: section;
+}
+
+.company-body > .detail-section > .detail-title::before {
+  content: counter(section, decimal-leading-zero);
+  margin-right: var(--space-1);
+  color: var(--colour-ink-3);
+  font: var(--weight-medium) var(--text-s)/1 var(--font-mono);
 }
 
 .detail-section {
-  padding: var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-ink);
 }
 
 .detail-title {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-2);
   margin-bottom: var(--space-3);
   font-family: var(--font-display);
   font-size: var(--text-l);
+  font-weight: var(--weight-semibold);
 }
 
 .detail-title .icon {
-  width: 18px;
-  height: 18px;
-  color: var(--colour-brand);
+  display: none;
 }
 
 .detail-lead {
@@ -4646,7 +4972,7 @@ button.field-chip[aria-pressed="true"] .dot {
   }
 
   .detail-section {
-    padding: var(--space-4);
+    padding: var(--space-4) 0;
   }
 
   .facts > div {
@@ -4829,10 +5155,8 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .guide-month {
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-control);
-  background: var(--colour-surface);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--colour-rule);
 }
 
 .guide-body .guide-month h3 {
@@ -4930,7 +5254,7 @@ button.field-chip[aria-pressed="true"] .dot {
   border-radius: var(--radius-card);
   background: var(--colour-surface);
   color: var(--colour-ink);
-  box-shadow: 0 24px 60px -20px #0b122099;
+  box-shadow: var(--shadow-sheet);
 }
 
 .sheet::backdrop {
@@ -5253,91 +5577,6 @@ button.field-chip[aria-pressed="true"] .dot {
   }
 }
 
-/* ---------- Mobile menu ---------- */
-
-.nav-toggle {
-  display: none;
-}
-
-.nav-toggle .icon-close,
-.nav-toggle[aria-expanded="true"] .icon-menu {
-  display: none;
-}
-
-.nav-toggle[aria-expanded="true"] .icon-close {
-  display: block;
-}
-
-/* Below 1200px the links fold into a menu under the header. */
-@media (max-width: 1199px) {
-  .nav-toggle {
-    display: inline-grid;
-  }
-
-  .header-inner {
-    gap: var(--space-1);
-  }
-
-  .site-nav {
-    display: none;
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 0;
-    padding: var(--space-2) var(--space-4) var(--space-4);
-    border-bottom: 1px solid #ffffff14;
-    background: var(--colour-band);
-    box-shadow: 0 20px 40px -20px #000c;
-  }
-
-  .site-nav.is-open {
-    display: flex;
-  }
-
-  .site-nav a,
-  .site-nav .nav-fields,
-  .site-nav .nav-method {
-    display: flex;
-    height: 44px;
-    padding-inline: var(--space-3);
-    font-size: var(--text-m);
-  }
-
-  .site-nav .nav-long {
-    display: inline;
-  }
-
-  .site-nav .nav-count {
-    display: inline-block;
-    margin-left: var(--space-2);
-  }
-
-  .site-nav a[aria-current="page"]::after {
-    left: 0;
-    right: auto;
-    top: 10px;
-    bottom: 10px;
-    width: 3px;
-    height: auto;
-  }
-
-  .theme-toggle {
-    margin-right: 0;
-  }
-
-  .wordmark-text {
-    display: inline;
-  }
-}
-
-@media (max-width: 359px) {
-  .wordmark-text {
-    display: none;
-  }
-}
-
 /* ---------- For you ---------- */
 
 .hero-for-you {
@@ -5346,7 +5585,7 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .hero-for-you .text-link {
-  color: var(--colour-highlight);
+  color: var(--colour-ink);
 }
 
 .quiz {
@@ -5356,11 +5595,11 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .quiz-question {
+  min-width: 0;
   margin: 0;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--colour-ink);
 }
 
 .quiz-question legend {
@@ -5386,7 +5625,58 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 .quiz-options .quick-chip {
-  height: 36px;
+  min-height: 44px;
+}
+
+/* The stepped quiz: where you are, as a figure and as a rule that fills. */
+.quiz-progress {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.quiz-track {
+  display: block;
+  height: 2px;
+  background: var(--colour-rule);
+  overflow: hidden;
+}
+
+.quiz-fill {
+  display: block;
+  height: 100%;
+  background: var(--colour-signal);
+  transform-origin: left;
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+.quiz-stage {
+  min-height: 160px;
+}
+
+.quiz-question legend {
+  font-size: var(--text-l);
+}
+
+.quiz-step {
+  margin-right: var(--space-3);
+  color: var(--colour-ink-3);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+}
+
+.quiz-actions {
+  margin-top: 0;
+}
+
+.button.quiet {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-message.is-error {
+  color: var(--colour-signal-ink);
+  font-weight: var(--weight-medium);
 }
 
 .for-you-summary {
@@ -5395,10 +5685,8 @@ button.field-chip[aria-pressed="true"] .dot {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-ink);
 }
 
 .for-you-summary .form-actions {
@@ -5431,11 +5719,8 @@ button.field-chip[aria-pressed="true"] .dot {
   grid-template-columns: auto 1fr auto;
   gap: var(--space-4);
   align-items: start;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: 16px;
-  background: var(--colour-surface);
-  box-shadow: var(--shadow-card);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-rule);
 }
 
 .match-row.is-muted {
@@ -5539,7 +5824,7 @@ button.field-chip[aria-pressed="true"] .dot {
   }
 
   .quiz-question {
-    padding: var(--space-4);
+    padding: var(--space-4) 0;
   }
 }
 
@@ -5563,10 +5848,8 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .new-group {
   margin-bottom: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-ink);
 }
 
 .new-group-title {
@@ -5579,7 +5862,7 @@ button.field-chip[aria-pressed="true"] .dot {
 
 .new-group-title .count-pill {
   padding: 0 var(--space-2);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--colour-rule);
   color: var(--colour-ink-2);
   font-size: var(--text-s);
@@ -5598,6 +5881,7 @@ button.field-chip[aria-pressed="true"] .dot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-3);
+  min-height: 44px;
 }
 
 .new-title {
@@ -5764,10 +6048,8 @@ button.field-chip[aria-pressed="true"] .dot {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-rule);
 }
 
 .event-card.is-past {
@@ -5778,13 +6060,15 @@ button.field-chip[aria-pressed="true"] .dot {
   display: grid;
   align-content: start;
   gap: var(--space-1);
-  font-weight: var(--weight-semibold);
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
 }
 
 .event-past-tag {
   justify-self: start;
   padding: 0 var(--space-2);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--colour-subtle);
   color: var(--colour-ink-2);
   font-size: var(--text-s);
@@ -5808,7 +6092,7 @@ button.field-chip[aria-pressed="true"] .dot {
 .event-type,
 .event-students {
   padding: 0 var(--space-2);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--colour-subtle);
   color: var(--colour-ink-2);
   font-weight: var(--weight-semibold);
@@ -6377,6 +6661,19 @@ button.field-chip[aria-pressed="true"] .dot {
   min-height: 100vh;
 }
 
+/* Doherty: a loading message appears only if the wait passes 400 ms; quicker
+   answers never flash one. The space is held either way. */
+.is-loading,
+[data-loading] {
+  animation: loading-appear var(--dur-2) var(--ease-out) 400ms both;
+}
+
+@keyframes loading-appear {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Keep the footer below the first screen, so a short page whose content
    arrives late doesn't pull it up into view (CLS). */
 main#main {
@@ -6806,10 +7103,8 @@ main#main {
 .follow-up-card {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--colour-rule);
 }
 
 .follow-up-head {
@@ -7303,13 +7598,6 @@ button.field-chip {
   inset: -9px -2px;
 }
 
-.quick-chip::after,
-button.field-chip::after {
-  content: "";
-  position: absolute;
-  inset: -6px 0;
-}
-
 /* Fitts's law: on a touch screen, buttons and fields are a fingertip tall. */
 @media (pointer: coarse) {
   :root {
@@ -7317,55 +7605,57 @@ button.field-chip::after {
   }
 }
 
-/* Squash and stretch, plus a secondary action: starring a company squashes
-   the star on impact, stretches it, and a ring of light bursts behind it. */
+/* 1. Squash: anything pressed gives a little (0.96), then springs back. */
+.star-button:active .icon,
+.save-button:active .icon,
+.icon-button:active,
+.quick-chip:active,
+.gel-lane:active {
+  transform: scale(0.96);
+}
+
+.star-button .icon,
+.save-button .icon {
+  transition: transform var(--dur-1) var(--ease-out);
+}
+
+/* Starring squashes the star flat on impact, then it stretches back. */
 .star-button.is-starring .icon {
-  animation: star-squash var(--slow) var(--ease-spring);
-}
-
-.star-button::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--colour-brand);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.star-button.is-starring::before {
-  animation: star-burst var(--slow) var(--ease) forwards;
+  animation: star-squash var(--dur-4) var(--ease-out);
 }
 
 @keyframes star-squash {
-  20% {
-    transform: scale(1.3, 0.7);
+  30% {
+    transform: scale(1.25, 0.75);
   }
 
-  50% {
-    transform: scale(0.85, 1.2);
-  }
-
-  75% {
-    transform: scale(1.06, 0.96);
+  65% {
+    transform: scale(0.9, 1.12);
   }
 }
 
-@keyframes star-burst {
-  from {
-    opacity: 0.7;
-    transform: scale(0.5);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.5);
-  }
+/* 2. Anticipation: a send icon draws back before it goes. On hover it pulls
+   back; on press it flies up and right. */
+[data-send] .icon,
+.button-send .icon {
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
-/* Moving in arcs: the small star that flies to "My list" (motion.js), and
-   the count that bumps as it lands. */
-.flying-star {
+[data-send]:hover .icon,
+.button-send:hover .icon {
+  transform: translate(-2px, 2px);
+}
+
+[data-send]:active .icon,
+.button-send:active .icon,
+.is-sending .icon {
+  transform: translate(4px, -4px);
+  transition-duration: var(--dur-1);
+  transition-timing-function: var(--ease-in);
+}
+
+/* 7. Arcs: the dot that flies from a star into the My list count. */
+.flying-dot {
   position: fixed;
   z-index: 60;
   width: 0;
@@ -7373,92 +7663,242 @@ button.field-chip::after {
   pointer-events: none;
 }
 
-.flying-star span {
+.flying-dot span {
   display: block;
-  width: 16px;
-  height: 16px;
-  margin: -8px;
-  background: var(--colour-brand);
-  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--colour-signal);
 }
 
 .is-bumped {
-  animation: bump var(--slow) var(--ease-spring);
+  display: inline-block;
 }
 
-@keyframes bump {
-  40% {
-    transform: scale(1.35);
+/* 5. Follow-through: the toast stops, then its icon settles a beat later. */
+.toasts {
+  position: fixed;
+  inset: auto 0 var(--space-5);
+  z-index: 70;
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--space-4);
+  pointer-events: none;
+}
+
+body:has(.view:not([hidden]) .action-bar) .toasts {
+  bottom: 88px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(440px, 100%);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--colour-ink);
+  color: var(--colour-page);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--shadow-sheet);
+  pointer-events: auto;
+}
+
+.toast-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--colour-signal);
+  color: var(--colour-on-signal);
+}
+
+.toast-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.toast-error .toast-icon {
+  background: var(--colour-page);
+  color: light-dark(#b33800, #b33800);
+}
+
+.toast-text {
+  padding-right: var(--space-2);
+}
+
+.toast-action {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--colour-page) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.toast-action:hover {
+  border-color: var(--colour-page);
+}
+
+/* 8. Secondary action: "Saved", "Copied", "Added to calendar". A tick draws
+   itself where the icon was, and one ring pulses out. No confetti. */
+.is-ticked {
+  position: relative;
+}
+
+.is-ticked > .icon {
+  display: none;
+}
+
+.tick-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.tick-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tick-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.tick-mark.is-drawing path {
+  animation: tick-draw var(--dur-4) var(--ease-out) both;
+}
+
+.tick-mark::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid var(--colour-signal);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tick-mark.is-drawing::after {
+  animation: tick-ring 400ms var(--ease-out) 120ms both;
+}
+
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 
-/* Anticipation: the arrow on a button that opens your email app pulls back a
-   little on hover, then shoots forward as you press. */
-.button[target="_blank"] .icon {
-  transition: transform var(--fast) var(--ease);
-}
-
-.button[target="_blank"]:hover .icon {
-  transform: translate(-1px, 1px);
-}
-
-.button[target="_blank"]:active .icon {
-  transform: translate(3px, -3px);
-  transition-duration: 80ms;
-}
-
-/* Solid drawing: a pressed button sinks into the page. */
-.button:active {
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.18);
-}
-
-/* Staging: where a link sent you (a guide section, a panel that just
-   changed) glows once, so the eye goes there first. */
-.is-spotlit {
-  animation: spotlight 1.2s var(--ease) both;
-  border-radius: var(--radius-card);
-}
-
-/* The glow spreads outside the section (a wide shadow in the same tint as
-   the background), so nothing moves and the text keeps its margin. */
-@keyframes spotlight {
-  0%,
-  25% {
-    background-color: var(--colour-brand-subtle);
-    box-shadow: 0 0 0 16px var(--colour-brand-subtle), 0 0 0 18px color-mix(in srgb, var(--colour-brand) 30%, transparent);
+@keyframes tick-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
   }
 
   to {
-    background-color: transparent;
-    box-shadow: 0 0 0 16px transparent, 0 0 0 18px transparent;
+    opacity: 0;
+    transform: scale(1.7);
   }
 }
 
-/* Exaggerated feedback: a field that is wrong gives a quick shake. */
-.is-shaking {
-  animation: shake var(--slow) var(--ease-in-out);
+/* 10. Exaggeration: a wrong field shakes once (motion.js) and holds a signal
+   outline while its message is read. */
+[data-error-flash] {
+  outline: 2px solid var(--colour-signal-ink);
+  outline-offset: 2px;
 }
 
-@keyframes shake {
-  20% {
-    transform: translateX(-6px);
+.field-error,
+.fact-note.is-error,
+.form-message.is-error {
+  color: var(--colour-signal-ink);
+}
+
+/* Staging: where a link sent you gets a signal rule down its left edge once. */
+.is-spotlit {
+  position: relative;
+}
+
+.is-spotlit::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(-1 * var(--space-3));
+  width: 3px;
+  background: var(--colour-signal);
+  transform-origin: top;
+  animation: spot-rule 1400ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+@keyframes spot-rule {
+  0% {
+    transform: scaleY(0);
   }
 
-  40% {
-    transform: translateX(6px);
+  20%,
+  75% {
+    opacity: 1;
+    transform: scaleY(1);
   }
 
-  60% {
-    transform: translateX(-4px);
-  }
-
-  80% {
-    transform: translateX(3px);
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
   }
 }
 
-/* The Doherty threshold: a button that waits on the server answers at once,
-   with a small spinner, and keeps its size. */
+/* 12. Real progress: a signal bar along the foot of the button doing the work. */
+.button {
+  position: relative;
+}
+
+.button-progress {
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 3px;
+  background: var(--colour-signal);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--dur-3) linear;
+  pointer-events: none;
+}
+
+.button.primary .button-progress {
+  background: var(--colour-ink);
+}
+
+/* 20. Rare moments: short signal rays burst out once (first email, offer). */
+.burst {
+  position: fixed;
+  z-index: 60;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  left: -1px;
+  top: -6px;
+  width: 2px;
+  height: 12px;
+  background: var(--colour-signal);
+  opacity: 0;
+}
+
+/* 17. The Doherty threshold: a button that waits on the server answers at
+   once, keeps its size, and shows a spinner only after 400 ms. */
 .button[aria-busy="true"],
 button[aria-busy="true"] {
   cursor: progress;
@@ -7488,4 +7928,106 @@ button[aria-busy="true"] {
 /* A guide section you're sent to lands with room above it for its glow. */
 .guide-section > h2 {
   scroll-margin-top: var(--space-5);
+}
+
+/* Hick's law: the coach puts the situation it recommends first, and says so. */
+.choice-chip .recommended {
+  margin-left: var(--space-2);
+  color: var(--colour-signal-ink);
+  font: var(--weight-medium) 10px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hit areas (Fitts) ----------
+   Every control answers a 44 x 44 px tap. Links inside running text are
+   exempt (as in WCAG 2.5.8); standalone links get the height. The dense
+   name lists on the Fields page keep 24px rows (the WCAG AA minimum) so 370
+   names stay scannable; each name is also in the main list. */
+.wordmark {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.quick-chip,
+.segmented button,
+.toggle,
+.tabs a,
+.investor-company,
+.choice-chip,
+.field-chip,
+summary {
+  min-height: 44px;
+}
+
+.toggle,
+.segmented button,
+.why-button {
+  min-width: 44px;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+}
+
+/* Standalone text links: the tap area grows to 44px with padding that a
+   matching negative margin cancels, so the text stays on its line. */
+.text-link,
+.claim-link,
+.text-button,
+.estimate-link a,
+.source-links a,
+.digest-rss a,
+.programme-kicker a,
+.detail-note a,
+.source-line a,
+.crosslink a {
+  display: inline-block;
+  padding-block: 13px;
+  margin-block: -13px;
+}
+
+.text-link {
+  display: inline-flex;
+}
+
+.name-link {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.row-website::after {
+  inset: -14px;
+}
+
+.why-button::after {
+  inset: -11px -2px;
+}
+
+.save-button::after,
+.star-button::after {
+  inset: -6px;
+}
+
+.investor-company {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* What's new: the whole line opens the item; its Source link sits above. */
+.new-item {
+  position: relative;
+}
+
+.new-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.new-source {
+  position: relative;
+  z-index: 1;
 }

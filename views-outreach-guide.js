@@ -151,7 +151,7 @@ export function renderOutreachGuide() {
         <li>Plain text, no attachments in a first email, no “Dear Sir/Madam” and no “I am writing to…”.</li>
         <li>A “no” is an answer: thank them and stop.</li>
       </ul>`)}
-    ${section('results', 'What students report', `<div id="outreach-results-content"><p class="muted">Loading…</p></div>`)}
+    ${section('results', 'What students report', `<div id="outreach-results-content"><p class="muted" data-loading>Loading…</p></div>`)}
     ${section('sources', 'Sources', `
       <p class="fact-note">The figures above are paraphrased from these. Most come from sales outreach tools, not student emails, so read them as directions, not promises.</p>
       <ol class="source-list">${SOURCES.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.title)}</a>, ${escapeHtml(source.publisher)}${source.date ? `, ${escapeHtml(source.date)}` : ''}.</li>`).join('')}</ol>`)}

@@ -13,7 +13,7 @@ import { icon } from './icons.js';
 import { DEFAULT_SORT, GROUP_LABELS, ORIGINS, QUICK_FILTERS, filterAndSort, matchesOrigin } from './filters.js';
 import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
 import { renderFieldLegend, renderRecentCards, renderCompanyList, renderListSlice } from './views-list.js';
-import { layoutCells, startCells } from './cells.js';
+import { renderGel, updateGel, revealHero } from './gel.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
 import { mountBuilder, companyTarget, recordFromDraft } from './app-outreach.js';
@@ -41,8 +41,8 @@ import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
 import { setupNav } from './nav.js';
-import { foldText, matchesQuery } from './forgiving.js';
-import { setupMotion, celebrateStar, spotlight } from './motion.js';
+import { foldText, matchesQuery, setupForgivingInputs } from './forgiving.js';
+import { setupMotion, celebrateStar, celebrate, firstTime, spotlight, flip, dimOthers, toast, finished } from './motion.js';
 
 /* ---------- Data ---------- */
 
@@ -106,6 +106,8 @@ function applyFiltersFromHash(query) {
     input.value = allowed ? value : '';
   }
   for (const button of quickButtons()) button.setAttribute('aria-pressed', params.get(button.dataset.quick) === '1');
+  // A shared link with filters under "More filters" opens that panel, so they can be seen.
+  if (hiddenFilterCount() && matchMedia('(min-width: 720px)').matches) setMoreFilters(true);
 }
 
 /* ---------- Views ---------- */
@@ -129,22 +131,30 @@ function renderList() {
   byId('investor-chip').innerHTML = investor
     ? `<button class="quick-chip" type="button" aria-pressed="true" data-clear-investor title="Remove this filter">Backed by ${escapeHtml(investorsByKey.get(investor)?.name || investor)}${icon('x')}</button>`
     : '';
-  const options = { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker };
-  // The first time, draw what fits the first screens at once and the rest in
-  // short tasks after, so the page responds while 370 rows are built. Later
-  // redraws (filters, stars) draw everything at once, so focus stays put.
-  const first = listDrawn ? list.length : FIRST_ROWS;
-  listDrawn = true;
+  const options = { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker, sort };
+  showActiveFilters();
+  // Draw what fits the first screen at once and the rest in short tasks after,
+  // so a tap on a filter answers within a frame or two (Doherty; INP) while up
+  // to 370 rows are built. Only when focus is on a row (a star pressed in the
+  // list) is everything drawn at once, so focus can stay put.
+  const container = byId('company-list');
+  const focusOnRow = Boolean(document.activeElement?.closest?.('#company-list .company-row'));
+  const first = focusOnRow ? list.length : FIRST_ROWS;
   const generation = ++listGeneration;
-  byId('company-list').innerHTML = renderCompanyList(list, shortlist, options, first);
+  container.innerHTML = renderCompanyList(list, shortlist, options, first);
   showFieldChips();
-  watchBars(byId('company-list'));
-  if (first < list.length) setTimeout(() => drawMoreRows(list, options, first, generation), 0);
+  showGel(!listTyping);
+  watchBars(container);
+  if (first < list.length) {
+    container.setAttribute('aria-busy', 'true');
+    setTimeout(() => drawMoreRows(list, options, first, generation), 0);
+  } else {
+    container.removeAttribute('aria-busy');
+  }
 }
 
-const FIRST_ROWS = 30;
-const MORE_ROWS = 50;
-let listDrawn = false;
+const FIRST_ROWS = 12; // the list sits below the hero, so a dozen rows cover the first screen
+const MORE_ROWS = 25; // small enough that each piece stays well under 50ms on a slow phone
 let listGeneration = 0;
 
 function drawMoreRows(list, options, from, generation) {
@@ -157,38 +167,15 @@ function drawMoreRows(list, options, from, generation) {
   if (html) container.insertAdjacentHTML('beforeend', html);
   watchBars(container, before);
   if (from + MORE_ROWS < list.length) setTimeout(() => drawMoreRows(list, options, from + MORE_ROWS, generation), 0);
+  else container.removeAttribute('aria-busy');
 }
 
 /* ---------- List motion ---------- */
 
-// Bars fill from zero the first time their row scrolls into view.
-const barObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('is-seen');
-    barObserver.unobserve(entry.target);
-  }
-}, { rootMargin: '0px 0px -40px 0px' }) : null;
-
-// `skip`: rows already watched (when more rows were added to the list).
+// Rows are marked as drawn. Bars are drawn full at once: scrolling a long
+// table shouldn't set things moving. (`skip`: rows already marked.)
 function watchBars(container, skip = 0) {
-  const rows = [...container.querySelectorAll('.company-row')].slice(skip);
-  if (!barObserver || reducedMotion()) {
-    rows.forEach(row => row.classList.add('is-seen'));
-    return;
-  }
-  if (!skip) barObserver.disconnect();
-  rows.forEach(row => barObserver.observe(row));
-}
-
-// After a filter change the first rows fade and slide in, one after another. Only
-// the first 20, so the list stays instant with hundreds of companies.
-function staggerRows() {
-  if (reducedMotion()) return;
-  [...byId('company-list').querySelectorAll('.company-row')].slice(0, 20).forEach((row, index) => {
-    row.style.setProperty('--stagger', index);
-    row.classList.add('is-arriving');
-  });
+  [...container.querySelectorAll('.company-row')].slice(skip).forEach(row => row.classList.add('is-seen'));
 }
 
 /* ---------- Field chips (they set the hidden field menu) ---------- */
@@ -218,8 +205,6 @@ byId('field-chips').addEventListener('click', event => {
   onFilterChange();
 });
 
-// The filter bar sticks under the header on wide screens; the list's column labels
-// stick under it, so they need its height. "is-stuck" adds the frosted background.
 // "Back to top" appears once the page has scrolled well down.
 function watchBackToTop() {
   const button = byId('back-to-top');
@@ -240,87 +225,40 @@ function watchBackToTop() {
   });
 }
 
-function watchFilterBar() {
-  const bar = byId('filter-bar');
-  const sentinel = document.createElement('div');
-  sentinel.className = 'filter-bar-sentinel';
-  bar.before(sentinel);
-  new ResizeObserver(() => {
-    document.documentElement.style.setProperty('--filter-bar-height', `${bar.offsetHeight}px`);
-  }).observe(bar);
-  new IntersectionObserver(([entry]) => {
-    bar.classList.toggle('is-stuck', !entry.isIntersecting);
-    // The root reaches far below the screen, so the sentinel only leaves it by
-    // passing up under the header, however far one scroll jumps.
-  }, { rootMargin: `-${parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height'), 10) + 1}px 0px 100000px 0px` }).observe(sentinel);
-}
-
-// The hero, its dot field and "Recently funded" don't change with filters: drawn
-// once, the first time the home page is shown.
+// The hero, its gel and "Just funded" don't change with filters: drawn once,
+// the first time the home page is shown (staged in: figure, headline, search).
 let homeDrawn = false;
 
 function renderHome() {
   if (homeDrawn) return;
   homeDrawn = true;
-  byId('field-legend').innerHTML = renderFieldLegend(companies);
+  byId('field-legend').innerHTML = renderGel(companies);
   byId('recent-cards').innerHTML = renderRecentCards(companies);
-  startHeroCells();
+  showGel(false);
+  revealHero(byId('hero'));
 }
 
-// The hero's cells: small, bigger for a higher internship chance, on the right of the
-// headline on wide screens and in a band above it on narrow ones.
-function startHeroCells() {
-  const wide = () => innerWidth >= 960;
-  const layout = layoutCells(companies, {
-    radiusOf: company => 1.6 + company.estimate.internChance / 65 * 1.8, gap: 1.6, clusterGap: 12, aspect: 1.5,
-  });
-  startCells(byId('hero-cells'), {
-    layout,
-    drift: true,
-    tooltip: byId('cell-tip'),
-    area: (width, height) => (wide()
-      ? { x: Math.max(width * 0.5, (width - 1200) / 2 + 620), y: 40, w: Math.min(width * 0.47, 640), h: height - 80 }
-      : { x: 16, y: 20, w: width - 32, h: 190 }),
-    describe: company => `${company.name} · ${FIELDS[company.field].label}`,
-    onOpen: company => { location.hash = `#/company/${company.slug}`; },
-  });
+// The gel follows the filters: chosen lane pressed, other bands faded, lanes
+// in order of what still matches. Not animated while typing.
+function showGel(animate = true) {
+  if (!homeDrawn) return;
+  const list = visibleCompanies();
+  const { field } = readFilters();
+  updateGel(byId('gel'), { visible: new Set(list.map(company => company.slug)), field, animate });
+  byId('gel-result').innerHTML = list.length === companies.length
+    ? `<span class="mono">${companies.length}</span> startups · <a href="#companies" data-jump-list>Browse the list</a>`
+    : `<span class="mono">${list.length}</span> of ${companies.length} shown${field ? ` · ${escapeHtml(FIELDS[field].label)}` : ''} · <a href="#companies" data-jump-list>See them</a> · <button class="link-button" type="button" data-clear-filters>Show all</button>`;
 }
 
-// The Fields page chart: a cluster of bubbles per field, each sized by the money
-// the company has raised. Started once, the first time the page is shown.
-let fieldChart = null;
+// The Fields page figure: the same gel as the home page, every startup a band,
+// each lane a link to the list filtered to that field. Drawn once.
+let fieldGelDrawn = false;
 
 function startFieldChart() {
-  if (fieldChart) return;
-  const layout = layoutCells(companies, {
-    radiusOf: company => 3 + Math.sqrt((company.estimate.raised || 0) / 1e6) * 1.6, gap: 1.2, clusterGap: 30, aspect: innerWidth < 720 ? 0.75 : 1.7,
-  });
-  const legend = byId('field-chart-legend');
-  legend.innerHTML = layout.clusters.map(cluster => `<li><a class="field-chip field-${cluster.field}" href="#/?field=${cluster.field}" data-legend-field="${cluster.field}">`
-    + `<span class="dot" aria-hidden="true"></span>${cluster.label}<span class="chip-count">${cluster.members.length}</span></a></li>`).join('');
-  fieldChart = startCells(byId('field-cells'), {
-    layout,
-    bubbles: true,
-    tooltip: byId('field-cell-tip'),
-    labels: byId('field-cluster-labels'),
-    labelOf: cluster => cluster.label,
-    area: (width, height) => ({ x: 12, y: 12, w: width - 24, h: height - 44 }),
-    describe: company => {
-      const raised = company.estimate.raised ? ` · ${formatRaisedGbp(company.estimate.raised)} raised` : '';
-      return `${company.name}${raised}`;
-    },
-    onOpen: company => { location.hash = `#/company/${company.slug}`; },
-  });
-  const highlight = event => fieldChart.highlight(event.target.closest('[data-legend-field]')?.dataset.legendField || null);
-  ['pointerover', 'focusin'].forEach(type => legend.addEventListener(type, highlight));
-  ['pointerleave', 'focusout'].forEach(type => legend.addEventListener(type, () => fieldChart.highlight(null)));
+  if (fieldGelDrawn) return;
+  fieldGelDrawn = true;
+  byId('field-gel').innerHTML = renderGel(companies, { links: true });
 }
-
-// "£12M" from US dollars.
-const formatRaisedGbp = usd => {
-  const pounds = usd / USD_PER_GBP;
-  return pounds >= 1e6 ? `£${(pounds / 1e6).toFixed(pounds >= 1e7 ? 0 : 1).replace(/\.0$/, '')}M` : `£${Math.round(pounds / 1e3)}k`;
-};
 
 // "£2.1M" style totals for the hero: rounds announced in 2026, in pounds.
 const USD_PER_GBP = 1.35;
@@ -495,8 +433,8 @@ function focusHeading(view) {
   document.querySelector(`[data-view="${view}"] h1`)?.focus({ preventScroll: true });
 }
 
-// Between the list and a company page, the company's monogram and name glide
-// from one to the other (View Transitions). Elsewhere, or without support or
+// Between the list and a company page, the company's specimen label and name
+// glide from one to the other (View Transitions). Elsewhere, or without support or
 // with reduced motion, pages simply fade in.
 function morphTargets(fromView, toView, slug) {
   if (!slug || !document.startViewTransition || reducedMotion()) return null;
@@ -506,11 +444,11 @@ function morphTargets(fromView, toView, slug) {
   if (!row) return null;
   const rect = row.getBoundingClientRect();
   if (fromView === 'list' && (rect.bottom < 0 || rect.top > innerHeight)) return null;
-  return { mark: row.querySelector('.monogram'), name: link };
+  return { mark: row.querySelector('.specimen'), name: link };
 }
 
 function setMorphNames(targets, on) {
-  targets.mark.style.viewTransitionName = on ? 'company-mark' : '';
+  if (targets.mark) targets.mark.style.viewTransitionName = on ? 'company-mark' : '';
   targets.name.style.viewTransitionName = on ? 'company-name' : '';
 }
 
@@ -586,7 +524,8 @@ function routeNow(fade) {
     else focusHeading('programmes');
     return;
   }
-  scrollTo({ top: 0, behavior: 'instant' });
+  // Reading scrollY is cheap; scrolling forces a layout, so skip it when already at the top.
+  if (scrollY !== 0) scrollTo({ top: 0, behavior: 'instant' });
   if (!isFirstRoute || ['company', 'programme', 'programme-company', 'guide'].includes(page.view)) focusHeading(page.view);
 }
 
@@ -781,7 +720,35 @@ function setStatus(slug, status) {
     renderPlan();
   }
   // The menu was redrawn: put focus back on it.
-  document.querySelector(`[data-status="${CSS.escape(slug)}"]`)?.focus();
+  const menu = document.querySelector(`[data-status="${CSS.escape(slug)}"]`);
+  menu?.focus();
+  celebrateStatus(menu, status, previous.status, companiesBySlug.get(slug)?.name);
+}
+
+// Doherty: pointing at (or tabbing to) a company or placement link fetches the
+// live data its page needs (openings, reports) before the click, after a short
+// hover so a passing pointer doesn't. The page then opens from the cache.
+function setupPrefetch() {
+  let timer = 0;
+  const warm = event => {
+    const link = event.target.closest?.('a[href^="#/company/"], a[href^="#/programmes/"]');
+    if (!link) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => loadLive().catch(() => {}), event.type === 'focusin' ? 0 : 80);
+  };
+  document.addEventListener('pointerover', warm, { passive: true });
+  document.addEventListener('focusin', warm);
+  document.addEventListener('pointerout', () => clearTimeout(timer), { passive: true });
+}
+
+// Frequency: routine status changes get a quiet tick; the rare ones (a first
+// reply, any offer) get the most motion on the site.
+function celebrateStatus(element, status, previous, name) {
+  if (!element || status === previous) return;
+  const holder = element.closest('.outreach-line, .tracker-row, td, div') || element;
+  if (status === 'offer') celebrate(holder, `An offer${name ? ` from ${name}` : ''}. Well done.`);
+  else if ((status === 'replied' || status === 'call') && firstTime('first-reply')) celebrate(holder, 'Your first reply');
+  else toast(`Status: ${element.selectedOptions?.[0]?.textContent?.trim() || status}`);
 }
 
 document.addEventListener('change', event => {
@@ -809,6 +776,7 @@ const trackerMessage = text => {
 
 byId('export-tracker').addEventListener('click', () => {
   downloadCsv(`uk-biotech-my-list-${todayIso()}.csv`, trackerRows(shortlistedCompanies(), tracker));
+  finished(byId('export-tracker'), 'Exported');
   trackerMessage(`Exported ${shortlist.size} ${shortlist.size === 1 ? 'company' : 'companies'}.`);
 });
 
@@ -855,12 +823,112 @@ document.addEventListener('click', event => {
 
 // Typing is the most frequent thing on the page, so the rows don't animate
 // while you type; a chip or menu change (rarer) lets them arrive one by one.
+let listTyping = false;
+
+/* ---------- More filters and the results panel ---------- */
+
+const HIDDEN_FILTER_IDS = ['filter-field', 'filter-location', 'filter-origin', 'filter-stage'];
+
+// How many filters are on under "More filters" (shown on its button).
+function hiddenFilterCount() {
+  const quick = activeQuickFilters().filter(key => !VISIBLE_QUICK.includes(key)).length;
+  return HIDDEN_FILTER_IDS.filter(id => byId(id).value).length + quick;
+}
+
+function setMoreFilters(open) {
+  byId('more-filters-panel').hidden = !open;
+  byId('more-filters').setAttribute('aria-expanded', String(open));
+}
+
+byId('more-filters').addEventListener('click', () => {
+  const open = byId('more-filters').getAttribute('aria-expanded') !== 'true';
+  setMoreFilters(open);
+  if (open) byId('field-chips').querySelector('button')?.focus();
+});
+
+// Every filter that's on, as a tag you can remove; tags slide to their new
+// places when one comes or goes (pose to pose).
+function activeFilterTags() {
+  const { field, location, origin, stage, quick, shortlistOnly } = readFilters();
+  const selected = id => byId(id).selectedOptions[0]?.textContent.replace(/ \(\d+\)$/, '') || '';
+  const tags = [];
+  if (field) tags.push(['field', FIELDS[field].label, () => { byId('filter-field').value = ''; }]);
+  if (location) tags.push(['location', selected('filter-location'), () => { byId('filter-location').value = ''; }]);
+  if (origin) tags.push(['origin', selected('filter-origin'), () => { byId('filter-origin').value = ''; }]);
+  if (stage) tags.push(['stage', selected('filter-stage'), () => { byId('filter-stage').value = ''; }]);
+  for (const key of quick) tags.push([`quick-${key}`, QUICK_FILTERS[key].label, () => byId('filter-bar').querySelector(`[data-quick="${key}"]`)?.setAttribute('aria-pressed', 'false')]);
+  if (shortlistOnly) tags.push(['shortlist', 'My shortlist', () => byId('shortlist-only').setAttribute('aria-pressed', 'false')]);
+  return tags;
+}
+
+let filterTagActions = new Map();
+
+function showActiveFilters() {
+  const count = hiddenFilterCount();
+  byId('more-filters-count').textContent = count || '';
+  const box = byId('active-filters');
+  const tags = activeFilterTags();
+  filterTagActions = new Map(tags.map(([key, , clear]) => [key, clear]));
+  const old = [...box.children];
+  const key = tags.map(([k, label]) => `${k}:${label}`).join('|');
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  flip(old, () => {
+    const keep = new Map(old.map(tag => [tag.dataset.filterTag, tag]));
+    const html = tags.map(([k, label]) => keep.get(k) || Object.assign(document.createElement('div'), {
+      innerHTML: `<button class="filter-tag" type="button" data-filter-tag="${k}" aria-label="Remove filter: ${escapeHtml(label)}">${escapeHtml(label)}${icon('x')}</button>`,
+    }).firstChild);
+    box.replaceChildren(...html);
+    if (tags.length > 1) {
+      const clear = Object.assign(document.createElement('button'), { type: 'button', className: 'link-button filter-clear', textContent: 'Clear all' });
+      clear.dataset.clearFilters = '';
+      clear.dataset.filterTag = 'clear';
+      box.append(clear);
+    }
+  }, { duration: 200 });
+}
+
+byId('active-filters').addEventListener('click', event => {
+  const tag = event.target.closest('[data-filter-tag]');
+  if (!tag || tag.dataset.filterTag === 'clear') return;
+  filterTagActions.get(tag.dataset.filterTag)?.();
+  // Focus moves to the next tag, or the panel's count when it was the last.
+  const next = tag.nextElementSibling || tag.previousElementSibling;
+  onFilterChange();
+  (byId('active-filters').querySelector(`[data-filter-tag="${next?.dataset.filterTag}"]`) || byId('more-filters')).focus();
+});
+
+// Sortable column heads set the same sort as the menu.
+byId('company-list').addEventListener('click', event => {
+  const head = event.target.closest('[data-sort-key]');
+  if (!head) return;
+  byId('sort').value = head.dataset.sortKey;
+  onFilterChange();
+  byId('company-list').querySelector(`[data-sort-key="${head.dataset.sortKey}"]`)?.focus();
+});
+
+// Staging: pressing a row dims the rest while the company opens.
+byId('company-list').addEventListener('pointerdown', event => {
+  const row = event.target.closest('.company-row');
+  if (!row || event.target.closest('button, a:not(.company-open)')) return;
+  dimOthers(row);
+});
+
+// After a filter change the list crossfades (one fade for the whole list; the
+// rows themselves never move, however many there are).
+function crossfadeList() {
+  if (reducedMotion()) return;
+  byId('company-list').animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 150, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+}
+
 function onFilterChange({ typing = false } = {}) {
   const hash = filtersToHash();
   history.replaceState(null, '', hash);
   document.querySelector('[data-nav="list"]').setAttribute('href', hash);
+  listTyping = typing;
   renderList();
-  if (!typing) staggerRows();
+  listTyping = false;
+  if (!typing) crossfadeList();
 }
 
 // Typing in the search box re-renders after a short pause; the menus re-render at once.
@@ -900,9 +968,10 @@ document.addEventListener('input', event => {
 byId('export-view').addEventListener('click', () => {
   const list = visibleCompanies();
   downloadCsv(`uk-biotech-companies-${todayIso()}.csv`, companyCsvRows(list, location.origin + location.pathname));
+  finished(byId('export-view'), `Exported ${list.length} ${list.length === 1 ? 'company' : 'companies'}`);
 });
 
-byId('quick-filters').addEventListener('click', event => {
+byId('filter-bar').addEventListener('click', event => {
   const button = event.target.closest('[data-quick]');
   if (!button) return;
   button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
@@ -939,6 +1008,20 @@ function clearFilters() {
 document.addEventListener('click', event => {
   const legendChip = event.target.closest('[data-field-filter]');
   const newest = event.target.closest('[data-show-newest]');
+  if (event.target.closest('[data-jump-list]')) {
+    event.preventDefault();
+    scrollToCompanies();
+    return;
+  }
+  // The company page's action bar: jump to the email builder and put the cursor in it.
+  if (event.target.closest('[data-jump-email]')) {
+    event.preventDefault();
+    const builder = byId('outreach-builder');
+    if (!builder) return;
+    builder.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    builder.querySelector('input, textarea, select, button')?.focus({ preventScroll: true });
+    return;
+  }
   if (event.target.closest('[data-clear-filters]')) {
     clearFilters();
     byId('search').focus();
@@ -946,10 +1029,14 @@ document.addEventListener('click', event => {
   }
   if (!legendChip && !newest) return;
   event.preventDefault();
-  if (legendChip) byId('filter-field').value = legendChip.dataset.fieldFilter;
-  else byId('sort').value = 'date';
+  if (legendChip) {
+    // A lane pressed again shows every field again.
+    const field = legendChip.dataset.fieldFilter;
+    byId('filter-field').value = legendChip.matches('.gel-lane') && byId('filter-field').value === field ? '' : field;
+  } else byId('sort').value = 'date';
   onFilterChange();
-  scrollToCompanies();
+  // The gel stays in view so its lanes can be seen moving; it says how many match.
+  if (!legendChip?.matches('.gel-lane')) scrollToCompanies();
 });
 
 /* ---------- Row density ---------- */
@@ -965,21 +1052,6 @@ document.querySelectorAll('[data-density]').forEach(button => button.addEventLis
   saveDensity(button.dataset.density);
   showDensity(button.dataset.density);
 }));
-
-/* ---------- Hero count ---------- */
-
-// Counts up to a figure in 600 ms, slowing as it lands; shows it at once with reduced motion.
-function countUp(element, target, format = String) {
-  element.textContent = format(target);
-  if (reducedMotion()) return;
-  const start = performance.now();
-  const step = now => {
-    const progress = Math.min(1, (now - start) / 600);
-    element.textContent = format(Math.round(target * (1 - (1 - progress) ** 3)));
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 
 /* ---------- Suggest a startup ---------- */
 
@@ -1026,9 +1098,12 @@ function originOptions() {
     .map(([key, label, count]) => option(key, `${label} (${count})`)).join('');
 }
 
-function quickFilterButtons() {
+// Hick's law: four quick filters in sight, the rest under "More filters".
+const VISIBLE_QUICK = ['recent', 'hiring', 'spinout', 'intern30'];
+
+function quickFilterButtons(visible) {
   const now = new Date();
-  return Object.entries(QUICK_FILTERS).map(([key, { label, test, live }]) => {
+  return Object.entries(QUICK_FILTERS).filter(([key]) => VISIBLE_QUICK.includes(key) === visible).map(([key, { label, test, live }]) => {
     const count = companies.filter(company => test(company, now)).length;
     return `<button class="quick-chip" type="button" data-quick="${key}" aria-pressed="false"${live && !count ? ' hidden' : ''}>${escapeHtml(label)}<span class="chip-count">${count}</span></button>`;
   }).join('');
@@ -1073,7 +1148,8 @@ function fillFilterOptions() {
   byId('filter-field').insertAdjacentHTML('beforeend', Object.entries(FIELDS).map(([key, { label }]) => option(key, label)).join(''));
   byId('filter-location').insertAdjacentHTML('beforeend', locationOptions());
   byId('filter-origin').insertAdjacentHTML('beforeend', originOptions());
-  byId('quick-filters').innerHTML = quickFilterButtons();
+  byId('quick-filters').innerHTML = quickFilterButtons(true);
+  byId('more-quick-filters').innerHTML = quickFilterButtons(false);
   byId('filter-stage').insertAdjacentHTML('beforeend', STAGE_ORDER.map(stage => option(stage, stageLabel(stage))).join(''));
   document.querySelectorAll('[data-company-count]').forEach(element => {
     element.textContent = companies.length;
@@ -1107,7 +1183,6 @@ showTheme();
 
 fillFilterOptions();
 renderFieldChips();
-watchFilterBar();
 watchBackToTop();
 setupProgrammes(companies);
 setupEvents(companies);
@@ -1116,15 +1191,21 @@ setupForYou({ companies, isStarred: slug => shortlist.has(slug), isSaved: isAppl
 showShortlistCount();
 updateSuggestionLink();
 showDensity(loadDensity());
-countUp(byId('hero-count'), companies.length);
-countUp(byId('hero-raised'), Math.round(raisedIn2026() / 1e6), millions => `£${millions}M`);
-countUp(byId('hero-cities'), cityCount());
+// Plain figures: no count-up (a number you came to read shouldn't move).
+byId('hero-count').textContent = companies.length;
+byId('hero-raised').textContent = `£${Math.round(raisedIn2026() / 1e6)}M`;
+byId('hero-cities').textContent = cityCount();
 window.addEventListener('hashchange', route);
 route();
 setupNav();
-setupMotion();
-setupAccount();
-setupSuggestionSend();
-setupTrackerSync({ onChange: reloadLists });
-startBackend();
-loadLive().then(applyOpenings);
+// The rest waits one task, so the first screen paints sooner on a slow phone.
+setTimeout(() => {
+  setupMotion();
+  setupForgivingInputs();
+  setupPrefetch();
+  setupAccount();
+  setupSuggestionSend();
+  setupTrackerSync({ onChange: reloadLists });
+  startBackend();
+  loadLive().then(applyOpenings);
+}, 0);

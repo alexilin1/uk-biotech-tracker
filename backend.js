@@ -181,7 +181,15 @@ export async function api(path, { method = 'GET', body, signedIn = true, timeout
 
 // Openings, outcome summaries, events and counts, cached in this tab for 5
 // minutes. null when the backend is off or unreachable.
-export async function loadLive({ fresh = false } = {}) {
+// One request at a time: a prefetch on hover and the page that follows share it.
+let liveInFlight = null;
+export function loadLive(options = {}) {
+  if (options.fresh) return fetchLive(options);
+  liveInFlight ||= fetchLive(options).finally(() => { liveInFlight = null; });
+  return liveInFlight;
+}
+
+async function fetchLive({ fresh = false } = {}) {
   const config = await loadConfig();
   if (!config.configured) return null;
   if (!fresh) {

@@ -10,12 +10,17 @@ export function escapeHtml(value) {
 export const cityKey = city => city.split(/ and | \(|,/)[0].trim();
 
 // "2026-03" -> "Mar 2026"; "2026" -> "2026"; "" -> fallback.
+// One formatter, reused: making one per call is slow across 370 rows.
+const MONTH_YEAR = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
+const formattedDates = new Map();
+
 export function formatDate(date, fallback = 'Not stated') {
   if (!date) return fallback;
+  if (formattedDates.has(date)) return formattedDates.get(date);
   const [year, month] = date.split('-');
-  return month
-    ? new Date(Number(year), Number(month) - 1, 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
-    : year;
+  const text = month ? MONTH_YEAR.format(new Date(Number(year), Number(month) - 1, 1)) : year;
+  formattedDates.set(date, text);
+  return text;
 }
 
 export function formatUsd(amount) {
@@ -60,4 +65,23 @@ export function daysSince(isoDate, now = new Date()) {
   const then = new Date(year, month - 1, day);
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((today - then) / 86400000);
+}
+
+// Long numbers in chunks, so they can be read and checked (Miller's law):
+// "17116811" -> "1711 6811", "02079460000" -> "0207 946 0000".
+export function groupDigits(value, size = 4) {
+  const text = String(value ?? '').replace(/\s+/g, '');
+  if (!/^\d{7,}$/.test(text)) return String(value ?? '');
+  if (/^0\d{10}$/.test(text)) return `${text.slice(0, 4)} ${text.slice(4, 7)} ${text.slice(7)}`;
+  return text.replace(new RegExp(`(\\d{${size}})(?=\\d)`, 'g'), '$1 ');
+}
+
+// The specimen label on every company: Companies House number, city, field, in
+// mono, like the label on a sample tube: "CH 1711 6811 · LONDON · AI".
+export function specimenLabel(company) {
+  return [
+    company.companyNumber ? `CH ${groupDigits(company.companyNumber)}` : '',
+    cityKey(company.city || ''),
+    (company.field || '').toUpperCase(),
+  ].filter(Boolean).join(' · ');
 }

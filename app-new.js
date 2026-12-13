@@ -2,12 +2,13 @@
 // weekly email digest signup. The list is a static file, so it works with the
 // backend off; only the email signup needs /api/subscribe.
 
+import { EMPTY_GEL } from './icons.js';
 import { groupByWeek, weekLabel, itemHref, CHANGE_KINDS } from './changes-model.js';
 import { escapeHtml, plural } from './format.js';
 import { formatDay } from './tracker.js';
 import { loadConfig, api } from './backend.js';
 import { mountCaptcha } from './captcha.js';
-import { setBusy } from './motion.js';
+import { setBusy, shake, toast } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const SHOWN = 6;
@@ -50,7 +51,7 @@ function renderGroup(group) {
 }
 
 function renderWeeks() {
-  if (!changes) return '<p class="empty-state">The list of changes couldn’t load. Please try again later.</p>';
+  if (!changes) return `<div class="empty-state is-error">${EMPTY_GEL}<h3>The list of changes couldn’t load</h3><p>The rest of the site still works. Try again in a minute, or follow the <a href="feed.xml">RSS feed</a>.</p><button class="button" type="button" data-reload>Try again</button></div>`;
   const weeks = groupByWeek(changes.items);
   if (!weeks.length) return '<p class="empty-state">Nothing new yet. Check back next week.</p>';
   return weeks.map(({ week, groups }) => `
@@ -74,7 +75,7 @@ function renderDigest(available, notice) {
   return `${message}<form class="digest-form" id="digest-form" novalidate>
       <label for="digest-email">Email address</label>
       <div class="digest-row">
-        <input class="input" id="digest-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <input class="input" id="digest-email" name="email" type="text" inputmode="email" data-clean="email" spellcheck="false" autocapitalize="off" autocomplete="email" maxlength="254" required>
         <button class="button primary" type="submit">Subscribe</button>
       </div>
       <div class="captcha-slot" id="digest-captcha" hidden></div>
@@ -90,8 +91,9 @@ async function onDigestSubmit(event) {
   const email = input.value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     input.setAttribute('aria-invalid', 'true');
-    status.textContent = 'Enter an email address.';
+    status.textContent = 'That doesn’t look like an email address: it needs an @ and a domain, like ada@lab.ac.uk.';
     input.focus();
+    shake(input);
     return;
   }
   input.removeAttribute('aria-invalid');
@@ -105,6 +107,7 @@ async function onDigestSubmit(event) {
   setBusy(button, false);
   if (result.ok) {
     status.textContent = 'Check your inbox: we’ve sent a link to confirm.';
+    toast('Check your inbox');
     event.target.reset();
   } else if (result.status === 429) {
     status.textContent = 'Too many tries from here. Please wait an hour.';

@@ -303,8 +303,12 @@ async function foundationOn(browser, env, check) {
 
 const QUIZ_PICKS = [['course', 'biochem'], ['year', 'first'], ['skills', 'cell-culture'], ['interests', 'gene'], ['places', 'London'], ['timing', 'summer'], ['visa', 'no']];
 
+// The quiz shows one question at a time: step forward to each one, then pick.
 async function answerQuiz(page) {
-  for (const [question, answer] of QUIZ_PICKS) await page.click(`[data-question="${question}"] [data-answer="${answer}"]`);
+  for (const [question, answer] of QUIZ_PICKS) {
+    while (!(await page.locator(`[data-question="${question}"]`).isVisible())) await page.click('[data-quiz-next]');
+    await page.click(`[data-question="${question}"] [data-answer="${answer}"]`);
+  }
   await page.click('#quiz-form button[type="submit"]');
   await page.waitForSelector('.match-row');
 }
@@ -318,6 +322,14 @@ async function forYouOff(browser, env, check) {
     await page.click('.hero-for-you');
     await page.waitForSelector('#quiz-form');
     check(`${tag}: the hero link opens the quiz`, page.url().endsWith('#/for-you'));
+    check(`${tag}: the quiz shows one question at a time`, await page.locator('[data-question]:visible').count() === 1
+      && /Question 1 of 8/.test(await page.textContent('#quiz-position')));
+    await page.click('#quiz-form button[type="submit"]');
+    check(`${tag}: submitting with nothing picked says what to do`, /Pick at least one answer/.test(await page.textContent('#quiz-message'))
+      && await page.locator('.match-row').count() === 0);
+    await page.click('[data-quiz-next]');
+    await page.click('[data-quiz-back]');
+    check(`${tag}: Back returns to the first question`, await page.locator('[data-question="course"]').isVisible());
     const started = Date.now();
     await answerQuiz(page);
     await shot(page, `for-you-${width}-${scheme}`);
@@ -551,7 +563,10 @@ async function newOff(browser, env, check) {
   // The menu link is there and works from the keyboard.
   const { page, context } = await newPage(browser, env, { state: freshState() });
   await page.goto(env.base);
-  await page.focus('[data-nav="new"]');
+  // "What's new" sits under More: open it from the keyboard, then follow the link.
+  await page.focus('#nav-more-button');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('[data-nav="new"]:focus');
   await page.keyboard.press('Enter');
   await page.waitForSelector('.new-week');
   check('off: what\'s new: reached from the menu by keyboard', page.url().endsWith('#/new'));
@@ -719,6 +734,17 @@ async function eventsMock(browser, env, check) {
   await page.click('#event-suggest-form button[type="submit"]');
   check('mock: events: an empty form is caught before sending', /Add the name/.test(await page.textContent('#event-s-status')) && !state.calls.some(call => call.name === 'submit'));
   await fillEventForm(page, EVENT_FORM.title);
+  // Postel: a date typed as "15 jan" and a link without https:// are accepted
+  // and shown cleaned.
+  await page.fill('#event-s-start', '  15 jan ');
+  await page.fill('#event-s-source', 'example.org/events/e2e');
+  await page.focus('#event-s-city');
+  check('mock: events: "15 jan" is read and shown as a full date', /^15 Jan 20\d\d$/.test(await page.inputValue('#event-s-start')), await page.inputValue('#event-s-start'));
+  check('mock: events: a link without https:// gets it', await page.inputValue('#event-s-source') === 'https://example.org/events/e2e');
+  await page.fill('#event-s-start', 'next-ish');
+  await page.click('#event-suggest-form button[type="submit"]');
+  check('mock: events: a date it can’t read is explained, not guessed', /Couldn’t read that date/.test(await page.textContent('#event-s-status')) && !state.suggestions.length);
+  await page.fill('#event-s-start', '15 jan');
   await page.fill('#event-s-source', 'not a link');
   await page.click('#event-suggest-form button[type="submit"]');
   await page.waitForFunction(() => document.getElementById('event-s-source').getAttribute('aria-invalid') === 'true');
@@ -728,6 +754,7 @@ async function eventsMock(browser, env, check) {
   await page.waitForFunction(() => /Thanks/.test(document.getElementById('event-s-status').textContent));
   const sent = state.suggestions.at(-1)?.payload;
   check('mock: events: the suggestion is sent with a captcha', sent?.form === 'event' && sent.title === EVENT_FORM.title && sent.captchaToken?.startsWith('pass-') && sent.online === false && !('endDate' in sent));
+  check('mock: events: the typed date is sent as an ISO date', /^20\d\d-01-15$/.test(sent?.startDate || ''), sent?.startDate);
   check('mock: events: fits the screen at 390', await fitsScreen(page));
   check('mock: events: no console errors', errors.length === 0, errors.join(' | '));
   await context.close();
@@ -845,6 +872,7 @@ async function founderMock(browser, env, check) {
   await page.waitForSelector(`.company-row .open-badge`);
   const badges = await page.locator('.company-row .open-badge').allTextContents();
   check('mock: founders: the badge shows on the confirmed company only (expired ignored)', badges.length === 1 && /Open to interns · confirmed by the founders, Mar 2027/.test(badges[0]), badges.join(' | '));
+  await page.click('#more-filters');
   const chip = page.locator('[data-quick="open"]');
   check('mock: founders: the "Open to interns (confirmed)" chip appears with its count', await chip.isVisible() && (await chip.textContent()).includes('1'));
   await chip.click();
@@ -1008,6 +1036,10 @@ function reportsApi(state) {
       state.reports = state.reports.filter(row => row.id !== body.id);
       return json(200, { ok: true, deleted: true });
     }
+    if (state.failNextReport) {
+      state.failNextReport = false;
+      return json(503, { error: 'Unavailable.' });
+    }
     if (state.reports.some(row => row.company_slug === body.companySlug && row.month === body.month)) return json(409, { error: 'You’ve already reported this company for that month. Delete that report first to change it.' });
     const row = { id: `00000000-0000-4000-8000-00000000000${state.reports.length}`, company_slug: body.companySlug, outcome: body.outcome, month: body.month, contact_method: body.contactMethod, year_bucket: body.yearBucket, tip: body.tip || null, variant: body.variant ?? null, word_count: body.wordCount ?? null, follow_up: body.followUp ?? null, status: 'pending', created_at: new Date().toISOString() };
     state.reports.push(row);
@@ -1043,6 +1075,14 @@ async function outcomesMock(browser, env, check) {
   await page.selectOption('#report-year', 'second');
   await page.selectOption('#report-contact', 'linkedin');
   await page.fill('#report-tip', 'Try LinkedIn after a week');
+  // Optimistic, with rollback: the thanks shows at once; when the send fails
+  // the form comes back with every answer in place and the reason.
+  state.failNextReport = true;
+  await page.click('#report-form button[type="submit"]');
+  await page.waitForFunction(() => /^Not sent/.test(document.getElementById('report-status')?.textContent || ''));
+  check('mock: reports: a failed send rolls back, keeping the answers and saying why', await page.inputValue('#report-outcome') === 'no_reply'
+    && await page.inputValue('#report-tip') === 'Try LinkedIn after a week' && !(await page.isDisabled('#report-form button[type="submit"]'))
+    && /still here/.test(await page.textContent('#report-status')) && /not sent/i.test(await page.textContent('.toasts')));
   await page.click('#report-form button[type="submit"]');
   await page.waitForSelector('.my-reports');
   check('mock: reports: sent with the fields chosen', state.lastReport.outcome === 'no_reply' && state.lastReport.contactMethod === 'linkedin' && state.lastReport.yearBucket === 'second' && /^\d{4}-\d{2}$/.test(state.lastReport.month));
@@ -1062,7 +1102,9 @@ async function outcomesMock(browser, env, check) {
   await page.goto(`${env.base}#/method`);
   await page.waitForFunction(() => /So far: 12/.test(document.getElementById('method-calibration-content')?.textContent || ''));
   check('mock: reports: under 30 reports the Method page says how many so far', true);
-  check('mock: reports: no console errors', errors.length === 0, errors.join(' | '));
+  // The one 503 is the failure this test injects to check the rollback.
+  const unexpected = errors.filter(error => !/status of 503/.test(error));
+  check('mock: reports: no console errors (beyond the injected 503)', unexpected.length === 0 && errors.length - unexpected.length === 1, errors.join(' | '));
   await context.close();
 
   // The outreach guide: opt-in totals once the view returns them (30+ reports, groups of 5+).

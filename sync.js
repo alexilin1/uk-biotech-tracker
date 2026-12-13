@@ -136,6 +136,13 @@ async function flush() {
       if (deletes[type]) deletes[type].push(id);
     }
   }
+  // Real progress: how many of the queued changes have gone, as they go.
+  const total = upserts.length + deletes.startup.length + deletes.programme.length;
+  let done = 0;
+  const step = count => {
+    done += count;
+    if (total > 1) setSyncStatus(`Syncing your lists… ${done} of ${total} changes sent.`);
+  };
   try {
     for (let i = 0; i < upserts.length; i += 500) {
       let { error } = await client.from('tracker_items').upsert(upserts.slice(i, i + 500), { onConflict: 'user_id,item_type,item_id' });
@@ -145,11 +152,13 @@ async function flush() {
         ({ error } = await client.from('tracker_items').upsert(upserts.slice(i, i + 500), { onConflict: 'user_id,item_type,item_id' }));
       }
       if (error) throw error;
+      step(Math.min(500, upserts.length - i));
     }
     for (const [type, ids] of Object.entries(deletes)) {
       for (let i = 0; i < ids.length; i += 100) {
         const { error } = await client.from('tracker_items').delete().eq('user_id', user.id).eq('item_type', type).in('item_id', ids.slice(i, i + 100));
         if (error) throw error;
+        step(Math.min(100, ids.length - i));
       }
     }
   } catch {
