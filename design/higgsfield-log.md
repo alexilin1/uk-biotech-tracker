@@ -19,3 +19,24 @@ allows it is unknown until a call is made.
 
 Stopped here as agreed: the free plan refuses both GPT Image models, so no
 illustration was generated. Total spent: 0 credits.
+
+The user then asked to try any model that works, even if it uses every credit.
+Free price checks: Z Image 0.15, FLUX.2 Pro 1, Nano Banana 1, Seedream 4.5 1,
+Recraft V4.1 1.25, Nano Banana 2 1.5.
+
+| 3 | sheet 1: section plates | 717093df-6170-4dc5-8c5c-24d762580d93 | flux_2 (pro) | 1k, 1:1, white background (made transparent locally), style-tile reference | 1 | 9 |
+| 4 | sheet 2: field specimens, 4x2 | 32ca54fc-25d8-4908-9ff3-e0ddcb9ce244 | flux_2 (pro) | 1k, 16:9, white background, reference | 1 | 8 |
+
+Sheet 2 failed: it has 4 drawings, not 8, and the wrong subjects (hearts and
+vessels). It is not used. The 8 specimens are redone as two 2x2 sheets, the
+layout that worked for sheet 1.
+
+| 5 | sheet 2a: specimens (ther, ind, dx, ai), 2x2 | 50519aa9-e86f-4688-9952-bdd2a7612c64 | flux_2 (pro) | 1k, 1:1, white background, reference | 1 | 7 |
+| 6 | sheet 2b: specimens (gene, tools, other, micro), 2x2 | 011e4d2c-3831-4556-9599-4f4d053ac4ed | flux_2 (pro) | 1k, 1:1, white background, reference | 1 | 6 |
+| 7 | sheet 3: states (empty, 404, backend down, Offer), 2x2 | 206c65a2-5101-4bf7-afc1-cfb7850fe7d0 | flux_2 (pro) | 1k, 1:1, white background, reference | 1 | 5 |
+
+Sheet 3 has a stray "UK Biotech Tracker" caption in its top-left corner (the
+model added text it was told not to). It is cut away when slicing.
+
+Generation stopped here. Total spent: 5 credits; 5 left. No logo was generated:
+FLUX makes raster images only, so the current SVG logo is kept.
