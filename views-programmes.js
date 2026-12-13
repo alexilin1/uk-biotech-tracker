@@ -2,7 +2,8 @@
 // company's page. Each function returns an HTML string; app.js wires events.
 
 import { escapeHtml, initials, plural, sourceHost } from './format.js';
-import { EMPTY_GEL, icon } from './icons.js';
+import { icon } from './icons.js';
+import { stateArt } from './illustrations.js';
 import { formatDay } from './tracker.js';
 import {
   STATUS_GROUPS, YEAR_GROUPS, programmeStatus, formatProgrammeDate, expectedLabel, applicationWindow,
@@ -81,7 +82,7 @@ export function renderProgrammeRow(programme, { saved = false, now = new Date(),
 
 function renderEmptyList() {
   return `<div class="empty-state">
-    ${EMPTY_GEL}
+    ${stateArt('empty')}
     <h3>No programmes match these filters</h3>
     <p>Try fewer filters. Many companies publish dates late, so "Confirmed dates only" hides a lot.</p>
     <button class="button" type="button" data-clear-programme-filters>${icon('funnel-x')}Clear filters</button>
@@ -350,7 +351,7 @@ export function renderProgrammePage(programme, { entry, now = new Date(), siblin
 
 export function renderProgrammeNotFound() {
   return `<div class="container"><div class="empty-state not-found">
-    ${EMPTY_GEL}
+    ${stateArt('error')}
     <p class="label">Error 404 · no such programme</p>
     <h1 class="display" tabindex="-1">Programme not found</h1>
     <p>It may have been renamed or removed for a new cycle.</p>
@@ -393,7 +394,7 @@ export function renderProgrammeCompanyPage(company, { applications, now = new Da
 
 export function renderProgrammeCompanyNotFound() {
   return `<div class="container"><div class="empty-state">
-    ${EMPTY_GEL}
+    ${stateArt('error')}
     <h1 class="display" tabindex="-1">Company not found</h1>
     <a class="button primary" href="#/programmes">${icon('arrow-left')}All internships & placements</a>
   </div></div>`;
@@ -429,7 +430,7 @@ export function renderApplicationsView(programmes, applications, { now = new Dat
   const count = `<p class="tracker-count" id="applications-count">${plural(programmes.length, 'programme')} saved</p>`;
   if (!programmes.length) {
     return `${count}<div class="empty-state">
-      ${EMPTY_GEL}
+      ${stateArt('empty')}
       <h2>No programmes saved yet</h2>
       <p>Save internships and placements to track each application, from interested to offer.</p>
       <a class="button primary" href="#/programmes">${icon('arrow-left')}Browse internships & placements</a>

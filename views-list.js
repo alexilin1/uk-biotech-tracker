@@ -2,9 +2,9 @@
 
 import { FIELDS, stageLabel } from './model.js';
 import { escapeHtml, formatDate, sourceHost, specimenLabel } from './format.js';
-import { EMPTY_GEL, icon } from './icons.js';
+import { icon } from './icons.js';
+import { stateArt } from './illustrations.js';
 
-export { EMPTY_GEL };
 import {
   placeLabel, companyHref, renderFieldChip, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge, renderOpenBadge,
 } from './ui.js';
@@ -127,7 +127,7 @@ function groupRuns(list, groupLabel) {
 
 export function renderEmptyState(total) {
   return `<div class="empty-state">
-    ${EMPTY_GEL}
+    ${stateArt('empty')}
     <h3>Nothing ran in this lane</h3>
     <p>No company matches all of these filters. Try a shorter search, or clear the filters to see all ${total}.</p>
     <button class="button primary" type="button" data-clear-filters>${icon('funnel-x')}Clear filters</button>

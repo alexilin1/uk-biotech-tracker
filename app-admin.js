@@ -3,6 +3,7 @@
 // so opening this page without the role shows nothing but a message.
 
 import { api, backendState, onBackendChange } from './backend.js';
+import { stateArt } from './illustrations.js';
 import { COMPANIES } from './data.js';
 import { escapeHtml } from './format.js';
 import { setBusy } from './motion.js';
@@ -93,7 +94,7 @@ async function renderAdmin() {
   const content = byId('admin-content');
   const s = backendState();
   if (s.status === 'off' || s.status === 'down') {
-    content.innerHTML = '<p class="unavailable">The backend is unavailable right now, so there’s nothing to review.</p>';
+    content.innerHTML = `<div class="empty-state is-error">${stateArt('offline')}<p class="unavailable">The backend is unavailable right now, so there’s nothing to review.</p></div>`;
     return;
   }
   if (!s.user) {

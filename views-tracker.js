@@ -1,7 +1,8 @@
 // "My list": the outreach tracker for shortlisted companies.
 
 import { escapeHtml, plural } from './format.js';
-import { EMPTY_GEL, icon } from './icons.js';
+import { icon } from './icons.js';
+import { art, stateArt } from './illustrations.js';
 import { STATUSES, blankEntry, formatDay, needsFollowUp, trackerOrder } from './tracker.js';
 import { canReport, needsReportNudge } from './outcomes-model.js';
 import { outreachState } from './outreach-followups.js';
@@ -55,7 +56,7 @@ export function renderTrackerRow(company, entry, now) {
       </div>
     </div>
     <div class="tracker-status">
-      ${renderStatusSelect(company, entry)}
+      <div class="tracker-status-line">${renderStatusSelect(company, entry)}${entry.status === 'offer' ? art('state-offer', { className: 'offer-art' }) : ''}</div>
       <p class="tracker-changed"><span data-changed>${changedLabel(entry)}</span>${entry.outreach ? '' : renderFollowUpBadge(entry, now)}</p>
       ${renderOutreachLine(entry.outreach, now)}
       ${needsReportNudge(entry, now)
@@ -72,7 +73,7 @@ export function renderTrackerRow(company, entry, now) {
 
 function renderEmpty() {
   return `<div class="empty-state">
-    ${EMPTY_GEL}
+    ${stateArt('empty')}
     <h2>Your list is empty</h2>
     <p>Star companies in the list to track each one here, from first email to offer.</p>
     <a class="button primary" href="#/">${icon('arrow-left')}Browse companies</a>

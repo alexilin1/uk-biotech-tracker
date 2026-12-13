@@ -44,11 +44,3 @@ const PATHS = {
 export function icon(name, className = 'icon') {
   return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name]}</svg>`;
 }
-
-// The one picture for every empty, error and not-found state: an empty lane on a gel plate.
-export const EMPTY_GEL = `<svg class="empty-gel" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
-      <rect x="0.5" y="0.5" width="119" height="79" rx="2" class="empty-gel-plate"/>
-      <rect x="14" y="8" width="20" height="5" class="empty-gel-well"/><rect x="50" y="8" width="20" height="5" class="empty-gel-well is-chosen"/><rect x="86" y="8" width="20" height="5" class="empty-gel-well"/>
-      <path d="M14 28h20M14 44h20M14 58h20M86 24h20M86 40h20M86 64h20" class="empty-gel-band"/>
-      <path d="M60 22v44" class="empty-gel-lane"/>
-    </svg>`;

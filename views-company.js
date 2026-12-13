@@ -4,7 +4,8 @@
 
 import { MONTHLY_SPEND_PER_PERSON, stageLabel } from './model.js';
 import { capitalise, escapeHtml, formatDate, formatUsd, groupDigits, sourceHost, specimenLabel } from './format.js';
-import { EMPTY_GEL, icon } from './icons.js';
+import { icon } from './icons.js';
+import { SPECIMENS, specimen, stateArt } from './illustrations.js';
 import {
   placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderConfidenceMarker,
   renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge, renderNewBadge, renderOpenBadge,
@@ -215,6 +216,7 @@ export function renderCompanyPage(company, { starred, entry, backHref }) {
             ${renderCompanyLinks(company)}
             <p class="company-updated updated">${icon('clock')}${updatedLabel(company)} · <a class="claim-link" href="#/manage/${escapeHtml(company.slug)}">Is this your company? Update it</a></p>
           </div>
+          ${SPECIMENS[company.field] ? `<div class="company-specimen" aria-hidden="true">${specimen(company.field)}</div>` : ''}
           <div class="company-actions">
             ${renderStarButton(company, starred, true)}
             <div class="company-outreach" id="company-outreach">${renderCompanyOutreach(company, starred, entry)}</div>
@@ -243,7 +245,7 @@ export function renderCompanyNotFound(backHref) {
   return `<div class="container">
       ${renderBackLink(backHref)}
       <div class="empty-state not-found">
-        ${EMPTY_GEL}
+        ${stateArt('error')}
         <p class="label">Error 404 · no such company</p>
         <h1 class="display" id="company-title" tabindex="-1">Company not found</h1>
         <p>No company has this address. It may have been renamed or taken off the list.</p>

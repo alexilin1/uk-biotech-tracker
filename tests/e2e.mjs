@@ -345,6 +345,26 @@ async function programmeChecks(context, page, tag, width, scheme) {
   await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
   const toStartups = await page.locator('.crosslink a[href="#/"]').count();
   check(`${tag}: cross-links between startups and programmes`, toProgrammes === 1 && toStartups === 1);
+
+  // Illustrations: each drawing is inlined (so it follows the theme), decorative
+  // ones are hidden from screen readers, and arriving drawings move nothing.
+  await page.goto(`${base}#/programmes`, { waitUntil: 'networkidle' });
+  const plate = page.locator('[data-art="plate-placements"]');
+  await plate.locator('svg').waitFor({ timeout: 5000 }).catch(() => {});
+  const drawn = await plate.evaluate(el => ({
+    svg: !!el.querySelector('svg path'), hidden: el.getAttribute('aria-hidden') === 'true',
+    ink: getComputedStyle(el.querySelector('svg') || el).fill, colour: getComputedStyle(el).color,
+    caption: el.parentElement.querySelector('figcaption')?.textContent,
+  }));
+  check(`${tag}: the page plate is drawn inline in the theme's ink`, drawn.svg && drawn.hidden && drawn.ink === drawn.colour
+    && drawn.caption === 'Pl. 2 · Lab notebook and calendar', JSON.stringify(drawn));
+  await page.goto(`${base}#/company/no-such-company`, { waitUntil: 'networkidle' });
+  const art = page.locator('.view:not([hidden]) .state-art');
+  const before = await art.boundingBox();
+  await art.locator('svg').waitFor({ timeout: 5000 }).catch(() => {});
+  const after = await art.boundingBox();
+  check(`${tag}: the 404 drawing loads without moving the page`, await art.locator('svg').count() === 1 && before && after
+    && Math.abs(before.height - after.height) < 1 && Math.abs(before.width - after.width) < 1, JSON.stringify({ before, after }));
 }
 
 for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) await run(width, scheme);

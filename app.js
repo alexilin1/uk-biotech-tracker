@@ -41,6 +41,7 @@ import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
 import { setupNav } from './nav.js';
+import { setupArt } from './illustrations.js';
 import { foldText, matchesQuery, setupForgivingInputs } from './forgiving.js';
 import { setupMotion, celebrateStar, celebrate, firstTime, spotlight, flip, dimOthers, toast, finished } from './motion.js';
 
@@ -746,7 +747,11 @@ function setupPrefetch() {
 function celebrateStatus(element, status, previous, name) {
   if (!element || status === previous) return;
   const holder = element.closest('.outreach-line, .tracker-row, td, div') || element;
-  if (status === 'offer') celebrate(holder, `An offer${name ? ` from ${name}` : ''}. Well done.`);
+  if (status === 'offer') {
+    celebrate(holder, `An offer${name ? ` from ${name}` : ''}. Well done.`);
+    // The tracker row's flask draws its burst once (CSS; still with reduced motion).
+    holder.closest('.tracker-row')?.querySelector('.offer-art')?.classList.add('is-arriving');
+  }
   else if ((status === 'replied' || status === 'call') && firstTime('first-reply')) celebrate(holder, 'Your first reply');
   else toast(`Status: ${element.selectedOptions?.[0]?.textContent?.trim() || status}`);
 }
@@ -1195,6 +1200,7 @@ showDensity(loadDensity());
 byId('hero-count').textContent = companies.length;
 byId('hero-raised').textContent = `£${Math.round(raisedIn2026() / 1e6)}M`;
 byId('hero-cities').textContent = cityCount();
+setupArt();
 window.addEventListener('hashchange', route);
 route();
 setupNav();

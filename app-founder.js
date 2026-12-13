@@ -5,6 +5,7 @@
 // it's unavailable and the rest of the site carries on.
 
 import { api, loadConfig, backendState, onBackendChange } from './backend.js';
+import { stateArt } from './illustrations.js';
 import { FOUNDER_FIELDS } from './company-fields.js';
 import { escapeHtml } from './format.js';
 import { icon } from './icons.js';
@@ -182,12 +183,12 @@ async function renderManage() {
   byId('manage-back').setAttribute('href', `#/company/${company.slug}`);
   const config = await loadConfig();
   if (!config.configured) {
-    content.innerHTML = '<p class="unavailable">Updating company pages is unavailable right now. Please try again later. You can still <a href="#/method/suggest">suggest a correction</a> on GitHub.</p>';
+    content.innerHTML = `<div class="empty-state is-error">${stateArt('offline')}<p class="unavailable">Updating company pages is unavailable right now. Please try again later. You can still <a href="#/method/suggest">suggest a correction</a> on GitHub.</p></div>`;
     return;
   }
   const state = backendState();
   if (state.status === 'down' || state.status === 'off') {
-    content.innerHTML = '<p class="unavailable">Updating company pages is unavailable right now. Please try again later.</p>';
+    content.innerHTML = `<div class="empty-state is-error">${stateArt('offline')}<p class="unavailable">Updating company pages is unavailable right now. Please try again later.</p></div>`;
     return;
   }
   if (state.status === 'loading') {

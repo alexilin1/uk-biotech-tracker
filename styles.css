@@ -2510,48 +2510,11 @@ button.field-chip::after {
   font-size: var(--text-3xl);
 }
 
-.empty-state.is-error .empty-gel-band {
-  stroke: var(--colour-signal-ink);
-}
-
 .empty-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-3);
-}
-
-.empty-gel {
-  width: 120px;
-  height: 80px;
-  margin-bottom: var(--space-3);
-}
-
-.empty-gel-plate {
-  fill: light-dark(#ece6da, #141412);
-  stroke: var(--colour-rule-strong);
-}
-
-.empty-gel-well {
-  fill: var(--colour-page);
-  stroke: var(--colour-rule-strong);
-}
-
-.empty-gel-well.is-chosen {
-  fill: var(--colour-signal);
-  stroke: var(--colour-ink);
-}
-
-.empty-gel-band {
-  stroke: var(--colour-ink-3);
-  stroke-width: 2;
-  opacity: 0.5;
-}
-
-.empty-gel-lane {
-  stroke: var(--colour-ink-3);
-  stroke-width: 1;
-  stroke-dasharray: 2 4;
 }
 
 .empty-state h3 {
@@ -8030,4 +7993,204 @@ summary {
 .new-source {
   position: relative;
   z-index: 1;
+}
+
+/* ---------- Illustrations ----------
+   Engraved plates, field specimens and state drawings (illustrations.js).
+   Each placeholder has its aspect ratio before the SVG arrives, so nothing
+   moves. Ink is currentColor; the orange is --colour-signal. */
+
+.art {
+  display: block;
+  color: var(--colour-ink);
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A plate: the drawing over a mono caption, like a figure in a lab manual. */
+.plate {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.plate-caption {
+  color: var(--colour-ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+/* Home: a small plate beside each numbered section heading. */
+.section-head.has-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-5);
+}
+
+.section-head.has-plate > .section-plate {
+  order: 2;
+}
+
+.section-head-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.section-plate {
+  justify-items: end;
+  text-align: right;
+}
+
+.section-plate .art {
+  height: 88px;
+  width: auto;
+}
+
+.section-plate .plate-caption {
+  white-space: nowrap;
+}
+
+/* Placements, Events, For you: a plate at the right of the page header. */
+.page-head.has-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-6);
+}
+
+.page-head.has-plate > :not(.plate) {
+  grid-column: 1;
+}
+
+.page-head.has-plate > .page-plate {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: start;
+  justify-items: end;
+  width: 200px;
+  text-align: right;
+}
+
+.page-plate .art {
+  height: 168px;
+  width: auto;
+}
+
+/* Field specimens: beside each field's heading, and in the company header. */
+.field-group-art {
+  height: 48px;
+  width: auto;
+}
+
+.company-head:has(.company-specimen) {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.company-specimen .art {
+  height: 132px;
+  width: auto;
+}
+
+/* Empty, error and unavailable states. */
+.state-art {
+  height: 112px;
+  width: auto;
+  max-width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.empty-state.not-found .state-art {
+  height: 140px;
+}
+
+/* The tracker's Offer: a small flask beside the status menu. When the status
+   has just changed, its orange burst draws out once. */
+.tracker-status-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tracker-status-line .status-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.offer-art {
+  flex: none;
+  height: 44px;
+  width: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .offer-art.is-arriving.is-drawn svg {
+    animation: offer-arrive var(--duration-slow, 480ms) var(--ease-out, ease-out) both;
+    transform-origin: 50% 100%;
+  }
+
+  .offer-art.is-arriving.is-drawn svg path:first-child {
+    animation: offer-burst 900ms ease-out both;
+  }
+}
+
+@keyframes offer-arrive {
+  from { transform: translateY(6px) scale(0.85); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes offer-burst {
+  0%, 30% { opacity: 0; }
+  55% { opacity: 1; }
+  75% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .company-head:has(.company-specimen) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .company-specimen {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-plate .art {
+    height: 56px;
+  }
+
+  .section-plate .plate-caption {
+    display: none;
+  }
+
+  .page-head.has-plate {
+    column-gap: var(--space-4);
+  }
+
+  .page-head.has-plate > .page-plate {
+    width: auto;
+  }
+
+  .page-plate .art {
+    height: 88px;
+  }
+
+  .page-plate .plate-caption {
+    display: none;
+  }
+
+  .state-art,
+  .empty-state.not-found .state-art {
+    height: 88px;
+  }
 }

@@ -3,6 +3,7 @@
 import { FIELDS, CARTA_TEAM, stageLabel } from './model.js';
 import { escapeHtml, plural, percent } from './format.js';
 import { icon } from './icons.js';
+import { specimen } from './illustrations.js';
 import { STAGE_ORDER, companyHref, fieldDot, renderFieldChip } from './ui.js';
 
 /* ---------- By field ---------- */
@@ -38,6 +39,7 @@ export function renderFieldsView(companies) {
     const names = group.map(company => `<li><a class="name-link" href="${companyHref(company)}">${escapeHtml(company.name)}</a></li>`).join('');
     return `<section class="field-group" aria-labelledby="field-${field}">
       <div class="field-group-head field-${field}">
+        ${specimen(field, 'specimen-art field-group-art')}
         <h2 id="field-${field}">${fieldDot(field)}${label}</h2>
         <span class="count">${group.length}</span>
         <a class="text-link" href="#/?field=${field}">Show in list${icon('arrow-right')}</a>
