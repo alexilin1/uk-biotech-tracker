@@ -1,7 +1,7 @@
 // Postel's law: the searches and the Outreach coach's fields accept messy input.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { foldText, matchesQuery, cleanEmail, cleanUrl, editDistance } from '../../forgiving.js';
+import { foldText, matchesQuery, cleanEmail, cleanUrl, editDistance, parseLooseDate, parseMoney, formatMoney, cleanMoneyText } from '../../forgiving.js';
 import { COMPANIES } from '../../data.js';
 import { matches } from '../../filters.js';
 import { PROGRAMMES } from '../../programmes.js';
@@ -111,4 +111,37 @@ test('editDistance counts swaps as one and stops early', () => {
   assert.equal(editDistance('therapeutics', 'therapuetics'), 1);
   assert.equal(editDistance('oxford', 'oxfrod'), 1);
   assert.ok(editDistance('cambridge', 'edinburgh', 2) > 2);
+});
+
+test('parseLooseDate: dates as people type them (UK order)', () => {
+  const today = new Date(2026, 11, 13);
+  const read = (value, prefer) => parseLooseDate(value, { today, prefer });
+  assert.equal(read('15 jan', 'future'), '2027-01-15');
+  assert.equal(read('15 jan', 'past'), '2026-01-15');
+  assert.equal(read('  15th  January 2027 '), '2027-01-15');
+  assert.equal(read('Jan 15', 'future'), '2027-01-15');
+  assert.equal(read('15/1/27'), '2027-01-15');
+  assert.equal(read('15.01.2027'), '2027-01-15');
+  assert.equal(read('2027-01-15'), '2027-01-15');
+  assert.equal(read('Thu 15 Jan 2027'), '2027-01-15');
+  assert.equal(read('yesterday'), '2026-12-12');
+  assert.equal(read('2 dec', 'past'), '2026-12-02');
+  assert.equal(read('31/2/27'), '');
+  assert.equal(read('next week'), '');
+});
+
+test('parseMoney and cleanMoneyText: "1.5m" is £1.5M', () => {
+  assert.deepEqual({ ...parseMoney('1.5m'), match: undefined }, { amount: 1.5e6, currency: '£', match: undefined });
+  assert.equal(parseMoney('$2 million').currency, '$');
+  assert.equal(parseMoney('1,500,000').amount, 1.5e6);
+  assert.equal(parseMoney('no amount'), null);
+  assert.equal(formatMoney(1.5e6), '£1.5M');
+  assert.equal(formatMoney(12e6), '£12M');
+  assert.equal(formatMoney(250e3), '£250k');
+  assert.equal(formatMoney(1.2e9), '£1.2bn');
+  assert.equal(cleanMoneyText('1.5m'), '£1.5M');
+  assert.equal(cleanMoneyText(' 1.5m   seed round '), '£1.5M seed round');
+  assert.equal(cleanMoneyText('Series A, 12m'), 'Series A, £12M');
+  assert.equal(cleanMoneyText('$33M Series A'), '$33M Series A');
+  assert.equal(cleanMoneyText('12 people'), '12 people');
 });

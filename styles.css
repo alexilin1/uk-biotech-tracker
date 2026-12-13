@@ -216,7 +216,7 @@
   --slow: var(--dur-4);
 
   --container: 1200px;
-  --control-height: 40px;
+  --control-height: 44px;
   --header-height: 56px;
 }
 
@@ -667,7 +667,7 @@ button {
   align-items: center;
   gap: var(--space-2);
   min-width: 44px;
-  height: 36px;
+  height: 44px;
   padding: 0 6px 0 var(--space-3);
   border: 1px solid var(--colour-rule-strong);
   border-radius: var(--radius-control);
@@ -3886,7 +3886,7 @@ a.gel-lane {
 
 .investor-card .text-link {
   margin-top: auto;
-  padding-top: var(--space-1);
+  margin-bottom: -6px;
   align-self: flex-start;
 }
 
@@ -5986,6 +5986,7 @@ a.gel-lane {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-3);
+  min-height: 44px;
 }
 
 .new-title {
@@ -6763,6 +6764,19 @@ a.gel-lane {
 /* Space held for content that is still loading, so nothing below it jumps (CLS). */
 .empty-state.is-loading {
   min-height: 100vh;
+}
+
+/* Doherty: a loading message appears only if the wait passes 400 ms; quicker
+   answers never flash one. The space is held either way. */
+.is-loading,
+[data-loading] {
+  animation: loading-appear var(--dur-2) var(--ease-out) 400ms both;
+}
+
+@keyframes loading-appear {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Keep the footer below the first screen, so a short page whose content
@@ -8019,4 +8033,106 @@ button[aria-busy="true"] {
 /* A guide section you're sent to lands with room above it for its glow. */
 .guide-section > h2 {
   scroll-margin-top: var(--space-5);
+}
+
+/* Hick's law: the coach puts the situation it recommends first, and says so. */
+.choice-chip .recommended {
+  margin-left: var(--space-2);
+  color: var(--colour-signal-ink);
+  font: var(--weight-medium) 10px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hit areas (Fitts) ----------
+   Every control answers a 44 x 44 px tap. Links inside running text are
+   exempt (as in WCAG 2.5.8); standalone links get the height. The dense
+   name lists on the Fields page keep 24px rows (the WCAG AA minimum) so 370
+   names stay scannable; each name is also in the main list. */
+.wordmark {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.quick-chip,
+.segmented button,
+.toggle,
+.tabs a,
+.investor-company,
+.choice-chip,
+.field-chip,
+summary {
+  min-height: 44px;
+}
+
+.toggle,
+.segmented button,
+.why-button {
+  min-width: 44px;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+}
+
+/* Standalone text links: the tap area grows to 44px with padding that a
+   matching negative margin cancels, so the text stays on its line. */
+.text-link,
+.claim-link,
+.text-button,
+.estimate-link a,
+.source-links a,
+.digest-rss a,
+.programme-kicker a,
+.detail-note a,
+.source-line a,
+.crosslink a {
+  display: inline-block;
+  padding-block: 13px;
+  margin-block: -13px;
+}
+
+.text-link {
+  display: inline-flex;
+}
+
+.name-link {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.row-website::after {
+  inset: -14px;
+}
+
+.why-button::after {
+  inset: -11px -2px;
+}
+
+.save-button::after,
+.star-button::after {
+  inset: -6px;
+}
+
+.investor-company {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* What's new: the whole line opens the item; its Source link sits above. */
+.new-item {
+  position: relative;
+}
+
+.new-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.new-source {
+  position: relative;
+  z-index: 1;
 }

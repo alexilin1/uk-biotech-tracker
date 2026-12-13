@@ -130,14 +130,104 @@ export function cleanUrl(value) {
   return text;
 }
 
+/* ---------- Dates and money as people type them ---------- */
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const monthOf = word => MONTHS.indexOf(String(word).slice(0, 3).toLowerCase());
+const pad = n => String(n).padStart(2, '0');
+const isoOf = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const validDay = (y, m, d) => {
+  const date = new Date(y, m, d);
+  return date.getFullYear() === y && date.getMonth() === m && date.getDate() === d ? date : null;
+};
+
+// "15 jan", "15th January 2027", "Jan 15", "15/1/27", "2027-01-15", "today"
+// → "2027-01-15" (UK day-month order). With no year, the date nearest to
+// `today` in the direction asked: prefer 'past' (when you applied), 'future'
+// (when an event starts) or 'near'. Returns '' when it can't tell.
+export function parseLooseDate(value, { today = new Date(), prefer = 'near' } = {}) {
+  const text = String(value ?? '').trim().toLowerCase().replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/[,]/g, ' ').replace(/\s+/g, ' ');
+  if (!text) return '';
+  const base = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const shift = days => isoOf(new Date(base.getFullYear(), base.getMonth(), base.getDate() + days));
+  if (text === 'today') return shift(0);
+  if (text === 'yesterday') return shift(-1);
+  if (text === 'tomorrow') return shift(1);
+  let match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (match) return validDay(+match[1], match[2] - 1, +match[3]) ? `${match[1]}-${pad(match[2])}-${pad(match[3])}` : '';
+  let day; let month; let year = null;
+  if ((match = text.match(/^(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{2}|\d{4}))?$/))) {
+    [, day, month, year] = match;
+    month -= 1;
+  } else if ((match = text.match(/^(?:[a-z]+ )?(\d{1,2}) ([a-z]+)(?: (\d{2}|\d{4}))?$/))) {
+    [, day, , year] = match;
+    month = monthOf(match[2]);
+  } else if ((match = text.match(/^([a-z]+) (\d{1,2})(?: (\d{2}|\d{4}))?$/))) {
+    [, , day, year] = match;
+    month = monthOf(match[1]);
+  } else return '';
+  day = Number(day);
+  if (month < 0 || month > 11) return '';
+  if (year) {
+    year = Number(year.length === 2 ? `20${year}` : year);
+    const date = validDay(year, month, day);
+    return date ? isoOf(date) : '';
+  }
+  const options = [-1, 0, 1].map(offset => validDay(base.getFullYear() + offset, month, day)).filter(Boolean);
+  const pool = options.filter(date => (prefer === 'past' ? date <= base : prefer === 'future' ? date >= base : true));
+  const pick = (pool.length ? pool : options).sort((a, b) => Math.abs(a - base) - Math.abs(b - base))[0];
+  return pick ? isoOf(pick) : '';
+}
+
+// "1.5m", "£1.5M", "$2 million", "250k", "1,500,000", "£1.2bn" → { amount, currency }.
+// The currency is '£' unless the text says $ or €. Returns null when there is no amount.
+export function parseMoney(value) {
+  const text = String(value ?? '').trim().toLowerCase().replace(/(\d),(?=\d{3}\b)/g, '$1');
+  const match = text.match(/(?:([£$€])\s*)?(\d+(?:\.\d+)?)\s*(k|m|mn|bn|b|thousand|million|billion)?\b/);
+  if (!match) return null;
+  const scale = { k: 1e3, thousand: 1e3, m: 1e6, mn: 1e6, million: 1e6, b: 1e9, bn: 1e9, billion: 1e9 }[match[3]] || 1;
+  const currency = match[1] || (/\busd\b|dollar/.test(text) ? '$' : /\beur\b|euro/.test(text) ? '€' : '£');
+  return { amount: Number(match[2]) * scale, currency, match: match[0] };
+}
+
+// Money the way the site writes it: "£1.5M", "£250k", "£2.1bn".
+export function formatMoney(amount, currency = '£') {
+  if (amount >= 1e9) return `${currency}${+(amount / 1e9).toFixed(1)}bn`;
+  if (amount >= 1e6) return `${currency}${+(amount / 1e6).toFixed(amount >= 1e7 ? 0 : 1)}M`;
+  if (amount >= 1e3) return `${currency}${Math.round(amount / 1e3)}k`;
+  return `${currency}${Math.round(amount)}`;
+}
+
+// Rewrites the amount inside a phrase: "1.5m seed round" → "£1.5M seed round".
+export function cleanMoneyText(value) {
+  const text = String(value ?? '').trim().replace(/\s+/g, ' ').replace(/(\d),(?=\d{3}\b)/g, '$1');
+  const match = text.match(/(?:([£$€])\s*)?(\d+(?:\.\d+)?)\s*(k|m|mn|bn|b|thousand|million|billion)?\b/i);
+  const money = match && parseMoney(match[0]);
+  if (!money || money.amount < 1000) return text;
+  const currency = match[1] || money.currency;
+  return text.slice(0, match.index) + formatMoney(money.amount, currency) + text.slice(match.index + match[0].length);
+}
+
 // Postel's law for every form: fields marked data-clean="url" or "email" are
 // tidied when you leave them, and show the cleaned value, so "lab.ac.uk/news"
 // and "Dr Ada <ada@lab.ac.uk>" are accepted rather than refused.
-const CLEANERS = { url: cleanUrl, email: cleanEmail };
+const displayDate = (value, prefer) => {
+  const iso = parseLooseDate(value, { prefer });
+  if (!iso) return String(value ?? '').trim();
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+const CLEANERS = {
+  url: cleanUrl, email: cleanEmail, money: cleanMoneyText,
+  date: (value, input) => displayDate(value, input?.dataset.prefer),
+};
+
+// The ISO date in a forgiving date field ('' if it can't be read).
+export const dateFieldValue = input => parseLooseDate(input?.value, { prefer: input?.dataset.prefer });
 function tidy(input) {
   const clean = CLEANERS[input?.dataset?.clean];
   if (!clean) return;
-  const cleaned = clean(input.value.trim().replace(/\s+/g, ' '));
+  const cleaned = clean(input.value.trim().replace(/\s+/g, ' '), input);
   if (cleaned === input.value) return;
   input.value = cleaned;
   input.dispatchEvent(new Event('input', { bubbles: true }));

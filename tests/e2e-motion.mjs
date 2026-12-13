@@ -4,7 +4,8 @@
 //   - starring a company: the star squashes, a star flies in an arc to
 //     "My list" and the count bumps; unstarring stays quiet
 //   - reduced motion: none of it, and the star still works
-//   - small icons have hit areas of about 44px (the star, the website icon, the figures)
+//   - small icons have hit areas of about 44px (the star, the website icon, the figures),
+//     and a scan of ten pages finds no control under 44 x 44 px
 //   - "/" jumps to the search, Escape clears it (shortcuts people know)
 //   - forgiving search: any case, accents, "&" or "and", words in any order
 //   - the email builder tidies a pasted "Name <address>" and a link without https://
@@ -198,8 +199,31 @@ async function feedback(browser, width, scheme) {
   await context.close();
 }
 
+// Fitts: every control answers a 44 x 44 px tap, on a phone and a desktop.
+// Two documented exceptions: the gel's lanes (tall but narrow on a phone; every
+// field is also a 44px chip under More filters) and the Fields page's name
+// lists (24px rows, the WCAG AA minimum, so 370 names stay scannable).
+const { smallTargets } = await import('./lib/hit-targets.mjs');
+async function hitAreas(browser, width, scheme) {
+  if (scheme === 'dark') return;
+  const { context, page, errors } = await newPage(browser, width, scheme);
+  for (const hash of ['#/', '#/company/epilepsygtx', '#/programmes', '#/programmes/jic-undergraduate-summer-school-2027', '#/events', '#/tracker', '#/for-you', '#/fields', '#/investors', '#/new']) {
+    await page.goto(`${base}${hash}`);
+    await page.waitForTimeout(600);
+    const targets = await page.evaluate(`(${smallTargets})()`);
+    const small = targets.filter(target => {
+      if (/gel-lane/.test(target.kind)) return target.height < 44 || target.width < 24;
+      if (/name-link/.test(target.kind)) return target.height < 24;
+      return target.height < 44 || target.width < 44;
+    });
+    check(`${width}: hit areas on ${hash} are at least 44px`, small.length === 0, small.map(t => `${t.kind} ${t.width}x${t.height} "${t.label}"`).join('; '));
+  }
+  check(`${width}: hit areas: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 const browser = await chromium.launch();
-for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of [home, reduced, builderAndGuide, feedback]) await flow(browser, width, scheme);
+for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of [home, reduced, builderAndGuide, feedback, hitAreas]) await flow(browser, width, scheme);
 await browser.close();
 server.close();
 console.log(failures ? `${failures} FAILED` : 'ALL PASSED');

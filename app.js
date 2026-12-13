@@ -717,6 +717,22 @@ function setStatus(slug, status) {
   celebrateStatus(menu, status, previous.status, companiesBySlug.get(slug)?.name);
 }
 
+// Doherty: pointing at (or tabbing to) a company or placement link fetches the
+// live data its page needs (openings, reports) before the click, after a short
+// hover so a passing pointer doesn't. The page then opens from the cache.
+function setupPrefetch() {
+  let timer = 0;
+  const warm = event => {
+    const link = event.target.closest?.('a[href^="#/company/"], a[href^="#/programmes/"]');
+    if (!link) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => loadLive().catch(() => {}), event.type === 'focusin' ? 0 : 80);
+  };
+  document.addEventListener('pointerover', warm, { passive: true });
+  document.addEventListener('focusin', warm);
+  document.addEventListener('pointerout', () => clearTimeout(timer), { passive: true });
+}
+
 // Frequency: routine status changes get a quiet tick; the rare ones (a first
 // reply, any offer) get the most motion on the site.
 function celebrateStatus(element, status, previous, name) {
@@ -1176,6 +1192,7 @@ route();
 setupNav();
 setupMotion();
 setupForgivingInputs();
+setupPrefetch();
 setupAccount();
 setupSuggestionSend();
 setupTrackerSync({ onChange: reloadLists });

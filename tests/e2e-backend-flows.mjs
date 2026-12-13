@@ -734,6 +734,17 @@ async function eventsMock(browser, env, check) {
   await page.click('#event-suggest-form button[type="submit"]');
   check('mock: events: an empty form is caught before sending', /Add the name/.test(await page.textContent('#event-s-status')) && !state.calls.some(call => call.name === 'submit'));
   await fillEventForm(page, EVENT_FORM.title);
+  // Postel: a date typed as "15 jan" and a link without https:// are accepted
+  // and shown cleaned.
+  await page.fill('#event-s-start', '  15 jan ');
+  await page.fill('#event-s-source', 'example.org/events/e2e');
+  await page.focus('#event-s-city');
+  check('mock: events: "15 jan" is read and shown as a full date', /^15 Jan 20\d\d$/.test(await page.inputValue('#event-s-start')), await page.inputValue('#event-s-start'));
+  check('mock: events: a link without https:// gets it', await page.inputValue('#event-s-source') === 'https://example.org/events/e2e');
+  await page.fill('#event-s-start', 'next-ish');
+  await page.click('#event-suggest-form button[type="submit"]');
+  check('mock: events: a date it can’t read is explained, not guessed', /Couldn’t read that date/.test(await page.textContent('#event-s-status')) && !state.suggestions.length);
+  await page.fill('#event-s-start', '15 jan');
   await page.fill('#event-s-source', 'not a link');
   await page.click('#event-suggest-form button[type="submit"]');
   await page.waitForFunction(() => document.getElementById('event-s-source').getAttribute('aria-invalid') === 'true');
@@ -743,6 +754,7 @@ async function eventsMock(browser, env, check) {
   await page.waitForFunction(() => /Thanks/.test(document.getElementById('event-s-status').textContent));
   const sent = state.suggestions.at(-1)?.payload;
   check('mock: events: the suggestion is sent with a captcha', sent?.form === 'event' && sent.title === EVENT_FORM.title && sent.captchaToken?.startsWith('pass-') && sent.online === false && !('endDate' in sent));
+  check('mock: events: the typed date is sent as an ISO date', /^20\d\d-01-15$/.test(sent?.startDate || ''), sent?.startDate);
   check('mock: events: fits the screen at 390', await fitsScreen(page));
   check('mock: events: no console errors', errors.length === 0, errors.join(' | '));
   await context.close();
@@ -1024,6 +1036,10 @@ function reportsApi(state) {
       state.reports = state.reports.filter(row => row.id !== body.id);
       return json(200, { ok: true, deleted: true });
     }
+    if (state.failNextReport) {
+      state.failNextReport = false;
+      return json(503, { error: 'Unavailable.' });
+    }
     if (state.reports.some(row => row.company_slug === body.companySlug && row.month === body.month)) return json(409, { error: 'You’ve already reported this company for that month. Delete that report first to change it.' });
     const row = { id: `00000000-0000-4000-8000-00000000000${state.reports.length}`, company_slug: body.companySlug, outcome: body.outcome, month: body.month, contact_method: body.contactMethod, year_bucket: body.yearBucket, tip: body.tip || null, variant: body.variant ?? null, word_count: body.wordCount ?? null, follow_up: body.followUp ?? null, status: 'pending', created_at: new Date().toISOString() };
     state.reports.push(row);
@@ -1059,6 +1075,14 @@ async function outcomesMock(browser, env, check) {
   await page.selectOption('#report-year', 'second');
   await page.selectOption('#report-contact', 'linkedin');
   await page.fill('#report-tip', 'Try LinkedIn after a week');
+  // Optimistic, with rollback: the thanks shows at once; when the send fails
+  // the form comes back with every answer in place and the reason.
+  state.failNextReport = true;
+  await page.click('#report-form button[type="submit"]');
+  await page.waitForFunction(() => /^Not sent/.test(document.getElementById('report-status')?.textContent || ''));
+  check('mock: reports: a failed send rolls back, keeping the answers and saying why', await page.inputValue('#report-outcome') === 'no_reply'
+    && await page.inputValue('#report-tip') === 'Try LinkedIn after a week' && !(await page.isDisabled('#report-form button[type="submit"]'))
+    && /still here/.test(await page.textContent('#report-status')) && /not sent/i.test(await page.textContent('.toasts')));
   await page.click('#report-form button[type="submit"]');
   await page.waitForSelector('.my-reports');
   check('mock: reports: sent with the fields chosen', state.lastReport.outcome === 'no_reply' && state.lastReport.contactMethod === 'linkedin' && state.lastReport.yearBucket === 'second' && /^\d{4}-\d{2}$/.test(state.lastReport.month));
@@ -1078,7 +1102,9 @@ async function outcomesMock(browser, env, check) {
   await page.goto(`${env.base}#/method`);
   await page.waitForFunction(() => /So far: 12/.test(document.getElementById('method-calibration-content')?.textContent || ''));
   check('mock: reports: under 30 reports the Method page says how many so far', true);
-  check('mock: reports: no console errors', errors.length === 0, errors.join(' | '));
+  // The one 503 is the failure this test injects to check the rollback.
+  const unexpected = errors.filter(error => !/status of 503/.test(error));
+  check('mock: reports: no console errors (beyond the injected 503)', unexpected.length === 0 && errors.length - unexpected.length === 1, errors.join(' | '));
   await context.close();
 
   // The outreach guide: opt-in totals once the view returns them (30+ reports, groups of 5+).

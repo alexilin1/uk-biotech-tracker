@@ -3,7 +3,7 @@
 // mounted into #outreach-slot by app-outreach.js).
 
 import { MONTHLY_SPEND_PER_PERSON, stageLabel } from './model.js';
-import { capitalise, escapeHtml, formatDate, formatUsd, sourceHost, specimenLabel } from './format.js';
+import { capitalise, escapeHtml, formatDate, formatUsd, groupDigits, sourceHost, specimenLabel } from './format.js';
 import { EMPTY_GEL, icon } from './icons.js';
 import {
   placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderConfidenceMarker,
@@ -78,7 +78,7 @@ function renderAbout(company) {
         ['Location', renderPlace(company)],
         company.origin && ['Origin', escapeHtml(company.origin)],
         ['Founded', escapeHtml(company.founded || 'Not stated')],
-        company.companyNumber && ['Companies House', externalLink(COMPANIES_HOUSE + company.companyNumber, company.companyNumber)],
+        company.companyNumber && ['Companies House', `<span class="mono">${externalLink(COMPANIES_HOUSE + company.companyNumber, groupDigits(company.companyNumber))}</span>`],
         ['Team size', escapeHtml(teamSizeLabel(company)) + note(teamSizeNote(company))],
         company.hiringSignal && ['Hiring', escapeHtml(company.hiringSignal)],
         company.careersUrl && ['Careers', externalLink(company.careersUrl, sourceHost(company.careersUrl)) + sourceNote(company.careersUrl, company.careersSource)],

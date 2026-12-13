@@ -76,7 +76,7 @@ async function renderReportBody() {
     return;
   }
   if (state.status === 'loading') {
-    body.innerHTML = '<p class="empty-state">Loading…</p>';
+    body.innerHTML = '<p class="empty-state" data-loading>Loading…</p>';
     return;
   }
   if (!state.user) {
@@ -182,7 +182,7 @@ export async function showCompanyOutcomes(companySlug, { open = false, outcome =
   }
   slot.innerHTML = `<section class="panel outcomes-panel" aria-labelledby="outcomes-title">
     <h2 class="section-title" id="outcomes-title">What students report</h2>
-    <div id="outcome-summary"><p class="muted">Loading…</p></div>
+    <div id="outcome-summary"><p class="muted" data-loading>Loading…</p></div>
     <details class="report-details" id="report-details"${open ? ' open' : ''}>
       <summary>Report what happened</summary>
       <div id="report-body"></div>

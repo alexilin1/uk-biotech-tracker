@@ -10,7 +10,8 @@ import { escapeHtml } from './format.js';
 import { icon } from './icons.js';
 import { siteDomainOf, openingMonth } from './ui.js';
 import { celebrate, firstTime, setBusy, shake, toast } from './motion.js';
-import { cleanUrl } from './forgiving.js';
+import { cleanMoneyText, cleanUrl, parseLooseDate } from './forgiving.js';
+import { FOUNDER_FIELDS as FIELD_RULES } from './company-fields.js';
 
 const byId = id => document.getElementById(id);
 const ROLE_LABELS = { lab: 'Lab', data: 'Data and computational', business: 'Business and market research', other: 'Other' };
@@ -233,14 +234,20 @@ async function onClick(event) {
     return;
   }
   if (target.closest('[data-claim]')) {
+    // Optimistic: the claim shows as made at once; if the server says no,
+    // the button comes back with the reason.
+    const button = target.closest('[data-claim]');
     const status = byId('claim-status');
-    setBusy(target, true);
-    status.textContent = 'Checking…';
+    const label = button.innerHTML;
+    button.disabled = true;
+    button.textContent = 'Claimed';
+    status.textContent = 'Confirming…';
     const result = await api('founder', { method: 'POST', body: { action: 'claim', companySlug: current } });
-    setBusy(target, false);
     if (!result.ok) {
-      status.textContent = result.data?.error || 'Unavailable right now. Please try again later.';
-      shake(target.closest('[data-claim]'));
+      button.disabled = false;
+      button.innerHTML = label;
+      status.textContent = `Not claimed: ${result.data?.error || 'unavailable right now. Please try again later.'}`;
+      shake(button);
       return;
     }
     await refresh();
@@ -264,7 +271,31 @@ async function onClick(event) {
   }
 }
 
+// Postel: each new value is tidied for its field and shown cleaned: "1.5m"
+// becomes "£1.5M", "jan 2026" becomes "2026-01", a bare domain gets https://.
+function cleanChange(field, value) {
+  const text = String(value ?? '').trim().replace(/\s+/g, ' ');
+  if (!text) return '';
+  if (FIELD_RULES[field]?.url) return cleanUrl(text);
+  if (field === 'latestRound' || field === 'totalRaised') return cleanMoneyText(text);
+  if (field === 'founded') return text.match(/\b(19|20)\d{2}\b/)?.[0] || text;
+  if (field === 'roundDate') {
+    if (/^\d{4}-\d{2}$/.test(text)) return text;
+    const iso = parseLooseDate(/^\d{4}$/.test(text) ? text : `1 ${text}`, { prefer: 'past' });
+    return iso ? iso.slice(0, 7) : text;
+  }
+  return text;
+}
+
+function tidyChange(row) {
+  const input = row?.querySelector('[data-change-to]');
+  if (!input) return;
+  const cleaned = cleanChange(row.querySelector('[data-change-field]').value, input.value);
+  if (cleaned !== input.value) input.value = cleaned;
+}
+
 function onChange(event) {
+  if (event.target.matches?.('[data-change-field]')) tidyChange(event.target.closest('.change-row'));
   if (event.target.name === 'opening-open') {
     const details = byId('manage-content').querySelector('.opening-details');
     details.hidden = event.target.value !== 'true';
@@ -314,6 +345,7 @@ async function sendCorrections(form) {
     const cleaned = cleanUrl(input.value);
     if (cleaned && cleaned !== input.value) input.value = cleaned;
   });
+  form.querySelectorAll('.change-row').forEach(tidyChange);
   const changes = [...form.querySelectorAll('.change-row')].map(row => ({
     field: row.querySelector('[data-change-field]').value,
     to: row.querySelector('[data-change-to]').value.trim().replace(/\s+/g, ' '),
@@ -359,6 +391,9 @@ export function showManage({ slug }) {
     const content = byId('manage-content');
     content.addEventListener('click', onClick);
     content.addEventListener('change', onChange);
+    content.addEventListener('focusout', event => {
+      if (event.target.matches?.('[data-change-to]')) tidyChange(event.target.closest('.change-row'));
+    });
     content.addEventListener('submit', onSubmit);
     let last = '';
     onBackendChange(state => {

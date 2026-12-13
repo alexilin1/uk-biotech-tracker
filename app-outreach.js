@@ -16,7 +16,7 @@ import { loadSender, saveSender, loadOutreach, saveOutreach } from './storage.js
 import { loadProfile } from './app-for-you.js';
 import { sentRecord, outreachState, followUpDue } from './outreach-followups.js';
 import { formatDay, todayIso } from './tracker.js';
-import { cleanEmail, cleanUrl } from './forgiving.js';
+import { cleanEmail, cleanUrl, dateFieldValue } from './forgiving.js';
 import { celebrate, firstTime, shake, spotlight, tick, toast } from './motion.js';
 
 const byId = id => document.getElementById(id);
@@ -165,7 +165,7 @@ function variantFields(target, draft) {
     </div>
     <div data-for="bigco">
       ${field('builder-programme', 'The programme you applied for', textInput('builder-programme', inputs.programme, ' data-input="programme" maxlength="160"'))}
-      ${field('builder-applied', 'When you applied', `<input class="input" id="builder-applied" type="date" value="${escapeHtml(inputs.appliedDate || '')}" data-input="appliedDate">`, 'Apply through the official route first.')}
+      ${field('builder-applied', 'When you applied', `<input class="input" id="builder-applied" type="text" value="${escapeHtml(formatDay(inputs.appliedDate || ''))}" data-input="appliedDate" data-clean="date" data-prefer="past" autocomplete="off" placeholder="e.g. 2 Dec">`, 'Apply through the official route first.')}
       ${field('builder-question', 'Your one specific question', `<textarea class="input" id="builder-question" rows="2" maxlength="200" data-input="question">${escapeHtml(inputs.question || '')}</textarea>`, 'Something only they can answer, e.g. “Does the Biosciences placement include any time in the bioassay team?”')}
     </div>
     <div data-for="advice">${field('builder-area', 'What you want advice on', textInput('builder-area', inputs.area, ' data-input="area" maxlength="80"'), 'e.g. “computational biology at a startup”.')}</div>
@@ -211,7 +211,8 @@ function renderBuilder(target) {
         <form class="builder-form" id="builder-form" novalidate>
           <fieldset class="builder-group">
             <legend>Situation</legend>
-            <div class="choice-row variant-row">${target.variants.map(key => radio('builder-variant', key, VARIANTS[key].label, draft.variant === key)).join('')}</div>
+            <div class="choice-row variant-row">${[target.defaultVariant, ...target.variants.filter(key => key !== target.defaultVariant)]
+              .map(key => radio('builder-variant', key, key === target.defaultVariant ? `${VARIANTS[key].label}<small class="recommended">Recommended</small>` : VARIANTS[key].label, draft.variant === key)).join('')}</div>
             <p class="fact-note" id="builder-variant-hint">${escapeHtml(VARIANTS[draft.variant].hint)}</p>
           </fieldset>
           <fieldset class="builder-group">
@@ -377,7 +378,8 @@ function wireBuilder(target) {
   const isChoice = element => element.matches('select, input[type="radio"], input[type="date"]');
   function onField(element) {
     if (element.dataset.input) {
-      draft.inputs[element.dataset.input] = element.value;
+      // Forgiving dates ("2 dec", "yesterday") are kept as ISO dates.
+      draft.inputs[element.dataset.input] = element.dataset.clean === 'date' ? dateFieldValue(element) : element.value;
     } else if (element.dataset.sender) {
       if (element.type === 'radio' && !element.checked) return;
       const saved = loadSender();

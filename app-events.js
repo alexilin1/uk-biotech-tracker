@@ -5,6 +5,7 @@
 import { EVENT_TYPES, EMPTY_EVENT_FILTERS, mergeEvents, filterEvents, groupByMonth, eventDateText, placeText, isPast, eventIcs, eventsForCompany } from './events-model.js';
 import { escapeHtml, plural } from './format.js';
 import { EMPTY_GEL, icon } from './icons.js';
+import { dateFieldValue } from './forgiving.js';
 import { loadConfig, loadLive } from './backend.js';
 import { mountCaptcha } from './captcha.js';
 import { submitForm, failureText, showFieldErrors } from './forms.js';
@@ -137,8 +138,8 @@ function renderSuggest(available) {
       <label>Event name<input class="input" id="event-s-title" maxlength="160" required></label>
       <label>Organiser<input class="input" id="event-s-organiser" maxlength="120" required></label>
       <label>Type<select class="input" id="event-s-type">${EVENT_TYPES.map(type => `<option>${escapeHtml(type)}</option>`).join('')}</select></label>
-      <label>Start date<input class="input" id="event-s-start" type="date" required></label>
-      <label>End date (optional)<input class="input" id="event-s-end" type="date"></label>
+      <label>Start date<input class="input" id="event-s-start" type="text" data-clean="date" data-prefer="future" autocomplete="off" placeholder="e.g. 15 Jan" required></label>
+      <label>End date (optional)<input class="input" id="event-s-end" type="text" data-clean="date" data-prefer="future" autocomplete="off" placeholder="e.g. 16 Jan"></label>
       <label>City<input class="input" id="event-s-city" maxlength="60"></label>
       <label class="checkbox"><input type="checkbox" id="event-s-online"> Online</label>
       <label class="wide">Organiser’s page (link)<input class="input" id="event-s-source" type="text" inputmode="url" data-clean="url" maxlength="500" required placeholder="https://"></label>
@@ -157,7 +158,14 @@ async function onSuggest(event) {
   const fields = {};
   for (const [field, id] of Object.entries(SUGGEST_IDS)) {
     const input = byId(id);
-    fields[field] = input.type === 'checkbox' ? input.checked : input.value.trim();
+    fields[field] = input.type === 'checkbox' ? input.checked : input.dataset.clean === 'date' ? dateFieldValue(input) : input.value.trim();
+  }
+  // A date we couldn't read: say how to write it, rather than guess.
+  const unread = ['startDate', 'endDate'].find(field => byId(SUGGEST_IDS[field]).value.trim() && !fields[field]);
+  if (unread) {
+    status.textContent = 'Couldn’t read that date. Try “15 Jan 2027” or “15/1/27”.';
+    shake(byId(SUGGEST_IDS[unread]));
+    return;
   }
   if (!fields.endDate) delete fields.endDate;
   if (!fields.title || !fields.organiser || !fields.startDate || !fields.sourceUrl) {

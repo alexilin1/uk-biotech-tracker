@@ -131,8 +131,12 @@ async function builder(browser, width, scheme) {
   await page.click('#builder-rebuild');
   check(`${tag}: “Rebuild from the form” restores it`, (await page.inputValue('#email-draft')).startsWith('Hi Dimitri,'));
 
-  // Keyboard only: arrow keys move between variants.
-  await page.focus('input[name="builder-variant"][value="spinout"]');
+  // The recommended situation comes first (Hick's law), labelled.
+  const order = await page.$$eval('input[name="builder-variant"]', inputs => inputs.map(input => input.value));
+  check(`${tag}: the recommended situation is first and labelled`, order[0] === 'spinout'
+    && /Recommended/.test(await page.textContent('label.choice-chip:has(input[value="spinout"])')), order.join());
+  // Keyboard only: arrow keys move between variants (spinout, founder, bigco…).
+  await page.focus('input[name="builder-variant"][value="founder"]');
   await page.keyboard.press('ArrowRight');
   check(`${tag}: the keyboard switches variant`, await page.isChecked('input[name="builder-variant"][value="bigco"]'));
   check(`${tag}: big company shows its own fields`, await page.isVisible('#builder-programme') && !(await page.isVisible('#builder-noticed')));
