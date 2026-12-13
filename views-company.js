@@ -4,7 +4,7 @@
 
 import { MONTHLY_SPEND_PER_PERSON, stageLabel } from './model.js';
 import { capitalise, escapeHtml, formatDate, formatUsd, sourceHost, specimenLabel } from './format.js';
-import { icon } from './icons.js';
+import { EMPTY_GEL, icon } from './icons.js';
 import {
   placeLabel, renderFieldChip, renderMonogram, renderStarButton, renderConfidenceMarker,
   renderInternPoints, signed, teamRange, renderStatusSelect, renderFollowUpBadge, renderNewBadge, renderOpenBadge,
@@ -242,9 +242,13 @@ export function renderCompanyPage(company, { starred, entry, backHref }) {
 export function renderCompanyNotFound(backHref) {
   return `<div class="container">
       ${renderBackLink(backHref)}
-      <div class="page-head">
+      <div class="empty-state not-found">
+        ${EMPTY_GEL}
+        <p class="label">Error 404 · no such company</p>
         <h1 class="display" id="company-title" tabindex="-1">Company not found</h1>
-        <p class="page-intro">No company has this address. It may have been renamed or taken off the list.</p>
+        <p>No company has this address. It may have been renamed or taken off the list.</p>
+        <p class="empty-actions"><a class="button primary" href="${escapeHtml(backHref)}">${icon('arrow-left')}All companies</a>
+          <button class="button" type="button" data-open-palette>${icon('search')}Search for it</button></p>
       </div>
     </div>`;
 }

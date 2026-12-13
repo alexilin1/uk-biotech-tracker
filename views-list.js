@@ -2,7 +2,9 @@
 
 import { FIELDS, stageLabel } from './model.js';
 import { escapeHtml, formatDate, sourceHost, specimenLabel } from './format.js';
-import { icon } from './icons.js';
+import { EMPTY_GEL, icon } from './icons.js';
+
+export { EMPTY_GEL };
 import {
   placeLabel, companyHref, renderFieldChip, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge, renderOpenBadge,
 } from './ui.js';
@@ -122,12 +124,6 @@ function groupRuns(list, groupLabel) {
 }
 
 // An empty lane: a gel with nothing on it.
-export const EMPTY_GEL = `<svg class="empty-gel" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
-      <rect x="0.5" y="0.5" width="119" height="79" rx="2" class="empty-gel-plate"/>
-      <rect x="14" y="8" width="20" height="5" class="empty-gel-well"/><rect x="50" y="8" width="20" height="5" class="empty-gel-well is-chosen"/><rect x="86" y="8" width="20" height="5" class="empty-gel-well"/>
-      <path d="M14 28h20M14 44h20M14 58h20M86 24h20M86 40h20M86 64h20" class="empty-gel-band"/>
-      <path d="M60 22v44" class="empty-gel-lane"/>
-    </svg>`;
 
 export function renderEmptyState(total) {
   return `<div class="empty-state">

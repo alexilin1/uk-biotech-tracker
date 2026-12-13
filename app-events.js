@@ -4,7 +4,7 @@
 
 import { EVENT_TYPES, EMPTY_EVENT_FILTERS, mergeEvents, filterEvents, groupByMonth, eventDateText, placeText, isPast, eventIcs, eventsForCompany } from './events-model.js';
 import { escapeHtml, plural } from './format.js';
-import { icon } from './icons.js';
+import { EMPTY_GEL, icon } from './icons.js';
 import { loadConfig, loadLive } from './backend.js';
 import { mountCaptcha } from './captcha.js';
 import { submitForm, failureText, showFieldErrors } from './forms.js';
@@ -114,7 +114,7 @@ function render(filters) {
       <section class="event-month" aria-labelledby="month-${month}">
         <h2 class="event-month-title" id="month-${month}">${escapeHtml(label)}</h2>
         <ol class="event-list">${list.map(event => renderEvent(event, today)).join('')}</ol>
-      </section>`).join('') : '<p class="empty-state">No events match these filters.</p>'}`;
+      </section>`).join('') : `<div class="empty-state">${EMPTY_GEL}<h3>No events match these filters</h3><p>Try another city or type, or turn off “Free only”.</p></div>`}`;
 }
 
 function download(filename, events) {

@@ -147,7 +147,7 @@ Checked 12 Dec 2026. Free tiers change, so check each pricing page once a year.
   - `bt-profile`: the "For you" answers and when they were last changed (newest wins when syncing with the account).
   - `bt-theme` and `bt-density`: display choices.
 - An inline script at the top of `index.html` applies a saved light or dark theme before the page draws.
-- `cells.js`: the glowing cells: the home hero (every startup as a cell, clustered by field) and the Fields page bubble chart. One canvas each; it pauses off screen or in a hidden tab and stands still with reduced motion.
+- `gel.js`: the gel figure on the home page and the Fields page: one lane per field, one band per startup, placed by stage and round size. Plain HTML and CSS; lanes filter the list.
 - `design/style-tile.html`: the style tile for the current look (palette with contrast ratios, type, buttons, chips, rows, rings). Open it through the local server; add `?theme=dark` for dark mode.
 - `data.js`: one object per company. The field list is at the top of the file. Every value needs a public source; leave a field empty rather than guess.
 - `programmes.js`: one object per programme (internships and placements). The field list is at the top of the file. `programmes-model.js` works out status badges, sorting, filters and the timeline; `applications.js` holds the application stages, the CSV and the `.ics` calendar; `programme-links.js` finds startups linked to an organisation; `app-programmes.js`, `views-programmes.js` and `views-guide.js` are the section's events and pages.

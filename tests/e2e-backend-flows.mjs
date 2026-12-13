@@ -303,8 +303,12 @@ async function foundationOn(browser, env, check) {
 
 const QUIZ_PICKS = [['course', 'biochem'], ['year', 'first'], ['skills', 'cell-culture'], ['interests', 'gene'], ['places', 'London'], ['timing', 'summer'], ['visa', 'no']];
 
+// The quiz shows one question at a time: step forward to each one, then pick.
 async function answerQuiz(page) {
-  for (const [question, answer] of QUIZ_PICKS) await page.click(`[data-question="${question}"] [data-answer="${answer}"]`);
+  for (const [question, answer] of QUIZ_PICKS) {
+    while (!(await page.locator(`[data-question="${question}"]`).isVisible())) await page.click('[data-quiz-next]');
+    await page.click(`[data-question="${question}"] [data-answer="${answer}"]`);
+  }
   await page.click('#quiz-form button[type="submit"]');
   await page.waitForSelector('.match-row');
 }
@@ -318,6 +322,14 @@ async function forYouOff(browser, env, check) {
     await page.click('.hero-for-you');
     await page.waitForSelector('#quiz-form');
     check(`${tag}: the hero link opens the quiz`, page.url().endsWith('#/for-you'));
+    check(`${tag}: the quiz shows one question at a time`, await page.locator('[data-question]:visible').count() === 1
+      && /Question 1 of 8/.test(await page.textContent('#quiz-position')));
+    await page.click('#quiz-form button[type="submit"]');
+    check(`${tag}: submitting with nothing picked says what to do`, /Pick at least one answer/.test(await page.textContent('#quiz-message'))
+      && await page.locator('.match-row').count() === 0);
+    await page.click('[data-quiz-next]');
+    await page.click('[data-quiz-back]');
+    check(`${tag}: Back returns to the first question`, await page.locator('[data-question="course"]').isVisible());
     const started = Date.now();
     await answerQuiz(page);
     await shot(page, `for-you-${width}-${scheme}`);

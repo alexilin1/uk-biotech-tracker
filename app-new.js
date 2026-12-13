@@ -2,6 +2,7 @@
 // weekly email digest signup. The list is a static file, so it works with the
 // backend off; only the email signup needs /api/subscribe.
 
+import { EMPTY_GEL } from './icons.js';
 import { groupByWeek, weekLabel, itemHref, CHANGE_KINDS } from './changes-model.js';
 import { escapeHtml, plural } from './format.js';
 import { formatDay } from './tracker.js';
@@ -50,7 +51,7 @@ function renderGroup(group) {
 }
 
 function renderWeeks() {
-  if (!changes) return '<p class="empty-state">The list of changes couldn’t load. Please try again later.</p>';
+  if (!changes) return `<div class="empty-state is-error">${EMPTY_GEL}<h3>The list of changes couldn’t load</h3><p>The rest of the site still works. Try again in a minute, or follow the <a href="feed.xml">RSS feed</a>.</p><button class="button" type="button" data-reload>Try again</button></div>`;
   const weeks = groupByWeek(changes.items);
   if (!weeks.length) return '<p class="empty-state">Nothing new yet. Check back next week.</p>';
   return weeks.map(({ week, groups }) => `

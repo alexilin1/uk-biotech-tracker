@@ -52,22 +52,26 @@ const fieldOrder = companies => Object.keys(FIELDS)
   .filter(lane => lane.count)
   .sort((a, b) => b.count - a.count);
 
-export function renderGel(companies) {
+// With `links`, each lane is a link to the list filtered to its field (the Fields page).
+export function renderGel(companies, { links = false } = {}) {
   const ranges = amountRanges(companies);
   const ladder = STAGE_ROWS.map((stage, i) => `<span class="gel-rung" style="top:${((i + 0.5) * ROW_HEIGHT * 100).toFixed(2)}%">${escapeHtml(RUNG[stage] || stageLabel(stage))}</span>`).join('');
   const lanes = fieldOrder(companies).map(({ field, count }) => {
     const bands = companies.filter(company => company.field === field)
       .map(company => `<i data-slug="${company.slug}" style="top:${(bandPosition(company, ranges) * 100).toFixed(2)}%"></i>`).join('');
     const label = FIELDS[field].label;
-    return `<button class="gel-lane field-${field}" type="button" data-field-filter="${field}" data-lane="${field}" aria-pressed="false" aria-label="${escapeHtml(label)}: ${count} startups. Show only this field">
+    const open = links
+      ? `<a class="gel-lane field-${field}" href="#/?field=${field}" data-lane="${field}" aria-label="${escapeHtml(label)}: ${count} startups. Open the list of them">`
+      : `<button class="gel-lane field-${field}" type="button" data-field-filter="${field}" data-lane="${field}" aria-pressed="false" aria-label="${escapeHtml(label)}: ${count} startups. Show only this field">`;
+    return `${open}
       <span class="gel-well" aria-hidden="true"></span>
       <span class="gel-bands" aria-hidden="true">${bands}</span>
       <span class="gel-lane-label" aria-hidden="true"><span class="gel-lane-name">${escapeHtml(field.toUpperCase())}</span><span class="gel-lane-count" data-lane-count>${count}</span></span>
-    </button>`;
+    ${links ? '</a>' : '</button>'}`;
   }).join('');
   return `<div class="gel-plate">
       <div class="gel-ladder" aria-hidden="true"><span class="gel-well"></span>${ladder}</div>
-      <div class="gel-lanes" role="group" aria-label="Fields: show one">${lanes}</div>
+      <div class="gel-lanes" role="group" aria-label="${links ? 'Fields' : 'Fields: show one'}">${lanes}</div>
     </div>
     <dl class="gel-key" aria-hidden="true">${fieldOrder(companies).map(({ field }) => `<div class="field-${field}"><dt>${field.toUpperCase()}</dt><dd>${escapeHtml(FIELDS[field].label)}</dd></div>`).join('')}</dl>`;
 }

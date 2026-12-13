@@ -13,7 +13,6 @@ import { icon } from './icons.js';
 import { DEFAULT_SORT, GROUP_LABELS, ORIGINS, QUICK_FILTERS, filterAndSort, matchesOrigin } from './filters.js';
 import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
 import { renderFieldLegend, renderRecentCards, renderCompanyList, renderListSlice } from './views-list.js';
-import { layoutCells, startCells } from './cells.js';
 import { renderGel, updateGel, revealHero } from './gel.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
@@ -244,41 +243,15 @@ function showGel(animate = true) {
     : `<span class="mono">${list.length}</span> of ${companies.length} shown${field ? ` · ${escapeHtml(FIELDS[field].label)}` : ''} · <a href="#companies" data-jump-list>See them</a> · <button class="link-button" type="button" data-clear-filters>Show all</button>`;
 }
 
-// The Fields page chart: a cluster of bubbles per field, each sized by the money
-// the company has raised. Started once, the first time the page is shown.
-let fieldChart = null;
+// The Fields page figure: the same gel as the home page, every startup a band,
+// each lane a link to the list filtered to that field. Drawn once.
+let fieldGelDrawn = false;
 
 function startFieldChart() {
-  if (fieldChart) return;
-  const layout = layoutCells(companies, {
-    radiusOf: company => 3 + Math.sqrt((company.estimate.raised || 0) / 1e6) * 1.6, gap: 1.2, clusterGap: 30, aspect: innerWidth < 720 ? 0.75 : 1.7,
-  });
-  const legend = byId('field-chart-legend');
-  legend.innerHTML = layout.clusters.map(cluster => `<li><a class="field-chip field-${cluster.field}" href="#/?field=${cluster.field}" data-legend-field="${cluster.field}">`
-    + `<span class="dot" aria-hidden="true"></span>${cluster.label}<span class="chip-count">${cluster.members.length}</span></a></li>`).join('');
-  fieldChart = startCells(byId('field-cells'), {
-    layout,
-    bubbles: true,
-    tooltip: byId('field-cell-tip'),
-    labels: byId('field-cluster-labels'),
-    labelOf: cluster => cluster.label,
-    area: (width, height) => ({ x: 12, y: 12, w: width - 24, h: height - 44 }),
-    describe: company => {
-      const raised = company.estimate.raised ? ` · ${formatRaisedGbp(company.estimate.raised)} raised` : '';
-      return `${company.name}${raised}`;
-    },
-    onOpen: company => { location.hash = `#/company/${company.slug}`; },
-  });
-  const highlight = event => fieldChart.highlight(event.target.closest('[data-legend-field]')?.dataset.legendField || null);
-  ['pointerover', 'focusin'].forEach(type => legend.addEventListener(type, highlight));
-  ['pointerleave', 'focusout'].forEach(type => legend.addEventListener(type, () => fieldChart.highlight(null)));
+  if (fieldGelDrawn) return;
+  fieldGelDrawn = true;
+  byId('field-gel').innerHTML = renderGel(companies, { links: true });
 }
-
-// "£12M" from US dollars.
-const formatRaisedGbp = usd => {
-  const pounds = usd / USD_PER_GBP;
-  return pounds >= 1e6 ? `£${(pounds / 1e6).toFixed(pounds >= 1e7 ? 0 : 1).replace(/\.0$/, '')}M` : `£${Math.round(pounds / 1e3)}k`;
-};
 
 // "£2.1M" style totals for the hero: rounds announced in 2026, in pounds.
 const USD_PER_GBP = 1.35;

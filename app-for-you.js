@@ -8,6 +8,7 @@ import { companyHref, renderMonogram, renderStarButton, placeLabel, renderFieldC
 import { programmeHref, renderProgrammeMonogram, renderDeadlineBadge, renderSaveButton } from './views-programmes.js';
 import { escapeHtml, plural } from './format.js';
 import { icon } from './icons.js';
+import { DURATION, EASE, reducedMotion, shake } from './motion.js';
 import { backendState, onBackendChange, getClient, loadLive } from './backend.js';
 
 const PROFILE_KEY = 'bt-profile';
@@ -74,23 +75,66 @@ let openings = new Map();
 
 const isShown = () => !byId('for-you-content').closest('[hidden]');
 
+// Staging: one question at a time, with where you are and a way back. Every
+// question stays in the form (only the current one is shown), so answers
+// survive Back and Next and the form still submits them all.
+const QUESTION_KEYS = Object.keys(QUIZ);
+let step = 0;
+
 function renderQuiz(answers) {
-  const groups = Object.entries(QUIZ).map(([key, question]) => `
-    <fieldset class="quiz-question" data-question="${key}">
-      <legend>${escapeHtml(question.label)}${question.single ? '' : ' <span class="quiz-hint">Pick any</span>'}</legend>
+  const groups = QUESTION_KEYS.map((key, index) => {
+    const question = QUIZ[key];
+    return `
+    <fieldset class="quiz-question" data-question="${key}"${index === step ? '' : ' hidden'}>
+      <legend><span class="quiz-step mono">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(question.label)}${question.single ? '' : ' <span class="quiz-hint">Pick any</span>'}</legend>
       <div class="quiz-options">${question.options.map(([value, label]) => {
         const pressed = question.single ? answers[key] === value : answers[key].includes(value);
         return `<button class="quick-chip" type="button" data-answer="${escapeHtml(value)}" aria-pressed="${pressed}">${escapeHtml(label)}</button>`;
       }).join('')}</div>
-    </fieldset>`).join('');
-  return `<form class="quiz" id="quiz-form">
-    ${groups}
-    <div class="form-actions quiz-actions">
-      <button class="button primary" type="submit">${icon('sparkles')}Show my matches</button>
-      ${hasAnswers(answers) ? '<button class="button" type="button" data-quiz-cancel>Cancel</button>' : ''}
-      <p class="form-message">Skip anything you like. Your answers stay in this browser${backendState().user ? ' and your account' : ''}.</p>
+    </fieldset>`;
+  }).join('');
+  const last = step === QUESTION_KEYS.length - 1;
+  return `<form class="quiz" id="quiz-form" novalidate>
+    <div class="quiz-progress">
+      <p class="label" id="quiz-position" aria-live="polite">Question ${step + 1} of ${QUESTION_KEYS.length}</p>
+      <span class="quiz-track" aria-hidden="true"><span class="quiz-fill" style="transform: scaleX(${(step + 1) / QUESTION_KEYS.length})"></span></span>
     </div>
+    <div class="quiz-stage">${groups}</div>
+    <div class="form-actions quiz-actions">
+      <button class="button" type="button" data-quiz-back${step === 0 ? ' disabled' : ''}>${icon('arrow-left')}Back</button>
+      <button class="button${last ? '' : ' primary'}" type="button" data-quiz-next${last ? ' hidden' : ''}>Next${icon('arrow-right')}</button>
+      <button class="button${last ? ' primary' : ' quiet'}" type="submit">${last ? 'Show my matches' : 'Show matches now'}</button>
+      ${hasAnswers(answers) ? '<button class="button" type="button" data-quiz-cancel>Cancel</button>' : ''}
+    </div>
+    <p class="form-message" id="quiz-message" role="status">Skip anything you like. Your answers stay in this browser${backendState().user ? ' and your account' : ''}.</p>
   </form>`;
+}
+
+// Moves to another question in place, without re-rendering the picks.
+function goToStep(next) {
+  const form = byId('quiz-form');
+  if (!form) return;
+  const forward = next > step;
+  step = Math.max(0, Math.min(QUESTION_KEYS.length - 1, next));
+  const last = step === QUESTION_KEYS.length - 1;
+  const current = form.querySelector(`[data-question="${QUESTION_KEYS[step]}"]`);
+  form.querySelectorAll('[data-question]').forEach(fieldset => { fieldset.hidden = fieldset !== current; });
+  form.querySelector('#quiz-position').textContent = `Question ${step + 1} of ${QUESTION_KEYS.length}`;
+  form.querySelector('.quiz-fill').style.transform = `scaleX(${(step + 1) / QUESTION_KEYS.length})`;
+  form.querySelector('[data-quiz-back]').disabled = step === 0;
+  form.querySelector('[data-quiz-next]').hidden = last;
+  form.querySelector('[data-quiz-next]').classList.toggle('primary', !last);
+  const submit = form.querySelector('button[type="submit"]');
+  submit.classList.toggle('primary', last);
+  submit.classList.toggle('quiet', !last);
+  submit.textContent = last ? 'Show my matches' : 'Show matches now';
+  if (!reducedMotion()) {
+    current.animate([
+      { opacity: 0, transform: `translateX(${forward ? 16 : -16}px)` },
+      { opacity: 1, transform: 'none' },
+    ], { duration: DURATION.slow, easing: EASE.out });
+  }
+  (current.querySelector('[aria-pressed="true"]') || current.querySelector('[data-answer]'))?.focus({ preventScroll: true });
 }
 
 function summary(answers) {
@@ -183,8 +227,13 @@ function onClick(event) {
     button.setAttribute('aria-pressed', String(on));
     return;
   }
-  if (button.matches('[data-quiz-edit]')) {
+  if (button.matches('[data-quiz-next]')) {
+    goToStep(step + 1);
+  } else if (button.matches('[data-quiz-back]')) {
+    goToStep(step - 1);
+  } else if (button.matches('[data-quiz-edit]')) {
     editing = true;
+    step = 0;
     render();
     byId('quiz-form').querySelector('button')?.focus();
   } else if (button.matches('[data-quiz-cancel]')) {
@@ -194,6 +243,7 @@ function onClick(event) {
     saveProfile(null);
     pushProfile(null);
     editing = false;
+    step = 0;
     render();
   } else if (button.matches('[data-show-all]')) {
     showAll = !showAll;
@@ -207,7 +257,17 @@ function onClick(event) {
 function onSubmit(event) {
   if (event.target.id !== 'quiz-form') return;
   event.preventDefault();
-  const profile = { answers: readQuiz(), updatedAt: Date.now() };
+  const answers = readQuiz();
+  // Nothing picked at all: there is nothing to rank by. Say so, and shake.
+  if (!hasAnswers(answers)) {
+    const message = byId('quiz-message');
+    message.textContent = 'Pick at least one answer first: any question will do.';
+    message.classList.add('is-error');
+    shake(byId('quiz-form').querySelector('.quiz-stage'));
+    return;
+  }
+  const profile = { answers, updatedAt: Date.now() };
+  step = 0;
   saveProfile(profile);
   pushProfile(profile);
   editing = false;

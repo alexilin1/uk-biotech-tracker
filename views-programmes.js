@@ -2,7 +2,7 @@
 // company's page. Each function returns an HTML string; app.js wires events.
 
 import { escapeHtml, initials, plural, sourceHost } from './format.js';
-import { icon } from './icons.js';
+import { EMPTY_GEL, icon } from './icons.js';
 import { formatDay } from './tracker.js';
 import {
   STATUS_GROUPS, YEAR_GROUPS, programmeStatus, formatProgrammeDate, expectedLabel, applicationWindow,
@@ -81,7 +81,7 @@ export function renderProgrammeRow(programme, { saved = false, now = new Date(),
 
 function renderEmptyList() {
   return `<div class="empty-state">
-    <span class="empty-icon">${icon('search-x')}</span>
+    ${EMPTY_GEL}
     <h3>No programmes match these filters</h3>
     <p>Try fewer filters. Many companies publish dates late, so "Confirmed dates only" hides a lot.</p>
     <button class="button" type="button" data-clear-programme-filters>${icon('funnel-x')}Clear filters</button>
@@ -263,7 +263,7 @@ function renderStartupLinks(company, links) {
   if (!links.length) return '';
   const items = links.map(({ startup, relation }) => `<li><a href="#/company/${startup.slug}">${escapeHtml(startup.name)}</a><span>${escapeHtml(relation)}</span></li>`).join('');
   return `<section class="detail-section" aria-labelledby="startup-links-title">
-    <h2 class="detail-title" id="startup-links-title">${icon('sparkles')}Startups linked to ${escapeHtml(company)}</h2>
+    <h2 class="detail-title" id="startup-links-title">${icon('building-2')}Startups linked to ${escapeHtml(company)}</h2>
     <p class="detail-note">From our startup tracker's data. Smaller teams often mean more hands-on work.</p>
     <ul class="startup-links">${items}</ul>
   </section>`;
@@ -341,15 +341,21 @@ export function renderProgrammePage(programme, { entry, now = new Date(), siblin
       ${others}
     </section>
     <div class="outreach-slot programme-outreach"></div>
+  </div>
+  <div class="action-bar" aria-label="Actions">
+    ${renderSaveButton(programme, Boolean(entry), true)}
+    ${applyTarget(programme) ? `<a class="button primary" href="${escapeHtml(applyTarget(programme))}" target="_blank" rel="noopener" aria-label="Apply on ${escapeHtml(sourceHost(applyTarget(programme)))}">Apply${icon('external-link')}</a>` : ''}
   </div>`;
 }
 
 export function renderProgrammeNotFound() {
-  return `<div class="container"><div class="empty-state">
-    <span class="empty-icon">${icon('search-x')}</span>
+  return `<div class="container"><div class="empty-state not-found">
+    ${EMPTY_GEL}
+    <p class="label">Error 404 · no such programme</p>
     <h1 class="display" tabindex="-1">Programme not found</h1>
     <p>It may have been renamed or removed for a new cycle.</p>
-    <a class="button primary" href="#/programmes">${icon('arrow-left')}All internships & placements</a>
+    <p class="empty-actions"><a class="button primary" href="#/programmes">${icon('arrow-left')}All internships & placements</a>
+      <button class="button" type="button" data-open-palette>${icon('search')}Search for it</button></p>
   </div></div>`;
 }
 
@@ -387,7 +393,7 @@ export function renderProgrammeCompanyPage(company, { applications, now = new Da
 
 export function renderProgrammeCompanyNotFound() {
   return `<div class="container"><div class="empty-state">
-    <span class="empty-icon">${icon('search-x')}</span>
+    ${EMPTY_GEL}
     <h1 class="display" tabindex="-1">Company not found</h1>
     <a class="button primary" href="#/programmes">${icon('arrow-left')}All internships & placements</a>
   </div></div>`;
@@ -423,7 +429,7 @@ export function renderApplicationsView(programmes, applications, { now = new Dat
   const count = `<p class="tracker-count" id="applications-count">${plural(programmes.length, 'programme')} saved</p>`;
   if (!programmes.length) {
     return `${count}<div class="empty-state">
-      <span class="empty-icon">${icon('briefcase')}</span>
+      ${EMPTY_GEL}
       <h2>No programmes saved yet</h2>
       <p>Save internships and placements to track each application, from interested to offer.</p>
       <a class="button primary" href="#/programmes">${icon('arrow-left')}Browse internships & placements</a>

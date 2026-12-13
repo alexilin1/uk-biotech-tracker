@@ -106,6 +106,11 @@ function setupPalette() {
   };
 
   trigger?.addEventListener('click', open);
+  // "Search for it" on not-found pages, and "Try again" on load errors.
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-open-palette]')) open();
+    else if (event.target.closest('[data-reload]')) location.reload();
+  });
   input.addEventListener('input', render);
   input.addEventListener('keydown', event => {
     if (event.key === 'ArrowDown') { event.preventDefault(); select(active + 1); }
