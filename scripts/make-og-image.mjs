@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Makes the image shown when the site is shared (Open Graph / Twitter):
-// og-image.svg, the home page's headline and gel figure drawn from the data,
+// og-image.svg, the home page's headline, gel figure (drawn from the data) and
+// one engraved plate,
 // then og-image.png (1200×630) rendered from it with Playwright.
 //
 //   node scripts/make-og-image.mjs
@@ -51,6 +52,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const typical = typicalRaisedByStage(COMPANIES);
 const companies = COMPANIES.map(company => ({ ...company, estimate: estimate(company, typical) }));
 
+// Pl. 1, the engraved tube rack (assets/illustrations), nested as its own
+// <svg>: ink in the page's ink colour, its orange in the signal colour.
+const plate = readFileSync(join(root, 'assets/illustrations/plate-companies.svg'), 'utf8')
+  .replace(/ width="\d+" height="\d+"/, ' x="492" y="290" width="128" height="150"')
+  .replace(' aria-hidden="true"', '')
+  .replace('fill="currentColor"', 'fill="#17150f"')
+  .replace('var(--colour-signal, #FF4F00)', '#ff4f00');
+
 // IBM Plex is embedded so the image looks the same wherever it's rendered.
 const sans = readFileSync(join(root, 'fonts/ibm-plex-sans-latin-wght-normal.woff2')).toString('base64');
 const mono = readFileSync(join(root, 'fonts/ibm-plex-mono-latin-400-normal.woff2')).toString('base64');
@@ -81,6 +90,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <text x="72" y="470" font-size="26" fill="#47433a"><tspan font-family="Plex Mono" fill="#b33800">${companies.length}</tspan> early-stage startups, each with</text>
   <text x="72" y="506" font-size="26" fill="#47433a">an estimated internship chance.</text>
   <text x="72" y="576" class="mono" font-size="15">FIG. 1  EVERY STARTUP AS A BAND, ONE LANE PER FIELD</text>
+  ${plate}
   ${renderGel(companies, { x: 640, y: 160, width: 488, height: 400 })}
 </svg>
 `;
