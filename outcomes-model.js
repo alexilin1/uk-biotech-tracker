@@ -33,6 +33,8 @@ export const YEAR_BUCKETS = [
 
 export const SUMMARY_MIN_REPORTS = 3;
 export const CALIBRATION_MIN_REPORTS = 30;
+// The Outreach coach's opt-in totals (situation, length, follow-ups) appear from this many reports.
+export const OUTREACH_RESULTS_MIN = 30;
 // "Emailed" for this long with no change: nudge to report what happened.
 export const REPORT_NUDGE_DAYS = 14;
 // Reports may cover the last two years, up to this month.

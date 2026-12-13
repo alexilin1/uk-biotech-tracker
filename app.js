@@ -18,6 +18,7 @@ import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
 import { mountBuilder, companyTarget, recordFromDraft } from './app-outreach.js';
 import { setupFollowUps, renderFollowUps } from './app-followups.js';
+import { setupPlan, renderPlan } from './app-plan.js';
 import { markReplied } from './outreach-followups.js';
 import { blankEntry, todayIso, trackerFromCsv, trackerRows } from './tracker.js';
 import { renderTrackerView } from './views-tracker.js';
@@ -27,7 +28,7 @@ import { suggestionIssueUrl } from './suggest.js';
 import { investorIndex } from './investors.js';
 import { renderInvestorsView } from './views-investors.js';
 import { companyCsvRows } from './export.js';
-import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications, applicationFollowUpItems, updateApplicationOutreach } from './app-programmes.js';
+import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications, applicationFollowUpItems, updateApplicationOutreach, applicationPlanItems } from './app-programmes.js';
 import { setupForYou, showForYou } from './app-for-you.js';
 import { setupTrackerSync } from './sync.js';
 import { showNew } from './app-new.js';
@@ -347,7 +348,7 @@ function renderCompanyView(slug, { report = false, variant = '' } = {}) {
   });
   revealOnSight(content.querySelector('.estimates-panel'));
   showCompanyEvents(slug);
-  showCompanyOutcomes(slug, { open: Boolean(report), outcome: report === true ? '' : report });
+  showCompanyOutcomes(slug, { open: Boolean(report), outcome: report === true ? '' : report, outreach: tracker[slug]?.outreach || null });
   return company.name;
 }
 
@@ -383,6 +384,7 @@ const VIEWS = {
     });
     byId('tracker-message').textContent = '';
     renderFollowUps();
+    renderPlan();
     if (tab === 'programmes') {
       renderApplications();
       return 'My list: internships & placements';
@@ -664,6 +666,8 @@ function toggleStar(slug) {
   if (currentPage.view === 'company') showCompanyOutreach(slug);
   if (currentPage.view === 'tracker') {
     renderTracker();
+    renderFollowUps();
+    renderPlan();
     byId('tracker-title').focus();
   }
 }
@@ -728,6 +732,7 @@ function updateFollowUp(item, change) {
     trackerVersion += 1;
   }
   renderFollowUps();
+  renderPlan();
   if (currentPage.view === 'tracker' && currentPage.tab !== 'programmes') renderTracker();
   if (currentPage.view === 'tracker' && currentPage.tab === 'programmes') renderApplications();
 }
@@ -740,6 +745,12 @@ const followUpItems = () => [
   ...applicationFollowUpItems(),
 ];
 setupFollowUps({ items: followUpItems, update: updateFollowUp });
+setupPlan({
+  items: () => [
+    ...shortlistedCompanies().map(company => ({ record: tracker[company.slug]?.outreach || null, status: tracker[company.slug]?.status || 'none' })),
+    ...applicationPlanItems(),
+  ],
+});
 
 function setStatus(slug, status) {
   const previous = tracker[slug] || blankEntry();
@@ -750,6 +761,7 @@ function setStatus(slug, status) {
   if (currentPage.view === 'tracker') {
     renderTracker();
     renderFollowUps();
+    renderPlan();
   }
   // The menu was redrawn: put focus back on it.
   document.querySelector(`[data-status="${CSS.escape(slug)}"]`)?.focus();

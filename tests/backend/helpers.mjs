@@ -78,7 +78,7 @@ export const ALL_TABLES = [
   'profiles', 'student_prefs', 'tracker_items', 'company_claims', 'company_updates', 'intern_openings',
   'outcome_reports', 'events', 'suggestions', 'subscribers', 'audit_log', 'rate_limits',
 ];
-export const PUBLIC_VIEWS = ['public_intern_openings', 'public_outcome_summary', 'public_events', 'public_stats'];
+export const PUBLIC_VIEWS = ['public_intern_openings', 'public_outcome_summary', 'public_events', 'public_stats', 'public_outreach_results'];
 
 export const reporterHash = () => randomUUID().replace(/-/g, '').padEnd(64, '0');
 export const uid = () => randomUUID().slice(0, 8);

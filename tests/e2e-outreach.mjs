@@ -9,6 +9,7 @@
 //   - existing tracker data, and the old one-line hook, still working
 //   - marking as sent, "Follow-ups due" with drafts in the same thread, the
 //     calendar reminders, the LinkedIn note, closing, and a reply stopping it
+//   - the weekly plan: goal, streak, funnel and reply rates (5+ of a kind)
 //   - no console errors, and nothing wider than the screen
 //
 //   node tests/e2e-outreach.mjs            (E2E_SHOTS=<folder> saves screenshots)
@@ -297,12 +298,57 @@ async function followUps(browser, width, scheme) {
   await context.close();
 }
 
+// Step 3: the weekly plan, streak, funnel and reply rates.
+async function plan(browser, width, scheme) {
+  const tag = `${width} ${scheme}: plan`;
+  const record = (sentOn, extra = {}) => ({ sentOn, role: 'CEO', name: '', variant: 'founder', subject: 'x + a student', subjectStyle: 'intro', words: 100, tone: 'warm', followUps: [], ...extra });
+  const slugs = ['helical', 'tolemy-bio', 'cambiotics', 'outsee', 'kiin-bio', 'sable-bio', 'octopath-ai', 'epilepsygtx'];
+  const tracker = {
+    helical: { status: 'replied', changed: '2026-12-05', note: '', outreach: record('2026-12-01', { repliedOn: '2026-12-05', outcome: 'more' }) },
+    'tolemy-bio': { status: 'call', changed: '2026-12-06', note: '', outreach: record('2026-12-02', { followUps: ['2026-12-09'], repliedOn: '2026-12-10', outcome: 'call' }) },
+    cambiotics: { status: 'emailed', changed: '2026-12-09', note: '', outreach: record('2026-12-09') },
+    outsee: { status: 'emailed', changed: '2026-12-08', note: '', outreach: record('2026-12-08', { subjectStyle: 'question' }) },
+    'kiin-bio': { status: 'emailed', changed: '2026-12-14', note: '', outreach: record('2026-12-14') },
+    'sable-bio': { status: 'emailed', changed: '2026-12-15', note: '', outreach: record('2026-12-15', { variant: 'spinout' }) },
+    'octopath-ai': { status: 'emailed', changed: '2026-11-20', note: '' },
+  };
+  const { context, page, errors } = await newPage(browser, width, scheme, { 'bt-profile': PROFILE, 'bt-stars': slugs, 'bt-tracker': tracker });
+  await page.clock.setFixedTime(at('2026-12-16'));
+  await page.goto(`${base}#/tracker`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#plan-title');
+  const panel = page.locator('#outreach-plan');
+  check(`${tag}: this week against the default goal of 5`, /2 of 5 new emails this week/.test((await panel.locator('.plan-big').textContent()).replace(/\s+/g, ' '))
+    && /3 more emails by 20 Dec 2026/.test(await panel.textContent()));
+  check(`${tag}: the progress bar speaks to screen readers`, await panel.locator('[role="progressbar"]').getAttribute('aria-valuetext') === '2 of 5' && await panel.locator('[role="progressbar"]').getAttribute('aria-label') === 'New emails this week');
+  const funnelText = (await panel.locator('.funnel').textContent()).replace(/\s+/g, ' ');
+  check(`${tag}: the funnel counts each stage`, /Researched: 8/.test(funnelText) && /Emailed: 7/.test(funnelText) && /Followed up: 1/.test(funnelText) && /Replies: 2/.test(funnelText) && /Calls: 1/.test(funnelText) && /Offers: 0/.test(funnelText), funnelText);
+  check(`${tag}: no streak yet at 5 a week`, /Meet your goal this week to start a streak/.test(await panel.textContent()));
+  await panel.locator('.plan-stats summary').click();
+  const stats = await panel.locator('.plan-stats').textContent();
+  check(`${tag}: reply rates appear for 5+ of a kind, labelled noisy`, /Noisy/.test(stats) && /Startup founder\s*5\s*2\s*40%/.test(stats) && !/Academic spinout/.test(stats) && /Introduction/.test(stats), stats.replace(/\s+/g, ' '));
+  check(`${tag}: the tables have captions and headers`, await panel.locator('table caption').count() === 2 && await panel.locator('th[scope="row"]').count() >= 2);
+  await shot(page, `plan-${width}-${scheme}`, '#outreach-plan');
+
+  // Keyboard: lower the goal to 2.
+  await page.focus('#plan-goal');
+  await page.keyboard.press('Control+A');
+  await page.keyboard.type('2');
+  await page.keyboard.press('Tab');
+  check(`${tag}: the goal is saved`, (await stored(page, 'bt-outreach')).plan.goal === 2);
+  check(`${tag}: met this week, and a 3-week streak`, /Goal met for this week/.test(await panel.textContent()) && /3 weeks in a row/.test((await panel.locator('#plan-streak').textContent()).replace(/\s+/g, ' ')), (await panel.locator('#plan-streak').textContent()));
+  await page.reload({ waitUntil: 'networkidle' });
+  check(`${tag}: the goal survives a reload`, await page.inputValue('#plan-goal') === '2');
+  check(`${tag}: fits the screen`, await fitsScreen(page));
+  check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export async function runAll(browser, flows) {
   for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of flows) await flow(browser, width, scheme);
 }
 
 const browser = await chromium.launch();
-await runAll(browser, [builder, followUps]);
+await runAll(browser, [builder, followUps, plan]);
 await browser.close();
 server.close();
 console.log(failures ? `${failures} FAILED` : 'ALL PASSED');

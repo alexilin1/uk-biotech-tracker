@@ -34,7 +34,7 @@ This runs every file in `supabase/migrations/` in order. (Without the CLI: open 
 
 Check: **Table Editor** lists `profiles`, `tracker_items`, `events` and the rest, each marked "RLS enabled".
 
-When an update adds a migration (for example `20261213000000_outreach.sql`, the Outreach coach's follow-up record on `tracker_items`), run `npx supabase@3 db push` again: it runs only the new files. Until then the site keeps working, and tracker sync carries on without the new column.
+When an update adds a migration (for example `20261213000000_outreach.sql`, the Outreach coach's follow-up record on `tracker_items`, and `20261214000000_outreach_reports.sql`, its opt-in fields on outcome reports), run `npx supabase@3 db push` again: it runs only the new files. Until then the site keeps working, and tracker sync carries on without the new column.
 
 ## 3. Create the robot check (Cloudflare Turnstile)
 

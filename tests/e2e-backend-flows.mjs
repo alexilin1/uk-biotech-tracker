@@ -966,6 +966,13 @@ const trackerStorage = () => ({
   'bt-stars': [REPORT_SLUG, 'octopath-ai'],
   'bt-tracker': { [REPORT_SLUG]: { status: 'emailed', changed: daysAgo(20), note: '' }, 'octopath-ai': { status: 'emailed', changed: daysAgo(3), note: '' } },
 });
+// The same, with the Outreach coach's record of the email to REPORT_SLUG.
+const SENT = { sentOn: daysAgo(20), role: 'CEO', name: '', variant: 'founder', subject: 'Cambiotics + a student', subjectStyle: 'intro', words: 104, tone: 'warm', followUps: [daysAgo(13)] };
+const trackerWithRecord = () => {
+  const storage = trackerStorage();
+  storage['bt-tracker'][REPORT_SLUG].outreach = SENT;
+  return storage;
+};
 
 async function outcomesOff(browser, env, check) {
   for (const [width, scheme] of [[1280, 'light'], [390, 'dark']]) {
@@ -1002,7 +1009,7 @@ function reportsApi(state) {
       return json(200, { ok: true, deleted: true });
     }
     if (state.reports.some(row => row.company_slug === body.companySlug && row.month === body.month)) return json(409, { error: 'You’ve already reported this company for that month. Delete that report first to change it.' });
-    const row = { id: `00000000-0000-4000-8000-00000000000${state.reports.length}`, company_slug: body.companySlug, outcome: body.outcome, month: body.month, contact_method: body.contactMethod, year_bucket: body.yearBucket, tip: body.tip || null, status: 'pending', created_at: new Date().toISOString() };
+    const row = { id: `00000000-0000-4000-8000-00000000000${state.reports.length}`, company_slug: body.companySlug, outcome: body.outcome, month: body.month, contact_method: body.contactMethod, year_bucket: body.yearBucket, tip: body.tip || null, variant: body.variant ?? null, word_count: body.wordCount ?? null, follow_up: body.followUp ?? null, status: 'pending', created_at: new Date().toISOString() };
     state.reports.push(row);
     state.lastReport = body;
     return json(201, { ok: true, id: row.id, status: 'pending' });
@@ -1014,7 +1021,7 @@ async function outcomesMock(browser, env, check) {
   state.live.outcomes = [{ company_slug: REPORT_SLUG, reports: 4, no_reply: 2, not_now: 1, call: 1, internship: 0, first_month: '2026-10', last_month: '2026-12', tips: ['Ask about their fermentation work'] }];
   state.live.stats = { approved_reports: 12 };
   state.extra = { reports: reportsApi(state) };
-  const { page, errors, context } = await newPage(browser, env, { state, storage: trackerStorage() });
+  const { page, errors, context } = await newPage(browser, env, { state, storage: trackerWithRecord() });
   await page.goto(`${env.base}#/company/${REPORT_SLUG}`);
   await page.waitForSelector('.outcome-bars');
   const summary = await page.textContent('#outcome-summary');
@@ -1029,6 +1036,9 @@ async function outcomesMock(browser, env, check) {
   await page.waitForSelector('#report-form');
   await page.click('#report-form button[type="submit"]');
   check('mock: reports: outcome and year are required', await page.getAttribute('#report-outcome', 'aria-invalid') === 'true' && !state.lastReport);
+  const share = await page.textContent('label:has(#report-share-outreach)');
+  check('mock: reports: “how I wrote it” is offered, unticked, saying exactly what it shares', !(await page.isChecked('#report-share-outreach'))
+    && /Startup founder/.test(share) && /word count \(104\)/.test(share) && /follow-ups you sent \(1\)/.test(share) && /never per person/.test(share), share.replace(/\s+/g, ' '));
   await page.selectOption('#report-outcome', 'no_reply');
   await page.selectOption('#report-year', 'second');
   await page.selectOption('#report-contact', 'linkedin');
@@ -1036,11 +1046,19 @@ async function outcomesMock(browser, env, check) {
   await page.click('#report-form button[type="submit"]');
   await page.waitForSelector('.my-reports');
   check('mock: reports: sent with the fields chosen', state.lastReport.outcome === 'no_reply' && state.lastReport.contactMethod === 'linkedin' && state.lastReport.yearBucket === 'second' && /^\d{4}-\d{2}$/.test(state.lastReport.month));
+  check('mock: reports: unticked, nothing about the email is sent', !('variant' in state.lastReport) && !('wordCount' in state.lastReport) && !('followUp' in state.lastReport));
   check('mock: reports: your report is listed as waiting for review', /Waiting for review/.test(await page.textContent('.my-reports')));
   await shot(page, 'company-report-1280-light');
   await page.click('[data-delete-report]');
   await page.waitForFunction(() => /Deleted/.test(document.getElementById('report-status')?.textContent || ''));
   check('mock: reports: the reporter can delete it', state.reports.length === 0 && await page.locator('.my-reports').count() === 0);
+  await page.selectOption('#report-outcome', 'no_reply');
+  await page.selectOption('#report-year', 'second');
+  await page.check('#report-share-outreach');
+  await page.click('#report-form button[type="submit"]');
+  await page.waitForSelector('.my-reports');
+  check('mock: reports: ticked, the situation, word count and follow-up number go with it', state.lastReport.variant === 'founder' && state.lastReport.wordCount === 104 && state.lastReport.followUp === 1
+    && !JSON.stringify(state.lastReport).includes('Cambiotics + a student'), JSON.stringify(state.lastReport));
   await page.goto(`${env.base}#/method`);
   await page.waitForFunction(() => /So far: 12/.test(document.getElementById('method-calibration-content')?.textContent || ''));
   check('mock: reports: under 30 reports the Method page says how many so far', true);
@@ -1062,7 +1080,7 @@ async function outcomesMock(browser, env, check) {
 }
 
 async function outcomesLocal(browser, env, check) {
-  const { page, errors, context } = await newPage(browser, env, { state: freshState(), storage: trackerStorage() });
+  const { page, errors, context } = await newPage(browser, env, { state: freshState(), storage: trackerWithRecord() });
   await page.goto(`${env.base}#/tracker`);
   await page.waitForSelector(`[data-tracker-row="${REPORT_SLUG}"] .report-nudge a`);
   await signIn(page, env, testEmail('reporter'));
@@ -1071,9 +1089,13 @@ async function outcomesLocal(browser, env, check) {
   await page.selectOption('#report-outcome', 'not_now');
   await page.selectOption('#report-year', 'final');
   await page.selectOption('#report-month', { index: 1 });
+  await page.check('#report-share-outreach');
   await page.click('#report-form button[type="submit"]');
   await page.waitForSelector('.my-reports');
   check('local: reports: sent from the tracker nudge and listed', /Replied: not now/.test(await page.textContent('.my-reports')));
+  const { rest } = await import('./backend/helpers.mjs');
+  const { data: [stored] } = await rest('service', `outcome_reports?company_slug=eq.${REPORT_SLUG}&order=created_at.desc&limit=1`);
+  check('local: reports: the opted-in email details are stored with the report', stored?.variant === 'founder' && stored.word_count === 104 && stored.follow_up === 1, JSON.stringify(stored));
   await page.selectOption('#report-outcome', 'call');
   await page.selectOption('#report-year', 'final');
   await page.selectOption('#report-month', { index: 1 });

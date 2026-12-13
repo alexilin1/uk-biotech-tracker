@@ -1,6 +1,7 @@
 // GET /api/live: the live data the site layers over its static files: "open to
 // interns" confirmations, outcome summaries (3+ approved reports), published
-// events and site counts. Read from the public views only, cached for 5 minutes.
+// events, site counts and the opt-in Outreach coach totals (30+ reports).
+// Read from the public views only, cached for 5 minutes.
 
 import { handler, send } from './_lib/http.js';
 import { select } from './_lib/db.js';
@@ -28,14 +29,16 @@ async function calibration(approved) {
 }
 
 export async function liveData() {
-  const [openings, outcomes, events, stats] = await Promise.all([
+  const [openings, outcomes, events, stats, outreach] = await Promise.all([
     select('public_intern_openings', '*', {}, { order: 'confirmed_at.desc', limit: 1000 }),
     select('public_outcome_summary', '*', {}, { limit: 1000 }),
     select('public_events', '*', {}, { order: 'start_date.asc', limit: 1000 }),
     select('public_stats', '*'),
+    // Opt-in Outreach coach totals: empty until 30 approved reports carry them.
+    select('public_outreach_results', '*', {}, { limit: 100 }).catch(() => []),
   ]);
   const counts = stats?.[0] || {};
-  return { generatedAt: new Date().toISOString(), openings, outcomes, events, stats: counts, calibration: await calibration(counts.approved_reports || 0) };
+  return { generatedAt: new Date().toISOString(), openings, outcomes, events, stats: counts, calibration: await calibration(counts.approved_reports || 0), outreach };
 }
 
 export default handler(['GET'], async (req, res) => {

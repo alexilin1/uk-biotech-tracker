@@ -122,3 +122,46 @@ test('predicted vs reported appears only from 30 approved reports, by band', asy
   }
   await rest('service', `outcome_reports?reporter_hash=like.*cccccccccc`, { method: 'DELETE' });
 });
+
+test('opt-in email details: checked, stored, and never required', async () => {
+  const user = await makeUser('reporter');
+  const fields = async extra => (await send(user, report({ month: reportMonths()[3], ...extra }))).data.fields || {};
+  assert.ok((await fields({ variant: 'mass-mail' })).variant);
+  assert.ok((await fields({ variant: 'founder', wordCount: '104' })).wordCount, 'a number, not text');
+  assert.ok((await fields({ variant: 'founder', wordCount: 0 })).wordCount);
+  assert.ok((await fields({ variant: 'founder', wordCount: 2.5 })).wordCount);
+  assert.ok((await fields({ variant: 'founder', followUp: 3 })).followUp, 'never more than 2 follow-ups');
+  const result = await send(user, report({ month: reportMonths()[4], variant: 'spinout', wordCount: 98, followUp: 1 }));
+  assert.equal(result.status, 201, JSON.stringify(result.data));
+  const { data: [row] } = await rest('service', `outcome_reports?id=eq.${result.data.id}`);
+  assert.deepEqual([row.variant, row.word_count, row.follow_up], ['spinout', 98, 1]);
+  const plain = await send(user, report({ month: reportMonths()[5] }));
+  const { data: [none] } = await rest('service', `outcome_reports?id=eq.${plain.data.id}`);
+  assert.deepEqual([none.variant, none.word_count, none.follow_up], [null, null, null]);
+  const mine = await api.call(`/api/reports?company=${COMPANY}`, { token: user.token });
+  assert.ok(mine.data.reports.some(item => item.variant === 'spinout'));
+});
+
+test('outreach totals: nothing under 30 shared reports, then only groups of 5+', async () => {
+  const hash = i => `${String(i).padStart(4, '0')}${'d'.repeat(60)}`;
+  const { COMPANIES } = await import('../../data.js');
+  const row = (i, extra) => ({ company_slug: COMPANIES[i % 40].slug, outcome: ['no_reply', 'not_now', 'call', 'internship'][i % 4], month: MONTH, contact_method: 'email', year_bucket: 'final', status: 'approved', reporter_hash: hash(i), ...extra });
+  await rest('service', 'outcome_reports?variant=not.is.null', { method: 'DELETE' });
+  // 29 shared reports: nothing at all.
+  await rest('service', 'outcome_reports', { method: 'POST', body: Array.from({ length: 29 }, (_, i) => row(i, { variant: 'founder', word_count: 90 + i, follow_up: i % 3 })) });
+  let live = await api.call('/api/live');
+  assert.deepEqual(live.data.outreach, []);
+  // Pending reports don't count; the 30th approved one does.
+  await rest('service', 'outcome_reports', { method: 'POST', body: [row(100, { variant: 'advice', word_count: 80, follow_up: 0, status: 'pending' })] });
+  assert.deepEqual((await api.call('/api/live')).data.outreach, []);
+  await rest('service', 'outcome_reports', { method: 'POST', body: [row(101, { variant: 'spinout', word_count: 200, follow_up: 0 })] });
+  live = await api.call('/api/live');
+  const get = (dimension, value) => live.data.outreach.find(item => item.dimension === dimension && item.value === value);
+  assert.equal(get('variant', 'founder').reports, 29);
+  assert.equal(get('variant', 'spinout'), undefined, 'a group of 1 is hidden');
+  assert.equal(get('length', 'over_150'), undefined);
+  assert.equal(get('follow_up', '0').reports, 11);
+  assert.ok(get('variant', 'founder').replies <= 29 && get('variant', 'founder').calls <= get('variant', 'founder').replies);
+  assert.ok(!JSON.stringify(live.data.outreach).match(/company|reporter|month/), 'totals only');
+  await rest('service', 'outcome_reports?reporter_hash=like.*dddddddddd', { method: 'DELETE' });
+});

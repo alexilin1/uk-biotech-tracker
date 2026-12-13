@@ -225,7 +225,7 @@ export const LINKEDIN_NOTE_MAX = 300;
 
 // What kind of subject line was used, for the personal stats.
 export const SUBJECT_STYLE_LABELS = {
-  intro: 'Introduction (“{company} + a student”)',
+  intro: 'Introduction (“Company + a student”)',
   offer: 'Offer of help (“summer help at …?”)',
   question: 'Question (“question about …”)',
   application: 'Your application',

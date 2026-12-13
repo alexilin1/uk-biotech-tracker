@@ -235,6 +235,16 @@ export function applicationFollowUpItems() {
   }));
 }
 
+// Saved programmes for "Your outreach plan": an email about one counts once
+// it's marked as sent; interviews count as calls.
+const PLAN_STATUS = { interview: 'call', assessment: 'call', offer: 'offer', rejected: 'no' };
+export function applicationPlanItems() {
+  return PROGRAMMES.filter(programme => applications[programme.id]).map(programme => {
+    const entry = applications[programme.id];
+    return { record: entry.outreach || null, status: entry.outreach ? PLAN_STATUS[entry.stage] || 'emailed' : 'none' };
+  });
+}
+
 function setStage(id, stage) {
   applications[id] = { ...(applications[id] || newApplication(todayIso())), stage, changed: todayIso() };
   saveApplications(applications);

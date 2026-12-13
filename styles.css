@@ -6913,3 +6913,177 @@ main#main {
   min-height: 7.5em;
   resize: vertical;
 }
+
+/* ---------- Outreach coach: plan and stats ---------- */
+
+.plan-slot {
+  margin-bottom: var(--space-6);
+}
+
+.outreach-plan {
+  --colour-pass: light-dark(#2f6f0c, #a3e635);
+}
+
+.outreach-plan .section-title {
+  margin-top: 0;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.plan-week,
+.plan-funnel,
+.plan-goal {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.plan-week p,
+.plan-funnel p {
+  margin: 0;
+}
+
+.plan-big {
+  font-size: var(--text-m);
+}
+
+.plan-big strong {
+  font-size: 1.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-bar,
+.funnel-track {
+  position: relative;
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--colour-data-track);
+}
+
+.plan-bar-fill,
+.funnel-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--colour-brand);
+}
+
+.plan-note,
+.plan-streak {
+  color: var(--colour-ink-2);
+  font-size: var(--text-s);
+}
+
+.plan-goal {
+  margin-top: var(--space-2);
+}
+
+.plan-goal label {
+  font-size: var(--text-s);
+  font-weight: var(--weight-semibold);
+}
+
+.plan-goal .input {
+  width: 6em;
+}
+
+.funnel {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.funnel-step {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr) 2.5em;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--text-s);
+}
+
+.funnel-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+
+.funnel-step.is-replies .funnel-fill,
+.funnel-step.is-calls .funnel-fill,
+.funnel-step.is-offers .funnel-fill {
+  background: var(--colour-pass);
+}
+
+.plan-stats {
+  margin-top: var(--space-5);
+}
+
+.plan-stats summary {
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+}
+
+.plan-noisy {
+  margin: var(--space-3) 0;
+  font-size: var(--text-s);
+}
+
+.plan-table {
+  width: 100%;
+  max-width: 560px;
+  margin: var(--space-3) 0;
+  border-collapse: collapse;
+  font-size: var(--text-s);
+}
+
+.plan-table caption {
+  margin-bottom: var(--space-2);
+  text-align: left;
+  font-weight: var(--weight-semibold);
+}
+
+.plan-table th,
+.plan-table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--colour-rule);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-table th[scope="row"],
+.plan-table thead th:first-child {
+  text-align: left;
+  font-weight: var(--weight-regular, 400);
+}
+
+.outreach-plan > .fact-note {
+  margin: var(--space-4) 0 0;
+}
+
+@media (max-width: 760px) {
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.check-line {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-size: var(--text-s);
+}
+
+.check-line input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--colour-brand);
+}

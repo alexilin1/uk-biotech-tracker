@@ -17,7 +17,7 @@ const QUEUES = {
   claims: { table: 'company_claims', columns: 'id,company_slug,work_email_domain,status,review_note,verified_at,created_at', decisions: ['approve', 'reject', 'revoke'] },
   updates: { table: 'company_updates', columns: 'id,company_slug,changes,status,review_note,reviewed_at,applied_at,applied_ref,created_at', decisions: ['approve', 'reject'] },
   openings: { table: 'intern_openings', columns: 'id,company_slug,open,roles,timing,paid,how_to_apply,valid_until,status,withdrawn_reason,created_at', decisions: ['withdraw'] },
-  outcomes: { table: 'outcome_reports', columns: 'id,company_slug,outcome,month,contact_method,year_bucket,tip,tip_status,status,created_at', decisions: ['approve', 'reject'] },
+  outcomes: { table: 'outcome_reports', columns: 'id,company_slug,outcome,month,contact_method,year_bucket,tip,tip_status,variant,word_count,follow_up,status,created_at', decisions: ['approve', 'reject'] },
   events: { table: 'events', columns: 'id,title,organiser,type,start_date,end_date,time,city,venue,online,cost,student_friendly,student_friendly_why,registration_url,source_url,notes,source,status,created_at', decisions: ['approve', 'reject'] },
   suggestions: { table: 'suggestions', columns: 'id,type,payload,status,reviewed_at,created_at', decisions: ['approve', 'reject'] },
 };

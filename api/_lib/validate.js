@@ -65,6 +65,10 @@ function checkField(name, rule, raw) {
       if (!raw.every(item => typeof item === 'string' && rule.values.includes(item))) return fail('Pick from the options.');
       return { value: [...new Set(raw)] };
     }
+    case 'int': {
+      const number = typeof raw === 'number' ? raw : NaN;
+      return Number.isInteger(number) && number >= (rule.min ?? 0) && number <= (rule.max ?? 1000) ? { value: number } : fail('Must be a whole number.');
+    }
     case 'bool':
       return typeof raw === 'boolean' ? { value: raw } : fail('Must be yes or no.');
     case 'slug':

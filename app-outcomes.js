@@ -5,7 +5,9 @@
 // off the section says it's unavailable and nothing else changes.
 
 import { api, loadConfig, loadLive, backendState, onBackendChange } from './backend.js';
-import { OUTCOMES, OUTCOME_LABELS, CONTACT_METHODS, YEAR_BUCKETS, SUMMARY_MIN_REPORTS, CALIBRATION_MIN_REPORTS, reportMonths, monthLabel, summaryParts } from './outcomes-model.js';
+import { reportExtras } from './outreach-stats.js';
+import { VARIANTS } from './outreach-rules.js';
+import { OUTCOMES, OUTCOME_LABELS, CONTACT_METHODS, YEAR_BUCKETS, SUMMARY_MIN_REPORTS, CALIBRATION_MIN_REPORTS, OUTREACH_RESULTS_MIN, reportMonths, monthLabel, summaryParts } from './outcomes-model.js';
 import { escapeHtml, plural } from './format.js';
 
 const byId = id => document.getElementById(id);
@@ -16,6 +18,7 @@ let slug = null;
 let wired = false;
 let mine = null; // this student's reports for the company on screen
 let prefill = ''; // an outcome to pick in the form (from "Closed: no reply" in My list)
+let sentRecord = null; // the Outreach coach's record for this company, if any
 
 function renderSummary(summary) {
   const parts = summaryParts(summary);
@@ -31,6 +34,15 @@ function renderSummary(summary) {
 
 const options = (list, chosen = '') => list.map(item => `<option value="${escapeHtml(item.key)}"${item.key === chosen ? ' selected' : ''}>${escapeHtml(item.label)}</option>`).join('');
 
+// Opt-in: add how the email was written. Unticked by default.
+function renderShareOutreach() {
+  const extras = reportExtras(sentRecord);
+  if (!extras) return '';
+  const what = `the situation (${VARIANTS[extras.variant]?.label || extras.variant})${extras.wordCount ? `, the word count (${extras.wordCount})` : ''} and how many follow-ups you sent (${extras.followUp})`;
+  return `<label class="check-line wide"><input type="checkbox" id="report-share-outreach">
+      <span>Also share how I wrote it: ${escapeHtml(what)}. Optional and anonymous. Shown only as totals on the outreach guide once ${OUTREACH_RESULTS_MIN} students have shared, never per person.</span></label>`;
+}
+
 function renderForm(chosen = '') {
   return `<form id="report-form" class="report-form" novalidate>
     <div class="form-grid">
@@ -40,6 +52,7 @@ function renderForm(chosen = '') {
       <label>Your year<select class="input" id="report-year" required><option value="">Choose…</option>${options(YEAR_BUCKETS)}</select></label>
       <label class="wide">A tip for other students (optional)<input class="input" id="report-tip" maxlength="140" placeholder="e.g. They liked a specific question about their assay"></label>
     </div>
+    ${renderShareOutreach()}
     <p class="digest-small">Shown only as anonymous counts once this company has ${SUMMARY_MIN_REPORTS} checked reports. Tips are checked before they appear. No names, emails or links, please.</p>
     <div class="form-actions"><button class="button primary" type="submit">Send report</button><p class="form-message" id="report-status" role="status" aria-live="polite"></p></div>
   </form>`;
@@ -94,6 +107,12 @@ async function onSubmit(event) {
     byId(IDS[missing[0]]).focus();
     return;
   }
+  const extras = reportExtras(sentRecord);
+  if (extras && byId('report-share-outreach')?.checked) {
+    body.variant = extras.variant;
+    if (extras.wordCount) body.wordCount = extras.wordCount;
+    body.followUp = extras.followUp;
+  }
   status.textContent = 'Sending…';
   const result = await api('reports', { method: 'POST', body });
   if (!result.ok) {
@@ -125,11 +144,12 @@ async function onClick(event) {
   byId('report-status').textContent = 'Deleted.';
 }
 
-export async function showCompanyOutcomes(companySlug, { open = false, outcome = '' } = {}) {
+export async function showCompanyOutcomes(companySlug, { open = false, outcome = '', outreach = null } = {}) {
   const slot = byId('company-outcomes');
   if (!slot) return;
   slug = companySlug;
   prefill = OUTCOMES.some(item => item.key === outcome) ? outcome : '';
+  sentRecord = outreach;
   mine = null;
   if (!wired) {
     wired = true;
