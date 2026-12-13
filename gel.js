@@ -35,7 +35,7 @@ export function bandPosition(company, amountRange) {
   return (row + 0.5) * ROW_HEIGHT + (within - 0.5) * SPREAD;
 }
 
-function amountRanges(companies) {
+export function amountRanges(companies) {
   const ranges = {};
   for (const company of companies) {
     const amount = parseAmountUsd(company.latestRound);
@@ -47,7 +47,7 @@ function amountRanges(companies) {
   return ranges;
 }
 
-const fieldOrder = companies => Object.keys(FIELDS)
+export const fieldOrder = companies => Object.keys(FIELDS)
   .map(field => ({ field, count: companies.filter(company => company.field === field).length }))
   .filter(lane => lane.count)
   .sort((a, b) => b.count - a.count);
