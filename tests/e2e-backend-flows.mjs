@@ -1065,6 +1065,21 @@ async function outcomesMock(browser, env, check) {
   check('mock: reports: no console errors', errors.length === 0, errors.join(' | '));
   await context.close();
 
+  // The outreach guide: opt-in totals once the view returns them (30+ reports, groups of 5+).
+  const shared = freshState();
+  shared.live.outreach = [
+    { dimension: 'variant', value: 'founder', reports: 20, replies: 9, calls: 4 },
+    { dimension: 'variant', value: 'spinout', reports: 12, replies: 6, calls: 3 },
+    { dimension: 'follow_up', value: '1', reports: 15, replies: 8, calls: 3 },
+  ];
+  const guidePage = await newPage(browser, env, { width: 390, scheme: 'light', state: shared });
+  await guidePage.page.goto(`${env.base}#/outreach/results`);
+  await guidePage.page.waitForSelector('#outreach-results-content table');
+  const results = await guidePage.page.textContent('#outreach-results-content');
+  check('mock: reports: the outreach guide shows the opt-in totals by situation and follow-ups', /Startup founder\s*20\s*45%\s*20%/.test(results) && /By follow-ups sent first/.test(results) && /One\s*15/.test(results) && !/By length/.test(results), results.replace(/\s+/g, ' ').slice(0, 300));
+  check('mock: reports: guide results fit at 390, no console errors', await fitsScreen(guidePage.page) && guidePage.errors.length === 0, guidePage.errors.join(' | '));
+  await guidePage.context.close();
+
   // 30+: the table by band.
   const full = freshState();
   full.live.calibration = { total: 34, bands: [{ band: '5–19%', reports: 12, predicted: 12, reported: 8, replied: 33 }, { band: '20–34%', reports: 19, predicted: 26, reported: 21, replied: 47 }, { band: '35–49%', reports: 'fewer than 3', predicted: null, reported: null, replied: null }, { band: '50–65%', reports: 0, predicted: null, reported: null, replied: null }] };

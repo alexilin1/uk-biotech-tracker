@@ -10,6 +10,7 @@
 //   - marking as sent, "Follow-ups due" with drafts in the same thread, the
 //     calendar reminders, the LinkedIn note, closing, and a reply stopping it
 //   - the weekly plan: goal, streak, funnel and reply rates (5+ of a kind)
+//   - the guide at #/outreach: sections, examples, sources, deep links, and links to it
 //   - no console errors, and nothing wider than the screen
 //
 //   node tests/e2e-outreach.mjs            (E2E_SHOTS=<folder> saves screenshots)
@@ -343,12 +344,51 @@ async function plan(browser, width, scheme) {
   await context.close();
 }
 
+// Step 4: the guide at #/outreach, and the links to it.
+async function guide(browser, width, scheme) {
+  const tag = `${width} ${scheme}: guide`;
+  const { context, page, errors } = await newPage(browser, width, scheme, {
+    'bt-stars': ['epilepsygtx'],
+    'bt-tracker': { epilepsygtx: { status: 'emailed', changed: '2026-12-01', note: '', outreach: { sentOn: '2026-12-01', variant: 'spinout', subject: 'EpilepsyGTx + a student', subjectStyle: 'intro', words: 93, tone: 'warm', followUps: [] } } },
+  });
+  await page.clock.setFixedTime(at('2026-12-13'));
+  await page.goto(`${base}#/outreach`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#outreach-who');
+  const ids = await page.$$eval('.guide-section h2', headings => headings.map(heading => heading.id));
+  check(`${tag}: every section is there`, ['who', 'structure', 'subject', 'follow-ups', 'channels', 'expect', 'not-now', 'pay', 'professional', 'results', 'sources'].every(id => ids.includes(`outreach-${id}`)), ids.join());
+  const good = await page.textContent('.annotated.is-good');
+  check(`${tag}: the good example is built from our data and passes every check`, /Hi Dimitri,/.test(good) && /\$33M Series A/.test(good) && /(\d+)\/\1 checks/.test(good) && /made-up student/.test(good));
+  check(`${tag}: the bad example is annotated`, /Dear Sir\/Madam/.test(await page.textContent('.annotated.is-bad')) && await page.locator('.annotated.is-bad .annotated-note:not(:empty)').count() >= 4);
+  const sources = await page.$$eval('#outreach-content .source-list a', links => links.map(link => link.href));
+  check(`${tag}: sources cited, all https`, sources.length === 9 && sources.every(url => url.startsWith('https://')) && ['gong.io', 'reply.io', 'hunter.io', 'belkins.io', 'simplify.jobs', 'dormroomfund.com', 'gov.uk'].every(host => sources.some(url => url.includes(host))));
+  const cites = await page.$$eval('.cite a', links => links.map(link => link.getAttribute('aria-label')));
+  check(`${tag}: citations have accessible names`, cites.length >= 10 && cites.every(label => /^Source \d: /.test(label)));
+  check(`${tag}: pay quotes the April 2026 minimum wage`, /£12\.71/.test(await page.textContent('#outreach-pay + p, .guide-section:has(#outreach-pay)')));
+  check(`${tag}: student results wait for the backend`, /30 reports/.test(await page.textContent('.guide-section:has(#outreach-results)')));
+  await shot(page, `guide-${width}-${scheme}`);
+
+  // Deep link to a section, by keyboard from the contents.
+  await page.goto(`${base}#/outreach/follow-ups`, { waitUntil: 'networkidle' });
+  check(`${tag}: a section link scrolls to it`, await page.evaluate(() => { const top = document.getElementById('outreach-follow-ups').getBoundingClientRect().top; return top >= 0 && top < innerHeight / 2; }));
+
+  // Linked from the builder, My list and the follow-ups.
+  await page.goto(`${base}#/company/epilepsygtx`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#outreach-builder');
+  check(`${tag}: linked from the company page's builder`, await page.locator('#outreach-builder a[href="#/outreach"]').count() === 1);
+  await page.goto(`${base}#/tracker`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#follow-ups .follow-up-card');
+  check(`${tag}: linked from My list and its follow-ups`, await page.locator('[data-view="tracker"] .page-intro a[href="#/outreach"]').count() === 1 && await page.locator('#follow-ups a[href="#/outreach/follow-ups"]').count() === 1);
+  check(`${tag}: fits the screen`, await fitsScreen(page));
+  check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export async function runAll(browser, flows) {
   for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of flows) await flow(browser, width, scheme);
 }
 
 const browser = await chromium.launch();
-await runAll(browser, [builder, followUps, plan]);
+await runAll(browser, [builder, followUps, plan, guide]);
 await browser.close();
 server.close();
 console.log(failures ? `${failures} FAILED` : 'ALL PASSED');

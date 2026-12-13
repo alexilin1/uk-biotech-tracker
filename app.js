@@ -19,6 +19,7 @@ import { renderFieldsView, renderMethodChecks } from './views-reference.js';
 import { mountBuilder, companyTarget, recordFromDraft } from './app-outreach.js';
 import { setupFollowUps, renderFollowUps } from './app-followups.js';
 import { setupPlan, renderPlan } from './app-plan.js';
+import { renderOutreachGuide, renderOutreachResults } from './views-outreach-guide.js';
 import { markReplied } from './outreach-followups.js';
 import { blankEntry, todayIso, trackerFromCsv, trackerRows } from './tracker.js';
 import { renderTrackerView } from './views-tracker.js';
@@ -414,6 +415,18 @@ const VIEWS = {
   events: ({ query }) => showEvents({ query }),
   new: ({ query }) => showNew({ notice: new URLSearchParams(query).get('email') }),
   privacy: () => 'Privacy',
+  outreach: () => {
+    const content = byId('outreach-content');
+    if (!content.dataset.rendered) {
+      content.innerHTML = renderOutreachGuide();
+      content.dataset.rendered = '1';
+    }
+    loadLive().then(live => {
+      const slot = byId('outreach-results-content');
+      if (slot) slot.innerHTML = renderOutreachResults(live);
+    });
+    return 'How to write a cold email that gets replies';
+  },
   admin: () => showAdmin(),
   'for-founders': () => showForFounders(),
   manage: ({ slug }) => showManage({ slug }),
@@ -462,6 +475,7 @@ function parseHash() {
   if (parts[0] === 'new') return { view: 'new', query };
   if (parts[0] === 'events') return { view: 'events', query };
   if (parts[0] === 'privacy') return { view: 'privacy', section: parts[1] };
+  if (parts[0] === 'outreach') return { view: 'outreach', section: parts[1] };
   if (parts[0] === 'admin') return { view: 'admin' };
   if (parts[0] === 'for-founders') return { view: 'for-founders' };
   if (parts[0] === 'manage') return { view: 'manage', slug: decodeURIComponent(parts[1] || '') };

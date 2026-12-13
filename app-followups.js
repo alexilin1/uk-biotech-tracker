@@ -101,7 +101,7 @@ function renderSwitch(item, list) {
       <p class="send-row"><button class="button" type="button" data-li-copy="${escapeHtml(item.key)}">${icon('copy')}Copy note</button><a class="button" href="${escapeHtml(linkedinSearch(item.record, item.target))}" target="_blank" rel="noopener">${icon('external-link')}Find them on LinkedIn</a></p>
       <h4>2. Meet them at an event</h4>
       <div data-events-for="${escapeHtml(item.key)}">${eventList}</div>
-      <p class="fact-note"><a href="#/events">All events</a></p>
+      <p class="fact-note"><a href="#/events">All events</a> · <a href="#/outreach/channels">Why switch channel</a></p>
     </div>`;
 }
 
@@ -164,7 +164,7 @@ export function renderFollowUps() {
         <h2 class="section-title" id="follow-ups-title">Follow-ups due <span class="tab-count">${due.length}</span></h2>
         <div class="follow-ups-tools">
           <button class="button" type="button" id="follow-ups-ics"${pending.length ? '' : ' disabled'}>${icon('calendar')}Add reminders to calendar</button>
-          <a class="text-button" href="#/outreach">How to follow up</a>
+          <a class="text-button" href="#/outreach/follow-ups">How to follow up</a>
         </div>
       </div>
       ${intro}
