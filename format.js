@@ -10,12 +10,17 @@ export function escapeHtml(value) {
 export const cityKey = city => city.split(/ and | \(|,/)[0].trim();
 
 // "2026-03" -> "Mar 2026"; "2026" -> "2026"; "" -> fallback.
+// One formatter, reused: making one per call is slow across 370 rows.
+const MONTH_YEAR = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
+const formattedDates = new Map();
+
 export function formatDate(date, fallback = 'Not stated') {
   if (!date) return fallback;
+  if (formattedDates.has(date)) return formattedDates.get(date);
   const [year, month] = date.split('-');
-  return month
-    ? new Date(Number(year), Number(month) - 1, 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
-    : year;
+  const text = month ? MONTH_YEAR.format(new Date(Number(year), Number(month) - 1, 1)) : year;
+  formattedDates.set(date, text);
+  return text;
 }
 
 export function formatUsd(amount) {

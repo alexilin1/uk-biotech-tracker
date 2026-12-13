@@ -146,8 +146,8 @@ function renderList() {
   if (first < list.length) setTimeout(() => drawMoreRows(list, options, first, generation), 0);
 }
 
-const FIRST_ROWS = 30;
-const MORE_ROWS = 50;
+const FIRST_ROWS = 12; // the list sits below the hero, so a dozen rows cover the first screen
+const MORE_ROWS = 25; // small enough that each piece stays well under 50ms on a slow phone
 let listDrawn = false;
 let listGeneration = 0;
 
@@ -517,7 +517,8 @@ function routeNow(fade) {
     else focusHeading('programmes');
     return;
   }
-  scrollTo({ top: 0, behavior: 'instant' });
+  // Reading scrollY is cheap; scrolling forces a layout, so skip it when already at the top.
+  if (scrollY !== 0) scrollTo({ top: 0, behavior: 'instant' });
   if (!isFirstRoute || ['company', 'programme', 'programme-company', 'guide'].includes(page.view)) focusHeading(page.view);
 }
 
@@ -1190,11 +1191,14 @@ byId('hero-cities').textContent = cityCount();
 window.addEventListener('hashchange', route);
 route();
 setupNav();
-setupMotion();
-setupForgivingInputs();
-setupPrefetch();
-setupAccount();
-setupSuggestionSend();
-setupTrackerSync({ onChange: reloadLists });
-startBackend();
-loadLive().then(applyOpenings);
+// The rest waits one task, so the first screen paints sooner on a slow phone.
+setTimeout(() => {
+  setupMotion();
+  setupForgivingInputs();
+  setupPrefetch();
+  setupAccount();
+  setupSuggestionSend();
+  setupTrackerSync({ onChange: reloadLists });
+  startBackend();
+  loadLive().then(applyOpenings);
+}, 0);

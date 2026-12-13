@@ -61,8 +61,8 @@ export function renderGel(companies, { links = false } = {}) {
       .map(company => `<i data-slug="${company.slug}" style="top:${(bandPosition(company, ranges) * 100).toFixed(2)}%"></i>`).join('');
     const label = FIELDS[field].label;
     const open = links
-      ? `<a class="gel-lane field-${field}" href="#/?field=${field}" data-lane="${field}" aria-label="${escapeHtml(label)}: ${count} startups. Open the list of them">`
-      : `<button class="gel-lane field-${field}" type="button" data-field-filter="${field}" data-lane="${field}" aria-pressed="false" aria-label="${escapeHtml(label)}: ${count} startups. Show only this field">`;
+      ? `<a class="gel-lane field-${field}" href="#/?field=${field}" data-lane="${field}" aria-label="${field.toUpperCase()} ${count}: ${escapeHtml(label)}, ${count} startups. Open the list of them">`
+      : `<button class="gel-lane field-${field}" type="button" data-field-filter="${field}" data-lane="${field}" aria-pressed="false" aria-label="${field.toUpperCase()} ${count}: ${escapeHtml(label)}, ${count} startups. Show only this field">`;
     return `${open}
       <span class="gel-well" aria-hidden="true"></span>
       <span class="gel-bands" aria-hidden="true">${bands}</span>
@@ -97,7 +97,7 @@ export function updateGel(root, { visible, field, animate = true }) {
     lane.classList.toggle('is-empty', n === 0);
     lane.querySelector('[data-lane-count]').textContent = n;
     const label = FIELDS[lane.dataset.lane].label;
-    lane.setAttribute('aria-label', `${label}: ${n} startup${n === 1 ? '' : 's'} shown. ${lane.dataset.lane === field ? 'Showing only this field; press to show all' : 'Show only this field'}`);
+    lane.setAttribute('aria-label', `${lane.dataset.lane.toUpperCase()} ${n}: ${label}, ${n} startup${n === 1 ? '' : 's'} shown. ${lane.dataset.lane === field ? 'Showing only this field; press to show all' : 'Show only this field'}`);
   }
   const order = [...lanes].sort((a, b) => counts.get(b) - counts.get(a) || lanes.indexOf(a) - lanes.indexOf(b));
   const same = order.every((lane, i) => lanesBox.children[i] === lane);

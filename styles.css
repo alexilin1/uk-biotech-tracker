@@ -857,9 +857,18 @@ button {
     margin-right: var(--space-2);
   }
 
-  .search-trigger-label,
   .search-trigger .kbd {
     display: none;
+  }
+
+  /* Still the button's name for screen readers. */
+  .search-trigger-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .search-trigger {
@@ -1442,10 +1451,15 @@ button.field-chip[aria-pressed="true"] .dot {
   margin: 0;
 }
 
+/* The gel is drawn by script: hold its space so nothing below jumps. */
+.gel #field-legend,
+.gel-plate {
+  height: 340px;
+}
+
 .gel-plate {
   display: grid;
   grid-template-columns: 86px 1fr;
-  height: 340px;
   padding: var(--space-3) var(--space-3) 0 0;
   border: 1px solid var(--colour-rule-strong);
   border-radius: var(--radius-control);
@@ -1632,6 +1646,7 @@ button.field-chip[aria-pressed="true"] .dot {
     padding-block: var(--space-5);
   }
 
+  .gel #field-legend,
   .gel-plate {
     height: 240px;
   }
@@ -1666,9 +1681,13 @@ button.field-chip[aria-pressed="true"] .dot {
     font-size: var(--text-xl);
   }
 
+  .gel #field-legend,
+  .gel-plate {
+    height: 220px;
+  }
+
   .gel-plate {
     grid-template-columns: 64px 1fr;
-    height: 220px;
   }
 
   .gel-lanes {
@@ -3103,6 +3122,11 @@ a.gel-lane {
 
 .facts dt {
   color: var(--colour-ink-3);
+}
+
+/* A fact's note sits far enough below it that stacked links are 24px+ apart. */
+.facts dd .fact-note {
+  margin-top: var(--space-2);
 }
 
 .fact-note {
