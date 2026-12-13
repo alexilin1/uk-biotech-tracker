@@ -357,4 +357,42 @@ export function setupMotion() {
     }
   });
   document.addEventListener('invalid', event => shake(event.target), true);
+  setupTilt();
+}
+
+// Tilt: specimen tiles lean up to 4 degrees towards a fine pointer, in
+// perspective. Never on touch or with reduced motion; it only sets transform.
+const TILT_MAX = 4;
+function setupTilt() {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let tile = null;
+  let frame = 0;
+  const reset = () => {
+    if (!tile) return;
+    tile.classList.remove('is-tilting');
+    tile.style.removeProperty('--tilt-x');
+    tile.style.removeProperty('--tilt-y');
+    tile = null;
+  };
+  document.addEventListener('pointermove', event => {
+    if (!fine.matches || reducedMotion() || event.pointerType !== 'mouse') return;
+    const next = event.target.closest?.('[data-tilt]');
+    if (next !== tile) reset();
+    if (!next) return;
+    tile = next;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (!tile) return;
+      const rect = tile.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      tile.classList.add('is-tilting');
+      tile.style.setProperty('--tilt-x', `${(-y * 2 * TILT_MAX).toFixed(2)}deg`);
+      tile.style.setProperty('--tilt-y', `${(x * 2 * TILT_MAX).toFixed(2)}deg`);
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', reset);
+  document.addEventListener('pointerout', event => {
+    if (tile && !tile.contains(event.relatedTarget)) reset();
+  });
 }

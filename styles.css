@@ -2768,49 +2768,31 @@ button.field-chip::after {
 
 /* ---------- Company page ---------- */
 
-/* A band of the company's field colour behind the header, with a faint
-   pattern of cells that fades out towards the text. */
+/* The header: a specimen tile, the name and tags, the actions, then the readout.
+   No band of colour: a hairline closes it, as on a journal's title page. */
 .company-band {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: var(--space-5) var(--space-7);
+  padding-block: var(--space-5) var(--space-6);
   border-bottom: 1px solid var(--colour-rule);
-  background:
-    radial-gradient(60% 90% at 88% 0%, color-mix(in srgb, var(--field) 30%, transparent), transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--field) 18%, var(--colour-page)), var(--colour-page) 96%);
-}
-
-.company-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--field) 55%, transparent) 0 3px, transparent 4px) 0 0 / 46px 46px,
-    radial-gradient(circle, color-mix(in srgb, var(--field) 35%, transparent) 0 6px, transparent 7px) 23px 23px / 46px 46px;
-  opacity: 0.35;
-  -webkit-mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
-  mask-image: linear-gradient(105deg, transparent 35%, #000 85%);
-  pointer-events: none;
-}
-
-.company-band .monogram.large {
-  box-shadow: none;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  margin-bottom: var(--space-5);
+  min-height: 44px;
+  margin-bottom: var(--space-3);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
+  color: var(--colour-ink-2);
   text-decoration: none;
 }
 
+.back-link:hover {
+  color: var(--colour-ink);
+}
+
 .back-link .icon {
-  transition: transform var(--fast) var(--ease);
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .back-link:hover .icon {
@@ -2818,18 +2800,48 @@ button.field-chip::after {
 }
 
 .company-head {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
   gap: var(--space-5);
 }
 
-.company-title {
-  flex: 1;
-  min-width: 0;
+/* The specimen tile: the stained monogram over its label, in a ruled frame.
+   It tilts up to 4 degrees under a fine pointer (motion.js setupTilt). */
+.specimen-tile {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  display: grid;
+  gap: var(--space-2);
+  width: 132px;
+  padding: var(--space-2);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  transform: perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+.specimen-tile.is-tilting {
+  transition-duration: var(--dur-1);
+}
+
+.specimen-tile .monogram.large {
+  width: 100%;
+  height: 76px;
+  font-size: var(--text-2xl);
+}
+
+.specimen-tile .specimen {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 10.5px;
 }
 
 .company-title h1 {
   font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -2843,11 +2855,18 @@ button.field-chip::after {
   color: var(--colour-ink-2);
 }
 
+.company-tags span:not(.field-chip, .dot, .new-badge) + span::before {
+  content: "·";
+  margin-right: var(--space-2);
+  color: var(--colour-ink-3);
+}
+
 .company-updated {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-size: var(--text-xs);
   color: var(--colour-ink-3);
 }
@@ -2857,12 +2876,12 @@ button.field-chip::after {
   height: 13px;
 }
 
-/* Website, Careers and LinkedIn under the company name. */
+/* Website, Careers and LinkedIn: plain underlined links with an icon. */
 .company-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+  gap: 0 var(--space-4);
+  margin-top: var(--space-2);
   padding: 0;
   list-style: none;
 }
@@ -2871,49 +2890,38 @@ button.field-chip::after {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--colour-rule-strong);
-  border-radius: var(--radius-pill);
-  background: var(--colour-surface);
+  min-height: 44px;
   color: var(--colour-ink);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
-  text-decoration: none;
-  transition: border-color var(--fast) var(--ease), box-shadow var(--medium) var(--ease), transform var(--fast) var(--ease);
+  text-decoration: underline;
+  text-decoration-color: var(--colour-rule-strong);
+  text-underline-offset: 3px;
+}
+
+.link-chip:hover {
+  text-decoration-color: currentColor;
 }
 
 .link-chip .icon {
   width: 15px;
   height: 15px;
-  color: var(--field-ink, var(--colour-brand));
-}
-
-.link-chip:hover {
-  border-color: var(--field-ink, var(--colour-brand));
-  box-shadow: var(--glow-brand);
-}
-
-.link-chip:active {
-  transform: scale(0.97);
-}
-
-.company-tags span:not(.field-chip, .dot, .new-badge) + span::before {
-  content: "·";
-  margin-right: var(--space-2);
   color: var(--colour-ink-3);
 }
 
 .star-button.labelled {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   flex: none;
   width: auto;
   gap: var(--space-2);
   height: var(--control-height);
+  min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--colour-rule-strong);
-  background: var(--colour-surface);
+  border: 1px solid var(--colour-ink);
+  border-radius: var(--radius-control);
+  background: transparent;
   font-size: var(--text-s);
   font-weight: var(--weight-semibold);
   color: var(--colour-ink);
@@ -2924,118 +2932,80 @@ button.field-chip::after {
 }
 
 .star-button.labelled[aria-pressed="true"] {
-  border-color: var(--colour-brand);
-  background: var(--colour-brand-subtle);
-  color: var(--colour-brand);
+  background: var(--colour-ink);
+  color: var(--colour-page);
 }
 
 .star-button.labelled[aria-pressed="true"] .icon {
-  color: inherit;
+  color: var(--colour-signal);
+  fill: var(--colour-signal);
 }
 
-/* The three key figures: a ring and the number beside it. */
-.stats {
+/* The readout: three figures between two rules, divided by hairlines. */
+.readout {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
-  gap: var(--space-3);
   margin-top: var(--space-6);
+  border-block: 1px solid var(--colour-ink);
+  border-top-width: 2px;
 }
 
-.stat {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--colour-surface) 88%, transparent);
-  box-shadow: var(--shadow-card);
+.readout-cell {
+  padding: var(--space-3) var(--space-4) var(--space-4);
 }
 
-.stat-text {
-  min-width: 0;
+.readout-cell:first-child {
+  padding-left: 0;
 }
 
-.stat-label {
-  font-size: var(--text-s);
-  font-weight: var(--weight-semibold);
-  color: var(--colour-ink-2);
+.readout-cell + .readout-cell {
+  border-left: 1px solid var(--colour-rule);
 }
 
-.stat-value {
-  margin-top: var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-bold);
+.readout-cell dt {
+  color: var(--colour-ink-3);
+  font: var(--weight-medium) 11px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.readout-cell dd {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.readout-value {
+  font: var(--weight-medium) var(--text-3xl)/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
-  line-height: 1;
 }
 
-.stat-caption {
+.readout-value small {
+  margin-left: 2px;
+  font-size: var(--text-s);
+  letter-spacing: 0;
+  color: var(--colour-ink-3);
+}
+
+.readout-cell.main .readout-value {
+  font-size: calc(var(--text-3xl) * 1.35);
+  color: var(--colour-signal-ink);
+}
+
+.readout-caption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-2);
   font-size: var(--text-s);
   color: var(--colour-ink-3);
 }
 
-.ring {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  transform: rotate(-90deg);
-}
-
-.stat.main .ring {
-  width: 88px;
-  height: 88px;
-}
-
-.ring circle {
-  fill: none;
-  stroke-width: 5;
-}
-
-.stat.main .ring circle {
-  stroke-width: 5.5;
-}
-
-.ring-track {
-  stroke: var(--colour-data-track);
-}
-
-.ring-value {
-  stroke-linecap: round;
-  stroke-dasharray: 100 100;
-  stroke-dashoffset: var(--ring-offset);
-  animation: ring-fill 600ms var(--ease) 80ms backwards;
-}
-
-.ring-brand .ring-value {
-  stroke: url(#ring-gradient);
-}
-
-.ring-potential .ring-value {
-  stroke: var(--colour-potential);
-}
-
-.ring-confidence .ring-value {
-  stroke: var(--colour-confidence);
-}
-
-@keyframes ring-fill {
-  from {
-    stroke-dashoffset: 100;
-  }
-}
-
-/* The "why" rows slide in one after another when the estimates come into view. */
+/* The "why" rows rise one after another when the estimates come into view. */
 .estimates-panel.is-seen .points > div {
-  animation: why-in var(--slow) var(--ease) backwards;
-  animation-delay: calc(var(--why-index, 0) * 40ms);
+  animation: why-in var(--dur-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--why-index, 0) * 30ms);
 }
 
 .points > div:nth-child(2) { --why-index: 1; }
@@ -3048,13 +3018,14 @@ button.field-chip::after {
 @keyframes why-in {
   from {
     opacity: 0;
-    transform: translateX(-8px);
+    transform: translateY(4px);
   }
 }
 
-/* List to company page: the monogram and the name glide between the two. */
-.company-band .monogram.large {
+/* List to company page: the specimen label and the name glide between the two. */
+.company-band .specimen-tile .specimen {
   view-transition-name: company-mark;
+  width: fit-content;
 }
 
 .company-band h1 {
@@ -3064,16 +3035,17 @@ button.field-chip::after {
 
 ::view-transition-group(company-mark),
 ::view-transition-group(company-name) {
-  animation-duration: var(--slow);
-  animation-timing-function: var(--ease);
+  animation-duration: var(--dur-4);
+  animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 200ms;
+  animation-duration: var(--dur-3);
 }
 
-/* Sections: About and Funding/People side by side, then Estimates and the email. */
+/* Sections: numbered like a paper's, each opened by a rule, no boxes.
+   About beside Funding and People, then Estimates and the email. */
 .company-sections {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -3082,16 +3054,28 @@ button.field-chip::after {
     "about people"
     "estimates estimates"
     "email email";
-  gap: var(--space-4);
+  gap: var(--space-6) var(--space-7);
   margin-top: var(--space-6);
   align-items: start;
+  counter-reset: section;
 }
 
 .panel {
-  padding: var(--space-5);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-card);
-  background: var(--colour-surface);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--colour-ink);
+}
+
+.company-sections .panel {
+  counter-increment: section;
+}
+
+.company-sections .panel > .section-title::before,
+.company-sections .panel > * > .section-title::before {
+  content: counter(section, decimal-leading-zero);
+  margin-right: var(--space-3);
+  color: var(--colour-ink-3);
+  font: var(--weight-medium) var(--text-s)/1 var(--font-mono);
+  vertical-align: 0.15em;
 }
 
 .panel.about {
@@ -3117,19 +3101,21 @@ button.field-chip::after {
 .panel .section-title {
   margin-bottom: var(--space-4);
   font-size: var(--text-l);
+  font-weight: var(--weight-semibold);
 }
 
 .notice {
   margin-bottom: var(--space-4);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--field-dx) 14%, var(--colour-surface));
-  color: var(--field-dx-ink);
+  border-left: 2px solid var(--stain-dx);
+  background: var(--colour-subtle);
+  color: var(--colour-ink);
   font-size: var(--text-s);
   font-weight: var(--weight-medium);
 }
 
 .about-description {
+  max-width: 62ch;
   margin-bottom: var(--space-4);
   font-size: var(--text-l);
   line-height: 1.5;
@@ -3203,7 +3189,8 @@ button.field-chip::after {
 }
 
 .points dd {
-  font-weight: var(--weight-semibold);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -3220,12 +3207,44 @@ button.field-chip::after {
 .check-mark {
   width: 14px;
   height: 14px;
-  color: var(--colour-brand);
+  color: var(--colour-ink);
 }
 
 .inputs .unknown,
 .inputs .unknown .check-mark {
   color: var(--colour-ink-3);
+}
+
+/* Fitts: on a phone the two things you came to do sit under your thumb. */
+.action-bar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4) calc(var(--space-2) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--colour-ink);
+    background: var(--colour-page);
+  }
+
+  .action-bar > * {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  main:has(.action-bar) {
+    padding-bottom: 72px;
+  }
+
+  .company-head .company-actions .star-button {
+    display: none;
+  }
 }
 
 /* Write my email */
@@ -3443,62 +3462,47 @@ button.field-chip::after {
 
 @media (max-width: 640px) {
   .company-head {
-    flex-wrap: wrap;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-4);
   }
 
-  .monogram.large {
-    width: 56px;
-    height: 56px;
-    font-size: var(--text-xl);
+  .specimen-tile {
+    width: 96px;
   }
 
-  .company-title {
-    flex-basis: calc(100% - 72px);
+  .specimen-tile .monogram.large {
+    height: 56px;
+    font-size: var(--text-xl);
   }
 
   .company-title h1 {
     font-size: var(--text-2xl);
   }
 
-  .company-actions {
-    margin-left: 72px;
+  .company-head .company-actions {
+    grid-column: 1 / -1;
     align-items: flex-start;
   }
 
-  .stats {
+  .readout {
     grid-template-columns: 1fr 1fr;
   }
 
-  .stat.main {
+  .readout-cell.main {
     grid-column: 1 / -1;
+    padding-inline: 0;
+    border-bottom: 1px solid var(--colour-rule);
   }
 
-  .stat {
-    padding: var(--space-3) var(--space-4);
+  .readout-cell.main + .readout-cell {
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .stat-value {
+  .readout-value {
     font-size: var(--text-2xl);
   }
 
-  .stat {
-    gap: var(--space-3);
-  }
-
-  .stat:not(.main) .ring {
-    width: 44px;
-    height: 44px;
-  }
-
-  .stat.main .ring {
-    width: 72px;
-    height: 72px;
-  }
-
-  .panel {
-    padding: var(--space-4);
-  }
 
   .facts > div {
     grid-template-columns: minmax(0, 1fr);

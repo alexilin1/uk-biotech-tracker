@@ -1002,6 +1002,15 @@ document.addEventListener('click', event => {
     scrollToCompanies();
     return;
   }
+  // The company page's action bar: jump to the email builder and put the cursor in it.
+  if (event.target.closest('[data-jump-email]')) {
+    event.preventDefault();
+    const builder = byId('outreach-builder');
+    if (!builder) return;
+    builder.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    builder.querySelector('input, textarea, select, button')?.focus({ preventScroll: true });
+    return;
+  }
   if (event.target.closest('[data-clear-filters]')) {
     clearFilters();
     byId('search').focus();

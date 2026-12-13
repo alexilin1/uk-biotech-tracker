@@ -169,7 +169,7 @@ export async function showCompanyOutcomes(companySlug, { open = false, outcome =
     });
   }
   slot.innerHTML = `<section class="panel outcomes-panel" aria-labelledby="outcomes-title">
-    <h2 id="outcomes-title">What students report</h2>
+    <h2 class="section-title" id="outcomes-title">What students report</h2>
     <div id="outcome-summary"><p class="muted">Loading…</p></div>
     <details class="report-details" id="report-details"${open ? ' open' : ''}>
       <summary>Report what happened</summary>

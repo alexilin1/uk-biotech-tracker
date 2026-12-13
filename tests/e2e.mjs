@@ -98,7 +98,8 @@ async function run(width, scheme) {
 
   // Tracker statuses survive a reload.
   await page.goto(`${base}#/company/helical`, { waitUntil: 'networkidle' });
-  await page.click('.company-head .star-button');
+  // On a phone, Shortlist lives in the bottom action bar (Fitts); on a desktop, in the header.
+  await page.locator('[data-star="helical"]:visible').first().click();
   await page.selectOption('#company-outreach [data-status]', 'emailed');
   await page.goto(`${base}#/tracker`, { waitUntil: 'networkidle' });
   await page.fill('[data-note="helical"]', 'Wrote to the CSO, "send CV", =1+1');
