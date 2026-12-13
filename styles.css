@@ -1452,9 +1452,26 @@ button.field-chip[aria-pressed="true"] .dot {
 }
 
 /* The gel is drawn by script: hold its space so nothing below jumps. */
-.gel #field-legend,
 .gel-plate {
   height: 340px;
+}
+
+/* The gel is drawn by script: until then, hold its space (plate and key) so
+   nothing below jumps. */
+#field-legend:empty {
+  min-height: 391px;
+}
+
+@media (max-width: 959px) {
+  #field-legend:empty {
+    min-height: 291px;
+  }
+}
+
+@media (max-width: 559px) {
+  #field-legend:empty {
+    min-height: 220px;
+  }
 }
 
 .gel-plate {
@@ -1590,6 +1607,11 @@ button.field-chip[aria-pressed="true"] .dot {
   color: var(--colour-ink-3);
 }
 
+/* On a chosen lane's tint, the count needs the darker ink to stay AA. */
+.gel-lane[aria-pressed="true"] .gel-lane-count {
+  color: var(--colour-ink-2);
+}
+
 .gel-lane.is-empty .gel-lane-name {
   color: var(--colour-ink-3);
 }
@@ -1646,7 +1668,6 @@ button.field-chip[aria-pressed="true"] .dot {
     padding-block: var(--space-5);
   }
 
-  .gel #field-legend,
   .gel-plate {
     height: 240px;
   }
@@ -1681,7 +1702,6 @@ button.field-chip[aria-pressed="true"] .dot {
     font-size: var(--text-xl);
   }
 
-  .gel #field-legend,
   .gel-plate {
     height: 220px;
   }

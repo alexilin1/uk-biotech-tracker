@@ -219,7 +219,7 @@ export async function showCalibration() {
     return;
   }
   slot.innerHTML = `<p>From ${calibration.total} checked reports. “Reported” is the share that led to a call, interview, internship or project; “any reply” includes “not now”. Bands with fewer than ${SUMMARY_MIN_REPORTS} reports aren’t shown, so no single company can be picked out.</p>
-    <div class="table-scroll"><table class="calibration-table">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Estimates against reports, scrolls sideways"><table class="calibration-table">
       <thead><tr><th scope="col">Our estimate</th><th scope="col">Reports</th><th scope="col">Average estimate</th><th scope="col">Reported</th><th scope="col">Any reply</th></tr></thead>
       <tbody>${calibration.bands.map(band => `<tr><th scope="row">${escapeHtml(band.band)}</th><td>${escapeHtml(String(band.reports))}</td><td>${band.predicted == null ? '–' : `${band.predicted}%`}</td><td>${band.reported == null ? '–' : `${band.reported}%`}</td><td>${band.replied == null ? '–' : `${band.replied}%`}</td></tr>`).join('')}</tbody>
     </table></div>

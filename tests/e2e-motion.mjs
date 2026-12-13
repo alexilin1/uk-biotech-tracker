@@ -13,6 +13,7 @@
 //   - feedback: a wrong field shakes and says why; exports tick; the first
 //     email sent and an offer get the biggest moments; with reduced motion the
 //     toast still lands, without moving
+//   - the home page doesn't jump as it loads (CLS < 0.1), and the gel fits its space
 //   - no console errors, and nothing wider than the screen
 //
 //   node tests/e2e-motion.mjs
@@ -76,8 +77,24 @@ const hitSize = (page, selector) => page.evaluate(sel => {
 async function home(browser, width, scheme) {
   const tag = `${width} ${scheme}: motion`;
   const { context, page, errors } = await newPage(browser, width, scheme);
+  await context.addInitScript(() => {
+    window.shifts = 0;
+    new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifts += entry.value; })
+      .observe({ type: 'layout-shift', buffered: true });
+  });
   await page.goto(`${base}#/`);
   await page.waitForSelector('#company-list .company-row');
+  await page.waitForTimeout(300);
+
+  // Doherty / CLS: the gel's space is held before it is drawn, so nothing jumps;
+  // and its key sits clear of the caption below.
+  const shift = await page.evaluate(() => window.shifts);
+  check(`${tag}: the page doesn't jump as it loads (CLS < 0.1)`, shift < 0.1, shift.toFixed(3));
+  const clear = await page.evaluate(() => {
+    const key = document.querySelector('#gel .gel-key').getBoundingClientRect();
+    return key.bottom <= document.getElementById('gel-result').getBoundingClientRect().top + 1;
+  });
+  check(`${tag}: the gel's key doesn't overlap the text below`, clear);
 
   // Starring: squash, the arc to "My list", the count bump.
   const star = page.locator('#company-list .company-row .star-button').first();

@@ -84,7 +84,7 @@ function renderRow(row) {
 }
 
 function renderAudit(rows) {
-  return `<div class="table-scroll"><table class="audit-table"><thead><tr><th scope="col">When</th><th scope="col">Action</th><th scope="col">Record</th><th scope="col">Details</th></tr></thead><tbody>
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Audit log, scrolls sideways"><table class="audit-table"><thead><tr><th scope="col">When</th><th scope="col">Action</th><th scope="col">Record</th><th scope="col">Details</th></tr></thead><tbody>
     ${rows.map(row => `<tr><td>${escapeHtml(new Date(row.at).toLocaleString('en-GB'))}</td><td>${escapeHtml(row.action)}</td><td>${escapeHtml([row.target_table, row.target_id].filter(Boolean).join(' '))}</td><td><code>${escapeHtml(JSON.stringify(row.details))}</code></td></tr>`).join('')}
   </tbody></table></div>`;
 }
