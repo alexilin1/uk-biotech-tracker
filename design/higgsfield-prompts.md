@@ -1,6 +1,14 @@
 # Higgsfield prompts
 
-All generations use GPT Image 2.6 (`model: auto`), quality `medium`, resolution
+**What actually ran (see `higgsfield-log.md`):** the free plan refuses GPT
+Image 2.6 and 2.5, so every sheet was made with FLUX.2 Pro (`flux_2`, variant
+`pro`, 1k, count 1, 1 credit each). FLUX has no transparent background, so in
+the style block "Fully transparent background" became "plain pure white
+background", and the white is removed locally. The 4×2 specimen sheet failed
+(4 wrong drawings), so the eight specimens were redone as two 2×2 sheets with
+the same wording split in half. The logo (section 4) was not generated.
+
+The original plan: all generations use GPT Image 2.6 (`model: auto`), quality `medium`, resolution
 `1k`, count 1, PNG with `background: transparent`. The style tile
 (`design/style-tile-light.jpg`) is passed as an `image_references` input on every
 PNG, except the logo: SVG output doesn't accept references.
