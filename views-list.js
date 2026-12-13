@@ -36,19 +36,19 @@ export function recentlyFunded(companies, count = 10) {
 // "£2.1M pre-seed" -> "£2.1M"; the round's own words when there's no amount.
 const roundAmount = company => (company.latestRound.match(/[£$€]\s?[\d.]+\s?[MmKk]?/) || [company.latestRound])[0].replace(/\s/g, '');
 
-function renderFundedCard(company, copy) {
-  // The second copy only makes the strip loop seamlessly: hidden from screen readers and the keyboard.
-  const link = copy ? ' tabindex="-1"' : '';
-  return `<li class="funded-card field-${company.field}"${copy ? ' aria-hidden="true"' : ''}>
-    ${renderMonogram(company)}
-    <span class="funded-text"><a class="card-link" href="${companyHref(company)}"${link}>${escapeHtml(company.name)}</a><span class="funded-date">${formatDate(company.roundDate)} · ${company.estimate.internChance}% internship chance</span></span>
-    <span class="funded-amount">${escapeHtml(roundAmount(company))}</span>
+// A ledger line: date, company, amount, internship chance. Static: the old
+// scrolling strip is gone (nothing on the page moves by itself).
+function renderFundedLine(company) {
+  return `<li class="ledger-line field-${company.field}">
+    <span class="ledger-date">${formatDate(company.roundDate)}</span>
+    <span class="ledger-name"><a href="${companyHref(company)}">${escapeHtml(company.name)}</a><span class="ledger-meta"><span class="swatch" aria-hidden="true"></span>${escapeHtml(FIELDS[company.field].label)} · ${escapeHtml(company.city)}</span></span>
+    <span class="ledger-amount">${escapeHtml(roundAmount(company))}</span>
+    <span class="ledger-chance"><span class="visually-hidden">Internship chance </span>${company.estimate.internChance}%</span>
   </li>`;
 }
 
 export function renderRecentCards(companies) {
-  const recent = recentlyFunded(companies);
-  return recent.map(company => renderFundedCard(company, false)).join('') + recent.map(company => renderFundedCard(company, true)).join('');
+  return recentlyFunded(companies, 6).map(renderFundedLine).join('');
 }
 
 /* ---------- Company list ---------- */

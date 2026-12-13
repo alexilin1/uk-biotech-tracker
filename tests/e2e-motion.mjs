@@ -85,13 +85,13 @@ async function home(browser, width, scheme) {
   });
   await star.click();
   check(`${tag}: starring squashes the star`, await star.evaluate(button => button.classList.contains('is-starring')));
-  check(`${tag}: a star flies to My list`, await page.locator('.flying-star').count() === 1);
-  await page.waitForFunction(() => !document.querySelector('.flying-star'), null, { timeout: 2000 });
+  check(`${tag}: a star flies to My list`, await page.locator('.flying-dot').count() === 1);
+  await page.waitForFunction(() => !document.querySelector('.flying-dot'), null, { timeout: 2000 });
   check(`${tag}: …and lands, bumping the count (or the menu button on a phone)`, await page.evaluate(() => window.bumped));
   check(`${tag}: the star is pressed`, await star.getAttribute('aria-pressed') === 'true');
   await page.waitForTimeout(400);
   await star.click();
-  check(`${tag}: unstarring stays quiet`, await page.locator('.flying-star').count() === 0 && await star.getAttribute('aria-pressed') === 'false');
+  check(`${tag}: unstarring stays quiet`, await page.locator('.flying-dot').count() === 0 && await star.getAttribute('aria-pressed') === 'false');
 
   // Hit areas.
   const starHit = await hitSize(page, '#company-list .company-row .star-button');
@@ -135,7 +135,7 @@ async function reduced(browser, width, scheme) {
   await page.waitForSelector('#company-list .company-row');
   const star = page.locator('#company-list .company-row .star-button').first();
   await star.click();
-  check(`${tag}: the star works with no motion`, await star.getAttribute('aria-pressed') === 'true' && await page.locator('.flying-star, .is-starring').count() === 0);
+  check(`${tag}: the star works with no motion`, await star.getAttribute('aria-pressed') === 'true' && await page.locator('.flying-dot, .is-starring').count() === 0);
   check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
   await context.close();
 }

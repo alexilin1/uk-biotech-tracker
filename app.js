@@ -14,6 +14,7 @@ import { DEFAULT_SORT, GROUP_LABELS, ORIGINS, QUICK_FILTERS, filterAndSort, matc
 import { STAGE_ORDER, REGION_ORDER, renderStatusBadges, renderTooltip, starTitle } from './ui.js';
 import { renderFieldLegend, renderRecentCards, renderCompanyList, renderListSlice } from './views-list.js';
 import { layoutCells, startCells } from './cells.js';
+import { renderGel, updateGel, revealHero } from './gel.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
 import { mountBuilder, companyTarget, recordFromDraft } from './app-outreach.js';
@@ -138,6 +139,7 @@ function renderList() {
   const generation = ++listGeneration;
   byId('company-list').innerHTML = renderCompanyList(list, shortlist, options, first);
   showFieldChips();
+  showGel(!listTyping);
   watchBars(byId('company-list'));
   if (first < list.length) setTimeout(() => drawMoreRows(list, options, first, generation), 0);
 }
@@ -255,35 +257,29 @@ function watchFilterBar() {
   }, { rootMargin: `-${parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height'), 10) + 1}px 0px 100000px 0px` }).observe(sentinel);
 }
 
-// The hero, its dot field and "Recently funded" don't change with filters: drawn
-// once, the first time the home page is shown.
+// The hero, its gel and "Just funded" don't change with filters: drawn once,
+// the first time the home page is shown (staged in: figure, headline, search).
 let homeDrawn = false;
 
 function renderHome() {
   if (homeDrawn) return;
   homeDrawn = true;
-  byId('field-legend').innerHTML = renderFieldLegend(companies);
+  byId('field-legend').innerHTML = renderGel(companies);
   byId('recent-cards').innerHTML = renderRecentCards(companies);
-  startHeroCells();
+  showGel(false);
+  revealHero(byId('hero'));
 }
 
-// The hero's cells: small, bigger for a higher internship chance, on the right of the
-// headline on wide screens and in a band above it on narrow ones.
-function startHeroCells() {
-  const wide = () => innerWidth >= 960;
-  const layout = layoutCells(companies, {
-    radiusOf: company => 1.6 + company.estimate.internChance / 65 * 1.8, gap: 1.6, clusterGap: 12, aspect: 1.5,
-  });
-  startCells(byId('hero-cells'), {
-    layout,
-    drift: true,
-    tooltip: byId('cell-tip'),
-    area: (width, height) => (wide()
-      ? { x: Math.max(width * 0.5, (width - 1200) / 2 + 620), y: 40, w: Math.min(width * 0.47, 640), h: height - 80 }
-      : { x: 16, y: 20, w: width - 32, h: 190 }),
-    describe: company => `${company.name} · ${FIELDS[company.field].label}`,
-    onOpen: company => { location.hash = `#/company/${company.slug}`; },
-  });
+// The gel follows the filters: chosen lane pressed, other bands faded, lanes
+// in order of what still matches. Not animated while typing.
+function showGel(animate = true) {
+  if (!homeDrawn) return;
+  const list = visibleCompanies();
+  const { field } = readFilters();
+  updateGel(byId('gel'), { visible: new Set(list.map(company => company.slug)), field, animate });
+  byId('gel-result').innerHTML = list.length === companies.length
+    ? `<span class="mono">${companies.length}</span> startups · <a href="#companies" data-jump-list>Browse the list</a>`
+    : `<span class="mono">${list.length}</span> of ${companies.length} shown${field ? ` · ${escapeHtml(FIELDS[field].label)}` : ''} · <a href="#companies" data-jump-list>See them</a> · <button class="link-button" type="button" data-clear-filters>Show all</button>`;
 }
 
 // The Fields page chart: a cluster of bubbles per field, each sized by the money
@@ -855,11 +851,15 @@ document.addEventListener('click', event => {
 
 // Typing is the most frequent thing on the page, so the rows don't animate
 // while you type; a chip or menu change (rarer) lets them arrive one by one.
+let listTyping = false;
+
 function onFilterChange({ typing = false } = {}) {
   const hash = filtersToHash();
   history.replaceState(null, '', hash);
   document.querySelector('[data-nav="list"]').setAttribute('href', hash);
+  listTyping = typing;
   renderList();
+  listTyping = false;
   if (!typing) staggerRows();
 }
 
@@ -939,6 +939,11 @@ function clearFilters() {
 document.addEventListener('click', event => {
   const legendChip = event.target.closest('[data-field-filter]');
   const newest = event.target.closest('[data-show-newest]');
+  if (event.target.closest('[data-jump-list]')) {
+    event.preventDefault();
+    scrollToCompanies();
+    return;
+  }
   if (event.target.closest('[data-clear-filters]')) {
     clearFilters();
     byId('search').focus();
@@ -946,10 +951,14 @@ document.addEventListener('click', event => {
   }
   if (!legendChip && !newest) return;
   event.preventDefault();
-  if (legendChip) byId('filter-field').value = legendChip.dataset.fieldFilter;
-  else byId('sort').value = 'date';
+  if (legendChip) {
+    // A lane pressed again shows every field again.
+    const field = legendChip.dataset.fieldFilter;
+    byId('filter-field').value = legendChip.matches('.gel-lane') && byId('filter-field').value === field ? '' : field;
+  } else byId('sort').value = 'date';
   onFilterChange();
-  scrollToCompanies();
+  // The gel stays in view so its lanes can be seen moving; it says how many match.
+  if (!legendChip?.matches('.gel-lane')) scrollToCompanies();
 });
 
 /* ---------- Row density ---------- */
@@ -965,21 +974,6 @@ document.querySelectorAll('[data-density]').forEach(button => button.addEventLis
   saveDensity(button.dataset.density);
   showDensity(button.dataset.density);
 }));
-
-/* ---------- Hero count ---------- */
-
-// Counts up to a figure in 600 ms, slowing as it lands; shows it at once with reduced motion.
-function countUp(element, target, format = String) {
-  element.textContent = format(target);
-  if (reducedMotion()) return;
-  const start = performance.now();
-  const step = now => {
-    const progress = Math.min(1, (now - start) / 600);
-    element.textContent = format(Math.round(target * (1 - (1 - progress) ** 3)));
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 
 /* ---------- Suggest a startup ---------- */
 
@@ -1116,9 +1110,10 @@ setupForYou({ companies, isStarred: slug => shortlist.has(slug), isSaved: isAppl
 showShortlistCount();
 updateSuggestionLink();
 showDensity(loadDensity());
-countUp(byId('hero-count'), companies.length);
-countUp(byId('hero-raised'), Math.round(raisedIn2026() / 1e6), millions => `£${millions}M`);
-countUp(byId('hero-cities'), cityCount());
+// Plain figures: no count-up (a number you came to read shouldn't move).
+byId('hero-count').textContent = companies.length;
+byId('hero-raised').textContent = `£${Math.round(raisedIn2026() / 1e6)}M`;
+byId('hero-cities').textContent = cityCount();
 window.addEventListener('hashchange', route);
 route();
 setupNav();
