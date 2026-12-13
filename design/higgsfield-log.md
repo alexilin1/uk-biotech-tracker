@@ -15,3 +15,7 @@ no later call passes it.
 Free price checks (no job): GPT Image 2.5 at medium, 1k, transparent, with
 the reference: Sunburst 0.75 credits, Flare 0.5 credits. Whether the free plan
 allows it is unknown until a call is made.
+| 2 | sheet 1 (section plates), attempt with the model you approved | none (rejected before starting) | gpt_image_2_5, variant sunburst | medium, 1k, transparent PNG, 1:1, style-tile reference; quote 0.75 credits; no `use_unlim` | 0: "Requires basic plan or higher" | 10 |
+
+Stopped here as agreed: the free plan refuses both GPT Image models, so no
+illustration was generated. Total spent: 0 credits.
