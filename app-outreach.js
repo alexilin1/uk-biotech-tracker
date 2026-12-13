@@ -16,6 +16,8 @@ import { loadSender, saveSender, loadOutreach, saveOutreach } from './storage.js
 import { loadProfile } from './app-for-you.js';
 import { sentRecord, outreachState, followUpDue } from './outreach-followups.js';
 import { formatDay, todayIso } from './tracker.js';
+import { cleanEmail, cleanUrl } from './forgiving.js';
+import { spotlight } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const COMPANIES_HOUSE = 'https://find-and-update.company-information.service.gov.uk/company/';
@@ -276,8 +278,8 @@ async function loadEventTitles() {
 
 // The email address typed in the builder (kept only in this browser).
 export function savedTo(target) {
-  const to = loadDraft(target).to;
-  return isEmailAddress(to) ? to.trim() : '';
+  const to = cleanEmail(loadDraft(target).to);
+  return isEmailAddress(to) ? to : '';
 }
 
 function readRecipient(target, draft) {
@@ -350,7 +352,8 @@ function wireBuilder(target) {
     const bandText = { green: 'good length', amber: words < LENGTH.greenMin ? 'a little short' : 'getting long', red: 'too long' }[band];
     byId('email-words').textContent = `${words} words · ${bandText} (aim for ${LENGTH.greenMin}–${LENGTH.greenMax})`;
 
-    const links = composeLinks({ to: isEmailAddress(draft.to) ? draft.to.trim() : '', subject, body });
+    const to = cleanEmail(draft.to);
+    const links = composeLinks({ to: isEmailAddress(to) ? to : '', subject, body });
     byId('send-gmail').href = links.gmail;
     byId('send-outlook').href = links.outlook;
     byId('send-mailto').href = links.mailto;
@@ -401,6 +404,17 @@ function wireBuilder(target) {
   }
   form.addEventListener('input', event => { if (!isChoice(event.target)) onField(event.target); });
   form.addEventListener('change', event => { if (isChoice(event.target)) onField(event.target); });
+  // Pasted addresses and links are tidied when you leave the field: "Dr Ada <ada@lab.ac.uk>"
+  // becomes "ada@lab.ac.uk", "github.com/me/project" gets its https://.
+  const tidiers = { 'builder-to': cleanEmail, 'builder-proof-link': cleanUrl };
+  form.addEventListener('focusout', event => {
+    const tidy = tidiers[event.target.id];
+    if (!tidy) return;
+    const clean = tidy(event.target.value);
+    if (clean === event.target.value) return;
+    event.target.value = clean;
+    onField(event.target);
+  });
 
   root.querySelector('[data-use-example]')?.addEventListener('click', () => {
     const box = byId('builder-noticed');
@@ -528,6 +542,7 @@ function wireSentPanel(target, hooks) {
       renderSentPanel(target, hooks);
       panel.querySelector('.builder-sent-status')?.setAttribute('tabindex', '-1');
       panel.querySelector('.builder-sent-status')?.focus();
+      spotlight(panel);
       byId('copy-message').textContent = `Marked as sent. Follow-up #1 is due ${formatDay(followUpDue(hooks.record(), 1))}.`;
     } else if (event.target.closest('#builder-undo-sent')) {
       hooks.onUndo?.();

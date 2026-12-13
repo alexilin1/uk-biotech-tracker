@@ -4,6 +4,7 @@ import { cityKey } from './format.js';
 import { isUniversitySpinout } from './model.js';
 import { investorKeys } from './investors.js';
 import { fieldLabel, REGION_ORDER } from './ui.js';
+import { foldCache, matchesQuery } from './forgiving.js';
 
 // Whole calendar months from a "YYYY-MM" round date to now; null for a year-only or missing date.
 export function monthsSince(roundDate, now = new Date()) {
@@ -76,6 +77,10 @@ export function searchText(company) {
   ].join(' ').toLowerCase();
 }
 
+// The search reads the query the way people type it: any case, accents or
+// none, "&" or "and", words in any order ("oxford cancer" finds Oxford cancer companies).
+const foldedText = foldCache(searchText);
+
 // filters: { query, field, location, origin, investor, stage, quick: [keys], shortlistOnly }; shortlist: a Set of slugs.
 export function matches(company, filters, shortlist, now = new Date()) {
   if (filters.field && company.field !== filters.field) return false;
@@ -85,7 +90,7 @@ export function matches(company, filters, shortlist, now = new Date()) {
   if (filters.stage && company.stage !== filters.stage) return false;
   if (filters.location && !matchesLocation(company, filters.location)) return false;
   if (filters.shortlistOnly && !shortlist.has(company.slug)) return false;
-  return !filters.query || searchText(company).includes(filters.query);
+  return !filters.query || matchesQuery(foldedText(company), filters.query);
 }
 
 const byName = (a, b) => a.name.localeCompare(b.name);

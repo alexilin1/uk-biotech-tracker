@@ -41,6 +41,8 @@ import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
 import { setupNav } from './nav.js';
+import { foldText, matchesQuery } from './forgiving.js';
+import { setupMotion, celebrateStar, spotlight } from './motion.js';
 
 /* ---------- Data ---------- */
 
@@ -564,6 +566,7 @@ function routeNow(fade) {
   const target = page.section && byId(`${page.view}-${page.section}`);
   if (target) {
     target.scrollIntoView({ behavior: 'instant' });
+    spotlight(target.closest('section') || target);
     return;
   }
   if (!changedPage) return;
@@ -844,22 +847,27 @@ document.addEventListener('click', event => {
   }
   if (tooltipOwner) hideTooltip();
   const starButton = event.target.closest('[data-star]');
-  if (starButton) toggleStar(starButton.dataset.star);
+  if (starButton) {
+    toggleStar(starButton.dataset.star);
+    if (starButton.getAttribute('aria-pressed') === 'true') celebrateStar(starButton);
+  }
 });
 
-function onFilterChange() {
+// Typing is the most frequent thing on the page, so the rows don't animate
+// while you type; a chip or menu change (rarer) lets them arrive one by one.
+function onFilterChange({ typing = false } = {}) {
   const hash = filtersToHash();
   history.replaceState(null, '', hash);
   document.querySelector('[data-nav="list"]').setAttribute('href', hash);
   renderList();
-  staggerRows();
+  if (!typing) staggerRows();
 }
 
 // Typing in the search box re-renders after a short pause; the menus re-render at once.
 let searchTimer = null;
 Object.values(FILTER_INPUTS).forEach(id => byId(id).addEventListener('input', () => {
   clearTimeout(searchTimer);
-  if (id === 'search') searchTimer = setTimeout(onFilterChange, 120);
+  if (id === 'search') searchTimer = setTimeout(() => onFilterChange({ typing: true }), 120);
   else onFilterChange();
 }));
 
@@ -880,9 +888,9 @@ function showInvestorCount() {
 // Typing narrows the investor cards by name.
 document.addEventListener('input', event => {
   if (event.target.id !== 'investor-search') return;
-  const query = event.target.value.trim().toLowerCase();
+  const query = event.target.value;
   document.querySelectorAll('.investor-card').forEach(card => {
-    card.hidden = Boolean(query) && !card.dataset.investorName.includes(query);
+    card.hidden = !matchesQuery(foldText(card.dataset.investorName), query);
   });
   showInvestorCount();
 });
@@ -960,14 +968,13 @@ document.querySelectorAll('[data-density]').forEach(button => button.addEventLis
 
 /* ---------- Hero count ---------- */
 
-// Counts up to the number of companies in about 250 ms; shows it at once with reduced motion.
-// Counts up to a figure in under a second; shows it at once with reduced motion.
+// Counts up to a figure in 600 ms, slowing as it lands; shows it at once with reduced motion.
 function countUp(element, target, format = String) {
   element.textContent = format(target);
   if (reducedMotion()) return;
   const start = performance.now();
   const step = now => {
-    const progress = Math.min(1, (now - start) / 900);
+    const progress = Math.min(1, (now - start) / 600);
     element.textContent = format(Math.round(target * (1 - (1 - progress) ** 3)));
     if (progress < 1) requestAnimationFrame(step);
   };
@@ -1115,6 +1122,7 @@ countUp(byId('hero-cities'), cityCount());
 window.addEventListener('hashchange', route);
 route();
 setupNav();
+setupMotion();
 setupAccount();
 setupSuggestionSend();
 setupTrackerSync({ onChange: reloadLists });

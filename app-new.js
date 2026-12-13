@@ -7,6 +7,7 @@ import { escapeHtml, plural } from './format.js';
 import { formatDay } from './tracker.js';
 import { loadConfig, api } from './backend.js';
 import { mountCaptcha } from './captcha.js';
+import { setBusy } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const SHOWN = 6;
@@ -95,13 +96,13 @@ async function onDigestSubmit(event) {
   }
   input.removeAttribute('aria-invalid');
   const button = event.target.querySelector('button[type="submit"]');
-  button.disabled = true;
+  setBusy(button, true);
   status.textContent = 'Sending…';
   captcha ||= await mountCaptcha(byId('digest-captcha'));
   const captchaToken = await captcha.token();
   const result = await api('subscribe', { method: 'POST', signedIn: false, body: { email, captchaToken } });
   captcha.reset();
-  button.disabled = false;
+  setBusy(button, false);
   if (result.ok) {
     status.textContent = 'Check your inbox: we’ve sent a link to confirm.';
     event.target.reset();

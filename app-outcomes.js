@@ -9,6 +9,7 @@ import { reportExtras } from './outreach-stats.js';
 import { VARIANTS } from './outreach-rules.js';
 import { OUTCOMES, OUTCOME_LABELS, CONTACT_METHODS, YEAR_BUCKETS, SUMMARY_MIN_REPORTS, CALIBRATION_MIN_REPORTS, OUTREACH_RESULTS_MIN, reportMonths, monthLabel, summaryParts } from './outcomes-model.js';
 import { escapeHtml, plural } from './format.js';
+import { setBusy } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const IDS = { outcome: 'report-outcome', month: 'report-month', contactMethod: 'report-contact', yearBucket: 'report-year', tip: 'report-tip' };
@@ -133,10 +134,10 @@ async function onClick(event) {
   }
   const button = event.target.closest('[data-delete-report]');
   if (!button) return;
-  button.disabled = true;
+  setBusy(button, true);
   const result = await api('reports', { method: 'DELETE', body: { id: button.dataset.deleteReport } });
   if (!result.ok) {
-    button.disabled = false;
+    setBusy(button, false);
     return;
   }
   mine = null;

@@ -175,7 +175,12 @@
   --weight-bold: 700;
 
   /* Motion: short and only where it helps. Turned off with reduced motion. */
+  /* Things ease in and out, never at a constant speed: --ease settles (for
+     arrivals), --ease-in-out for moves from A to B, --ease-spring overshoots a
+     touch and settles (follow-through). Anything you wait on stays under 300 ms. */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --fast: 150ms;
   --medium: 220ms;
   --slow: 300ms;
@@ -737,7 +742,7 @@ select.input {
   inset: 0;
   background: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%);
   transform: translateX(-120%);
-  transition: transform 600ms var(--ease);
+  transition: transform var(--slow) var(--ease-in-out);
   pointer-events: none;
 }
 
@@ -1874,7 +1879,7 @@ button.field-chip[aria-pressed="true"] .dot {
   fill: var(--colour-data);
   transform-box: fill-box;
   transform-origin: left;
-  transition: transform 700ms var(--ease);
+  transition: transform 450ms var(--ease);
 }
 
 /* Internship: the signature gradient. Potential and confidence: their own colours. */
@@ -2181,7 +2186,7 @@ button.field-chip[aria-pressed="true"] .dot {
   font-size: var(--text-s);
   line-height: 1.45;
   pointer-events: none;
-  animation: pop-in var(--fast) var(--ease);
+  animation: pop-in var(--medium) var(--ease-spring);
 }
 
 @keyframes pop-in {
@@ -2570,7 +2575,7 @@ button.field-chip[aria-pressed="true"] .dot {
   stroke-linecap: round;
   stroke-dasharray: 100 100;
   stroke-dashoffset: var(--ring-offset);
-  animation: ring-fill 900ms var(--ease) 120ms backwards;
+  animation: ring-fill 600ms var(--ease) 80ms backwards;
 }
 
 .ring-brand .ring-value {
@@ -7260,4 +7265,227 @@ main#main {
     grid-template-columns: 1fr;
     gap: var(--space-1);
   }
+}
+
+/* ---------- Motion and feedback ----------
+   After the 12 principles of animation and the laws of UX (motion.js has the
+   moments that need script). All of it stops with reduced motion (see the
+   rule near the top). */
+
+/* Bigger hit areas: the clickable area is larger than it looks, so small
+   icons are easy to hit (44px, the size of a fingertip). */
+.star-button,
+.save-button,
+.theme-toggle,
+.why-button,
+.quick-chip,
+button.field-chip {
+  position: relative;
+}
+
+.star-button::after,
+.save-button::after,
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.row-website::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+}
+
+.why-button::after {
+  content: "";
+  position: absolute;
+  inset: -9px -2px;
+}
+
+.quick-chip::after,
+button.field-chip::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+/* Fitts's law: on a touch screen, buttons and fields are a fingertip tall. */
+@media (pointer: coarse) {
+  :root {
+    --control-height: 44px;
+  }
+}
+
+/* Squash and stretch, plus a secondary action: starring a company squashes
+   the star on impact, stretches it, and a ring of light bursts behind it. */
+.star-button.is-starring .icon {
+  animation: star-squash var(--slow) var(--ease-spring);
+}
+
+.star-button::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--colour-brand);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.star-button.is-starring::before {
+  animation: star-burst var(--slow) var(--ease) forwards;
+}
+
+@keyframes star-squash {
+  20% {
+    transform: scale(1.3, 0.7);
+  }
+
+  50% {
+    transform: scale(0.85, 1.2);
+  }
+
+  75% {
+    transform: scale(1.06, 0.96);
+  }
+}
+
+@keyframes star-burst {
+  from {
+    opacity: 0.7;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Moving in arcs: the small star that flies to "My list" (motion.js), and
+   the count that bumps as it lands. */
+.flying-star {
+  position: fixed;
+  z-index: 60;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.flying-star span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  background: var(--colour-brand);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.is-bumped {
+  animation: bump var(--slow) var(--ease-spring);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* Anticipation: the arrow on a button that opens your email app pulls back a
+   little on hover, then shoots forward as you press. */
+.button[target="_blank"] .icon {
+  transition: transform var(--fast) var(--ease);
+}
+
+.button[target="_blank"]:hover .icon {
+  transform: translate(-1px, 1px);
+}
+
+.button[target="_blank"]:active .icon {
+  transform: translate(3px, -3px);
+  transition-duration: 80ms;
+}
+
+/* Solid drawing: a pressed button sinks into the page. */
+.button:active {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.18);
+}
+
+/* Staging: where a link sent you (a guide section, a panel that just
+   changed) glows once, so the eye goes there first. */
+.is-spotlit {
+  animation: spotlight 1.2s var(--ease) both;
+  border-radius: var(--radius-card);
+}
+
+/* The glow spreads outside the section (a wide shadow in the same tint as
+   the background), so nothing moves and the text keeps its margin. */
+@keyframes spotlight {
+  0%,
+  25% {
+    background-color: var(--colour-brand-subtle);
+    box-shadow: 0 0 0 16px var(--colour-brand-subtle), 0 0 0 18px color-mix(in srgb, var(--colour-brand) 30%, transparent);
+  }
+
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 16px transparent, 0 0 0 18px transparent;
+  }
+}
+
+/* Exaggerated feedback: a field that is wrong gives a quick shake. */
+.is-shaking {
+  animation: shake var(--slow) var(--ease-in-out);
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-6px);
+  }
+
+  40% {
+    transform: translateX(6px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+/* The Doherty threshold: a button that waits on the server answers at once,
+   with a small spinner, and keeps its size. */
+.button[aria-busy="true"],
+button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.button[aria-busy="true"] .icon {
+  display: none;
+}
+
+.button[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* A guide section you're sent to lands with room above it for its glow. */
+.guide-section > h2 {
+  scroll-margin-top: var(--space-5);
 }

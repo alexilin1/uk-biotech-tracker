@@ -8,6 +8,7 @@ import { icon } from './icons.js';
 import { loadConfig, loadLive } from './backend.js';
 import { mountCaptcha } from './captcha.js';
 import { submitForm, failureText, showFieldErrors } from './forms.js';
+import { setBusy } from './motion.js';
 
 const byId = id => document.getElementById(id);
 let researched = null;
@@ -165,10 +166,10 @@ async function onSuggest(event) {
   }
   captcha ||= await mountCaptcha(byId('event-s-captcha'));
   const button = event.target.querySelector('button[type="submit"]');
-  button.disabled = true;
+  setBusy(button, true);
   status.textContent = 'Sending…';
   const result = await submitForm('event', fields, captcha);
-  button.disabled = false;
+  setBusy(button, false);
   showFieldErrors(result, SUGGEST_IDS);
   if (!result.ok) {
     status.textContent = failureText(result);

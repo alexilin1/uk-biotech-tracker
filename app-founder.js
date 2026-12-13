@@ -9,6 +9,7 @@ import { FOUNDER_FIELDS } from './company-fields.js';
 import { escapeHtml } from './format.js';
 import { icon } from './icons.js';
 import { siteDomainOf, openingMonth } from './ui.js';
+import { setBusy } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const ROLE_LABELS = { lab: 'Lab', data: 'Data and computational', business: 'Business and market research', other: 'Other' };
@@ -232,10 +233,10 @@ async function onClick(event) {
   }
   if (target.closest('[data-claim]')) {
     const status = byId('claim-status');
-    target.disabled = true;
+    setBusy(target, true);
     status.textContent = 'Checking…';
     const result = await api('founder', { method: 'POST', body: { action: 'claim', companySlug: current } });
-    target.disabled = false;
+    setBusy(target, false);
     if (!result.ok) {
       status.textContent = result.data?.error || 'Unavailable right now. Please try again later.';
       return;

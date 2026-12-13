@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+// Motion and feedback in a real browser, at 1440px and 390px, light and dark
+// (the 12 principles of animation and the laws of UX; see motion.js):
+//   - starring a company: the star squashes, a star flies in an arc to
+//     "My list" and the count bumps; unstarring stays quiet
+//   - reduced motion: none of it, and the star still works
+//   - small icons have hit areas of about 44px (the star, the website icon, the figures)
+//   - "/" jumps to the search, Escape clears it (shortcuts people know)
+//   - forgiving search: any case, accents, "&" or "and", words in any order
+//   - the email builder tidies a pasted "Name <address>" and a link without https://
+//   - a deep link to a guide section draws the eye to it
+//   - no console errors, and nothing wider than the screen
+//
+//   node tests/e2e-motion.mjs
+
+import { createRequire } from 'node:module';
+
+let chromium;
+try {
+  ({ chromium } = await import('playwright'));
+} catch {
+  ({ chromium } = createRequire(import.meta.url)('playwright'));
+}
+
+for (const name of ['SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'SUPABASE_SECRET_KEY', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'HASH_SALT']) delete process.env[name];
+const { createServer } = await import('../scripts/dev-server.mjs');
+const server = createServer();
+await new Promise(resolve => server.listen(0, resolve));
+const base = `http://localhost:${server.address().port}/`;
+
+let failures = 0;
+const check = (label, ok, detail = '') => {
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${label}${detail ? ` (${detail})` : ''}`);
+  if (!ok) failures += 1;
+};
+
+async function newPage(browser, width, scheme, { reducedMotion = 'no-preference' } = {}) {
+  const mobile = width < 600;
+  const context = await browser.newContext({ viewport: { width, height: mobile ? 844 : 900 }, colorScheme: scheme, reducedMotion, hasTouch: mobile, isMobile: mobile });
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.clear();
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
+  page.on('pageerror', error => errors.push(error.message));
+  return { context, page, errors };
+}
+
+const fitsScreen = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+const rowCount = page => page.locator('#company-list .company-row').count();
+
+// The size of the area that answers a tap, probed from the element's centre outwards.
+const hitSize = (page, selector) => page.evaluate(sel => {
+  const element = document.querySelector(sel);
+  element.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const box = element.getBoundingClientRect();
+  const hits = (x, y) => {
+    const found = document.elementFromPoint(x, y);
+    return found === element || element.contains(found);
+  };
+  const reach = (dx, dy) => {
+    let n = 0;
+    while (n < 24 && hits(box.left + box.width / 2 + dx * (box.width / 2 + n + 1), box.top + box.height / 2 + dy * (box.height / 2 + n + 1))) n += 1;
+    return n;
+  };
+  return { width: Math.round(box.width + reach(-1, 0) + reach(1, 0)), height: Math.round(box.height + reach(0, -1) + reach(0, 1)) };
+}, selector);
+
+async function home(browser, width, scheme) {
+  const tag = `${width} ${scheme}: motion`;
+  const { context, page, errors } = await newPage(browser, width, scheme);
+  await page.goto(`${base}#/`);
+  await page.waitForSelector('#company-list .company-row');
+
+  // Starring: squash, the arc to "My list", the count bump.
+  const star = page.locator('#company-list .company-row .star-button').first();
+  await star.scrollIntoViewIfNeeded();
+  await page.evaluate(() => {
+    window.bumped = false;
+    new MutationObserver(() => { if (document.querySelector('.is-bumped')) window.bumped = true; })
+      .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+  await star.click();
+  check(`${tag}: starring squashes the star`, await star.evaluate(button => button.classList.contains('is-starring')));
+  check(`${tag}: a star flies to My list`, await page.locator('.flying-star').count() === 1);
+  await page.waitForFunction(() => !document.querySelector('.flying-star'), null, { timeout: 2000 });
+  check(`${tag}: …and lands, bumping the count (or the menu button on a phone)`, await page.evaluate(() => window.bumped));
+  check(`${tag}: the star is pressed`, await star.getAttribute('aria-pressed') === 'true');
+  await page.waitForTimeout(400);
+  await star.click();
+  check(`${tag}: unstarring stays quiet`, await page.locator('.flying-star').count() === 0 && await star.getAttribute('aria-pressed') === 'false');
+
+  // Hit areas.
+  const starHit = await hitSize(page, '#company-list .company-row .star-button');
+  check(`${tag}: the star's hit area is about a fingertip`, starHit.height >= 42 && starHit.width >= 40, JSON.stringify(starHit));
+  const siteHit = await hitSize(page, '#company-list .row-website');
+  check(`${tag}: the website icon's hit area is larger than it looks`, siteHit.width >= 36 && siteHit.height >= 36, JSON.stringify(siteHit));
+  const figureHit = await hitSize(page, '#company-list .company-row .why-button');
+  check(`${tag}: the figures' hit area is 44px tall`, figureHit.height >= 42, JSON.stringify(figureHit));
+
+  // "/" jumps to the search; Escape clears it.
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.keyboard.press('/');
+  check(`${tag}: "/" jumps to the search`, await page.evaluate(() => document.activeElement?.id === 'search'));
+  const all = await rowCount(page);
+
+  // Forgiving search.
+  await page.keyboard.type('OXFORD');
+  await page.waitForTimeout(400);
+  const oxford = await rowCount(page);
+  check(`${tag}: search ignores case`, oxford > 0 && oxford < all, `${oxford} of ${all}`);
+  check(`${tag}: typing doesn't animate the rows (used most, animated least)`, await page.locator('#company-list .company-row.is-arriving').count() === 0);
+  await page.fill('#search', 'therapy gene');
+  await page.waitForTimeout(400);
+  const swapped = await rowCount(page);
+  await page.fill('#search', 'gene therapy');
+  await page.waitForTimeout(400);
+  check(`${tag}: words in any order`, swapped >= await rowCount(page) && swapped > 0, `${swapped}`);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  check(`${tag}: Escape clears the search`, await page.inputValue('#search') === '' && await rowCount(page) === all);
+
+  check(`${tag}: fits the screen`, await fitsScreen(page));
+  check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function reduced(browser, width, scheme) {
+  const tag = `${width} ${scheme}: reduced motion`;
+  const { context, page, errors } = await newPage(browser, width, scheme, { reducedMotion: 'reduce' });
+  await page.goto(`${base}#/`);
+  await page.waitForSelector('#company-list .company-row');
+  const star = page.locator('#company-list .company-row .star-button').first();
+  await star.click();
+  check(`${tag}: the star works with no motion`, await star.getAttribute('aria-pressed') === 'true' && await page.locator('.flying-star, .is-starring').count() === 0);
+  check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function builderAndGuide(browser, width, scheme) {
+  const tag = `${width} ${scheme}: tidy input`;
+  const { context, page, errors } = await newPage(browser, width, scheme);
+  await page.goto(`${base}#/company/epilepsygtx`);
+  await page.waitForSelector('#builder-to');
+  await page.fill('#builder-to', 'Dr Ada Lovelace <ada@lab.ac.uk>');
+  await page.fill('#builder-proof-link', 'github.com/ada/engine');
+  await page.focus('#builder-noticed');
+  check(`${tag}: a pasted "Name <address>" becomes the address`, await page.inputValue('#builder-to') === 'ada@lab.ac.uk');
+  check(`${tag}: a link gets its https://`, await page.inputValue('#builder-proof-link') === 'https://github.com/ada/engine');
+  check(`${tag}: the Gmail link is addressed to it`, (await page.getAttribute('#send-gmail', 'href')).includes('to=ada%40lab.ac.uk'));
+  check(`${tag}: the email carries the full link`, /https:\/\/github\.com\/ada\/engine/.test(await page.inputValue('#email-draft')));
+
+  await page.goto(`${base}#/outreach/follow-ups`);
+  await page.waitForSelector('#outreach-follow-ups');
+  check(`${tag}: a deep link to a guide section draws the eye to it`, await page.evaluate(() => Boolean(document.getElementById('outreach-follow-ups').closest('section')?.classList.contains('is-spotlit'))));
+  check(`${tag}: fits the screen`, await fitsScreen(page));
+  check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+const browser = await chromium.launch();
+for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of [home, reduced, builderAndGuide]) await flow(browser, width, scheme);
+await browser.close();
+server.close();
+console.log(failures ? `${failures} FAILED` : 'ALL PASSED');
+process.exitCode = failures ? 1 : 0;

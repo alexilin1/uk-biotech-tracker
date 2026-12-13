@@ -7,6 +7,7 @@ import {
 } from './backend.js';
 import { mountCaptcha } from './captcha.js';
 import { escapeHtml } from './format.js';
+import { setBusy, shake } from './motion.js';
 
 const byId = id => document.getElementById(id);
 
@@ -152,7 +153,7 @@ async function onSubmit(event) {
   if (!(form instanceof HTMLFormElement)) return;
   event.preventDefault();
   const button = form.querySelector('[type="submit"]');
-  button.disabled = true;
+  setBusy(button, true);
   try {
     if (form.id === 'email-form') {
       const email = byId('account-email').value.trim().toLowerCase();
@@ -170,7 +171,10 @@ async function onSubmit(event) {
       byId('account-code')?.focus();
     } else if (form.id === 'code-form') {
       const code = byId('account-code').value.trim();
-      if (!/^\d{6}$/.test(code)) return message('The code is 6 digits.', 'error');
+      if (!/^\d{6}$/.test(code)) {
+        shake(byId('account-code'));
+        return message('The code is 6 digits.', 'error');
+      }
       message('Checking…');
       const result = await verifyCode(pendingEmail, code);
       if (result.error) return message(result.error, 'error');
@@ -179,6 +183,7 @@ async function onSubmit(event) {
       message('Signed in.', 'ok');
     } else if (form.id === 'delete-form') {
       if (byId('delete-confirm').value.trim().toLowerCase() !== 'delete my account') {
+        shake(byId('delete-confirm'));
         return message('Type “delete my account” to confirm.', 'error');
       }
       message('Deleting…');
@@ -189,7 +194,7 @@ async function onSubmit(event) {
       message('Your account and its data have been deleted.', 'ok');
     }
   } finally {
-    button.disabled = false;
+    setBusy(button, false);
   }
 }
 
@@ -210,9 +215,9 @@ async function onClick(event) {
     downloadJson('uk-biotech-tracker-this-browser.json', { exportedAt: new Date().toISOString(), thisBrowser: localData() });
   }
   if (target.matches('[data-download-data]')) {
-    target.disabled = true;
+    setBusy(target, true);
     const result = await api('account');
-    target.disabled = false;
+    setBusy(target, false);
     if (!result.ok) return message(result.data?.error || 'Could not download right now. Please try again later.', 'error');
     downloadJson('uk-biotech-tracker-my-data.json', { ...result.data, thisBrowser: localData() });
     message('Downloaded.', 'ok');

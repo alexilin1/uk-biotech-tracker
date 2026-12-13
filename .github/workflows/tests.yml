@@ -38,6 +38,8 @@ jobs:
         run: node tests/e2e-backend.mjs
       - name: Browser tests, Outreach coach
         run: node tests/e2e-outreach.mjs
+      - name: Browser tests, motion and feedback
+        run: node tests/e2e-motion.mjs
       - name: Link checker tests
         run: node tests/link-check.mjs
 

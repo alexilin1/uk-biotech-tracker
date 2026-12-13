@@ -3,6 +3,7 @@
 
 import { api, loadConfig } from './backend.js';
 import { mountCaptcha } from './captcha.js';
+import { setBusy, shake } from './motion.js';
 
 const byId = id => document.getElementById(id);
 
@@ -27,7 +28,10 @@ export function failureText(result) {
 // Marks fields named in a 422 as invalid. `ids` maps API field names to input ids.
 export function showFieldErrors(result, ids) {
   for (const id of Object.values(ids)) byId(id)?.removeAttribute('aria-invalid');
-  for (const field of Object.keys(result.data?.fields || {})) byId(ids[field])?.setAttribute('aria-invalid', 'true');
+  for (const field of Object.keys(result.data?.fields || {})) {
+    byId(ids[field])?.setAttribute('aria-invalid', 'true');
+    shake(byId(ids[field]));
+  }
 }
 
 // "Suggest a startup": GitHub stays the main route; "Send to us" appears when
@@ -51,10 +55,10 @@ export async function setupSuggestionSend() {
     }
     await ensureCaptcha();
     const button = byId('suggest-send');
-    button.disabled = true;
+    setBusy(button, true);
     status.textContent = 'Sending…';
     const result = await submitForm('startup', fields, captcha);
-    button.disabled = false;
+    setBusy(button, false);
     showFieldErrors(result, ids);
     if (!result.ok) {
       status.textContent = failureText(result);

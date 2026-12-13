@@ -2,6 +2,7 @@
 // filtering and grouping. Pure functions: no DOM, so scripts and tests can use them.
 
 import { PROGRAMMES, PROGRAMME_SECTORS, PROGRAMME_TYPES, PROGRAMME_FUNCTIONS } from './programmes.js';
+import { foldCache, matchesQuery } from './forgiving.js';
 
 export { PROGRAMMES, PROGRAMME_SECTORS, PROGRAMME_TYPES, PROGRAMME_FUNCTIONS };
 
@@ -209,10 +210,9 @@ export function locationOptions(programmes = PROGRAMMES) {
 
 export const EMPTY_PROGRAMME_FILTERS = { q: '', type: '', function: '', sector: '', location: '', year: '', sort: 'deadline', paid: false, intl: false, confirmed: false };
 
+const foldedProgramme = foldCache(programme => `${programme.company} ${programme.programmeName} ${programme.function || ''} ${programme.type || ''}`);
 function matchesSearch(programme, query) {
-  if (!query) return true;
-  const haystack = `${programme.company} ${programme.programmeName}`.toLowerCase();
-  return query.toLowerCase().split(/\s+/).filter(Boolean).every(word => haystack.includes(word));
+  return !query || matchesQuery(foldedProgramme(programme), query);
 }
 
 export function matchesProgramme(programme, filters) {

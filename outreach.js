@@ -3,6 +3,7 @@
 // no DOM, so the tests run them in Node. Nothing here sends anything: the page
 // opens the student's own email app (Gmail, Outlook or mailto) or copies.
 
+import { cleanUrl } from './forgiving.js';
 import {
   LENGTH, SUBJECT, BANNED_PHRASES, CALL_ASKS, ATTACHMENT_WORDS, GENERIC_OPENERS, OPENER_MIN_WORDS,
   OFFERS, OFFER_FROM_SKILLS, TIMINGS, YEAR_PHRASES, COURSE_NAMES, FIELD_TECH, TONES, VARIANTS,
@@ -202,7 +203,7 @@ export function greetingLine(tone, recipient, company) {
 
 function proofSentence(proof, link) {
   const text = (proof || '').trim().replace(/[.\s]+$/, '');
-  const url = (link || '').trim();
+  const url = cleanUrl(link);
   if (text && url) return `${sentence(text).replace(/\.$/, '')} (${url}).`;
   if (text) return sentence(text);
   if (url) return `Here's an example of my work: ${url}.`;

@@ -5,6 +5,7 @@
 import { api, backendState, onBackendChange } from './backend.js';
 import { COMPANIES } from './data.js';
 import { escapeHtml } from './format.js';
+import { setBusy } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const companiesBySlug = new Map(COMPANIES.map(company => [company.slug, company]));
@@ -135,13 +136,13 @@ async function onClick(event) {
   if (button.dataset.decide) {
     const item = button.closest('[data-id]');
     const note = item.querySelector('input')?.value.trim();
-    button.disabled = true;
+    setBusy(button, true);
     const result = await api('admin', {
       method: 'POST',
       body: { queue, id: item.dataset.id, decision: button.dataset.decide, ...(note ? { note } : {}), ...(button.dataset.tip ? { tipDecision: button.dataset.tip } : {}) },
     });
     if (!result.ok) {
-      button.disabled = false;
+      setBusy(button, false);
       byId('admin-message').textContent = result.data?.error || 'That didn’t work. Please try again.';
       return;
     }
