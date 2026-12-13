@@ -5,7 +5,7 @@
 import { COMPANIES } from './data.js';
 import { FIELDS, estimate, parseAmountUsd, stageLabel, typicalRaisedByStage } from './model.js';
 import {
-  loadShortlist, saveShortlist, loadSender, saveSender, loadTheme, saveTheme, loadDensity, saveDensity,
+  loadShortlist, saveShortlist, loadTheme, saveTheme, loadDensity, saveDensity,
   loadTracker, saveTracker,
 } from './storage.js';
 import { escapeHtml, cityKey } from './format.js';
@@ -16,7 +16,7 @@ import { renderFieldLegend, renderRecentCards, renderCompanyList, renderListSlic
 import { layoutCells, startCells } from './cells.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
-import { draftEmail, wordCount } from './email.js';
+import { mountBuilder, companyTarget } from './app-outreach.js';
 import { blankEntry, todayIso, trackerFromCsv, trackerRows } from './tracker.js';
 import { renderTrackerView } from './views-tracker.js';
 import { renderCompanyOutreach } from './views-company.js';
@@ -327,38 +327,6 @@ const cityCount = () => new Set(companies.map(company => company.city).filter(ci
 // the list as it was left (onFilterChange keeps this link's href up to date).
 const listHref = () => document.querySelector('[data-nav="list"]').getAttribute('href');
 
-function wireEmailForm(company) {
-  const draft = byId('email-draft');
-  const showDraft = sender => {
-    draft.value = draftEmail(company, sender);
-    byId('email-words').textContent = `${wordCount(draft.value)} words`;
-  };
-  const saveAndShow = (key, value) => {
-    const sender = loadSender();
-    sender[key] = value;
-    saveSender(sender);
-    showDraft(sender);
-  };
-  showDraft(loadSender());
-  const fields = [['sender-name', 'name'], ['sender-course', 'course'], ['sender-university', 'uni'], ['sender-hook', 'hook']];
-  for (const [id, key] of fields) {
-    byId(id).addEventListener('input', event => saveAndShow(key, event.target.value));
-  }
-  document.querySelectorAll('input[name="offer"]').forEach(radio => {
-    radio.addEventListener('change', () => saveAndShow('offer', radio.value));
-  });
-  byId('copy-email').addEventListener('click', async () => {
-    const message = byId('copy-message');
-    try {
-      await navigator.clipboard.writeText(draft.value);
-      message.textContent = 'Copied. Paste it into your email.';
-    } catch {
-      draft.select();
-      message.textContent = 'Select the text above and copy it.';
-    }
-  });
-}
-
 function renderCompanyView(slug, { report = false } = {}) {
   const company = companiesBySlug.get(slug);
   const content = byId('company-content');
@@ -367,9 +335,9 @@ function renderCompanyView(slug, { report = false } = {}) {
     return 'Company not found';
   }
   content.innerHTML = renderCompanyPage(company, {
-    sender: loadSender(), starred: shortlist.has(slug), entry: tracker[slug], backHref: listHref(),
+    starred: shortlist.has(slug), entry: tracker[slug], backHref: listHref(),
   });
-  wireEmailForm(company);
+  mountBuilder(companyTarget(company), content);
   revealOnSight(content.querySelector('.estimates-panel'));
   showCompanyEvents(slug);
   showCompanyOutcomes(slug, { open: report });

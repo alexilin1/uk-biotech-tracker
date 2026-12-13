@@ -18,9 +18,11 @@ Company data comes from public funding announcements, university and incubator p
   - Website, Careers and LinkedIn buttons under the name, each only where the link is confirmed (see `research/websites/`).
   - Three big figures, then About, Funding, People, Estimates and "Write my email".
   - Each page shows "Updated <month year>". Companies added in the last 30 days get a "New" badge.
-- **Write my email**:
-  - Pick what you can offer (lab work; data and computational; business and market research; or general) and add your own one-line hook. The draft changes with the company's field and description, and stays under 150 words.
-  - "Who to email" lists founders or directors from the data, with public links where a source exists. Email addresses are never listed or guessed.
+- **Write my email**, the Outreach coach (company and programme pages; rules in `outreach-rules.js`):
+  - A guided form, prefilled from the For you profile and our data: the situation (startup founder, academic spinout / lab, big company after applying, advice chat, met at an event, reply to their reply), the recipient (picked from the company's leaders, with the CSO suggested for lab work and the CTO for data), "One specific thing I noticed" (with prompts from the company's own data), a proof point and link, what you can offer, when, and the tone.
+  - A live preview with three subject options, a word meter (50–120 words green, up to 150 amber, then red) and a checklist that updates as you type: specific opener, one question, length, proof link, no placeholders, no banned phrases (including asking for a call), no attachment mention, the name spelled as in our data, and the subject. Each failed check has a short tip.
+  - "Open in Gmail", "Open in Outlook", "Email app" (mailto) and Copy. Nothing is sent from the site, and only to one person at a time.
+  - Public places to find the person (website, careers page, LinkedIn, Companies House, the news source) and "How to find the right email". Email addresses are never listed or guessed.
 - **My list** (`#/tracker`), the outreach tracker:
   - Star a company to track it from "Not contacted" to "Emailed", "Replied", "Call / interview", "Offer" or "No", with the date of the last change and a note.
   - A "Follow up" badge appears when a company has been "Emailed" for 7+ days with no change.
@@ -119,7 +121,7 @@ Checked 12 Dec 2026. Free tiers change, so check each pricing page once a year.
 - `ui.js`: small render pieces shared by the views (chips, monograms, bars, stars, badges). `icons.js` holds the Lucide icons the site uses, inlined.
 - `filters.js`: filtering, sorting and grouping the list, and the quick filters and universities.
 - `model.js`: the estimates (team size, internship chance, confidence, potential). It has no DOM, so it also runs in Node.
-- `email.js`: the email drafts. `tracker.js`: tracker statuses, follow-ups and CSV import/export. `investors.js`: investors read from each company's data. `freshness.js`: "Updated" and "New". `export.js`: "Export view". `suggest.js`: the GitHub issue link. `csv.js`: reading and writing CSV.
+- `outreach-rules.js`: the Outreach coach's rules (word bands, subjects, banned phrases, variants, follow-up days); tune them here. `outreach.js`: builds and checks the emails (pure functions). `app-outreach.js`: the builder on company and programme pages. `tracker.js`: tracker statuses, follow-ups and CSV import/export. `investors.js`: investors read from each company's data. `freshness.js`: "Updated" and "New". `export.js`: "Export view". `suggest.js`: the GitHub issue link. `csv.js`: reading and writing CSV.
 - `storage.js`: what's kept in localStorage.
   - `bt-stars`: the shortlist.
   - `bt-tracker`: status, date and note per company. It is filled in from `bt-stars` on first load, so older shortlists carry over.
@@ -225,7 +227,8 @@ node tests/e2e.mjs
 
 The backend has its own tests (they also run in GitHub Actions on every push):
 
-- `node --test tests/unit/*.test.mjs`: pure functions (the list drawn in pieces matching the whole list, applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor, outcome months, the 14-day nudge, summaries, bands and `calibrate.mjs`).
+- `node --test tests/unit/*.test.mjs`: pure functions (the Outreach coach's checklist rules, leaders parsing, subjects for every company and the send links, the list drawn in pieces matching the whole list, applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor, outcome months, the 14-day nudge, summaries, bands and `calibrate.mjs`).
+- `node tests/e2e-outreach.mjs`: the Outreach coach in the browser (building an email end to end, the checklist, the Gmail, Outlook and mailto links with £, accents and line breaks, the variants by keyboard, the programme page, and that existing tracker data still works).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`). `E2E_ONLY=events` runs just the flows whose name contains that word.
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 

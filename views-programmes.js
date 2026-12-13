@@ -340,6 +340,7 @@ export function renderProgrammePage(programme, { entry, now = new Date(), siblin
       <p class="detail-note">${icon('clock')}Checked ${formatDay(programme.lastVerified)}. Dates change every year: confirm on the company's page before you apply. No acceptance rates are shown because companies don't publish them.</p>
       ${others}
     </section>
+    <div class="outreach-slot programme-outreach"></div>
   </div>`;
 }
 

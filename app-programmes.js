@@ -2,6 +2,7 @@
 // programme's page, a company's page, the guide and "My applications" (the
 // second tab of My list). app.js routes here; this module wires its own events.
 
+import { mountBuilder, programmeTarget } from './app-outreach.js';
 import {
   PROGRAMMES, PROGRAMME_TYPES, PROGRAMME_FUNCTIONS, PROGRAMME_SECTORS, PROGRAMME_TOGGLES, PROGRAMME_SORTS,
   YEAR_GROUPS, EMPTY_PROGRAMME_FILTERS, filterAndSortProgrammes, locationOptions, compareByDeadline,
@@ -145,6 +146,7 @@ export const PROGRAMME_VIEWS = {
     content.innerHTML = renderProgrammePage(programme, {
       entry: applications[programme.id], siblings, startupLinks: linkedStartups({ slug: programme.companySlug, name: programme.company }, startups),
     });
+    mountBuilder(programmeTarget(programme), content);
     return `${programme.programmeName} · ${programme.company}`;
   },
   'programme-company': ({ slug }) => {

@@ -1,6 +1,6 @@
 // What the site remembers in this browser: the shortlist (bt-stars), the
 // outreach tracker (bt-tracker), the student's details for the email draft
-// (bt-me), saved internship and placement applications (bt-applications) and
+// (bt-me), the Outreach coach's drafts and sent emails (bt-outreach), saved internship and placement applications (bt-applications) and
 // display choices. Nothing leaves the browser unless the student signs in:
 // then sync.js copies the three lists to the account (see onListsSaved).
 
@@ -13,6 +13,7 @@ const THEME_KEY = 'bt-theme';
 const DENSITY_KEY = 'bt-density';
 const TRACKER_KEY = 'bt-tracker';
 const APPLICATIONS_KEY = 'bt-applications';
+const OUTREACH_KEY = 'bt-outreach';
 
 // Until December 2026 the shortlist stored each company's position in the
 // list. These are the companies in that original order, so old shortlists
@@ -148,4 +149,15 @@ export function loadApplications() {
 export function saveApplications(applications) {
   write(APPLICATIONS_KEY, applications);
   listsSaved();
+}
+
+// The Outreach coach (app-outreach.js): { drafts: { "<kind>:<id>": answers } }.
+export function loadOutreach() {
+  const stored = read(OUTREACH_KEY, {});
+  const value = stored && typeof stored === 'object' ? stored : {};
+  return { ...value, drafts: value.drafts && typeof value.drafts === 'object' ? value.drafts : {} };
+}
+
+export function saveOutreach(outreach) {
+  write(OUTREACH_KEY, outreach);
 }

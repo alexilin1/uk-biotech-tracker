@@ -1,5 +1,6 @@
 // A company's own page (#/company/<slug>): header with the three figures, then
-// About, Funding, People, Estimates and Write my email.
+// About, Funding, People, Estimates and Write my email (the Outreach coach,
+// mounted into #outreach-slot by app-outreach.js).
 
 import { MONTHLY_SPEND_PER_PERSON, stageLabel } from './model.js';
 import { escapeHtml, formatDate, formatUsd, sourceHost } from './format.js';
@@ -12,7 +13,6 @@ import { updatedLabel } from './freshness.js';
 import { renderOpeningDetails } from './app-founder.js';
 import { canReport } from './outcomes-model.js';
 import { blankEntry, formatDay } from './tracker.js';
-import { OFFERS, DEFAULT_OFFER, HOOK_MAX_LENGTH } from './email.js';
 
 // "12 (published)" or "~5–10 (est.)".
 export function teamSizeLabel(company) {
@@ -148,91 +148,6 @@ function renderEstimates(company) {
 
 /* ---------- Write my email ---------- */
 
-const TIPS = `<ul class="tips">
-  <li>Write to a founder directly: teams this small rarely run intern schemes.</li>
-  <li>Pick what you can offer, and add one line on something you've actually done.</li>
-  <li>Suggest something small, such as a 4–8 week summer project or part-time work in term.</li>
-  <li>In the UK, interns doing real work must usually be paid at least the minimum wage. Don't offer to work for free.</li>
-</ul>`;
-
-function renderSenderField(id, label, value, extra = '') {
-  return `<div class="sender-field"><label for="${id}">${label}</label><input class="input" id="${id}" value="${escapeHtml(value || '')}" autocomplete="off"${extra}></div>`;
-}
-
-// "Dr Jane Smith, Mr. Ali Khan (founders)" -> its names, without titles' dots tripping the split.
-function leaderNames(company) {
-  const fromRegister = company.leaders.startsWith(DIRECTORS_PREFIX);
-  const text = fromRegister ? company.leaders.slice(DIRECTORS_PREFIX.length) : company.leaders;
-  return { fromRegister, names: text.split(/,\s*|\s+and\s+/).map(name => name.trim()).filter(Boolean) };
-}
-
-function renderContactLink(url, label, source) {
-  if (!url) return `<li class="contact-missing">${label}: <span>Not found in public sources yet</span></li>`;
-  const sourceLink = source && source !== url ? ` <span class="fact-note">(${externalLink(source, `source: ${sourceHost(source)}`)})</span>` : '';
-  return `<li>${icon('external-link')}<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${label}</a>${sourceLink}</li>`;
-}
-
-// Founders and leaders from the data, and public pages to find them on.
-// Never an email address: none are guessed or listed.
-function renderWhoToEmail(company) {
-  let people = '<p class="muted">No founders or directors named in public sources yet.</p>';
-  if (company.leaders) {
-    const { fromRegister, names } = leaderNames(company);
-    people = `<ul class="contact-people">${names.map(name => `<li>${escapeHtml(name)}</li>`).join('')}</ul>
-      <p class="fact-note">${fromRegister
-        ? 'Directors listed on Companies House. Founders are usually the best people to write to.'
-        : 'Founders and leaders, as published.'} ${externalLink(company.sourceUrl, `Source: ${sourceHost(company.sourceUrl)}`)}</p>`;
-  }
-  const links = [
-    renderContactLink(company.website, 'Company website', company.websiteSource),
-    renderContactLink(company.linkedin, 'LinkedIn company page', company.linkedinSource),
-    company.careersUrl ? renderContactLink(company.careersUrl, 'Careers page', company.careersSource) : '',
-    company.companyNumber
-      ? renderContactLink(`${COMPANIES_HOUSE}${company.companyNumber}/officers`, 'Directors on Companies House')
-      : '',
-  ].join('');
-  return `<div class="who-to-email">
-      <h3 class="estimate-subhead">Who to email</h3>
-      ${people}
-      <ul class="contact-links">${links}</ul>
-      <p class="fact-note">We don't list or guess email addresses. Use the contact address on the company's own website, or message a founder on LinkedIn.</p>
-    </div>`;
-}
-
-function renderOfferPicker(selected) {
-  const current = OFFERS[selected] ? selected : DEFAULT_OFFER;
-  const options = Object.entries(OFFERS).map(([key, offer]) => `<label class="offer-option">
-      <input type="radio" name="offer" value="${key}"${key === current ? ' checked' : ''}><span>${offer.label}</span>
-    </label>`).join('');
-  return `<fieldset class="offer-picker"><legend>What can you offer?</legend><div class="offer-options">${options}</div></fieldset>`;
-}
-
-function renderEmail(company, sender) {
-  return renderSection('email', 'Write my email', `<div class="email-layout">
-      <div class="email-intro">${TIPS}${renderWhoToEmail(company)}</div>
-      <div class="email-form">
-        ${renderOfferPicker(sender.offer)}
-        <div class="sender-fields">
-          ${renderSenderField('sender-name', 'Your name', sender.name)}
-          ${renderSenderField('sender-course', 'Your course', sender.course)}
-          ${renderSenderField('sender-university', 'Your university', sender.uni)}
-        </div>
-        <div class="sender-field hook-field">
-          <label for="sender-hook">Your one-line hook</label>
-          <input class="input" id="sender-hook" value="${escapeHtml(sender.hook || '')}" maxlength="${HOOK_MAX_LENGTH}" autocomplete="off" aria-describedby="hook-hint" placeholder="I've done…">
-          <p class="fact-note" id="hook-hint">Something you've actually done, e.g. “I ran Western blots in my summer project”.</p>
-        </div>
-        <label class="visually-hidden" for="email-draft">Email draft</label>
-        <textarea class="email-draft" id="email-draft"></textarea>
-        <div class="actions">
-          <button class="button primary" id="copy-email" type="button">${icon('copy')}Copy email</button>
-          <p class="word-count" id="email-words"></p>
-          <p class="form-message" id="copy-message" aria-live="polite">Fill in anything still in brackets.</p>
-        </div>
-      </div>
-    </div>`, 'email');
-}
-
 /* ---------- Header ---------- */
 
 // A ring that fills to the value (0–100). Its stroke animates in from empty; see styles.css.
@@ -289,7 +204,7 @@ export function renderCompanyOutreach(company, starred, entry) {
     <p class="outreach-hint">${changed} · <a href="#/tracker">Notes in My list</a>${canReport(current) ? ` · <a href="#/company/${escapeHtml(company.slug)}?report=1" data-open-report>Report what happened</a>` : ''}</p>`;
 }
 
-export function renderCompanyPage(company, { sender, starred, entry, backHref }) {
+export function renderCompanyPage(company, { starred, entry, backHref }) {
   return `<div class="company-band field-${company.field}">
       <div class="container">
         ${renderBackLink(backHref)}
@@ -317,7 +232,7 @@ export function renderCompanyPage(company, { sender, starred, entry, backHref })
       ${renderPeople(company)}
       <div id="company-events"></div>
       ${renderEstimates(company)}
-      ${renderEmail(company, sender)}
+      <div class="outreach-slot" id="outreach-slot"></div>
       <div id="company-outcomes" class="company-outcomes"></div>
     </div>`;
 }
