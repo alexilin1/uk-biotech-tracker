@@ -4,6 +4,8 @@ import { escapeHtml, plural } from './format.js';
 import { icon } from './icons.js';
 import { STATUSES, blankEntry, formatDay, needsFollowUp, trackerOrder } from './tracker.js';
 import { canReport, needsReportNudge } from './outcomes-model.js';
+import { outreachState } from './outreach-followups.js';
+import { todayIso } from './tracker.js';
 import { companyHref, renderFieldChip, renderMonogram, renderFollowUpBadge, renderStarButton, renderStatusSelect } from './ui.js';
 
 export function changedLabel(entry) {
@@ -26,6 +28,22 @@ function renderSummary(companies, tracker, now) {
   return `<ul class="tracker-summary" aria-label="Your outreach so far">${items}${followUp}</ul>`;
 }
 
+// The Outreach coach's line: what was sent and what's next.
+export function renderOutreachLine(record, now = new Date()) {
+  if (!record) return '';
+  const state = outreachState(record, todayIso(now));
+  const to = record.name || record.role || '';
+  const sent = `Emailed${to ? ` ${escapeHtml(to)}` : ''} ${escapeHtml(formatDay(record.sentOn))}`;
+  const next = {
+    waiting: state.n ? `follow-up #${state.n} due ${escapeHtml(formatDay(state.dueOn))}` : `try another channel from ${escapeHtml(formatDay(state.dueOn))}`,
+    due: `<strong>follow-up #${state.n} due now</strong>`,
+    switch: '<strong>time to try another channel</strong>',
+    replied: `they replied ${escapeHtml(formatDay(record.repliedOn))}`,
+    closed: `closed, no reply, ${escapeHtml(formatDay(record.closedOn))}`,
+  }[state.stage];
+  return `<p class="tracker-outreach">${icon('mail')}<span>${sent} · ${next}</span></p>`;
+}
+
 export function renderTrackerRow(company, entry, now) {
   const id = `note-${company.slug}`;
   return `<li class="tracker-row field-${company.field}" data-tracker-row="${company.slug}">
@@ -38,7 +56,8 @@ export function renderTrackerRow(company, entry, now) {
     </div>
     <div class="tracker-status">
       ${renderStatusSelect(company, entry)}
-      <p class="tracker-changed"><span data-changed>${changedLabel(entry)}</span>${renderFollowUpBadge(entry, now)}</p>
+      <p class="tracker-changed"><span data-changed>${changedLabel(entry)}</span>${entry.outreach ? '' : renderFollowUpBadge(entry, now)}</p>
+      ${renderOutreachLine(entry.outreach, now)}
       ${needsReportNudge(entry, now)
         ? `<p class="report-nudge">${icon('info')}<span>No reply after 2 weeks? <a href="#/company/${escapeHtml(company.slug)}?report=1">Report it</a> to help other students (anonymous).</span></p>`
         : canReport(entry) ? `<p class="tracker-report"><a href="#/company/${escapeHtml(company.slug)}?report=1">Report what happened</a></p>` : ''}

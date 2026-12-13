@@ -15,6 +15,7 @@ const STATUS_TEXT = { pending: 'Waiting for review', approved: 'Approved', rejec
 let slug = null;
 let wired = false;
 let mine = null; // this student's reports for the company on screen
+let prefill = ''; // an outcome to pick in the form (from "Closed: no reply" in My list)
 
 function renderSummary(summary) {
   const parts = summaryParts(summary);
@@ -30,10 +31,10 @@ function renderSummary(summary) {
 
 const options = (list, chosen = '') => list.map(item => `<option value="${escapeHtml(item.key)}"${item.key === chosen ? ' selected' : ''}>${escapeHtml(item.label)}</option>`).join('');
 
-function renderForm() {
+function renderForm(chosen = '') {
   return `<form id="report-form" class="report-form" novalidate>
     <div class="form-grid">
-      <label class="wide">What happened?<select class="input" id="report-outcome" required><option value="">Choose…</option>${options(OUTCOMES)}</select></label>
+      <label class="wide">What happened?<select class="input" id="report-outcome" required><option value="">Choose…</option>${options(OUTCOMES, chosen)}</select></label>
       <label>When you made contact<select class="input" id="report-month" required>${reportMonths().map(month => `<option value="${month}">${escapeHtml(monthLabel(month))}</option>`).join('')}</select></label>
       <label>How<select class="input" id="report-contact" required>${options(CONTACT_METHODS, 'email')}</select></label>
       <label>Your year<select class="input" id="report-year" required><option value="">Choose…</option>${options(YEAR_BUCKETS)}</select></label>
@@ -73,7 +74,7 @@ async function renderReportBody() {
     const result = await api(`reports?company=${encodeURIComponent(slug)}`);
     mine = result.ok ? result.data.reports : [];
   }
-  if (byId('report-body')) byId('report-body').innerHTML = renderForm() + renderMine();
+  if (byId('report-body')) byId('report-body').innerHTML = renderForm(prefill) + renderMine();
 }
 
 async function onSubmit(event) {
@@ -124,10 +125,11 @@ async function onClick(event) {
   byId('report-status').textContent = 'Deleted.';
 }
 
-export async function showCompanyOutcomes(companySlug, { open = false } = {}) {
+export async function showCompanyOutcomes(companySlug, { open = false, outcome = '' } = {}) {
   const slot = byId('company-outcomes');
   if (!slot) return;
   slug = companySlug;
+  prefill = OUTCOMES.some(item => item.key === outcome) ? outcome : '';
   mine = null;
   if (!wired) {
     wired = true;

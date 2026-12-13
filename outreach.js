@@ -191,7 +191,7 @@ const sentence = text => {
   return /[.!?…]$/.test(capital) ? capital : `${capital}.`;
 };
 
-function greetingLine(tone, recipient, company) {
+export function greetingLine(tone, recipient, company) {
   const style = TONES[tone] || TONES.warm;
   if (!recipient || !recipient.first) return fill(style.teamGreeting, { company });
   // Formal: "Dr Kullmann", "Professor Carazo Salas", "Dame Catherine"; no title: the full name.
@@ -209,8 +209,8 @@ function proofSentence(proof, link) {
   return '[One thing you’ve done, with a link to it.]';
 }
 
-const offerWork = (offer, field) => (OFFERS[offer] ? OFFERS[offer].work[field] || OFFERS[offer].work.other : '');
-const timingText = key => (TIMINGS.find(timing => timing.key === key) || TIMINGS[0]).text;
+export const offerWork = (offer, field) => (OFFERS[offer] ? OFFERS[offer].work[field] || OFFERS[offer].work.other : '');
+export const timingText = key => (TIMINGS.find(timing => timing.key === key) || TIMINGS[0]).text;
 
 // The subject options for a variant (always the variant's own list, filled in).
 export function subjectOptions(variantKey, values) {

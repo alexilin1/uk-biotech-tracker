@@ -173,7 +173,7 @@ try {
             <a href="#/tracker" data-tab-link="startups">Startups <span class="tab-count" data-shortlist-count>0</span></a>
             <a href="#/tracker/programmes" data-tab-link="programmes">Internships &amp; placements <span class="tab-count" data-applications-count>0</span></a>
           </nav>
-          <p class="page-intro" data-tab="startups">Every company you’ve starred, from first email to offer. A “Follow up” badge appears when an email has had no reply for a week. Saved in this browser only, so export a copy to keep it safe or move it to another device.</p>
+          <p class="page-intro" data-tab="startups">Every company you’ve starred, from first email to offer. Mark an email as sent and the Outreach coach drafts your follow-ups and tells you when they’re due. Saved in this browser only, so export a copy to keep it safe or move it to another device.</p>
         </div>
         <div class="tracker-actions" data-tab="startups">
           <button class="button" id="export-tracker" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Export my list</button>
@@ -182,6 +182,7 @@ try {
         </div>
       </div>
       <p class="tracker-message" id="tracker-message" role="status"></p>
+      <div class="follow-ups-slot" id="follow-ups" hidden></div>
       <div id="tracker-content" data-tab="startups"></div>
       <div data-tab="programmes" hidden>
         <div class="tracker-tab-head">

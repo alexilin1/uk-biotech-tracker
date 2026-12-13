@@ -135,7 +135,7 @@ export const PROGRAMME_VIEWS = {
     renderResults();
     return 'Internships & placements';
   },
-  programme: ({ slug }) => {
+  programme: ({ slug, variant }) => {
     const programme = findProgramme(slug);
     const content = byId('programme-content');
     if (!programme) {
@@ -146,7 +146,13 @@ export const PROGRAMME_VIEWS = {
     content.innerHTML = renderProgrammePage(programme, {
       entry: applications[programme.id], siblings, startupLinks: linkedStartups({ slug: programme.companySlug, name: programme.company }, startups),
     });
-    mountBuilder(programmeTarget(programme), content);
+    const id = programme.id;
+    mountBuilder(programmeTarget(programme), content, {
+      variant,
+      record: () => applications[id]?.outreach || null,
+      onSent: record => updateApplicationOutreach(id, record),
+      onUndo: () => updateApplicationOutreach(id, null),
+    });
     return `${programme.programmeName} · ${programme.company}`;
   },
   'programme-company': ({ slug }) => {
@@ -169,7 +175,10 @@ export const PROGRAMME_VIEWS = {
 export function parseProgrammesHash(parts, query) {
   if (parts[1] === 'company') return { view: 'programme-company', slug: decodeURIComponent(parts[2] || '') };
   if (parts[1] === 'guide') return { view: 'guide', slug: parts[2] || '', section: parts[2] || '' };
-  if (parts[1]) return { view: 'programme', slug: decodeURIComponent(parts[1]) };
+  if (parts[1]) {
+    const variant = new URLSearchParams(query).get('variant') || '';
+    return { view: 'programme', slug: decodeURIComponent(parts[1]), variant: /^[a-z]{2,20}$/.test(variant) ? variant : '' };
+  }
   return { view: 'programmes', query };
 }
 
@@ -205,6 +214,25 @@ function toggleSaved(id, button) {
     return;
   }
   updateSaveButtons(id);
+}
+
+/* ---------- The Outreach coach ---------- */
+
+// Records (or forgets) the email about a programme. Saves the programme if it isn't yet.
+export function updateApplicationOutreach(id, outreach) {
+  const { outreach: _old, ...entry } = applications[id] || newApplication(todayIso());
+  applications[id] = outreach ? { ...entry, outreach } : entry;
+  saveApplications(applications);
+  showApplicationsCount();
+  updateSaveButtons(id);
+}
+
+// Saved programmes with an email marked as sent, for "Follow-ups due".
+export function applicationFollowUpItems() {
+  return PROGRAMMES.filter(programme => applications[programme.id]?.outreach).map(programme => ({
+    key: `programme:${programme.id}`, kind: 'programme', id: programme.id, name: `${programme.company}: ${programme.programmeName}`,
+    href: `#/programmes/${encodeURIComponent(programme.id)}`, record: applications[programme.id].outreach, target: programmeTarget(programme),
+  }));
 }
 
 function setStage(id, stage) {

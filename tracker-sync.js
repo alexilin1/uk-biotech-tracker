@@ -11,6 +11,7 @@
 
 import { cleanEntry } from './tracker.js';
 import { cleanApplication } from './applications.js';
+import { cleanSent, sameSent } from './outreach-followups.js';
 
 export const itemKey = (type, id) => `${type}:${id}`;
 export const splitKey = key => {
@@ -37,29 +38,33 @@ export function localItem(key, { shortlist, tracker, applications }) {
     const starred = shortlist.has(id);
     if (!entry && !starred) return null;
     const clean = cleanEntry(entry);
-    return { item_type: 'startup', item_id: id, status: clean.status, starred, status_changed_at: clean.changed || null, note: clean.note };
+    return { item_type: 'startup', item_id: id, status: clean.status, starred, status_changed_at: clean.changed || null, note: clean.note, outreach: clean.outreach || null };
   }
   if (type === 'programme') {
     const entry = applications[id];
     if (!entry) return null;
     const clean = cleanApplication(entry);
-    return { item_type: 'programme', item_id: id, status: clean.stage, starred: true, status_changed_at: clean.changed || null, note: clean.note, added: clean.added };
+    return { item_type: 'programme', item_id: id, status: clean.stage, starred: true, status_changed_at: clean.changed || null, note: clean.note, outreach: clean.outreach || null, added: clean.added };
   }
   return null;
 }
+
+// The Outreach coach's record on a row. A row without the field at all (an
+// account database from before it existed) keeps the one in this browser.
+const rowOutreach = (row, previous) => (row.outreach === undefined ? previous?.outreach : cleanSent(row.outreach));
 
 // Writes a row into the local state (mutating it).
 function applyRow(row, state) {
   const id = row.item_id;
   if (row.item_type === 'startup') {
-    state.tracker[id] = cleanEntry({ status: row.status, changed: dateOrEmpty(row.status_changed_at), note: row.note });
+    state.tracker[id] = cleanEntry({ status: row.status, changed: dateOrEmpty(row.status_changed_at), note: row.note, outreach: rowOutreach(row, state.tracker[id]) });
     if (row.starred) state.shortlist.add(id);
     else state.shortlist.delete(id);
   } else {
     const previous = state.applications[id];
     state.applications[id] = cleanApplication({
       stage: row.status, changed: dateOrEmpty(row.status_changed_at), note: row.note,
-      added: previous?.added || row.added || dateOrEmpty(row.created_at),
+      added: previous?.added || row.added || dateOrEmpty(row.created_at), outreach: rowOutreach(row, previous),
     });
   }
 }
@@ -74,7 +79,8 @@ function removeLocal(key, state) {
 }
 
 const sameRow = (a, b) => a && b && a.status === b.status && Boolean(a.starred) === Boolean(b.starred)
-  && (dateOrEmpty(a.status_changed_at) || null) === (dateOrEmpty(b.status_changed_at) || null) && (a.note || '') === (b.note || '');
+  && (dateOrEmpty(a.status_changed_at) || null) === (dateOrEmpty(b.status_changed_at) || null) && (a.note || '') === (b.note || '')
+  && (a.outreach === undefined || b.outreach === undefined || sameSent(a.outreach, b.outreach));
 
 // Merges remote rows into the local state (mutated in place). Returns the keys
 // to send to the account (upserts) and to delete there, and the new meta.
@@ -123,7 +129,8 @@ export function mergeTracker(state, meta, remoteRows, now = Date.now()) {
     }
     const localWins = localAt > remoteAt;
     const [winner, loser] = localWins ? [local, row] : [row, local];
-    const merged = { ...winner, note: mergeNotes(winner.note || '', loser.note || '') };
+    // The newer side's sent record, or the other side's if only it has one.
+    const merged = { ...winner, note: mergeNotes(winner.note || '', loser.note || ''), outreach: winner.outreach || loser.outreach || winner.outreach };
     applyRow({ ...merged, item_type: row.item_type, item_id: row.item_id, created_at: row.created_at }, state);
     if (sameRow(merged, row)) nextMeta[key] = { at: Math.max(localAt, remoteAt), synced: now };
     else {

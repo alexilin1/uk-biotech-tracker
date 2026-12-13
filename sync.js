@@ -15,7 +15,12 @@ import { plural } from './format.js';
 
 const META_KEY = 'bt-sync-meta';
 const QUEUE_KEY = 'bt-sync-queue';
-const COLUMNS = 'item_type,item_id,status,starred,status_changed_at,note,created_at,updated_at';
+const BASE_COLUMNS = 'item_type,item_id,status,starred,status_changed_at,note,created_at,updated_at';
+// The Outreach coach's record (migration 20261213000000_outreach.sql). If the
+// account database doesn't have the column yet, sync carries on without it.
+let outreachColumn = true;
+const columns = () => (outreachColumn ? `${BASE_COLUMNS},outreach` : BASE_COLUMNS);
+const missingOutreachColumn = error => Boolean(error) && outreachColumn && /outreach/.test(`${error.message || ''} ${error.details || ''}`) && ['42703', 'PGRST204'].includes(error.code);
 const PAGE = 1000;
 const RETRY_MS = 30000;
 
@@ -96,7 +101,11 @@ const run = task => {
 async function fetchRemote(client, userId) {
   const rows = [];
   for (let from = 0; ; from += PAGE) {
-    const { data, error } = await client.from('tracker_items').select(COLUMNS).eq('user_id', userId).order('item_type').order('item_id').range(from, from + PAGE - 1);
+    const { data, error } = await client.from('tracker_items').select(columns()).eq('user_id', userId).order('item_type').order('item_id').range(from, from + PAGE - 1);
+    if (missingOutreachColumn(error)) {
+      outreachColumn = false;
+      return fetchRemote(client, userId);
+    }
     if (error) throw error;
     rows.push(...data);
     if (data.length < PAGE) return rows;
@@ -119,7 +128,8 @@ async function flush() {
   for (const key of queue) {
     const item = localItem(key, lists);
     if (item) {
-      const { added, ...row } = item;
+      const { added, outreach, ...row } = item;
+      if (outreachColumn) row.outreach = outreach;
       upserts.push({ ...row, user_id: user.id, updated_at: new Date(meta[key]?.at || Date.now()).toISOString() });
     } else {
       const [type, id] = splitKey(key);
@@ -128,7 +138,12 @@ async function flush() {
   }
   try {
     for (let i = 0; i < upserts.length; i += 500) {
-      const { error } = await client.from('tracker_items').upsert(upserts.slice(i, i + 500), { onConflict: 'user_id,item_type,item_id' });
+      let { error } = await client.from('tracker_items').upsert(upserts.slice(i, i + 500), { onConflict: 'user_id,item_type,item_id' });
+      if (missingOutreachColumn(error)) {
+        outreachColumn = false;
+        upserts.forEach(row => delete row.outreach);
+        ({ error } = await client.from('tracker_items').upsert(upserts.slice(i, i + 500), { onConflict: 'user_id,item_type,item_id' }));
+      }
       if (error) throw error;
     }
     for (const [type, ids] of Object.entries(deletes)) {

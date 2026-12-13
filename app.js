@@ -16,7 +16,9 @@ import { renderFieldLegend, renderRecentCards, renderCompanyList, renderListSlic
 import { layoutCells, startCells } from './cells.js';
 import { renderCompanyPage, renderCompanyNotFound } from './views-company.js';
 import { renderFieldsView, renderMethodChecks } from './views-reference.js';
-import { mountBuilder, companyTarget } from './app-outreach.js';
+import { mountBuilder, companyTarget, recordFromDraft } from './app-outreach.js';
+import { setupFollowUps, renderFollowUps } from './app-followups.js';
+import { markReplied } from './outreach-followups.js';
 import { blankEntry, todayIso, trackerFromCsv, trackerRows } from './tracker.js';
 import { renderTrackerView } from './views-tracker.js';
 import { renderCompanyOutreach } from './views-company.js';
@@ -25,7 +27,7 @@ import { suggestionIssueUrl } from './suggest.js';
 import { investorIndex } from './investors.js';
 import { renderInvestorsView } from './views-investors.js';
 import { companyCsvRows } from './export.js';
-import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications } from './app-programmes.js';
+import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications, applicationFollowUpItems, updateApplicationOutreach } from './app-programmes.js';
 import { setupForYou, showForYou } from './app-for-you.js';
 import { setupTrackerSync } from './sync.js';
 import { showNew } from './app-new.js';
@@ -327,7 +329,7 @@ const cityCount = () => new Set(companies.map(company => company.city).filter(ci
 // the list as it was left (onFilterChange keeps this link's href up to date).
 const listHref = () => document.querySelector('[data-nav="list"]').getAttribute('href');
 
-function renderCompanyView(slug, { report = false } = {}) {
+function renderCompanyView(slug, { report = false, variant = '' } = {}) {
   const company = companiesBySlug.get(slug);
   const content = byId('company-content');
   if (!company) {
@@ -337,10 +339,15 @@ function renderCompanyView(slug, { report = false } = {}) {
   content.innerHTML = renderCompanyPage(company, {
     starred: shortlist.has(slug), entry: tracker[slug], backHref: listHref(),
   });
-  mountBuilder(companyTarget(company), content);
+  mountBuilder(companyTarget(company), content, {
+    variant,
+    record: () => tracker[slug]?.outreach || null,
+    onSent: record => setCompanyOutreach(slug, record, 'emailed'),
+    onUndo: () => setCompanyOutreach(slug, null, tracker[slug]?.status === 'emailed' ? 'none' : ''),
+  });
   revealOnSight(content.querySelector('.estimates-panel'));
   showCompanyEvents(slug);
-  showCompanyOutcomes(slug, { open: report });
+  showCompanyOutcomes(slug, { open: Boolean(report), outcome: report === true ? '' : report });
   return company.name;
 }
 
@@ -375,6 +382,7 @@ const VIEWS = {
       else link.removeAttribute('aria-current');
     });
     byId('tracker-message').textContent = '';
+    renderFollowUps();
     if (tab === 'programmes') {
       renderApplications();
       return 'My list: internships & placements';
@@ -399,7 +407,7 @@ const VIEWS = {
     showCalibration();
     return 'Method';
   },
-  company: ({ slug, report }) => renderCompanyView(slug, { report }),
+  company: ({ slug, report, variant }) => renderCompanyView(slug, { report, variant }),
   'for-you': () => showForYou(),
   events: ({ query }) => showEvents({ query }),
   new: ({ query }) => showNew({ notice: new URLSearchParams(query).get('email') }),
@@ -432,7 +440,17 @@ function parseHash() {
   const hash = location.hash || '#/';
   const [path, query = ''] = hash.slice(1).split('?');
   const parts = path.split('/').filter(Boolean);
-  if (parts[0] === 'company') return { view: 'company', slug: decodeURIComponent(parts[1] || ''), report: new URLSearchParams(query).get('report') === '1' };
+  if (parts[0] === 'company') {
+    // ?report=1 opens the outcome report; ?report=no_reply (etc.) also picks the outcome.
+    // ?variant=reply opens the email builder on that situation.
+    const params = new URLSearchParams(query);
+    const report = params.get('report') || '';
+    return {
+      view: 'company', slug: decodeURIComponent(parts[1] || ''),
+      report: report === '1' ? true : /^[a-z_]{2,20}$/.test(report) ? report : false,
+      variant: /^[a-z]{2,20}$/.test(params.get('variant') || '') ? params.get('variant') : '',
+    };
+  }
   if (parts[0] === 'fields') return { view: 'fields' };
   if (parts[0] === 'tracker') return { view: 'tracker', tab: parts[1] === 'programmes' ? 'programmes' : 'startups' };
   if (parts[0] === 'programmes') return parseProgrammesHash(parts, query);
@@ -663,12 +681,76 @@ function showCompanyOutreach(slug) {
   if (slot) slot.innerHTML = renderCompanyOutreach(companiesBySlug.get(slug), shortlist.has(slug), tracker[slug]);
 }
 
-function setStatus(slug, status) {
-  tracker[slug] = { ...(tracker[slug] || blankEntry()), status, changed: todayIso() };
+// The tracker's status and the Outreach coach's record move together:
+// "Emailed" records the email (from the saved draft), a reply stops the
+// follow-ups, and "Not contacted" forgets it.
+const REPLY_FROM_STATUS = { replied: 'more', call: 'call', offer: 'offer', no: 'no' };
+function outreachForStatus(slug, status, previous) {
+  const record = previous?.outreach || null;
+  if (status === 'none') return null;
+  if (status === 'emailed' && !record) return recordFromDraft(companyTarget(companiesBySlug.get(slug)));
+  if (REPLY_FROM_STATUS[status] && record && !record.repliedOn && !record.closedOn) return markReplied(record, todayIso(), REPLY_FROM_STATUS[status]);
+  return record;
+}
+
+const withOutreach = (entry, outreach) => {
+  const { outreach: _old, ...rest } = entry;
+  return outreach ? { ...rest, outreach } : rest;
+};
+
+// From the builder's "Mark as sent" (and its undo): stars the company, records
+// the email and sets the status.
+function setCompanyOutreach(slug, outreach, status) {
+  if (!shortlist.has(slug)) {
+    shortlist.add(slug);
+    saveShortlist(shortlist);
+    showShortlistCount();
+    document.querySelectorAll(`[data-star="${CSS.escape(slug)}"]`).forEach(button => {
+      button.setAttribute('aria-pressed', true);
+      button.title = starTitle(true);
+    });
+  }
+  const entry = tracker[slug] || blankEntry();
+  tracker[slug] = withOutreach(status ? { ...entry, status, changed: outreach?.sentOn || todayIso() } : entry, outreach);
   saveTracker(tracker);
   trackerVersion += 1;
   if (currentPage.view === 'company') showCompanyOutreach(slug);
-  if (currentPage.view === 'tracker') renderTracker();
+}
+
+// From "Follow-ups due": change is { outreach, status }.
+function updateFollowUp(item, change) {
+  if (item.kind === 'programme') updateApplicationOutreach(item.id, change.outreach);
+  else {
+    const entry = tracker[item.id] || blankEntry();
+    const status = change.status && change.status !== entry.status ? { status: change.status, changed: todayIso() } : {};
+    tracker[item.id] = withOutreach({ ...entry, ...status }, change.outreach);
+    saveTracker(tracker);
+    trackerVersion += 1;
+  }
+  renderFollowUps();
+  if (currentPage.view === 'tracker' && currentPage.tab !== 'programmes') renderTracker();
+  if (currentPage.view === 'tracker' && currentPage.tab === 'programmes') renderApplications();
+}
+
+const followUpItems = () => [
+  ...companies.filter(company => shortlist.has(company.slug) && tracker[company.slug]?.outreach).map(company => ({
+    key: `company:${company.slug}`, kind: 'company', id: company.slug, name: company.name,
+    href: `#/company/${encodeURIComponent(company.slug)}`, record: tracker[company.slug].outreach, target: companyTarget(company),
+  })),
+  ...applicationFollowUpItems(),
+];
+setupFollowUps({ items: followUpItems, update: updateFollowUp });
+
+function setStatus(slug, status) {
+  const previous = tracker[slug] || blankEntry();
+  tracker[slug] = withOutreach({ ...previous, status, changed: todayIso() }, outreachForStatus(slug, status, previous));
+  saveTracker(tracker);
+  trackerVersion += 1;
+  if (currentPage.view === 'company') showCompanyOutreach(slug);
+  if (currentPage.view === 'tracker') {
+    renderTracker();
+    renderFollowUps();
+  }
   // The menu was redrawn: put focus back on it.
   document.querySelector(`[data-status="${CSS.escape(slug)}"]`)?.focus();
 }

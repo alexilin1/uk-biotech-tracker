@@ -129,6 +129,23 @@ test('tracker rows are checked: bad ids, statuses and huge notes are refused', a
   }
 });
 
+test('the Outreach coach record: own row only, an object with a send date, and small', async () => {
+  const outreach = { sentOn: '2026-12-13', role: 'CEO', name: 'Dr Example', variant: 'founder', subject: 'Octopath + a student', subjectStyle: 'intro', words: 98, tone: 'warm', followUps: ['2026-12-20'], repliedOn: '', outcome: '', closedOn: '' };
+  let result = await rest(alice, 'tracker_items', { method: 'POST', body: { user_id: alice.id, item_type: 'startup', item_id: 'kiin-bio', status: 'emailed', outreach } });
+  assert.equal(result.status, 201);
+  result = await rest(alice, 'tracker_items?select=outreach&item_id=eq.kiin-bio');
+  assert.deepEqual(result.data[0].outreach, outreach);
+  result = await rest(bob, 'tracker_items?select=outreach&item_id=eq.kiin-bio');
+  assert.equal(result.data.length, 0);
+  result = await rest(bob, `tracker_items?user_id=eq.${alice.id}&item_id=eq.kiin-bio`, { method: 'PATCH', body: { outreach: { sentOn: '2020-01-01' } }, prefer: 'return=representation' });
+  assert.ok(denied(result));
+  const bad = [['a list'], 'text', { variant: 'founder' }, { sentOn: 'soon' }, { sentOn: '2026-12-13', subject: 'x'.repeat(3000) }];
+  for (const value of bad) {
+    result = await rest(alice, 'tracker_items', { method: 'POST', body: { user_id: alice.id, item_type: 'startup', item_id: 'sable-bio', status: 'emailed', outreach: value } });
+    assert.ok(refused(result), JSON.stringify(value).slice(0, 60));
+  }
+});
+
 test('nobody can make themselves an admin or a founder', async () => {
   let result = await rest(alice, `profiles?id=eq.${alice.id}`, { method: 'PATCH', body: { role: 'admin' } });
   assert.ok(refused(result));

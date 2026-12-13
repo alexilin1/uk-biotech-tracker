@@ -473,6 +473,7 @@ async function syncOn(browser, env, check) {
   await signIn(a.page, env, email);
   const first = await waitFor(async () => (await remoteTracker(env, email)).find(row => row.item_id === SYNC_A), a.page);
   check(`${tag}: signing in sends this browser's tracker to the account`, first?.status === 'emailed' && first.note === 'Sent my CV' && first.starred === true);
+  check(`${tag}: the Outreach coach's sent record goes too`, /^\d{4}-\d{2}-\d{2}$/.test(first?.outreach?.sentOn || '') && !JSON.stringify(first.outreach).includes('@'), JSON.stringify(first?.outreach));
   await a.page.click('#account-button');
   check(`${tag}: the account menu says the lists are synced`, /synced with your account/.test(await syncText(a.page)), await syncText(a.page));
   await a.page.keyboard.press('Escape');
@@ -487,6 +488,7 @@ async function syncOn(browser, env, check) {
   await b.page.waitForSelector(`[data-view="tracker"] [data-status="${SYNC_A}"]`);
   const merged = await waitFor(async () => (await remoteTracker(env, email)).find(row => row.item_id === SYNC_A && row.status === 'replied'), b.page);
   check(`${tag}: the newest status wins`, merged?.status === 'replied');
+  check(`${tag}: the sent record survives a newer change from a browser without it`, Boolean(merged?.outreach?.sentOn) && merged.outreach.repliedOn === '');
   check(`${tag}: both notes are kept`, /They replied on LinkedIn/.test(merged?.note) && /Sent my CV/.test(merged?.note), merged?.note);
   check(`${tag}: this browser shows the merged note`, /Sent my CV/.test(await b.page.inputValue(`[data-view="tracker"] [data-note="${SYNC_A}"]`)));
   check(`${tag}: items from both browsers are in the account`, (await remoteTracker(env, email)).some(row => row.item_id === SYNC_B));

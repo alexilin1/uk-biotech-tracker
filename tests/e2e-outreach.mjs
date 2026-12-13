@@ -7,6 +7,8 @@
 //     including £, accents and line breaks
 //   - switching variants (keyboard only), and the builder on a programme page
 //   - existing tracker data, and the old one-line hook, still working
+//   - marking as sent, "Follow-ups due" with drafts in the same thread, the
+//     calendar reminders, the LinkedIn note, closing, and a reply stopping it
 //   - no console errors, and nothing wider than the screen
 //
 //   node tests/e2e-outreach.mjs            (E2E_SHOTS=<folder> saves screenshots)
@@ -163,12 +165,144 @@ async function builder(browser, width, scheme) {
   await context.close();
 }
 
+// Step 2: marking as sent, the follow-ups due list, reminders, reply and close.
+const at = iso => new Date(`${iso}T10:00:00`);
+const stored = (page, key) => page.evaluate(name => JSON.parse(localStorage.getItem(name) || 'null'), key);
+
+async function followUps(browser, width, scheme) {
+  const tag = `${width} ${scheme}: follow-ups`;
+  const { context, page, errors } = await newPage(browser, width, scheme, {
+    'bt-profile': PROFILE,
+    'bt-me': { name: 'Zoë', course: 'Biochemistry', year: 'second', uni: 'UCL', proof: 'I ran Western blots in my summer project', proofLink: 'https://github.com/zoe/blots', offer: 'lab', timing: 'summer' },
+    'bt-stars': ['helical', 'tolemy-bio', 'cambiotics'],
+    'bt-tracker': {
+      helical: { status: 'emailed', changed: '2026-12-01', note: 'Wrote to the CSO' },
+      'tolemy-bio': { status: 'emailed', changed: '2026-11-20', note: '', outreach: { sentOn: '2026-11-20', name: 'Dr Example Founder', role: 'CEO', variant: 'founder', subject: 'Tolemy Bio + a biochemistry student', subjectStyle: 'intro', words: 96, tone: 'warm', followUps: ['2026-11-27', '2026-12-11'] } },
+    },
+    'bt-outreach': { drafts: { 'company:epilepsygtx': { variant: 'spinout', recipient: '1', to: 'd.kullmann@example.org', inputs: { noticed: 'Your Series A and the move into Phase 1/2a trials caught my eye', group: 'the Kullmann lab at UCL' } } } },
+  });
+  await page.clock.setFixedTime(at('2026-12-13'));
+
+  // Mark as sent from the builder.
+  await page.goto(`${base}#/company/epilepsygtx`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#builder-mark-sent');
+  check(`${tag}: the builder offers “Mark as sent”, dated today`, await page.inputValue('#builder-sent-on') === '2026-12-13');
+  await page.click('#builder-mark-sent');
+  const sentText = await page.textContent('#builder-sent');
+  check(`${tag}: marking it sent says when follow-up #1 is due`, /Sent 13 Dec 2026 to Prof Dimitri Kullmann/.test(sentText) && /Follow-up #1 is due 20 Dec 2026/.test(sentText), sentText.replace(/\s+/g, " ").trim());
+  const record = (await stored(page, 'bt-tracker')).epilepsygtx;
+  check(`${tag}: it records the date, role, variant, subject style and word count`, record.status === 'emailed' && record.outreach.sentOn === '2026-12-13'
+    && record.outreach.role === 'scientific founder and CSO' && record.outreach.variant === 'spinout' && record.outreach.subjectStyle === 'intro'
+    && record.outreach.words > 40 && /^EpilepsyGTx \+ a/.test(record.outreach.subject), JSON.stringify(record.outreach));
+  check(`${tag}: the email address is never part of the record`, !JSON.stringify(record).includes('example.org'));
+  check(`${tag}: it stars the company`, (await stored(page, 'bt-stars')).includes('epilepsygtx'));
+  await shot(page, `sent-${width}-${scheme}`, '.builder-preview');
+
+  // A week later: the follow-ups due list.
+  await page.clock.setFixedTime(at('2026-12-21'));
+  await page.goto(`${base}#/tracker`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#follow-ups .follow-up-card');
+  check(`${tag}: “Follow-ups due” sits at the top of My list`, await page.isVisible('#follow-ups-title')
+    && await page.evaluate(() => document.getElementById('follow-ups').compareDocumentPosition(document.getElementById('tracker-content')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  check(`${tag}: two things are due`, (await page.textContent('#follow-ups-title')).replace(/\s+/g, ' ').trim() === 'Follow-ups due 2');
+  const card = page.locator('[data-follow-up="company:epilepsygtx"]');
+  check(`${tag}: follow-up #1 is due, with when`, /Follow-up #1 of 2/.test(await card.textContent()) && /due 20 Dec 2026 \(yesterday\)/.test(await card.textContent()));
+  const subject = await card.locator('[data-fu-subject]').inputValue();
+  const body = await card.locator('[data-fu-body]').inputValue();
+  check(`${tag}: the follow-up stays in the thread with “Re:”`, subject === `Re: ${record.outreach.subject}`);
+  check(`${tag}: same voice: greeting and sign-off`, body.startsWith('Hi Dimitri,') && body.endsWith('Best wishes,\nZoë'));
+  check(`${tag}: a new angle the student fills in`, /\[One concrete idea/.test(body) && /replace the \[bracketed\] part/.test(await card.locator('.follow-up-words').textContent()));
+  await card.locator('label.choice-chip:has(input[value="update"])').click();
+  const update = await card.locator('[data-fu-body]').inputValue();
+  check(`${tag}: switching angle redrafts it`, /\[Something you’ve done since/.test(update));
+  const own = 'Hi Dimitri,\n\nA quick follow-up with one new thing: I wrote up my £0 Western blot protocol for the café-lab society (https://github.com/zoe/blots).\n\nI’d still love to help in the lab this summer.\n\nBest wishes,\nZoë';
+  await card.locator('[data-fu-body]').fill(own);
+  const words = await card.locator('.follow-up-words').textContent();
+  check(`${tag}: the word counter keeps it under 60`, /words · short enough/.test(words) && await card.locator('.follow-up-words').getAttribute('data-band') === 'green', words);
+  const gmail = new URL(await card.locator('[data-fu-send="gmail"]').getAttribute('href'));
+  const outlook = new URL(await card.locator('[data-fu-send="outlook"]').getAttribute('href'));
+  const mailto = await card.locator('[data-fu-send="mailto"]').getAttribute('href');
+  check(`${tag}: Gmail gets the address, “Re:” subject and the edited body`, gmail.searchParams.get('to') === 'd.kullmann@example.org' && gmail.searchParams.get('su') === subject && gmail.searchParams.get('body') === own);
+  check(`${tag}: Outlook gets them too`, outlook.searchParams.get('subject') === subject && outlook.searchParams.get('body') === own);
+  check(`${tag}: mailto encodes £, accents and line breaks`, mailto.includes('%C2%A3') && mailto.includes('caf%C3%A9') && decodeURIComponent(mailto.split('body=')[1]) === own.replace(/\n/g, '\r\n'));
+  check(`${tag}: the tracker row says it’s due`, /follow-up #1 due now/.test(await page.textContent('[data-tracker-row="epilepsygtx"]')));
+  check(`${tag}: earlier tracker data still works`, await page.inputValue('[data-status="helical"]') === 'emailed' && (await page.inputValue('[data-note="helical"]')) === 'Wrote to the CSO');
+  await shot(page, `tracker-follow-ups-${width}-${scheme}`, '#follow-ups');
+
+  // Calendar reminders.
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#follow-ups-ics')]);
+  const { readFileSync } = await import('node:fs');
+  const ics = readFileSync(await download.path(), 'utf8').replace(/\r\n /g, '');
+  check(`${tag}: .ics has one reminder per follow-up still to send`, (ics.match(/BEGIN:VEVENT/g) || []).length === 2
+    && /DTSTART;VALUE=DATE:20261220/.test(ics) && /DTSTART;VALUE=DATE:20270103/.test(ics) && /SUMMARY:Follow up #2: EpilepsyGTx/.test(ics) && !/Tolemy/.test(ics), download.suggestedFilename());
+  check(`${tag}: .ics uses CRLF line endings`, /\r\n/.test(readFileSync(await download.path(), 'utf8')) && !/[^\r]\n/.test(readFileSync(await download.path(), 'utf8')));
+
+  // After two follow-ups: LinkedIn and events, then close.
+  const tolemy = page.locator('[data-follow-up="company:tolemy-bio"]');
+  check(`${tag}: after #2 with no reply: another channel`, /Try another channel/.test(await tolemy.textContent()) && await tolemy.locator('[data-fu-sent]').count() === 0);
+  const note = await tolemy.locator('.linkedin-note').inputValue();
+  const counter = await tolemy.locator('.linkedin-note + .word-count').textContent();
+  check(`${tag}: the LinkedIn note fits 300 characters, with a counter`, [...note].length <= 300 && counter.startsWith(`${[...note].length}/300`));
+  await tolemy.locator('.linkedin-note').fill('x'.repeat(301));
+  check(`${tag}: the counter warns over 300`, /301\/300 characters: too long/.test(await tolemy.locator('.linkedin-note + .word-count').textContent())
+    && await tolemy.locator('.linkedin-note + .word-count').getAttribute('data-band') === 'red');
+  await tolemy.locator('.follow-up-events li').first().waitFor();
+  check(`${tag}: matching events are suggested`, await tolemy.locator('.follow-up-events li').count() >= 1);
+  check(`${tag}: LinkedIn is a search, not a guessed profile`, (await tolemy.locator('a:has-text("Find them on LinkedIn")').getAttribute('href')).startsWith('https://www.linkedin.com/search/results/people/?keywords='));
+  await tolemy.locator('[data-fu-close]').click();
+  check(`${tag}: “Closed: no reply” in one click`, await page.inputValue('[data-status="tolemy-bio"]') === 'no' && (await stored(page, 'bt-tracker'))['tolemy-bio'].outreach.closedOn === '2026-12-21');
+  check(`${tag}: closing feeds the outcome report`, await page.locator('#tracker-message a[href="#/company/tolemy-bio?report=no_reply"]').count() === 1);
+
+  // Sent #1: it moves to "coming up".
+  await page.locator('[data-follow-up="company:epilepsygtx"] [data-fu-sent]').click();
+  check(`${tag}: follow-up #1 marked sent; #2 is two weeks later`, /follow-up #2 is due 4 Jan 2027/i.test(await page.textContent('#tracker-message'))
+    && /Nothing due today/.test(await page.textContent('#follow-ups')) && /follow-up #2 on 4 Jan 2027/.test(await page.textContent('.follow-ups-upcoming')));
+
+  // Setting "Emailed" in the tracker records it too.
+  await page.selectOption('[data-status="cambiotics"]', 'emailed');
+  const cambiotics = (await stored(page, 'bt-tracker')).cambiotics;
+  check(`${tag}: “Emailed” in the tracker records the send`, cambiotics.outreach?.sentOn === '2026-12-21' && cambiotics.outreach.followUps.length === 0);
+
+  // Two weeks later: they replied. Keyboard only.
+  await page.clock.setFixedTime(at('2027-01-05'));
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('[data-follow-up="company:epilepsygtx"]');
+  await page.focus('[data-follow-up="company:epilepsygtx"] [data-fu-replied]');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#reply-company-epilepsygtx');
+  check(`${tag}: “They replied” asks what they said, focus on the choices`, await page.waitForFunction(() => document.activeElement?.name === 'reply-company-epilepsygtx', null, { timeout: 2000 }).then(() => true, () => false));
+  await page.keyboard.press('ArrowDown');
+  check(`${tag}: outcomes are a labelled radio group`, await page.isChecked('input[name="reply-company-epilepsygtx"][value="offer"]') && /What did they say\?/.test(await page.textContent('#reply-company-epilepsygtx legend')));
+  await page.keyboard.press('ArrowUp');
+  await page.focus('[data-reply-save="company:epilepsygtx"]');
+  await page.keyboard.press('Enter');
+  const stopped = (await stored(page, 'bt-tracker')).epilepsygtx;
+  check(`${tag}: a reply stops the sequence and sets the status`, stopped.outreach.repliedOn === '2027-01-05' && stopped.outreach.outcome === 'call' && stopped.status === 'call');
+  check(`${tag}: no more follow-ups for it`, await page.locator('[data-follow-up="company:epilepsygtx"]').count() === 0);
+  await page.click('#tracker-message a:has-text("Draft your reply")');
+  await page.waitForSelector('#outreach-builder');
+  check(`${tag}: → the reply-to-reply draft, in the same thread`, await page.isChecked('input[name="builder-variant"][value="reply"]')
+    && await page.inputValue('#builder-subject') === `Re: ${record.outreach.subject}` && (await page.inputValue('#email-draft')).startsWith('Hi Dimitri,\n\nThank you for getting back to me'));
+  check(`${tag}: the builder says they replied`, /They replied, so the follow-ups have stopped/.test(await page.textContent('#builder-sent')));
+
+  // A programme: marking sent saves it, and it joins the list.
+  await page.goto(`${base}#/programmes/${programme.id}`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#builder-mark-sent');
+  await page.click('#builder-mark-sent');
+  const application = (await stored(page, 'bt-applications'))[programme.id];
+  check(`${tag}: a programme email is recorded on the saved application`, application?.outreach?.variant === 'bigco' && application.outreach.role === 'early careers team');
+
+  check(`${tag}: fits the screen`, await fitsScreen(page));
+  check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export async function runAll(browser, flows) {
   for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of flows) await flow(browser, width, scheme);
 }
 
 const browser = await chromium.launch();
-await runAll(browser, [builder]);
+await runAll(browser, [builder, followUps]);
 await browser.close();
 server.close();
 console.log(failures ? `${failures} FAILED` : 'ALL PASSED');

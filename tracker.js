@@ -4,6 +4,7 @@
 
 import { parseCsvRecords } from './csv.js';
 import { daysSince, isIsoDate } from './format.js';
+import { cleanSent, outreachState } from './outreach-followups.js';
 
 export { daysSince };
 
@@ -31,7 +32,10 @@ export function todayIso(now = new Date()) {
 }
 
 
+// With the Outreach coach's record: when a follow-up (or a switch of channel)
+// is due. Without one: "Emailed" with no change for a week.
 export function needsFollowUp(entry, now = new Date()) {
+  if (entry?.outreach) return ['due', 'switch'].includes(outreachState(entry.outreach, todayIso(now)).stage);
   const days = entry && entry.status === 'emailed' ? daysSince(entry.changed, now) : null;
   return days != null && days >= FOLLOW_UP_DAYS;
 }
@@ -50,7 +54,14 @@ export function cleanEntry(entry) {
     status,
     changed: isIsoDate(entry?.changed) ? entry.changed : '',
     note: typeof entry?.note === 'string' ? entry.note.slice(0, 2000) : '',
+    ...withOutreach(entry),
   };
+}
+
+// The Outreach coach's record of the email sent, if there is one.
+function withOutreach(entry) {
+  const outreach = cleanSent(entry?.outreach);
+  return outreach ? { outreach } : {};
 }
 
 // Follow-ups first, then by how far along, then by name.

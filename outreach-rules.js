@@ -161,6 +161,7 @@ export const VARIANTS = {
     label: 'Startup founder',
     hint: 'The default: a short, researched email to a founder about a small project.',
     subjects: ['{company} + a {courseShort} student', 'summer help at {company}?', 'question about {tech}'],
+    subjectStyles: ['intro', 'offer', 'question'],
     question: 'Would you consider a student for something like this?',
     checks: ['opener', 'question', 'length', 'proof', 'placeholders', 'banned', 'noAttachment', 'name', 'subject'],
   },
@@ -168,6 +169,7 @@ export const VARIANTS = {
     label: 'Academic spinout / lab',
     hint: 'For a university spinout: mention the group the company came from.',
     subjects: ['{company} + a {courseShort} student', 'help with {tech}?', 'question about {tech}'],
+    subjectStyles: ['intro', 'offer', 'question'],
     question: 'Would your team consider a student for something like this?',
     checks: ['opener', 'group', 'question', 'length', 'proof', 'placeholders', 'banned', 'noAttachment', 'name', 'subject'],
   },
@@ -175,6 +177,7 @@ export const VARIANTS = {
     label: 'Big company (after applying)',
     hint: 'Only after you’ve applied through the official route: one specific question for the named recruiter.',
     subjects: ['question about {programme}', '{programme}: quick question', 'my {programme} application'],
+    subjectStyles: ['question', 'question', 'application'],
     question: '',
     checks: ['applied', 'ownQuestion', 'question', 'length', 'placeholders', 'banned', 'noAttachment', 'name', 'subject'],
   },
@@ -182,6 +185,7 @@ export const VARIANTS = {
     label: 'Advice chat',
     hint: 'Asking for 15 minutes of advice, not a job.',
     subjects: ['advice from a {courseShort} student', 'your path into {company}', 'quick advice question'],
+    subjectStyles: ['advice', 'personal', 'question'],
     question: 'Would you have 15 minutes in the next few weeks to share some advice?',
     checks: ['opener', 'question', 'length', 'placeholders', 'banned', 'noAttachment', 'noJobAsk', 'name', 'subject'],
     allowCallAsk: true,
@@ -190,6 +194,7 @@ export const VARIANTS = {
     label: 'Met at an event',
     hint: 'After you spoke to someone at an event: remind them where, then one small ask.',
     subjects: ['great to meet at {event}', 'following up from {event}', '{company} + {event}'],
+    subjectStyles: ['event', 'event', 'event'],
     question: 'Would you consider a student for something like this?',
     checks: ['event', 'question', 'length', 'proof', 'placeholders', 'banned', 'noAttachment', 'name', 'subject'],
   },
@@ -197,6 +202,7 @@ export const VARIANTS = {
     label: 'Reply to their reply',
     hint: 'They wrote back: thank them, confirm next steps, share your CV and availability.',
     subjects: ['Re: {original}'],
+    subjectStyles: ['reply'],
     question: 'What would be the best next step from here?',
     checks: ['thanks', 'availability', 'question', 'length', 'placeholders', 'banned', 'name'],
     allowCallAsk: true,
@@ -212,6 +218,48 @@ export const FOLLOW_UPS = {
   firstAfterDays: 7,
   secondAfterDays: 14, // after the first follow-up (21 days after the email)
   max: 2,
+  switchAfterDays: 7, // after the second follow-up with no reply: try another channel
 };
 
 export const LINKEDIN_NOTE_MAX = 300;
+
+// What kind of subject line was used, for the personal stats.
+export const SUBJECT_STYLE_LABELS = {
+  intro: 'Introduction (“{company} + a student”)',
+  offer: 'Offer of help (“summer help at …?”)',
+  question: 'Question (“question about …”)',
+  application: 'Your application',
+  advice: 'Asking for advice',
+  personal: 'Their path',
+  event: 'Where you met',
+  reply: 'Reply in the thread',
+  own: 'Your own subject',
+};
+
+// Follow-up #1 brings one new angle, never "just bumping this".
+// `needs` is a company field that must be set for the angle to be offered.
+export const FOLLOW_UP_ANGLES = {
+  idea: {
+    label: 'A small idea',
+    text: '[One concrete idea: a small analysis, literature review or experiment you could do in your first week.]',
+  },
+  update: {
+    label: 'Something new you’ve done',
+    text: '[Something you’ve done since you wrote, with a link to it.]',
+  },
+  hiring: {
+    label: 'They’re growing',
+    needs: 'hiringSignal',
+    text: 'with your team growing, I could take on a small, well-defined project and free up time for your scientists.',
+  },
+};
+
+// Their reply stops the sequence. Each outcome sets the tracker status and,
+// where it fits, the outcome to suggest in the anonymous report.
+export const REPLY_OUTCOMES = [
+  { key: 'call', label: 'They suggested a call or interview', status: 'call', report: 'call' },
+  { key: 'offer', label: 'They offered a project or internship', status: 'offer', report: 'internship' },
+  { key: 'more', label: 'They asked for more (CV, dates, details)', status: 'replied', report: '' },
+  { key: 'not_now', label: 'Not now, maybe later', status: 'replied', report: 'not_now' },
+  { key: 'no', label: 'No, thank you', status: 'no', report: 'not_now' },
+];

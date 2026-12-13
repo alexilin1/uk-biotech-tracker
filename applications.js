@@ -4,6 +4,10 @@
 // Also builds the CSV export and the calendar (.ics) files. Pure functions.
 
 import { isIsoDate } from './format.js';
+import { icsText, foldLine, icsStamp } from './ics.js';
+import { cleanSent } from './outreach-followups.js';
+
+export { icsText, foldLine, icsStamp };
 import { formatDay, todayIso } from './tracker.js';
 import { applicationWindow, applyTarget, expectedLabel, formatProgrammeDate, parseProgrammeDate, isMonthOnly } from './programmes-model.js';
 
@@ -29,8 +33,15 @@ export function cleanApplication(entry) {
     changed: isIsoDate(entry?.changed) ? entry.changed : '',
     note: typeof entry?.note === 'string' ? entry.note.slice(0, 2000) : '',
     added: isIsoDate(entry?.added) ? entry.added : '',
+    ...withOutreach(entry),
   };
 }
+
+// The Outreach coach's record of an email about this programme, if there is one.
+const withOutreach = entry => {
+  const outreach = cleanSent(entry?.outreach);
+  return outreach ? { outreach } : {};
+};
 
 export const changedText = entry => (entry.changed ? `Stage set ${formatDay(entry.changed)}` : 'Stage not changed yet');
 
@@ -53,26 +64,7 @@ export function applicationRows(programmes, applications) {
 
 /* ---------- Calendar (.ics) ---------- */
 
-// RFC 5545 text: escape \ ; , and newlines, then fold lines at 75 octets.
-export const icsText = value => String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-
-export function foldLine(line) {
-  const bytes = new TextEncoder().encode(line);
-  if (bytes.length <= 75) return line;
-  const parts = [];
-  let current = '';
-  for (const char of line) {
-    if (new TextEncoder().encode(current + char).length > (parts.length ? 74 : 75)) {
-      parts.push(current);
-      current = char;
-    } else current += char;
-  }
-  parts.push(current);
-  return parts.join('\r\n ');
-}
-
 const icsDate = time => new Date(time).toISOString().slice(0, 10).replace(/-/g, '');
-export const icsStamp = now => now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
 // One all-day event. A month-only date ("2027-03") becomes the 1st of the
 // month for an opening and the last day for a closing, and says so.

@@ -12,9 +12,10 @@ import { VARIANTS, DEFAULT_VARIANT, PROGRAMME_VARIANTS, OFFERS, TIMINGS, TONES, 
 import { QUIZ } from './match.js';
 import { escapeHtml, sourceHost } from './format.js';
 import { icon } from './icons.js';
-import { formatDay } from './tracker.js';
 import { loadSender, saveSender, loadOutreach, saveOutreach } from './storage.js';
 import { loadProfile } from './app-for-you.js';
+import { sentRecord, outreachState, followUpDue } from './outreach-followups.js';
+import { formatDay, todayIso } from './tracker.js';
 
 const byId = id => document.getElementById(id);
 const COMPANIES_HOUSE = 'https://find-and-update.company-information.service.gov.uk/company/';
@@ -75,7 +76,7 @@ function saveDraft(target, draft) {
   saveOutreach(outreach);
 }
 
-function loadSenderDefaults(target) {
+export function loadSenderDefaults(target) {
   const saved = loadSender();
   const defaults = senderDefaults(saved, loadProfile().answers);
   if (!saved.offer && target.offer) defaults.offer = target.offer;
@@ -252,6 +253,7 @@ function renderBuilder(target) {
           </div>
           <p class="form-message" id="copy-message" aria-live="polite"></p>
           <p class="fact-note send-note">Nothing is sent from this site. These open a new email in your own account, to one person: read it, then send it yourself.</p>
+          <div class="sent-panel" id="builder-sent"></div>
         </div>
       </div>
     </section>`;
@@ -270,6 +272,12 @@ async function loadEventTitles() {
     eventTitles = [];
   }
   return eventTitles;
+}
+
+// The email address typed in the builder (kept only in this browser).
+export function savedTo(target) {
+  const to = loadDraft(target).to;
+  return isEmailAddress(to) ? to.trim() : '';
 }
 
 function readRecipient(target, draft) {
@@ -449,13 +457,111 @@ function wireBuilder(target) {
   rebuild({ keepBody: true });
 }
 
+// The email as the saved draft would build it now, and its sent record.
+function draftEmail(target) {
+  const draft = loadDraft(target);
+  const sender = loadSenderDefaults(target);
+  const inputs = { ...draft.inputs, appliedOn: draft.inputs.appliedDate ? formatDay(draft.inputs.appliedDate) : '' };
+  const built = buildEmail({ variant: draft.variant, target, recipient: readRecipient(target, draft), sender, inputs });
+  const index = Math.min(draft.subjectIndex, built.subjects.length - 1);
+  return { draft, sender, subject: draft.subject || built.subjects[index], body: draft.body || built.body, index };
+}
+
+function recipientForRecord(target, draft) {
+  const recipient = readRecipient(target, draft);
+  if (recipient) return recipient;
+  return target.kind === 'programme' ? { role: 'early careers team' } : null;
+}
+
+// What to record when the student marks the email as sent, from the builder
+// or by setting "Emailed" in the tracker: from the saved draft (or the
+// defaults, if they wrote the email elsewhere).
+export function recordFromDraft(target, sentOn = todayIso()) {
+  const { draft, sender, subject, body, index } = draftEmail(target);
+  return sentRecord({
+    sentOn, recipient: recipientForRecord(target, draft), variant: draft.variant, subject,
+    subjectIndex: index, subjectEdited: Boolean(draft.subject), words: wordCount(body), tone: sender.tone,
+  });
+}
+
+// The "I've sent it" panel under the preview.
+function renderSentPanel(target, hooks) {
+  const panel = byId('builder-sent');
+  if (!panel) return;
+  const record = hooks.record?.();
+  if (!hooks.onSent) {
+    panel.hidden = true;
+    return;
+  }
+  if (!record) {
+    panel.innerHTML = `<h3 class="builder-small-title">Sent it?</h3>
+      <div class="sent-row">
+        <label class="builder-small-label" for="builder-sent-on">Sent on</label>
+        <input class="input" type="date" id="builder-sent-on" value="${todayIso()}" max="${todayIso()}">
+        <button class="button" type="button" id="builder-mark-sent">${icon('check')}Mark as sent</button>
+      </div>
+      <p class="fact-note">Adds it to <a href="#/tracker">My list</a> with the date, who it went to, the situation, the subject style and the word count, and schedules two follow-ups: a week later and two weeks after that.</p>`;
+    return;
+  }
+  const state = outreachState(record, todayIso());
+  const to = record.name || record.role || 'them';
+  const next = {
+    waiting: state.n ? `Follow-up #${state.n} is due ${formatDay(state.dueOn)}.` : `If there’s no reply by ${formatDay(state.dueOn)}, try LinkedIn or an event.`,
+    due: state.n ? `Follow-up #${state.n} is due now (since ${formatDay(state.dueOn)}).` : '',
+    switch: 'Two follow-ups and no reply: time to try another channel.',
+    replied: 'They replied, so the follow-ups have stopped.',
+    closed: 'Closed with no reply.',
+  }[state.stage] || '';
+  panel.innerHTML = `<p class="builder-sent-status">${icon('check')}<span>Sent ${escapeHtml(formatDay(record.sentOn))} to ${escapeHtml(to)}${record.followUps.length ? `, with ${record.followUps.length} follow-up${record.followUps.length > 1 ? 's' : ''}` : ''}. ${escapeHtml(next)}</span></p>
+    <p class="sent-links"><a href="#/tracker">See it in My list</a> <button class="text-button" type="button" id="builder-undo-sent">Undo “sent”</button></p>`;
+}
+
+function wireSentPanel(target, hooks) {
+  const panel = byId('builder-sent');
+  if (!panel || !hooks.onSent) return;
+  renderSentPanel(target, hooks);
+  panel.addEventListener('click', event => {
+    if (event.target.closest('#builder-mark-sent')) {
+      const chosen = byId('builder-sent-on').value;
+      const sentOn = /^\d{4}-\d{2}-\d{2}$/.test(chosen) && chosen <= todayIso() ? chosen : todayIso();
+      hooks.onSent(recordFromDraft(target, sentOn));
+      renderSentPanel(target, hooks);
+      panel.querySelector('.builder-sent-status')?.setAttribute('tabindex', '-1');
+      panel.querySelector('.builder-sent-status')?.focus();
+      byId('copy-message').textContent = `Marked as sent. Follow-up #1 is due ${formatDay(followUpDue(hooks.record(), 1))}.`;
+    } else if (event.target.closest('#builder-undo-sent')) {
+      hooks.onUndo?.();
+      renderSentPanel(target, hooks);
+      byId('builder-mark-sent')?.focus();
+      byId('copy-message').textContent = 'No longer marked as sent.';
+    }
+  });
+}
+
 // Puts the builder into the outreach slot inside `container` (the page just
 // drawn). Only one builder exists at a time, so its ids stay unique: the copy
 // on a page that is now hidden is removed.
-export function mountBuilder(target, container) {
+// hooks: { record() (the sent record or null), onSent(record), onUndo(),
+// variant (to open on, e.g. 'reply' from "They replied" in the tracker) }.
+export function mountBuilder(target, container, hooks = {}) {
   const slot = container?.querySelector('.outreach-slot');
   if (!slot) return;
   document.querySelectorAll('.outreach-builder').forEach(element => element.remove());
+  if (hooks.variant && target.variants.includes(hooks.variant)) openOnVariant(target, hooks.variant, hooks.record?.());
   slot.innerHTML = renderBuilder(target);
   wireBuilder(target);
+  wireSentPanel(target, hooks);
+  if (hooks.variant) byId('outreach-builder')?.scrollIntoView({ block: 'start' });
+}
+
+// Switches the saved draft to a variant, filling in what the sent record knows.
+function openOnVariant(target, variant, record) {
+  const draft = loadDraft(target);
+  if (draft.variant === variant) return;
+  draft.variant = variant;
+  draft.subjectIndex = 0;
+  draft.subject = '';
+  draft.body = '';
+  if (variant === 'reply' && record?.subject && !draft.inputs.original) draft.inputs.original = record.subject.replace(/^re:\s*/i, '');
+  saveDraft(target, draft);
 }
