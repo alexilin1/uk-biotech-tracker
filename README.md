@@ -76,14 +76,14 @@ Company data comes from public funding announcements, university and incubator p
   - Where the data comes from and how each estimate is calculated.
   - "Suggest a startup", which opens a pre-filled GitHub issue.
 - Light and dark mode, following the device until the switch in the header is used.
-- **Motion and feedback** (`motion.js`, the "Motion and feedback" section of `styles.css`), after the 12 principles of animation and the laws of UX. Everything you wait on answers in under 300 ms and eases in and out; all of it stops with reduced motion.
-  - Starring a company: the star squashes and stretches, a ring bursts behind it, a small star flies in an arc to "My list" and the count bumps. Unstarring stays quiet.
-  - Things used most animate least: typing in a search redraws the list at once, while a chip or menu change lets the first rows arrive one by one.
-  - A guide section you're linked to, and the panel after "Mark as sent", glow once to draw the eye.
-  - A wrong field shakes; a button waiting on the server shows a spinner at once and keeps its size.
-  - Small icons (the star, the website icon, the row figures, the header buttons, the chips) have hit areas larger than they look, and on touch screens buttons and fields are 44px tall.
-  - Searches forgive messy input (`forgiving.js`): any case, accents or none, "&" or "and", words in any order. The email builder turns a pasted "Name <address>" or "mailto:" into the address, and adds https:// to a link typed without it.
-  - Shortcuts people know from other sites: "/" jumps to the search on the page, Escape clears it.
+- **The look: a lab notebook.** Warm paper (`#F4F1EA`) with a graphite dark mode, ink rules instead of cards, one signal colour (`#FF4F00`), a stain colour per field, IBM Plex Sans and Mono, specimen-label IDs and numbered sections. The home page's figure is a gel: one lane per field, one band per startup. `design/style-tile.html` shows the system.
+- **Motion and feedback** (`motion.js`, tokens at the top of `styles.css`), after the 12 principles of animation and the 8 laws of UX; [design/principles.md](design/principles.md) maps all 20 to where they live, with frame strips. Only `transform` and `opacity` move; durations are 100–250 ms; with reduced motion, changes are instant but ticks and messages stay.
+  - Starring: the star squashes, a dot arcs into "My list" and the count ticks up. Unstarring stays quiet.
+  - Used most, animated least: typing, sorting and filtering barely move (the 370-row list only crossfades). Rare moments (a first email sent, a first reply, an offer) get a short burst.
+  - Wrong input shakes once and says why; exports and calendar files fill a progress bar, then tick; reports and claims update at once and roll back with a message if sending fails.
+  - Every control answers a 44 × 44 px tap; forms accept "15 jan", "1.5m" and links without https:// and show the tidy value back.
+  - Searches forgive messy input (`forgiving.js`): any case, accents, "&" or "and", word order, one typo, and aliases such as "cambs" or "ucl spinout".
+  - Shortcuts people know from other sites: "/" jumps to the search, Ctrl K / ⌘K opens the palette, Escape closes things.
 
 Everything you add (shortlist, tracker, email details, theme, row density) stays in your browser's localStorage. Signing in is optional: it syncs your lists between devices. The site has no analytics and no tracking cookies. What the optional backend stores is on the Privacy page (`#/privacy`).
 
@@ -148,10 +148,10 @@ Checked 12 Dec 2026. Free tiers change, so check each pricing page once a year.
   - `bt-theme` and `bt-density`: display choices.
 - An inline script at the top of `index.html` applies a saved light or dark theme before the page draws.
 - `gel.js`: the gel figure on the home page and the Fields page: one lane per field, one band per startup, placed by stage and round size. Plain HTML and CSS; lanes filter the list.
-- `design/style-tile.html`: the style tile for the current look (palette with contrast ratios, type, buttons, chips, rows, rings). Open it through the local server; add `?theme=dark` for dark mode.
+- `design/style-tile.html`: the style tile for the lab-notebook look (palette with contrast ratios, stains, type, buttons, chips, rows). Open it through the local server; add `?theme=dark` for dark mode. `design/principles.md`: the 20 principles and where each lives; `design/principles/`: frame strips (`node scripts/record-motion.mjs`); `design/before-after/`: every page at 1440 and 390 px, light and dark (`node scripts/shoot-pages.mjs design/before-after/after`).
 - `data.js`: one object per company. The field list is at the top of the file. Every value needs a public source; leave a field empty rather than guess.
 - `programmes.js`: one object per programme (internships and placements). The field list is at the top of the file. `programmes-model.js` works out status badges, sorting, filters and the timeline; `applications.js` holds the application stages, the CSV and the `.ics` calendar; `programme-links.js` finds startups linked to an organisation; `app-programmes.js`, `views-programmes.js` and `views-guide.js` are the section's events and pages.
-- `fonts/`: Inter and Space Grotesk, served from the site itself (SIL Open Font License, `fonts/SPACE-GROTESK-OFL.txt`), and the Lucide icon licence.
+- `fonts/`: IBM Plex Sans and Mono, served from the site itself (SIL Open Font License, `fonts/IBM-PLEX-OFL.txt`), and the Lucide icon licence.
 - `og-image.png`: the picture shown when the site is shared. `scripts/make-og-image.mjs` redraws it from the data.
 - `changes-model.js`: the kinds of change and grouping by week; `app-new.js`: the `#/new` page and email signup. `scripts/build-changes.mjs` writes `data/changes.json` and `feed.xml` (run by `.github/workflows/whats-new.yml` every Monday and after data changes; it needs the full git history). The digest email is built in `api/_lib/digest.js` and sent by the daily cron on Mondays to Wednesdays (at most 250 a day, inside Brevo's 300).
 - `match.js`: the "For you" scoring (pure functions); `app-for-you.js`: the quiz and results page.
@@ -245,7 +245,7 @@ The backend has its own tests (they also run in GitHub Actions on every push):
 
 - `node --test tests/unit/*.test.mjs`: pure functions (forgiving search and input tidying, the Outreach coach's checklist rules, follow-up dates across time zones and clock changes, stopping on a reply, follow-up drafts under 60 words and LinkedIn notes under 300 characters for every company, reminders, the sent record through sync, leaders parsing, subjects for every company and the send links, the list drawn in pieces matching the whole list, applying corrections to `data.js`, the "For you" scoring, the tracker merge, What's new and the digest, events: filters, past events, months and `.ics`, founder claims, the 6-month limit and the +30 factor, outcome months, the 14-day nudge, summaries, bands and `calibrate.mjs`).
 - `node tests/e2e-outreach.mjs`: the Outreach coach in the browser, at 1440px and 390px, light and dark (building an email end to end, the checklist, the Gmail, Outlook and mailto links with £, accents and line breaks, the variants by keyboard, the programme page, that existing tracker data still works; then, on a fixed clock: "Mark as sent", "Follow-ups due" with drafts and their send links, the `.ics` reminders, the LinkedIn note counter, events, "Closed: no reply", "They replied" by keyboard and the reply draft; the plan; the guide: its sections, the annotated examples, deep links and the sources).
-- `node tests/e2e-motion.mjs`: motion and feedback in the browser, at 1440px and 390px, light and dark, and with reduced motion (the star's squash, arc and count bump, hit areas, "/" and Escape, forgiving search, the builder tidying an address and a link, a guide section drawing the eye).
+- `node tests/e2e-motion.mjs`: motion and feedback in the browser, at 1440px and 390px, light and dark, and with reduced motion (the star's squash, arc and count bump; no layout shift on the home page; 44 px hit areas scanned on ten pages; "/" and Escape; forgiving search; the builder tidying an address and a link; a guide section drawing the eye; a wrong field shaking, the first email and an offer celebrated, an export ticking; with reduced motion, the feedback still landing).
 - `node tests/e2e-backend.mjs`: browser tests for every backend feature with the backend switched off and with it mocked (`tests/fake-supabase.mjs` plus mocked `/api`). `E2E_ONLY=events` runs just the flows whose name contains that word.
 - With a local Supabase (`npx supabase@3 start`): `node --test --test-concurrency=1 tests/backend/*.test.mjs` (the row level security proof for anonymous, student, other student, founder and admin, and the `/api` tests with malicious input), then `E2E_SUPABASE=1 node tests/e2e-backend.mjs` (the same browser flows against the real stack).
 
@@ -260,16 +260,18 @@ The tests serve the site themselves and run at 1440px and 390px, in light and da
 - the "Has website" and "Has careers page" chips: the counts, the list, the URL, a reload, that the website icon in a row can be clicked, and the links in "Export view";
 - internships & placements, with the clock fixed at 5 January 2027: status badges and their order, a taken-down advert linking to a live careers page, filters kept in a shared URL, the timeline, saved programmes with stage and note surviving a reload (without touching the startup tracker), the applications CSV, the `.ics` files (one programme and all saved), and the cross-links;
 - that the whole company list arrives (the first screen is drawn at once, the rest just after), with every group complete;
+- the stepped "For you" quiz (one question at a time, Back and Next, an empty submit explained);
 - that no page logs a console error or scrolls sideways.
 
 `E2E_SHOTS=<folder>` with `tests/e2e-backend.mjs` saves full-page screenshots of the new pages.
 
 ### Lighthouse
 
-Mobile, measured 12 Dec 2026 on a local HTTP/2 + gzip server standing in for Vercel, with the backend not set up (as on a fresh deploy): every page scores 92–98 for performance and 100 for accessibility, best practices and SEO (home, For you, Events, What's new, For founders, Manage, a company, Tracker, Account, Admin, Privacy, Method, Fields, Investors, Programmes). Two things keep it there:
+Mobile, measured 13 Dec 2026 on a local HTTP/2 + gzip server standing in for Vercel, with the backend not set up: every page scores 90+ for performance (home 90–93 with its 370 rows; most pages 95–100) and 100 for accessibility, best practices and SEO, with CLS 0. The table is in [design/principles.md](design/principles.md). The worst interaction (INP) measured at 4× CPU slowdown is 176 ms. What keeps it there:
 
-- the 370-row list is drawn in pieces on first load (`renderListSlice` in `views-list.js`), so the page isn't blocked while every row is built;
-- pages whose content loads later hold their space (`.is-loading`, and `main` is at least a screen tall), so nothing jumps.
+- the 370-row list is drawn in pieces, on first load and on every filter change (`renderListSlice` in `views-list.js`; the list is `aria-busy` until complete);
+- the gel and pages whose content loads later hold their space, so nothing jumps;
+- non-urgent setup (sync, prefetch, account) runs after the first paint.
 
 The link checker has its own tests, which need no browser or internet:
 
