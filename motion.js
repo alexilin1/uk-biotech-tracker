@@ -24,7 +24,7 @@ export function celebrateStar(button) {
 }
 
 function listTarget() {
-  const link = document.querySelector('.site-nav [data-nav="tracker"] [data-shortlist-count]');
+  const link = document.querySelector('.my-list-link [data-shortlist-count]');
   if (link && link.getBoundingClientRect().width) return link;
   const toggle = document.getElementById('nav-toggle');
   return toggle && toggle.getBoundingClientRect().width ? toggle : null;

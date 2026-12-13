@@ -551,7 +551,10 @@ async function newOff(browser, env, check) {
   // The menu link is there and works from the keyboard.
   const { page, context } = await newPage(browser, env, { state: freshState() });
   await page.goto(env.base);
-  await page.focus('[data-nav="new"]');
+  // "What's new" sits under More: open it from the keyboard, then follow the link.
+  await page.focus('#nav-more-button');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('[data-nav="new"]:focus');
   await page.keyboard.press('Enter');
   await page.waitForSelector('.new-week');
   check('off: what\'s new: reached from the menu by keyboard', page.url().endsWith('#/new'));

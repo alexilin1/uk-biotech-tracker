@@ -74,6 +74,8 @@ export function searchText(company) {
   return [
     company.name, company.description, company.city, company.origin,
     company.investors, company.leaders, fieldLabel(company),
+    // So "ucl spinout" or "spin-out" finds university spinouts.
+    isUniversitySpinout(company) ? 'university spinout' : '',
   ].join(' ').toLowerCase();
 }
 

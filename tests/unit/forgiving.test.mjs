@@ -1,7 +1,7 @@
 // Postel's law: the searches and the Outreach coach's fields accept messy input.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { foldText, matchesQuery, cleanEmail, cleanUrl } from '../../forgiving.js';
+import { foldText, matchesQuery, cleanEmail, cleanUrl, editDistance } from '../../forgiving.js';
 import { COMPANIES } from '../../data.js';
 import { matches } from '../../filters.js';
 import { PROGRAMMES } from '../../programmes.js';
@@ -75,4 +75,40 @@ test('the email builder puts a cleaned link in the email', () => {
   const sender = senderDefaults({ name: 'Sam', course: 'Biology', year: 'second', uni: 'UCL', proof: 'I built a pipeline', proofLink: 'github.com/sam/pipeline' });
   const email = buildEmail({ variant: 'founder', target: COMPANIES[0], sender, inputs: { noticed: 'Your seed round caught my eye' } });
   assert.match(email.body, /\(https:\/\/github\.com\/sam\/pipeline\)/);
+});
+
+test('search reads short forms, aliases and typos (Postel)', () => {
+  const cambridge = search('cambridge');
+  for (const slug of cambridge) assert.ok(search('cambs').includes(slug), `cambs finds ${slug}`);
+  // "kings" and "kcl" find King's College London spinouts.
+  const kings = COMPANIES.filter(company => /King's College/.test(company.origin)).map(company => company.slug);
+  assert.ok(kings.length > 0);
+  for (const slug of kings) {
+    assert.ok(search('kings').includes(slug));
+    assert.ok(search('kcl').includes(slug));
+  }
+  // "gene therapy" finds the Gene & cell therapy field.
+  const gene = COMPANIES.filter(company => company.field === 'gene').map(company => company.slug);
+  for (const slug of gene) assert.ok(search('gene therapy').includes(slug) || search('cgt').includes(slug));
+  // "ucl spinout" and "ucl spin-out" find UCL spinouts.
+  const ucl = COMPANIES.filter(company => /UCL/.test(company.origin)).map(company => company.slug);
+  assert.ok(ucl.length > 0);
+  for (const slug of ucl) {
+    assert.ok(search('ucl spinout').includes(slug));
+    assert.ok(search('UCL spin-out').includes(slug));
+  }
+  // One slip in a long word is forgiven; a different word is not.
+  // (Words that only contain it, like "biotherapeutics", need the exact spelling.)
+  const exact = search('therapeutics');
+  const typo = search('therapuetics');
+  assert.ok(typo.filter(slug => exact.includes(slug)).length >= exact.length * 0.9, `${typo.length} of ${exact.length}`);
+  assert.ok(search('diagnostcs').length > 0);
+  assert.ok(!matchesQuery(foldText('cancer screening'), 'dancer'));
+  assert.ok(!matchesQuery(foldText('Oxford cancer immunotherapy'), 'cambridge'));
+});
+
+test('editDistance counts swaps as one and stops early', () => {
+  assert.equal(editDistance('therapeutics', 'therapuetics'), 1);
+  assert.equal(editDistance('oxford', 'oxfrod'), 1);
+  assert.ok(editDistance('cambridge', 'edinburgh', 2) > 2);
 });

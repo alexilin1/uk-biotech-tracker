@@ -49,23 +49,38 @@ try {
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-membrane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="logo-nucleus"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f3fc"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="#141f3a"/><circle cx="16" cy="16" r="10" fill="none" stroke="url(#logo-membrane)" stroke-width="2.4"/><circle cx="13.5" cy="14.5" r="4.6" fill="url(#logo-nucleus)"/><circle cx="20" cy="19" r="1.7" fill="#f472b6"/><circle cx="19" cy="11.5" r="1.1" fill="#a78bfa"/></svg><span class="wordmark-text">UK Biotech<span class="wordmark-end"> Tracker</span></span></a>
+    <a class="wordmark" href="#/" aria-label="UK Biotech Tracker, home"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="6" width="4" height="1.6" fill="currentColor"/><rect x="14" y="6" width="4" height="1.6" fill="currentColor"/><rect x="6" y="10" width="4" height="1.6" fill="currentColor"/><rect x="14" y="13" width="4" height="1.6" class="logo-band"/><rect x="6" y="16" width="4" height="1.6" fill="currentColor"/><rect x="14" y="17.5" width="4" height="1.6" fill="currentColor"/></svg><span class="wordmark-text">UK Biotech Tracker</span><span class="issue-line" data-issue-line>Vol. 2026 · No. 12</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="#/" data-nav="list">Companies</a>
-      <a href="#/for-you" data-nav="for-you">For you</a>
-      <a href="#/new" data-nav="new">What’s new</a>
+      <a href="#/programmes" data-nav="programmes">Placements</a>
       <a href="#/events" data-nav="events">Events</a>
-      <a href="#/programmes" data-nav="programmes">Internships<span class="nav-long">&nbsp;&amp; placements</span></a>
-      <a class="nav-fields" href="#/fields" data-nav="fields">Fields</a>
-      <a href="#/investors" data-nav="investors">Investors</a>
-      <a class="nav-method" href="#/method" data-nav="method">Method</a>
-      <a href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
+      <a href="#/for-you" data-nav="for-you">For you</a>
+      <div class="nav-more">
+        <button class="nav-more-button" id="nav-more-button" type="button" aria-expanded="false" aria-controls="nav-more-menu">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></button>
+        <div class="nav-more-menu menu" id="nav-more-menu">
+          <a href="#/new" data-nav="new">What’s new</a>
+          <a href="#/fields" data-nav="fields">Fields</a>
+          <a href="#/investors" data-nav="investors">Investors</a>
+          <a href="#/outreach" data-nav="outreach">Cold email guide</a>
+          <a href="#/programmes/guide">Placement guide</a>
+          <a href="#/method" data-nav="method">Method</a>
+          <a href="#/for-founders" data-nav="for-founders">For founders</a>
+        </div>
+      </div>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
-    <button class="theme-toggle account-button" id="account-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog" aria-label="Sign in" title="Sign in (optional)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg><span class="account-dot" aria-hidden="true"></span></button>
-    <button class="theme-toggle nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    <button class="search-trigger" id="palette-button" type="button" aria-haspopup="dialog" aria-controls="palette" aria-keyshortcuts="Control+K Meta+K"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><span class="search-trigger-label">Search</span><kbd class="kbd" data-mod-key>Ctrl K</kbd></button>
+    <a class="my-list-link" href="#/tracker" data-nav="tracker">My list <span class="nav-count" data-shortlist-count>0</span></a>
+    <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
+    <button class="icon-button theme-toggle account-button" id="account-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog" aria-label="Sign in" title="Sign in (optional)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg><span class="account-dot" aria-hidden="true"></span></button>
+    <button class="icon-button theme-toggle nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </header>
+
+<dialog class="palette" id="palette" aria-label="Search the tracker">
+  <div class="palette-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><input id="palette-input" type="search" placeholder="Company, placement, field or page" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-results" aria-autocomplete="list"><kbd class="kbd">Esc</kbd></div>
+  <ul class="palette-results" id="palette-results" role="listbox" aria-label="Results"></ul>
+  <p class="palette-hint"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> move</span><span><kbd class="kbd">Enter</kbd> open</span><span>Typos and short forms are fine: “cambs”, “gene therapy”, “ucl spinout”.</span></p>
+</dialog>
 
 <dialog class="sheet" id="account-dialog" aria-labelledby="account-title">
   <button class="sheet-close" type="button" data-close-sheet aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
@@ -558,7 +573,12 @@ try {
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice. <a href="#/method">Method</a> · <a href="#/method/suggest">Suggest a startup</a> · <a href="#/programmes">Internships &amp; placements</a> · <a href="#/programmes/guide">Placement guide</a> · <a href="#/outreach">Cold email guide</a> · <a href="#/new">What’s new</a> · <a href="#/events">Events</a> · <a href="feed.xml">RSS</a> · <a href="#/for-founders">For founders</a> · <a href="#/privacy">Privacy</a></p>
+    <div class="footer-cols">
+      <div><p class="label">Find</p><ul><li><a href="#/">Companies</a></li><li><a href="#/programmes">Internships &amp; placements</a></li><li><a href="#/events">Events</a></li><li><a href="#/for-you">For you</a></li><li><a href="#/tracker">My list</a></li></ul></div>
+      <div><p class="label">Read</p><ul><li><a href="#/new">What’s new</a></li><li><a href="#/fields">Fields</a></li><li><a href="#/investors">Investors</a></li><li><a href="#/outreach">Cold email guide</a></li><li><a href="#/programmes/guide">Placement guide</a></li></ul></div>
+      <div><p class="label">About</p><ul><li><a href="#/method">Method</a></li><li><a href="#/method/suggest">Suggest a startup</a></li><li><a href="#/for-founders">For founders</a></li><li><a href="#/privacy">Privacy</a></li><li><a href="feed.xml">RSS</a></li></ul></div>
+    </div>
+    <p>Compiled from public sources up to December 2026. Internship chance, potential and confidence are our own estimates, not facts about any company and not investment advice.</p>
     <p>No analytics and no tracking cookies. Your shortlist, notes and email details stay in your browser unless you sign in to sync them.</p>
   </div>
 </footer>
