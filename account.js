@@ -65,7 +65,7 @@ function renderSignedOut() {
       <p>We sent a 6-digit code to <strong>${escapeHtml(pendingEmail)}</strong>. Type it here, or open the link in the email in this browser.</p>
       <form class="sheet-form" id="code-form">
         <label for="account-code">Code</label>
-        <input class="input code-input" id="account-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <input class="input code-input" id="account-code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required>
         <div class="form-actions">
           <button class="button primary" type="submit">Sign in</button>
           <button class="button" type="button" data-account-restart>Use another email</button>
@@ -77,7 +77,7 @@ function renderSignedOut() {
     <p>Everything works without an account. Signing in keeps your list, applications and “For you” answers in step on your other devices. We’ll email you a code: no passwords.</p>
     <form class="sheet-form" id="email-form">
       <label for="account-email">Email address</label>
-      <input class="input" id="account-email" type="email" autocomplete="email" maxlength="254" required>
+      <input class="input" id="account-email" type="text" inputmode="email" data-clean="email" spellcheck="false" autocapitalize="off" autocomplete="email" maxlength="254" required>
       <div class="captcha" id="account-captcha" hidden></div>
       <div class="form-actions">
         <button class="button primary" type="submit">Email me a code</button>
@@ -164,13 +164,17 @@ async function onSubmit(event) {
       const token = handle ? await handle.token() : '';
       const result = await sendSignInEmail(email, token);
       handle?.reset();
-      if (result.error) return message(result.error, 'error');
+      if (result.error) {
+        shake(byId('account-email'));
+        return message(result.error, 'error');
+      }
       pendingEmail = email;
       step = 'code';
       render();
       byId('account-code')?.focus();
     } else if (form.id === 'code-form') {
-      const code = byId('account-code').value.trim();
+      // Postel: "123 456" and "123-456" are the same code.
+      const code = byId('account-code').value.replace(/[\s-]+/g, '');
       if (!/^\d{6}$/.test(code)) {
         shake(byId('account-code'));
         return message('The code is 6 digits.', 'error');

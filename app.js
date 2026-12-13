@@ -41,8 +41,8 @@ import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
 import { setupNav } from './nav.js';
-import { foldText, matchesQuery } from './forgiving.js';
-import { setupMotion, celebrateStar, spotlight, flip, dimOthers } from './motion.js';
+import { foldText, matchesQuery, setupForgivingInputs } from './forgiving.js';
+import { setupMotion, celebrateStar, celebrate, firstTime, spotlight, flip, dimOthers, toast, finished } from './motion.js';
 
 /* ---------- Data ---------- */
 
@@ -712,7 +712,19 @@ function setStatus(slug, status) {
     renderPlan();
   }
   // The menu was redrawn: put focus back on it.
-  document.querySelector(`[data-status="${CSS.escape(slug)}"]`)?.focus();
+  const menu = document.querySelector(`[data-status="${CSS.escape(slug)}"]`);
+  menu?.focus();
+  celebrateStatus(menu, status, previous.status, companiesBySlug.get(slug)?.name);
+}
+
+// Frequency: routine status changes get a quiet tick; the rare ones (a first
+// reply, any offer) get the most motion on the site.
+function celebrateStatus(element, status, previous, name) {
+  if (!element || status === previous) return;
+  const holder = element.closest('.outreach-line, .tracker-row, td, div') || element;
+  if (status === 'offer') celebrate(holder, `An offer${name ? ` from ${name}` : ''}. Well done.`);
+  else if ((status === 'replied' || status === 'call') && firstTime('first-reply')) celebrate(holder, 'Your first reply');
+  else toast(`Status: ${element.selectedOptions?.[0]?.textContent?.trim() || status}`);
 }
 
 document.addEventListener('change', event => {
@@ -740,6 +752,7 @@ const trackerMessage = text => {
 
 byId('export-tracker').addEventListener('click', () => {
   downloadCsv(`uk-biotech-my-list-${todayIso()}.csv`, trackerRows(shortlistedCompanies(), tracker));
+  finished(byId('export-tracker'), 'Exported');
   trackerMessage(`Exported ${shortlist.size} ${shortlist.size === 1 ? 'company' : 'companies'}.`);
 });
 
@@ -931,6 +944,7 @@ document.addEventListener('input', event => {
 byId('export-view').addEventListener('click', () => {
   const list = visibleCompanies();
   downloadCsv(`uk-biotech-companies-${todayIso()}.csv`, companyCsvRows(list, location.origin + location.pathname));
+  finished(byId('export-view'), `Exported ${list.length} ${list.length === 1 ? 'company' : 'companies'}`);
 });
 
 byId('filter-bar').addEventListener('click', event => {
@@ -1161,6 +1175,7 @@ window.addEventListener('hashchange', route);
 route();
 setupNav();
 setupMotion();
+setupForgivingInputs();
 setupAccount();
 setupSuggestionSend();
 setupTrackerSync({ onChange: reloadLists });

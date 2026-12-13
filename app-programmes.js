@@ -16,6 +16,7 @@ import {
 import { renderGuide, guideTitle } from './views-guide.js';
 import { applicationOrder, applicationRows, downloadIcs, hasCalendarDates, newApplication, changedText } from './applications.js';
 import { linkedStartups } from './programme-links.js';
+import { celebrate, celebrateStar, finished } from './motion.js';
 import { loadApplications, saveApplications } from './storage.js';
 import { downloadCsv } from './csv.js';
 import { escapeHtml, plural } from './format.js';
@@ -207,6 +208,7 @@ function toggleSaved(id, button) {
   if (applications[id]) delete applications[id];
   else applications[id] = newApplication(todayIso());
   saveApplications(applications);
+  if (applications[id]) celebrateStar(button, { label: 'Added to My applications' });
   showApplicationsCount();
   if (!byId('applications-content').closest('[hidden]') && button.closest('#applications-content')) {
     renderApplications();
@@ -246,6 +248,7 @@ export function applicationPlanItems() {
 }
 
 function setStage(id, stage) {
+  const before = applications[id]?.stage;
   applications[id] = { ...(applications[id] || newApplication(todayIso())), stage, changed: todayIso() };
   saveApplications(applications);
   const entry = applications[id];
@@ -259,6 +262,11 @@ function setStage(id, stage) {
     const focused = document.activeElement?.id;
     renderApplications();
     if (focused) byId(focused)?.focus();
+  }
+  // An offer is the rarest, best moment on the site: it gets the most motion.
+  if (stage === 'offer' && before !== 'offer') {
+    const programme = findProgramme(id);
+    celebrate(document.querySelector(`[data-stage="${CSS.escape(id)}"]`), `An offer from ${programme?.company || 'them'}. Well done.`);
   }
 }
 
@@ -294,6 +302,7 @@ function wireEvents() {
     if (ics) {
       const programme = findProgramme(ics.dataset.programmeIcs);
       downloadIcs(`${programme.id}.ics`, [programme]);
+      finished(ics, 'Added to calendar');
       return;
     }
     if (event.target.closest('[data-clear-programme-filters]')) {
@@ -324,11 +333,13 @@ function wireEvents() {
   byId('applications-ics').addEventListener('click', () => {
     const dated = savedProgrammes().filter(hasCalendarDates);
     downloadIcs(`internship-deadlines-${todayIso()}.ics`, dated);
+    finished(byId('applications-ics'), 'Added to calendar');
     byId('tracker-message').textContent = `Calendar file with ${plural(dated.length, 'programme')}. Only confirmed dates are included.`;
   });
   byId('export-applications').addEventListener('click', () => {
     const saved = savedProgrammes();
     downloadCsv(`my-applications-${todayIso()}.csv`, applicationRows(saved, applications));
+    finished(byId('export-applications'), 'Exported');
     byId('tracker-message').textContent = `Exported ${plural(saved.length, 'programme')}.`;
   });
 }

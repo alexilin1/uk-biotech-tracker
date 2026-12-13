@@ -9,6 +9,9 @@
 //   - forgiving search: any case, accents, "&" or "and", words in any order
 //   - the email builder tidies a pasted "Name <address>" and a link without https://
 //   - a deep link to a guide section draws the eye to it
+//   - feedback: a wrong field shakes and says why; exports tick; the first
+//     email sent and an offer get the biggest moments; with reduced motion the
+//     toast still lands, without moving
 //   - no console errors, and nothing wider than the screen
 //
 //   node tests/e2e-motion.mjs
@@ -136,6 +139,10 @@ async function reduced(browser, width, scheme) {
   const star = page.locator('#company-list .company-row .star-button').first();
   await star.click();
   check(`${tag}: the star works with no motion`, await star.getAttribute('aria-pressed') === 'true' && await page.locator('.flying-dot, .is-starring').count() === 0);
+  check(`${tag}: the feedback still lands: the toast says so`, /Added to My list/.test(await page.locator('.toasts').textContent()));
+  const moving = await page.evaluate(() => [...document.querySelectorAll('.toast, .toast *')]
+    .some(element => element.getAnimations().some(animation => animation.playState === 'running' && animation.effect?.getTiming().duration > 1)));
+  check(`${tag}: nothing in it moves`, !moving);
   check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
   await context.close();
 }
@@ -161,8 +168,38 @@ async function builderAndGuide(browser, width, scheme) {
   await context.close();
 }
 
+// The feedback moments: a wrong address shakes and says why; an export ticks
+// and toasts; the first email sent and an offer get the most motion on the site.
+async function feedback(browser, width, scheme) {
+  const tag = `${width} ${scheme}: feedback`;
+  const { context, page, errors } = await newPage(browser, width, scheme);
+  await page.goto(`${base}#/company/epilepsygtx`);
+  await page.waitForSelector('#builder-to');
+  await page.fill('#builder-to', 'ada at lab');
+  await page.focus('#builder-noticed');
+  check(`${tag}: a wrong email address is flagged, shaken and explained`, await page.getAttribute('#builder-to', 'aria-invalid') !== null
+    && await page.locator('#builder-to[data-error-flash]').count() === 1 && /needs a name, an @/.test(await page.textContent('#builder-to-hint')));
+  await page.fill('#builder-to', 'ada@lab.ac.uk');
+  await page.focus('#builder-noticed');
+  check(`${tag}: …and cleared once it is right`, await page.getAttribute('#builder-to', 'aria-invalid') === null);
+
+  await page.locator('#builder-mark-sent').scrollIntoViewIfNeeded();
+  await page.click('#builder-mark-sent');
+  check(`${tag}: the first email sent is celebrated`, await page.locator('.burst').count() === 1 && /first email/.test(await page.textContent('.toasts')));
+  await page.selectOption('#company-outreach [data-status]', 'offer');
+  check(`${tag}: an offer gets the biggest moment`, await page.locator('.burst').count() >= 1 && /An offer from EpilepsyGTx/.test(await page.textContent('.toasts')));
+
+  await page.goto(`${base}#/`);
+  await page.waitForSelector('#company-list .company-row');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#export-view')]);
+  check(`${tag}: the export downloads, ticks and says so`, Boolean(download) && await page.locator('#export-view .tick-mark').count() === 1
+    && /Exported \d+ companies/.test(await page.textContent('.toasts')));
+  check(`${tag}: no console errors`, errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 const browser = await chromium.launch();
-for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of [home, reduced, builderAndGuide]) await flow(browser, width, scheme);
+for (const width of [1440, 390]) for (const scheme of ['light', 'dark']) for (const flow of [home, reduced, builderAndGuide, feedback]) await flow(browser, width, scheme);
 await browser.close();
 server.close();
 console.log(failures ? `${failures} FAILED` : 'ALL PASSED');

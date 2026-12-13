@@ -17,7 +17,7 @@ import { loadProfile } from './app-for-you.js';
 import { sentRecord, outreachState, followUpDue } from './outreach-followups.js';
 import { formatDay, todayIso } from './tracker.js';
 import { cleanEmail, cleanUrl } from './forgiving.js';
-import { spotlight } from './motion.js';
+import { celebrate, firstTime, shake, spotlight, tick, toast } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const COMPANIES_HOUSE = 'https://find-and-update.company-information.service.gov.uk/company/';
@@ -187,7 +187,7 @@ function aboutYou(sender) {
         ${field('builder-uni', 'Your university', textInput('builder-uni', sender.uni, ' data-sender="uni" maxlength="80"'))}
       </div>
       ${field('builder-proof', 'One proof point', textInput('builder-proof', sender.proof, ' data-sender="proof" maxlength="160"'), 'Something you’ve done, e.g. “I built a qPCR analysis pipeline for my final-year project”.')}
-      ${field('builder-proof-link', 'Link to it', textInput('builder-proof-link', sender.proofLink, ' data-sender="proofLink" type="url" inputmode="url" maxlength="300" placeholder="https://"'), 'A project page, poster, GitHub or blog. No attachments in a first email.')}
+      ${field('builder-proof-link', 'Link to it', textInput('builder-proof-link', sender.proofLink, ' data-sender="proofLink" type="text" inputmode="url" maxlength="300" placeholder="https://"'), 'A project page, poster, GitHub or blog. No attachments in a first email.')}
       <fieldset class="choice-row"><legend>What you can offer</legend>
         ${Object.entries(OFFERS).map(([key, offer]) => radio('builder-offer', key, offer.label, sender.offer === key, ' data-sender="offer"')).join('')}
       </fieldset>
@@ -221,7 +221,7 @@ function renderBuilder(target) {
               <label for="builder-custom-name">Their name, as they write it</label>${textInput('builder-custom-name', draft.customName, ' maxlength="80" data-draft="customName"')}
             </div>
             <p class="fact-note role-guidance" id="builder-recipient-hint">${escapeHtml(guidanceFor(target))}</p>
-            ${field('builder-to', 'Their email address (optional)', textInput('builder-to', draft.to, ' type="email" maxlength="200" data-draft="to" placeholder="From their website or a paper"'), 'Fills the To line when you open your email app. Never stored anywhere but this browser.')}
+            ${field('builder-to', 'Their email address (optional)', textInput('builder-to', draft.to, ' type="text" inputmode="email" maxlength="200" data-draft="to" placeholder="From their website or a paper"'), 'Fills the To line when you open your email app. Never stored anywhere but this browser.')}
             <details class="builder-details"><summary>Public places to find them</summary>${contactRoutes(target)}</details>
             ${FIND_EMAIL_GUIDE}
           </fieldset>
@@ -248,8 +248,8 @@ function renderBuilder(target) {
             <ul class="checklist" id="builder-checks" aria-label="Checklist"></ul>
           </div>
           <div class="send-row">
-            <a class="button primary" id="send-gmail" href="#" target="_blank" rel="noopener">${icon('external-link')}Open in Gmail</a>
-            <a class="button" id="send-outlook" href="#" target="_blank" rel="noopener">${icon('external-link')}Open in Outlook</a>
+            <a class="button primary" id="send-gmail" href="#" target="_blank" rel="noopener" data-send>${icon('send')}Open in Gmail</a>
+            <a class="button" id="send-outlook" href="#" target="_blank" rel="noopener" data-send>${icon('send')}Open in Outlook</a>
             <a class="button" id="send-mailto" href="#">Email app</a>
             <button class="button" id="copy-email" type="button">${icon('copy')}Copy</button>
           </div>
@@ -411,6 +411,16 @@ function wireBuilder(target) {
     const tidy = tidiers[event.target.id];
     if (!tidy) return;
     const clean = tidy(event.target.value);
+    // An address that still isn't one after tidying: say so next to it, and shake.
+    const hint = byId(`${event.target.id}-hint`);
+    if (event.target.id === 'builder-to' && hint) {
+      const bad = clean && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean);
+      event.target.toggleAttribute('aria-invalid', bad);
+      hint.classList.toggle('is-error', bad);
+      hint.textContent = bad ? 'That doesn’t look like an email address: it needs a name, an @ and a domain, like ada@lab.ac.uk.'
+        : 'Fills the To line when you open your email app. Never stored anywhere but this browser.';
+      if (bad) shake(event.target);
+    }
     if (clean === event.target.value) return;
     event.target.value = clean;
     onField(event.target);
@@ -454,6 +464,7 @@ function wireBuilder(target) {
     try {
       await navigator.clipboard.writeText(text);
       message.textContent = 'Copied the subject and the email. Paste them into your email.';
+      tick(byId('copy-email'));
     } catch {
       bodyBox.select();
       message.textContent = 'Select the email above and copy it.';
@@ -512,7 +523,7 @@ function renderSentPanel(target, hooks) {
       <div class="sent-row">
         <label class="builder-small-label" for="builder-sent-on">Sent on</label>
         <input class="input" type="date" id="builder-sent-on" value="${todayIso()}" max="${todayIso()}">
-        <button class="button" type="button" id="builder-mark-sent">${icon('check')}Mark as sent</button>
+        <button class="button" type="button" id="builder-mark-sent" data-send>${icon('send')}Mark as sent</button>
       </div>
       <p class="fact-note">Adds it to <a href="#/tracker">My list</a> with the date, who it went to, the situation, the subject style and the word count, and schedules two follow-ups: a week later and two weeks after that.</p>`;
     return;
@@ -540,9 +551,13 @@ function wireSentPanel(target, hooks) {
       const sentOn = /^\d{4}-\d{2}-\d{2}$/.test(chosen) && chosen <= todayIso() ? chosen : todayIso();
       hooks.onSent(recordFromDraft(target, sentOn));
       renderSentPanel(target, hooks);
-      panel.querySelector('.builder-sent-status')?.setAttribute('tabindex', '-1');
-      panel.querySelector('.builder-sent-status')?.focus();
+      const status = panel.querySelector('.builder-sent-status');
+      status?.setAttribute('tabindex', '-1');
+      status?.focus();
       spotlight(panel);
+      // The first email a student ever sends is a rare moment; later ones are routine.
+      if (firstTime('first-email')) celebrate(status, 'Your first email is on its way');
+      else toast('Marked as sent');
       byId('copy-message').textContent = `Marked as sent. Follow-up #1 is due ${formatDay(followUpDue(hooks.record(), 1))}.`;
     } else if (event.target.closest('#builder-undo-sent')) {
       hooks.onUndo?.();

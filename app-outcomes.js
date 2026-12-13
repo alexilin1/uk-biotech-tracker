@@ -9,7 +9,7 @@ import { reportExtras } from './outreach-stats.js';
 import { VARIANTS } from './outreach-rules.js';
 import { OUTCOMES, OUTCOME_LABELS, CONTACT_METHODS, YEAR_BUCKETS, SUMMARY_MIN_REPORTS, CALIBRATION_MIN_REPORTS, OUTREACH_RESULTS_MIN, reportMonths, monthLabel, summaryParts } from './outcomes-model.js';
 import { escapeHtml, plural } from './format.js';
-import { setBusy } from './motion.js';
+import { setBusy, shake, toast } from './motion.js';
 
 const byId = id => document.getElementById(id);
 const IDS = { outcome: 'report-outcome', month: 'report-month', contactMethod: 'report-contact', yearBucket: 'report-year', tip: 'report-tip' };
@@ -106,6 +106,7 @@ async function onSubmit(event) {
     for (const field of missing) byId(IDS[field]).setAttribute('aria-invalid', 'true');
     status.textContent = 'Choose what happened and your year.';
     byId(IDS[missing[0]]).focus();
+    shake(byId(IDS[missing[0]]));
     return;
   }
   const extras = reportExtras(sentRecord);
@@ -114,14 +115,25 @@ async function onSubmit(event) {
     if (extras.wordCount) body.wordCount = extras.wordCount;
     body.followUp = extras.followUp;
   }
-  status.textContent = 'Sending…';
+  // Optimistic: say thanks at once and lock the form; if the send fails,
+  // unlock it with the answers still in place and say why.
+  const form = event.target;
+  const submit = form.querySelector('[type="submit"]');
+  form.classList.add('is-pending');
+  form.querySelectorAll('input, select, textarea, button').forEach(control => { control.disabled = true; });
+  status.textContent = 'Sent. Thanks.';
   const result = await api('reports', { method: 'POST', body });
   if (!result.ok) {
+    form.classList.remove('is-pending');
+    form.querySelectorAll('input, select, textarea, button').forEach(control => { control.disabled = false; });
     for (const field of Object.keys(result.data?.fields || {})) byId(IDS[field])?.setAttribute('aria-invalid', 'true');
-    status.textContent = result.status === 0 || result.status >= 500 ? 'Reporting is unavailable right now. Please try again later.'
-      : result.data?.fields ? Object.values(result.data.fields).join(' ') : result.data?.error || 'That didn’t send.';
+    status.textContent = `Not sent: ${result.status === 0 || result.status >= 500 ? 'reporting is unavailable right now. Your answers are still here; please try again later.'
+      : result.data?.fields ? Object.values(result.data.fields).join(' ') : result.data?.error || 'that didn’t go through. Your answers are still here.'}`;
+    shake(submit);
+    toast('Report not sent', { kind: 'error' });
     return;
   }
+  toast('Report sent');
   mine = null;
   await renderReportBody();
   byId('report-status').textContent = 'Thanks. It’s anonymous and will count once it’s been checked. You can delete it below.';

@@ -9,7 +9,8 @@ import { FOUNDER_FIELDS } from './company-fields.js';
 import { escapeHtml } from './format.js';
 import { icon } from './icons.js';
 import { siteDomainOf, openingMonth } from './ui.js';
-import { setBusy } from './motion.js';
+import { celebrate, firstTime, setBusy, shake, toast } from './motion.js';
+import { cleanUrl } from './forgiving.js';
 
 const byId = id => document.getElementById(id);
 const ROLE_LABELS = { lab: 'Lab', data: 'Data and computational', business: 'Business and market research', other: 'Other' };
@@ -149,7 +150,7 @@ function renderChangeRow(index) {
   return `<div class="change-row" data-change="${index}">
     <label>What to change<select class="input" data-change-field>${FIELD_KEYS.map(key => `<option value="${key}">${escapeHtml(FOUNDER_FIELDS[key].label)}</option>`).join('')}</select></label>
     <label>New value<input class="input" data-change-to maxlength="500"></label>
-    <label>Source (a public link that shows it)<input class="input" data-change-source type="url" maxlength="500" placeholder="https://"></label>
+    <label>Source (a public link that shows it)<input class="input" data-change-source type="text" inputmode="url" data-clean="url" maxlength="500" placeholder="https://"></label>
   </div>`;
 }
 
@@ -239,9 +240,11 @@ async function onClick(event) {
     setBusy(target, false);
     if (!result.ok) {
       status.textContent = result.data?.error || 'Unavailable right now. Please try again later.';
+      shake(target.closest('[data-claim]'));
       return;
     }
     await refresh();
+    toast('Claim sent');
     byId('manage-content').querySelector('.manage-status')?.focus?.();
     return;
   }
@@ -276,6 +279,7 @@ async function saveOpening(form) {
   if (open && !roles.length) {
     status.textContent = 'Pick at least one kind of role.';
     byId('opening-roles').setAttribute('aria-invalid', 'true');
+    shake(byId('opening-roles'));
     return;
   }
   const body = { action: 'opening', companySlug: current, open, validUntil: byId('opening-until').value };
@@ -286,27 +290,42 @@ async function saveOpening(form) {
     if (paid) body.paid = paid === 'true';
   }
   status.textContent = 'Saving…';
+  const submit = form.querySelector('[type="submit"]');
+  setBusy(submit, true);
   const result = await api('founder', { method: 'POST', body });
+  setBusy(submit, false);
   if (!result.ok) {
     status.textContent = result.data?.fields ? Object.values(result.data.fields).join(' ') : result.data?.error || 'Unavailable right now. Please try again later.';
+    shake(submit);
     return;
   }
   await refresh();
   byId('opening-status').textContent = 'Saved and live. It can take up to 5 minutes to show for everyone.';
+  // A founder saying "open to interns" is a rare moment: it gets the most motion.
+  if (open && firstTime(`open-${current}`)) celebrate(byId('opening-status'), 'Open to interns: live');
+  else toast('Saved');
 }
 
 async function sendCorrections(form) {
   const status = byId('corrections-status');
+  // Postel: a source typed as "example.com/news" becomes https://example.com/news,
+  // and the field shows the cleaned link so the founder sees what is sent.
+  form.querySelectorAll('[data-change-source]').forEach(input => {
+    const cleaned = cleanUrl(input.value);
+    if (cleaned && cleaned !== input.value) input.value = cleaned;
+  });
   const changes = [...form.querySelectorAll('.change-row')].map(row => ({
     field: row.querySelector('[data-change-field]').value,
-    to: row.querySelector('[data-change-to]').value.trim(),
+    to: row.querySelector('[data-change-to]').value.trim().replace(/\s+/g, ' '),
     sourceUrl: row.querySelector('[data-change-source]').value.trim(),
   })).filter(change => change.to || change.sourceUrl);
   form.querySelectorAll('[aria-invalid]').forEach(input => input.removeAttribute('aria-invalid'));
   const missing = changes.findIndex(change => !change.to || !/^https?:\/\//.test(change.sourceUrl));
   if (!changes.length || missing >= 0) {
     status.textContent = changes.length ? 'Each change needs a new value and a source link starting with https://' : 'Add a change and its source.';
-    if (missing >= 0) form.querySelectorAll('.change-row')[missing].querySelector(changes[missing].to ? '[data-change-source]' : '[data-change-to]').setAttribute('aria-invalid', 'true');
+    const bad = missing >= 0 ? form.querySelectorAll('.change-row')[missing].querySelector(changes[missing].to ? '[data-change-source]' : '[data-change-to]') : form.querySelector('[data-change-to]');
+    bad?.setAttribute('aria-invalid', 'true');
+    shake(bad);
     return;
   }
   status.textContent = 'Sending…';
@@ -323,6 +342,7 @@ async function sendCorrections(form) {
   rows = 1;
   await refresh();
   byId('corrections-status').textContent = 'Sent for review. You’ll see its status below.';
+  toast('Sent for review');
 }
 
 function onSubmit(event) {

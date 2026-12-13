@@ -129,3 +129,22 @@ export function cleanUrl(value) {
   if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(text)) return `https://${text}`;
   return text;
 }
+
+// Postel's law for every form: fields marked data-clean="url" or "email" are
+// tidied when you leave them, and show the cleaned value, so "lab.ac.uk/news"
+// and "Dr Ada <ada@lab.ac.uk>" are accepted rather than refused.
+const CLEANERS = { url: cleanUrl, email: cleanEmail };
+function tidy(input) {
+  const clean = CLEANERS[input?.dataset?.clean];
+  if (!clean) return;
+  const cleaned = clean(input.value.trim().replace(/\s+/g, ' '));
+  if (cleaned === input.value) return;
+  input.value = cleaned;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+export function setupForgivingInputs(root = document) {
+  root.addEventListener('focusout', event => tidy(event.target));
+  // Enter submits without leaving the field: tidy the whole form first.
+  root.addEventListener('submit', event => event.target.querySelectorAll?.('[data-clean]').forEach(tidy), true);
+}

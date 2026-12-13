@@ -253,6 +253,12 @@ export function dimOthers(chosen) {
   if (!list || reducedMotion()) return;
   list.classList.add('is-dimming');
   chosen.classList.add('is-chosen');
+  // The page changes within a frame or two; if it doesn't (a new tab, a
+  // cancelled click), the list comes back.
+  setTimeout(() => {
+    list.classList.remove('is-dimming');
+    chosen.classList.remove('is-chosen');
+  }, 700);
 }
 
 /* ---------- Busy and progress ---------- */
@@ -287,6 +293,14 @@ export function progress(button, fraction) {
   }
   bar.style.transform = `scaleX(${Math.max(0, Math.min(1, fraction))})`;
   if (fraction >= 1) setTimeout(() => bar.remove(), 400);
+}
+
+// A quick job that has finished (a file built, a copy made): the bar runs to
+// the end, the icon becomes a tick, and a toast says what happened.
+export function finished(button, message) {
+  progress(button, 1);
+  tick(button);
+  if (message) toast(message);
 }
 
 /* ---------- Rare moments ---------- */

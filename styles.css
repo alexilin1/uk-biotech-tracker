@@ -375,12 +375,18 @@ button {
   transform: translateX(2px);
 }
 
+/* Reduced motion: nothing travels, but every piece of feedback still lands.
+   Animations and transitions finish at once (so a tick is drawn, a toast is
+   shown, a filled bar is full) instead of being switched off. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -2133,8 +2139,9 @@ button.field-chip::after {
 }
 
 /* Staging: the row you press stays; the rest dim while it opens. */
-.company-rows.is-dimming > .company-row:not(.is-chosen) {
+.is-dimming > :not(.is-chosen) {
   opacity: 0.45;
+  transition: opacity var(--dur-2) var(--ease-out);
 }
 
 .company-cell {
@@ -7689,55 +7696,57 @@ button.field-chip {
   }
 }
 
-/* Squash and stretch, plus a secondary action: starring a company squashes
-   the star on impact, stretches it, and a ring of light bursts behind it. */
+/* 1. Squash: anything pressed gives a little (0.96), then springs back. */
+.star-button:active .icon,
+.save-button:active .icon,
+.icon-button:active,
+.quick-chip:active,
+.gel-lane:active {
+  transform: scale(0.96);
+}
+
+.star-button .icon,
+.save-button .icon {
+  transition: transform var(--dur-1) var(--ease-out);
+}
+
+/* Starring squashes the star flat on impact, then it stretches back. */
 .star-button.is-starring .icon {
-  animation: star-squash var(--slow) var(--ease-spring);
-}
-
-.star-button::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--colour-brand);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.star-button.is-starring::before {
-  animation: star-burst var(--slow) var(--ease) forwards;
+  animation: star-squash var(--dur-4) var(--ease-out);
 }
 
 @keyframes star-squash {
-  20% {
-    transform: scale(1.3, 0.7);
+  30% {
+    transform: scale(1.25, 0.75);
   }
 
-  50% {
-    transform: scale(0.85, 1.2);
-  }
-
-  75% {
-    transform: scale(1.06, 0.96);
+  65% {
+    transform: scale(0.9, 1.12);
   }
 }
 
-@keyframes star-burst {
-  from {
-    opacity: 0.7;
-    transform: scale(0.5);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.5);
-  }
+/* 2. Anticipation: a send icon draws back before it goes. On hover it pulls
+   back; on press it flies up and right. */
+[data-send] .icon,
+.button-send .icon {
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
-/* Moving in arcs: the small star that flies to "My list" (motion.js), and
-   the count that bumps as it lands. */
-.flying-star {
+[data-send]:hover .icon,
+.button-send:hover .icon {
+  transform: translate(-2px, 2px);
+}
+
+[data-send]:active .icon,
+.button-send:active .icon,
+.is-sending .icon {
+  transform: translate(4px, -4px);
+  transition-duration: var(--dur-1);
+  transition-timing-function: var(--ease-in);
+}
+
+/* 7. Arcs: the dot that flies from a star into the My list count. */
+.flying-dot {
   position: fixed;
   z-index: 60;
   width: 0;
@@ -7745,92 +7754,242 @@ button.field-chip {
   pointer-events: none;
 }
 
-.flying-star span {
+.flying-dot span {
   display: block;
-  width: 16px;
-  height: 16px;
-  margin: -8px;
-  background: var(--colour-brand);
-  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--colour-signal);
 }
 
 .is-bumped {
-  animation: bump var(--slow) var(--ease-spring);
+  display: inline-block;
 }
 
-@keyframes bump {
-  40% {
-    transform: scale(1.35);
+/* 5. Follow-through: the toast stops, then its icon settles a beat later. */
+.toasts {
+  position: fixed;
+  inset: auto 0 var(--space-5);
+  z-index: 70;
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--space-4);
+  pointer-events: none;
+}
+
+body:has(.view:not([hidden]) .action-bar) .toasts {
+  bottom: 88px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(440px, 100%);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--colour-ink);
+  color: var(--colour-page);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--shadow-sheet);
+  pointer-events: auto;
+}
+
+.toast-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--colour-signal);
+  color: var(--colour-on-signal);
+}
+
+.toast-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.toast-error .toast-icon {
+  background: var(--colour-page);
+  color: light-dark(#b33800, #b33800);
+}
+
+.toast-text {
+  padding-right: var(--space-2);
+}
+
+.toast-action {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--colour-page) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.toast-action:hover {
+  border-color: var(--colour-page);
+}
+
+/* 8. Secondary action: "Saved", "Copied", "Added to calendar". A tick draws
+   itself where the icon was, and one ring pulses out. No confetti. */
+.is-ticked {
+  position: relative;
+}
+
+.is-ticked > .icon {
+  display: none;
+}
+
+.tick-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.tick-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tick-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.tick-mark.is-drawing path {
+  animation: tick-draw var(--dur-4) var(--ease-out) both;
+}
+
+.tick-mark::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid var(--colour-signal);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tick-mark.is-drawing::after {
+  animation: tick-ring 400ms var(--ease-out) 120ms both;
+}
+
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 
-/* Anticipation: the arrow on a button that opens your email app pulls back a
-   little on hover, then shoots forward as you press. */
-.button[target="_blank"] .icon {
-  transition: transform var(--fast) var(--ease);
-}
-
-.button[target="_blank"]:hover .icon {
-  transform: translate(-1px, 1px);
-}
-
-.button[target="_blank"]:active .icon {
-  transform: translate(3px, -3px);
-  transition-duration: 80ms;
-}
-
-/* Solid drawing: a pressed button sinks into the page. */
-.button:active {
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.18);
-}
-
-/* Staging: where a link sent you (a guide section, a panel that just
-   changed) glows once, so the eye goes there first. */
-.is-spotlit {
-  animation: spotlight 1.2s var(--ease) both;
-  border-radius: var(--radius-card);
-}
-
-/* The glow spreads outside the section (a wide shadow in the same tint as
-   the background), so nothing moves and the text keeps its margin. */
-@keyframes spotlight {
-  0%,
-  25% {
-    background-color: var(--colour-brand-subtle);
-    box-shadow: 0 0 0 16px var(--colour-brand-subtle), 0 0 0 18px color-mix(in srgb, var(--colour-brand) 30%, transparent);
+@keyframes tick-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
   }
 
   to {
-    background-color: transparent;
-    box-shadow: 0 0 0 16px transparent, 0 0 0 18px transparent;
+    opacity: 0;
+    transform: scale(1.7);
   }
 }
 
-/* Exaggerated feedback: a field that is wrong gives a quick shake. */
-.is-shaking {
-  animation: shake var(--slow) var(--ease-in-out);
+/* 10. Exaggeration: a wrong field shakes once (motion.js) and holds a signal
+   outline while its message is read. */
+[data-error-flash] {
+  outline: 2px solid var(--colour-signal-ink);
+  outline-offset: 2px;
 }
 
-@keyframes shake {
-  20% {
-    transform: translateX(-6px);
+.field-error,
+.fact-note.is-error,
+.form-message.is-error {
+  color: var(--colour-signal-ink);
+}
+
+/* Staging: where a link sent you gets a signal rule down its left edge once. */
+.is-spotlit {
+  position: relative;
+}
+
+.is-spotlit::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(-1 * var(--space-3));
+  width: 3px;
+  background: var(--colour-signal);
+  transform-origin: top;
+  animation: spot-rule 1400ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+@keyframes spot-rule {
+  0% {
+    transform: scaleY(0);
   }
 
-  40% {
-    transform: translateX(6px);
+  20%,
+  75% {
+    opacity: 1;
+    transform: scaleY(1);
   }
 
-  60% {
-    transform: translateX(-4px);
-  }
-
-  80% {
-    transform: translateX(3px);
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
   }
 }
 
-/* The Doherty threshold: a button that waits on the server answers at once,
-   with a small spinner, and keeps its size. */
+/* 12. Real progress: a signal bar along the foot of the button doing the work. */
+.button {
+  position: relative;
+}
+
+.button-progress {
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 3px;
+  background: var(--colour-signal);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--dur-3) linear;
+  pointer-events: none;
+}
+
+.button.primary .button-progress {
+  background: var(--colour-ink);
+}
+
+/* 20. Rare moments: short signal rays burst out once (first email, offer). */
+.burst {
+  position: fixed;
+  z-index: 60;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  left: -1px;
+  top: -6px;
+  width: 2px;
+  height: 12px;
+  background: var(--colour-signal);
+  opacity: 0;
+}
+
+/* 17. The Doherty threshold: a button that waits on the server answers at
+   once, keeps its size, and shows a spinner only after 400 ms. */
 .button[aria-busy="true"],
 button[aria-busy="true"] {
   cursor: progress;

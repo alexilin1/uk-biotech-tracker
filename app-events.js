@@ -8,7 +8,7 @@ import { EMPTY_GEL, icon } from './icons.js';
 import { loadConfig, loadLive } from './backend.js';
 import { mountCaptcha } from './captcha.js';
 import { submitForm, failureText, showFieldErrors } from './forms.js';
-import { setBusy } from './motion.js';
+import { finished, setBusy, shake, toast } from './motion.js';
 
 const byId = id => document.getElementById(id);
 let researched = null;
@@ -141,7 +141,7 @@ function renderSuggest(available) {
       <label>End date (optional)<input class="input" id="event-s-end" type="date"></label>
       <label>City<input class="input" id="event-s-city" maxlength="60"></label>
       <label class="checkbox"><input type="checkbox" id="event-s-online"> Online</label>
-      <label class="wide">Organiser’s page (link)<input class="input" id="event-s-source" type="url" maxlength="500" required placeholder="https://"></label>
+      <label class="wide">Organiser’s page (link)<input class="input" id="event-s-source" type="text" inputmode="url" data-clean="url" maxlength="500" required placeholder="https://"></label>
       <label class="wide">Anything else (optional)<textarea class="input" id="event-s-notes" rows="2" maxlength="500"></textarea></label>
     </div>
     <div class="captcha-slot" id="event-s-captcha" hidden></div>
@@ -162,13 +162,14 @@ async function onSuggest(event) {
   if (!fields.endDate) delete fields.endDate;
   if (!fields.title || !fields.organiser || !fields.startDate || !fields.sourceUrl) {
     status.textContent = 'Add the name, organiser, start date and the organiser’s page.';
+    shake(byId(SUGGEST_IDS[['title', 'organiser', 'startDate', 'sourceUrl'].find(field => !fields[field])]));
     return;
   }
   captcha ||= await mountCaptcha(byId('event-s-captcha'));
   const button = event.target.querySelector('button[type="submit"]');
   setBusy(button, true);
   status.textContent = 'Sending…';
-  const result = await submitForm('event', fields, captcha);
+  const result = await submitForm('event', fields, captcha, button);
   setBusy(button, false);
   showFieldErrors(result, SUGGEST_IDS);
   if (!result.ok) {
@@ -176,6 +177,7 @@ async function onSuggest(event) {
     return;
   }
   status.textContent = 'Thanks: sent. An admin will check the organiser’s page before it appears.';
+  toast('Event sent for review');
   event.target.reset();
 }
 
@@ -213,10 +215,17 @@ export function showEvents({ query = '' } = {}) {
       const one = event.target.closest('[data-event-ics]');
       if (one) {
         const found = allEvents().find(item => item.id === one.dataset.eventIcs);
-        if (found) download(`${found.id}.ics`, [found]);
+        if (found) {
+          download(`${found.id}.ics`, [found]);
+          finished(one, 'Added to calendar');
+        }
         return;
       }
-      if (event.target.closest('[data-events-ics]')) download(`uk-biotech-events-${londonToday()}.ics`, shown);
+      const all = event.target.closest('[data-events-ics]');
+      if (all) {
+        download(`uk-biotech-events-${londonToday()}.ics`, shown);
+        finished(all, `Added ${shown.length} events to calendar`);
+      }
     });
     const suggest = byId('event-suggest');
     suggest.addEventListener('submit', onSuggest);
