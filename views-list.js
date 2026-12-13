@@ -1,10 +1,10 @@
 // The home page: hero visual, "Recently funded" cards and the company list.
 
 import { FIELDS, stageLabel } from './model.js';
-import { escapeHtml, formatDate, sourceHost } from './format.js';
+import { escapeHtml, formatDate, sourceHost, specimenLabel } from './format.js';
 import { icon } from './icons.js';
 import {
-  placeLabel, companyHref, renderFieldChip, renderMonogram, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge, renderOpenBadge,
+  placeLabel, companyHref, renderFieldChip, renderStarButton, renderBar, renderInternFigure, renderStatusBadges, renderNewBadge, renderOpenBadge,
 } from './ui.js';
 
 /* ---------- Hero: field chips ---------- */
@@ -63,12 +63,12 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
   const { estimate } = company;
   return `<li class="company-row field-${company.field}">
     <div class="company-cell">
-      ${renderMonogram(company)}
       <div class="company-text">
         <h${headingLevel} class="company-name"><a class="company-open" href="${companyHref(company)}">${escapeHtml(company.name)}</a>${renderNewBadge(company)}${renderWebsiteLink(company)}</h${headingLevel}>
         ${renderOpenBadge(company)}
         <span class="row-status" data-row-status="${company.slug}">${starred ? renderStatusBadges(entry) : ''}</span>
         <p class="company-description">${escapeHtml(company.description)}</p>
+        <p class="specimen" aria-label="Companies House number, city and field">${escapeHtml(specimenLabel(company))}</p>
       </div>
     </div>
     <div class="cell-stack place-cell">
@@ -89,10 +89,26 @@ export function renderCompanyRow(company, starred, headingLevel = 3, entry = nul
   </li>`;
 }
 
-const LIST_HEAD = `<div class="list-head" aria-hidden="true">
-  <span>Company</span><span>Field and place</span><span class="round-head">Latest round</span>
-  <span class="figure-head">Internship chance</span><span class="figure-head">Potential</span><span class="figure-head">Confidence</span><span></span>
-</div>`;
+// Column heads sort the list (Jakob's law: click a heading, get an arrow).
+// Each column has one direction: the useful one.
+const SORT_HEADS = [
+  ['name', 'Company', 'A–Z', 'company-head'],
+  ['area', 'Field and place', 'by field', ''],
+  ['date', 'Latest round', 'newest first', 'round-head'],
+  ['intern', 'Internship', 'highest first', 'figure-head'],
+  ['potential', 'Potential', 'highest first', 'figure-head'],
+  ['conf', 'Confidence', 'highest first', 'figure-head'],
+];
+
+function renderListHead(sort) {
+  const heads = SORT_HEADS.map(([key, label, direction, className]) => {
+    const on = sort === key;
+    return `<button class="sort-head ${className}" type="button" data-sort-key="${key}" aria-pressed="${on}" title="Sort by ${label.toLowerCase()}, ${direction}">`
+      + `<span>${label}</span><span class="sort-arrow" aria-hidden="true">${on ? (key === 'name' || key === 'area' ? '↑' : '↓') : '↕'}</span>`
+      + `<span class="visually-hidden">, sort ${direction}</span></button>`;
+  }).join('');
+  return `<div class="list-head" role="group" aria-label="Sort the list">${heads}<span></span></div>`;
+}
 
 // Consecutive companies with the same label, e.g. a region when sorted by location.
 function groupRuns(list, groupLabel) {
@@ -105,18 +121,19 @@ function groupRuns(list, groupLabel) {
   return groups;
 }
 
+// An empty lane: a gel with nothing on it.
+export const EMPTY_GEL = `<svg class="empty-gel" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+      <rect x="0.5" y="0.5" width="119" height="79" rx="2" class="empty-gel-plate"/>
+      <rect x="14" y="8" width="20" height="5" class="empty-gel-well"/><rect x="50" y="8" width="20" height="5" class="empty-gel-well is-chosen"/><rect x="86" y="8" width="20" height="5" class="empty-gel-well"/>
+      <path d="M14 28h20M14 44h20M14 58h20M86 24h20M86 40h20M86 64h20" class="empty-gel-band"/>
+      <path d="M60 22v44" class="empty-gel-lane"/>
+    </svg>`;
+
 export function renderEmptyState(total) {
   return `<div class="empty-state">
-    <svg class="empty-cell" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
-      <circle class="empty-cell-halo" cx="80" cy="60" r="44"/>
-      <circle class="empty-cell-membrane" cx="80" cy="60" r="30"/>
-      <circle class="empty-cell-nucleus" cx="73" cy="55" r="10"/>
-      <circle class="empty-cell-dot" cx="93" cy="70" r="3.5"/>
-      <circle class="empty-cell-dot faint" cx="26" cy="24" r="2.5"/>
-      <circle class="empty-cell-dot faint" cx="138" cy="96" r="2"/>
-    </svg>
-    <h3>A lonely cell: no companies match</h3>
-    <p>Try a shorter search, or clear the filters to see all ${total}.</p>
+    ${EMPTY_GEL}
+    <h3>Nothing ran in this lane</h3>
+    <p>No company matches all of these filters. Try a shorter search, or clear the filters to see all ${total}.</p>
     <button class="button primary" type="button" data-clear-filters>${icon('funnel-x')}Clear filters</button>
   </div>`;
 }
@@ -124,9 +141,9 @@ export function renderEmptyState(total) {
 // With groupLabel, the list is split under headings (it must already be sorted by that label).
 // The list, or its first `count` rows when it is drawn in pieces (renderListSlice
 // adds the rest).
-export function renderCompanyList(list, shortlist, { groupLabel, total, tracker } = {}, count = list.length) {
+export function renderCompanyList(list, shortlist, { groupLabel, total, tracker, sort } = {}, count = list.length) {
   if (!list.length) return renderEmptyState(total);
-  return LIST_HEAD + renderListSlice(list, shortlist, { groupLabel, tracker }, 0, count).html;
+  return renderListHead(sort) + renderListSlice(list, shortlist, { groupLabel, tracker }, 0, count).html;
 }
 
 // Rows from..to of the same list, for drawing a long list in pieces (the first

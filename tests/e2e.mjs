@@ -28,6 +28,12 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
+// "More filters" holds the filters past the first four (Hick's law): open it first.
+async function openMoreFilters(page) {
+  if (await page.getAttribute('#more-filters', 'aria-expanded') !== 'true') await page.click('#more-filters');
+}
+
+
 const root = fileURLToPath(new URL('..', import.meta.url));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml' };
 
@@ -115,6 +121,7 @@ async function run(width, scheme) {
 
   // Shared filtered URL.
   await page.goto(base, { waitUntil: 'networkidle' });
+  await openMoreFilters(page);
   await page.selectOption('#filter-origin', 'cambridge');
   await page.click('[data-quick=spinout]');
   await page.selectOption('#sort', 'intern');
@@ -149,13 +156,14 @@ async function run(width, scheme) {
 
   // "Has website" and "Has careers page", and the website icon in each row.
   await page.goto(base, { waitUntil: 'networkidle' });
+  await openMoreFilters(page);
   await page.click('[data-quick=website]');
   await page.waitForFunction(() => location.hash.includes('website=1'));
   const siteRows = await page.$$eval('.company-row', all => all.map(row => row.querySelector('.row-website')?.getAttribute('href') || ''));
   const siteCount = Number(await page.textContent('[data-quick=website] .chip-count'));
   const iconOnTop = await page.evaluate(() => {
     const link = document.querySelector('.company-row .row-website');
-    link.scrollIntoView({ block: 'center' });
+    link.scrollIntoView({ block: 'center', behavior: 'instant' });
     const box = link.getBoundingClientRect();
     return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
   });
@@ -163,6 +171,7 @@ async function run(width, scheme) {
   await page.waitForFunction(() => location.hash.includes('careers=1'));
   const bothRows = await rows();
   await page.reload({ waitUntil: 'networkidle' });
+  await openMoreFilters(page);
   const kept = await page.getAttribute('[data-quick=website]', 'aria-pressed') === 'true'
     && await page.getAttribute('[data-quick=careers]', 'aria-pressed') === 'true' && (await rows()) === bothRows;
   check(`${tag}: "Has website" and "Has careers page" filter the list`, siteRows.length > 0 && siteRows.length === siteCount

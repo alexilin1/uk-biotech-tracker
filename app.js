@@ -43,7 +43,7 @@ import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
 import { setupNav } from './nav.js';
 import { foldText, matchesQuery } from './forgiving.js';
-import { setupMotion, celebrateStar, spotlight } from './motion.js';
+import { setupMotion, celebrateStar, spotlight, flip, dimOthers } from './motion.js';
 
 /* ---------- Data ---------- */
 
@@ -107,6 +107,8 @@ function applyFiltersFromHash(query) {
     input.value = allowed ? value : '';
   }
   for (const button of quickButtons()) button.setAttribute('aria-pressed', params.get(button.dataset.quick) === '1');
+  // A shared link with filters under "More filters" opens that panel, so they can be seen.
+  if (hiddenFilterCount() && matchMedia('(min-width: 720px)').matches) setMoreFilters(true);
 }
 
 /* ---------- Views ---------- */
@@ -130,7 +132,8 @@ function renderList() {
   byId('investor-chip').innerHTML = investor
     ? `<button class="quick-chip" type="button" aria-pressed="true" data-clear-investor title="Remove this filter">Backed by ${escapeHtml(investorsByKey.get(investor)?.name || investor)}${icon('x')}</button>`
     : '';
-  const options = { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker };
+  const options = { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker, sort };
+  showActiveFilters();
   // The first time, draw what fits the first screens at once and the rest in
   // short tasks after, so the page responds while 370 rows are built. Later
   // redraws (filters, stars) draw everything at once, so focus stays put.
@@ -163,34 +166,10 @@ function drawMoreRows(list, options, from, generation) {
 
 /* ---------- List motion ---------- */
 
-// Bars fill from zero the first time their row scrolls into view.
-const barObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('is-seen');
-    barObserver.unobserve(entry.target);
-  }
-}, { rootMargin: '0px 0px -40px 0px' }) : null;
-
-// `skip`: rows already watched (when more rows were added to the list).
+// Rows are marked as drawn. Bars are drawn full at once: scrolling a long
+// table shouldn't set things moving. (`skip`: rows already marked.)
 function watchBars(container, skip = 0) {
-  const rows = [...container.querySelectorAll('.company-row')].slice(skip);
-  if (!barObserver || reducedMotion()) {
-    rows.forEach(row => row.classList.add('is-seen'));
-    return;
-  }
-  if (!skip) barObserver.disconnect();
-  rows.forEach(row => barObserver.observe(row));
-}
-
-// After a filter change the first rows fade and slide in, one after another. Only
-// the first 20, so the list stays instant with hundreds of companies.
-function staggerRows() {
-  if (reducedMotion()) return;
-  [...byId('company-list').querySelectorAll('.company-row')].slice(0, 20).forEach((row, index) => {
-    row.style.setProperty('--stagger', index);
-    row.classList.add('is-arriving');
-  });
+  [...container.querySelectorAll('.company-row')].slice(skip).forEach(row => row.classList.add('is-seen'));
 }
 
 /* ---------- Field chips (they set the hidden field menu) ---------- */
@@ -220,8 +199,6 @@ byId('field-chips').addEventListener('click', event => {
   onFilterChange();
 });
 
-// The filter bar sticks under the header on wide screens; the list's column labels
-// stick under it, so they need its height. "is-stuck" adds the frosted background.
 // "Back to top" appears once the page has scrolled well down.
 function watchBackToTop() {
   const button = byId('back-to-top');
@@ -240,21 +217,6 @@ function watchBackToTop() {
     scrollTo({ top: 0 });
     document.querySelector('[data-view]:not([hidden]) h1')?.focus({ preventScroll: true });
   });
-}
-
-function watchFilterBar() {
-  const bar = byId('filter-bar');
-  const sentinel = document.createElement('div');
-  sentinel.className = 'filter-bar-sentinel';
-  bar.before(sentinel);
-  new ResizeObserver(() => {
-    document.documentElement.style.setProperty('--filter-bar-height', `${bar.offsetHeight}px`);
-  }).observe(bar);
-  new IntersectionObserver(([entry]) => {
-    bar.classList.toggle('is-stuck', !entry.isIntersecting);
-    // The root reaches far below the screen, so the sentinel only leaves it by
-    // passing up under the header, however far one scroll jumps.
-  }, { rootMargin: `-${parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height'), 10) + 1}px 0px 100000px 0px` }).observe(sentinel);
 }
 
 // The hero, its gel and "Just funded" don't change with filters: drawn once,
@@ -491,8 +453,8 @@ function focusHeading(view) {
   document.querySelector(`[data-view="${view}"] h1`)?.focus({ preventScroll: true });
 }
 
-// Between the list and a company page, the company's monogram and name glide
-// from one to the other (View Transitions). Elsewhere, or without support or
+// Between the list and a company page, the company's specimen label and name
+// glide from one to the other (View Transitions). Elsewhere, or without support or
 // with reduced motion, pages simply fade in.
 function morphTargets(fromView, toView, slug) {
   if (!slug || !document.startViewTransition || reducedMotion()) return null;
@@ -502,11 +464,11 @@ function morphTargets(fromView, toView, slug) {
   if (!row) return null;
   const rect = row.getBoundingClientRect();
   if (fromView === 'list' && (rect.bottom < 0 || rect.top > innerHeight)) return null;
-  return { mark: row.querySelector('.monogram'), name: link };
+  return { mark: row.querySelector('.specimen'), name: link };
 }
 
 function setMorphNames(targets, on) {
-  targets.mark.style.viewTransitionName = on ? 'company-mark' : '';
+  if (targets.mark) targets.mark.style.viewTransitionName = on ? 'company-mark' : '';
   targets.name.style.viewTransitionName = on ? 'company-name' : '';
 }
 
@@ -853,6 +815,102 @@ document.addEventListener('click', event => {
 // while you type; a chip or menu change (rarer) lets them arrive one by one.
 let listTyping = false;
 
+/* ---------- More filters and the results panel ---------- */
+
+const HIDDEN_FILTER_IDS = ['filter-field', 'filter-location', 'filter-origin', 'filter-stage'];
+
+// How many filters are on under "More filters" (shown on its button).
+function hiddenFilterCount() {
+  const quick = activeQuickFilters().filter(key => !VISIBLE_QUICK.includes(key)).length;
+  return HIDDEN_FILTER_IDS.filter(id => byId(id).value).length + quick;
+}
+
+function setMoreFilters(open) {
+  byId('more-filters-panel').hidden = !open;
+  byId('more-filters').setAttribute('aria-expanded', String(open));
+}
+
+byId('more-filters').addEventListener('click', () => {
+  const open = byId('more-filters').getAttribute('aria-expanded') !== 'true';
+  setMoreFilters(open);
+  if (open) byId('field-chips').querySelector('button')?.focus();
+});
+
+// Every filter that's on, as a tag you can remove; tags slide to their new
+// places when one comes or goes (pose to pose).
+function activeFilterTags() {
+  const { field, location, origin, stage, quick, shortlistOnly } = readFilters();
+  const selected = id => byId(id).selectedOptions[0]?.textContent.replace(/ \(\d+\)$/, '') || '';
+  const tags = [];
+  if (field) tags.push(['field', FIELDS[field].label, () => { byId('filter-field').value = ''; }]);
+  if (location) tags.push(['location', selected('filter-location'), () => { byId('filter-location').value = ''; }]);
+  if (origin) tags.push(['origin', selected('filter-origin'), () => { byId('filter-origin').value = ''; }]);
+  if (stage) tags.push(['stage', selected('filter-stage'), () => { byId('filter-stage').value = ''; }]);
+  for (const key of quick) tags.push([`quick-${key}`, QUICK_FILTERS[key].label, () => byId('filter-bar').querySelector(`[data-quick="${key}"]`)?.setAttribute('aria-pressed', 'false')]);
+  if (shortlistOnly) tags.push(['shortlist', 'My shortlist', () => byId('shortlist-only').setAttribute('aria-pressed', 'false')]);
+  return tags;
+}
+
+let filterTagActions = new Map();
+
+function showActiveFilters() {
+  const count = hiddenFilterCount();
+  byId('more-filters-count').textContent = count || '';
+  const box = byId('active-filters');
+  const tags = activeFilterTags();
+  filterTagActions = new Map(tags.map(([key, , clear]) => [key, clear]));
+  const old = [...box.children];
+  const key = tags.map(([k, label]) => `${k}:${label}`).join('|');
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  flip(old, () => {
+    const keep = new Map(old.map(tag => [tag.dataset.filterTag, tag]));
+    const html = tags.map(([k, label]) => keep.get(k) || Object.assign(document.createElement('div'), {
+      innerHTML: `<button class="filter-tag" type="button" data-filter-tag="${k}" aria-label="Remove filter: ${escapeHtml(label)}">${escapeHtml(label)}${icon('x')}</button>`,
+    }).firstChild);
+    box.replaceChildren(...html);
+    if (tags.length > 1) {
+      const clear = Object.assign(document.createElement('button'), { type: 'button', className: 'link-button filter-clear', textContent: 'Clear all' });
+      clear.dataset.clearFilters = '';
+      clear.dataset.filterTag = 'clear';
+      box.append(clear);
+    }
+  }, { duration: 200 });
+}
+
+byId('active-filters').addEventListener('click', event => {
+  const tag = event.target.closest('[data-filter-tag]');
+  if (!tag || tag.dataset.filterTag === 'clear') return;
+  filterTagActions.get(tag.dataset.filterTag)?.();
+  // Focus moves to the next tag, or the panel's count when it was the last.
+  const next = tag.nextElementSibling || tag.previousElementSibling;
+  onFilterChange();
+  (byId('active-filters').querySelector(`[data-filter-tag="${next?.dataset.filterTag}"]`) || byId('more-filters')).focus();
+});
+
+// Sortable column heads set the same sort as the menu.
+byId('company-list').addEventListener('click', event => {
+  const head = event.target.closest('[data-sort-key]');
+  if (!head) return;
+  byId('sort').value = head.dataset.sortKey;
+  onFilterChange();
+  byId('company-list').querySelector(`[data-sort-key="${head.dataset.sortKey}"]`)?.focus();
+});
+
+// Staging: pressing a row dims the rest while the company opens.
+byId('company-list').addEventListener('pointerdown', event => {
+  const row = event.target.closest('.company-row');
+  if (!row || event.target.closest('button, a:not(.company-open)')) return;
+  dimOthers(row);
+});
+
+// After a filter change the list crossfades (one fade for the whole list; the
+// rows themselves never move, however many there are).
+function crossfadeList() {
+  if (reducedMotion()) return;
+  byId('company-list').animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 150, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+}
+
 function onFilterChange({ typing = false } = {}) {
   const hash = filtersToHash();
   history.replaceState(null, '', hash);
@@ -860,7 +918,7 @@ function onFilterChange({ typing = false } = {}) {
   listTyping = typing;
   renderList();
   listTyping = false;
-  if (!typing) staggerRows();
+  if (!typing) crossfadeList();
 }
 
 // Typing in the search box re-renders after a short pause; the menus re-render at once.
@@ -902,7 +960,7 @@ byId('export-view').addEventListener('click', () => {
   downloadCsv(`uk-biotech-companies-${todayIso()}.csv`, companyCsvRows(list, location.origin + location.pathname));
 });
 
-byId('quick-filters').addEventListener('click', event => {
+byId('filter-bar').addEventListener('click', event => {
   const button = event.target.closest('[data-quick]');
   if (!button) return;
   button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
@@ -1020,9 +1078,12 @@ function originOptions() {
     .map(([key, label, count]) => option(key, `${label} (${count})`)).join('');
 }
 
-function quickFilterButtons() {
+// Hick's law: four quick filters in sight, the rest under "More filters".
+const VISIBLE_QUICK = ['recent', 'hiring', 'spinout', 'intern30'];
+
+function quickFilterButtons(visible) {
   const now = new Date();
-  return Object.entries(QUICK_FILTERS).map(([key, { label, test, live }]) => {
+  return Object.entries(QUICK_FILTERS).filter(([key]) => VISIBLE_QUICK.includes(key) === visible).map(([key, { label, test, live }]) => {
     const count = companies.filter(company => test(company, now)).length;
     return `<button class="quick-chip" type="button" data-quick="${key}" aria-pressed="false"${live && !count ? ' hidden' : ''}>${escapeHtml(label)}<span class="chip-count">${count}</span></button>`;
   }).join('');
@@ -1067,7 +1128,8 @@ function fillFilterOptions() {
   byId('filter-field').insertAdjacentHTML('beforeend', Object.entries(FIELDS).map(([key, { label }]) => option(key, label)).join(''));
   byId('filter-location').insertAdjacentHTML('beforeend', locationOptions());
   byId('filter-origin').insertAdjacentHTML('beforeend', originOptions());
-  byId('quick-filters').innerHTML = quickFilterButtons();
+  byId('quick-filters').innerHTML = quickFilterButtons(true);
+  byId('more-quick-filters').innerHTML = quickFilterButtons(false);
   byId('filter-stage').insertAdjacentHTML('beforeend', STAGE_ORDER.map(stage => option(stage, stageLabel(stage))).join(''));
   document.querySelectorAll('[data-company-count]').forEach(element => {
     element.textContent = companies.length;
@@ -1101,7 +1163,6 @@ showTheme();
 
 fillFilterOptions();
 renderFieldChips();
-watchFilterBar();
 watchBackToTop();
 setupProgrammes(companies);
 setupEvents(companies);

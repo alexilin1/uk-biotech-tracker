@@ -848,6 +848,7 @@ async function founderMock(browser, env, check) {
   await page.waitForSelector(`.company-row .open-badge`);
   const badges = await page.locator('.company-row .open-badge').allTextContents();
   check('mock: founders: the badge shows on the confirmed company only (expired ignored)', badges.length === 1 && /Open to interns · confirmed by the founders, Mar 2027/.test(badges[0]), badges.join(' | '));
+  await page.click('#more-filters');
   const chip = page.locator('[data-quick="open"]');
   check('mock: founders: the "Open to interns (confirmed)" chip appears with its count', await chip.isVisible() && (await chip.textContent()).includes('1'));
   await chip.click();

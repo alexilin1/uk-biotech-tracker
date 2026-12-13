@@ -136,30 +136,46 @@ try {
         <p class="crosslink">Looking for a structured programme at a big company? <a href="#/programmes">Internships &amp; placements<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></p>
 
         <div class="filter-bar" id="filter-bar">
-          <div class="field-chips" id="field-chips" role="group" aria-label="Field"></div>
-          <!-- The field menu stays as the filter's value (the chips set it); hidden from view. -->
-          <select id="filter-field" aria-label="Field" hidden><option value="">All fields</option></select>
-          <div class="toolbar" aria-label="Filter and sort companies" role="group">
-            <select class="input" id="filter-location" aria-label="Location"><option value="">All locations</option></select>
-            <select class="input" id="filter-origin" aria-label="University or institute"><option value="">All universities</option></select>
-            <select class="input" id="filter-stage" aria-label="Stage"><option value="">All stages</option></select>
-            <input type="hidden" id="filter-investor">
-            <select class="input" id="sort" aria-label="Sort by">
-              <option value="date">Newest funding</option>
-              <option value="intern">Internship chance</option>
-              <option value="open">Open to interns first</option>
-              <option value="potential">Potential</option>
-              <option value="conf">Confidence</option>
-              <option value="team">Team size</option>
-              <option value="name">Name, A–Z</option>
-              <option value="city">Location, by region</option>
-              <option value="area">Field</option>
-            </select>
+          <div class="filter-row">
+            <div class="quick-filters" role="group" aria-label="Quick filters"><span class="quick-filters-chips" id="quick-filters"></span><span id="investor-chip"></span></div>
+            <button class="toggle more-filters-button" id="more-filters" type="button" aria-expanded="false" aria-controls="more-filters-panel"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>More filters <span class="toggle-count" id="more-filters-count"></span></button>
+            <label class="sort-control"><span class="label">Sort</span>
+              <select class="input" id="sort">
+                <option value="date">Newest funding</option>
+                <option value="intern">Internship chance</option>
+                <option value="open">Open to interns first</option>
+                <option value="potential">Potential</option>
+                <option value="conf">Confidence</option>
+                <option value="team">Team size</option>
+                <option value="name">Name, A–Z</option>
+                <option value="city">Location, by region</option>
+                <option value="area">Field</option>
+              </select>
+            </label>
+          </div>
+          <div class="more-filters-panel" id="more-filters-panel" hidden>
+            <div class="more-filters-group">
+              <p class="label" id="field-chips-label">Field</p>
+              <div class="field-chips" id="field-chips" role="group" aria-labelledby="field-chips-label"></div>
+              <!-- The field menu stays as the filter's value (the chips and the gel set it); hidden from view. -->
+              <select id="filter-field" aria-label="Field" hidden><option value="">All fields</option></select>
+            </div>
+            <div class="toolbar" role="group" aria-label="Place, origin and stage">
+              <label><span class="label">Location</span><select class="input" id="filter-location"><option value="">All locations</option></select></label>
+              <label><span class="label">University or institute</span><select class="input" id="filter-origin"><option value="">All universities</option></select></label>
+              <label><span class="label">Stage</span><select class="input" id="filter-stage"><option value="">All stages</option></select></label>
+              <input type="hidden" id="filter-investor">
+            </div>
+            <div class="more-filters-group">
+              <p class="label" id="more-quick-label">Also</p>
+              <div class="quick-filters" role="group" aria-labelledby="more-quick-label" id="more-quick-filters"></div>
+            </div>
           </div>
         </div>
 
-        <div class="toolbar-secondary">
-          <div class="quick-filters" role="group" aria-label="Quick filters"><span class="quick-filters-chips" id="quick-filters"></span><span id="investor-chip"></span></div>
+        <div class="results-panel">
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <div class="active-filters" id="active-filters" aria-label="Filters on"></div>
           <div class="toolbar-end">
             <button class="toggle" id="export-view" type="button" title="Download the companies shown as a CSV file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><span>Export view</span></button>
             <button class="toggle" id="shortlist-only" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>Shortlist <span class="toggle-count" id="shortlist-count" data-shortlist-count>0</span></button>
@@ -169,8 +185,6 @@ try {
             </div>
           </div>
         </div>
-
-        <p class="result-count" id="result-count" aria-live="polite"></p>
 
         <div class="company-list" id="company-list">
           <ol class="skeleton-rows" aria-hidden="true"><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li><li class="skeleton-row"><span class="skeleton monogram-shape"></span><span class="skeleton line long"></span><span class="skeleton line"></span><span class="skeleton line short"></span></li></ol>
