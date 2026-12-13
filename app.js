@@ -133,22 +133,28 @@ function renderList() {
     : '';
   const options = { groupLabel: GROUP_LABELS[sort], total: companies.length, tracker, sort };
   showActiveFilters();
-  // The first time, draw what fits the first screens at once and the rest in
-  // short tasks after, so the page responds while 370 rows are built. Later
-  // redraws (filters, stars) draw everything at once, so focus stays put.
-  const first = listDrawn ? list.length : FIRST_ROWS;
-  listDrawn = true;
+  // Draw what fits the first screen at once and the rest in short tasks after,
+  // so a tap on a filter answers within a frame or two (Doherty; INP) while up
+  // to 370 rows are built. Only when focus is on a row (a star pressed in the
+  // list) is everything drawn at once, so focus can stay put.
+  const container = byId('company-list');
+  const focusOnRow = Boolean(document.activeElement?.closest?.('#company-list .company-row'));
+  const first = focusOnRow ? list.length : FIRST_ROWS;
   const generation = ++listGeneration;
-  byId('company-list').innerHTML = renderCompanyList(list, shortlist, options, first);
+  container.innerHTML = renderCompanyList(list, shortlist, options, first);
   showFieldChips();
   showGel(!listTyping);
-  watchBars(byId('company-list'));
-  if (first < list.length) setTimeout(() => drawMoreRows(list, options, first, generation), 0);
+  watchBars(container);
+  if (first < list.length) {
+    container.setAttribute('aria-busy', 'true');
+    setTimeout(() => drawMoreRows(list, options, first, generation), 0);
+  } else {
+    container.removeAttribute('aria-busy');
+  }
 }
 
 const FIRST_ROWS = 12; // the list sits below the hero, so a dozen rows cover the first screen
 const MORE_ROWS = 25; // small enough that each piece stays well under 50ms on a slow phone
-let listDrawn = false;
 let listGeneration = 0;
 
 function drawMoreRows(list, options, from, generation) {
@@ -161,6 +167,7 @@ function drawMoreRows(list, options, from, generation) {
   if (html) container.insertAdjacentHTML('beforeend', html);
   watchBars(container, before);
   if (from + MORE_ROWS < list.length) setTimeout(() => drawMoreRows(list, options, from + MORE_ROWS, generation), 0);
+  else container.removeAttribute('aria-busy');
 }
 
 /* ---------- List motion ---------- */

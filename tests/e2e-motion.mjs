@@ -55,7 +55,10 @@ async function newPage(browser, width, scheme, { reducedMotion = 'no-preference'
 }
 
 const fitsScreen = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-const rowCount = page => page.locator('#company-list .company-row').count();
+const rowCount = async page => {
+  await page.waitForFunction(() => !document.querySelector('#company-list[aria-busy="true"]'));
+  return page.locator('#company-list .company-row').count();
+};
 
 // The size of the area that answers a tap, probed from the element's centre outwards.
 const hitSize = (page, selector) => page.evaluate(sel => {
