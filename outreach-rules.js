@@ -176,7 +176,7 @@ export const VARIANTS = {
   bigco: {
     label: 'Big company (after applying)',
     hint: 'Only after you’ve applied through the official route: one specific question for the named recruiter.',
-    subjects: ['question about {programme}', '{programme}: quick question', 'my {programme} application'],
+    subjects: ['question about {programme}', '{programme}: quick question', 'my application: {programme}'],
     subjectStyles: ['question', 'question', 'application'],
     question: '',
     checks: ['applied', 'ownQuestion', 'question', 'length', 'placeholders', 'banned', 'noAttachment', 'name', 'subject'],

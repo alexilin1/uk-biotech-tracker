@@ -212,6 +212,30 @@ function proofSentence(proof, link) {
 export const offerWork = (offer, field) => (OFFERS[offer] ? OFFERS[offer].work[field] || OFFERS[offer].work.other : '');
 export const timingText = key => (TIMINGS.find(timing => timing.key === key) || TIMINGS[0]).text;
 
+// A programme's name as the body reads it: "Year in industry placement | Translational
+// Medicine" becomes "Year in industry placement (Translational Medicine)".
+export const programmeBodyName = name => {
+  const [main, ...rest] = (name || '').split(/\s+\|\s+/);
+  return rest.length ? `${main} (${rest.join(', ')})` : main;
+};
+
+// A programme's name short enough for a 2–6 word subject: the part before " | ",
+// without brackets or the year. If that is still over 4 words, the company and
+// what it is ("Immunocore placement", "Pfizer internship").
+const PROGRAMME_NOUNS = [[/year[\s-]in[\s-]industry/i, 'Year in Industry'], [/summer school/i, 'summer school'], [/placement|sandwich/i, 'placement'], [/intern/i, 'internship'], [/open day/i, 'open day'], [/programme|program|scheme/i, 'programme']];
+export function programmeShortName(name, company = '') {
+  const main = (name || '').split(/\s+\|\s+/)[0]
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[,\s]*\b20\d\d(\s*[–/-]\s*\d{2,4})?\b/g, ' ')
+    .replace(/[\s,:–-]+$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (wordCount(main) <= 4) return main;
+  const noun = (PROGRAMME_NOUNS.find(([pattern]) => pattern.test(name)) || [null, 'programme'])[1];
+  const named = `${company} ${noun}`.trim();
+  return wordCount(named) <= 4 ? named : noun;
+}
+
 // The subject options for a variant (always the variant's own list, filled in).
 export function subjectOptions(variantKey, values) {
   const variant = VARIANTS[variantKey] || VARIANTS[DEFAULT_VARIANT];
@@ -238,7 +262,7 @@ export function buildEmail({ variant: variantKey = DEFAULT_VARIANT, target, reci
   const courseShort = (sender.course || 'biotech').split(/\s+/).slice(0, 2).join(' ');
   const values = {
     company, courseShort: courseShort.toLowerCase(), tech: techPhrase(target),
-    programme: inputs.programme || target.programme || 'the programme',
+    programme: programmeShortName(inputs.programme || target.programme, company) || 'the programme',
     event: inputs.event || 'the event', original: inputs.original || 'your email',
   };
 
@@ -248,8 +272,11 @@ export function buildEmail({ variant: variantKey = DEFAULT_VARIANT, target, reci
     paragraphs = [opener, `${intro}, and I've followed the research from ${group} that ${company} grew out of. ${proof}`, offer, VARIANTS.spinout.question];
   } else if (variant === 'bigco') {
     const applied = inputs.appliedOn ? ` on ${inputs.appliedOn}` : ' [when you applied]';
-    const question = sentence(inputs.question).replace(/\.$/, '?') || '[one specific question about the programme?]';
-    paragraphs = [`I applied for the ${values.programme}${applied} and have one quick question: ${question}`, `${intro}. ${proof}`, 'Thank you for your time.'];
+    // After a colon the question keeps the student's own first letter.
+    const asked = (inputs.question || '').trim().replace(/\s+/g, ' ').replace(/[.?!\s]+$/, '');
+    const question = asked ? `${asked}?` : '[one specific question about the programme?]';
+    const programme = programmeBodyName(inputs.programme || target.programme) || 'programme';
+    paragraphs = [`I applied for the ${programme}${applied} and have one quick question: ${question}`, `${intro}. ${proof}`, 'Thank you for your time.'];
   } else if (variant === 'advice') {
     const area = (inputs.area || '').trim() || target.areaLabel || 'biotech';
     paragraphs = [opener, `${intro}, and I'm working out how to get into ${area}. I'm not asking for a job, just advice from someone who has done it.`, VARIANTS.advice.question];

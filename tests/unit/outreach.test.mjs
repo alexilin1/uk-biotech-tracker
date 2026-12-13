@@ -8,6 +8,7 @@ import { PROGRAMMES } from '../../programmes.js';
 import {
   parseLeaders, recommendedIndex, splitName, techPhrase, buildEmail, checkEmail, wordCount, lengthBand,
   composeLinks, linkedinFits, greetingName, nameMatches, senderDefaults, introPhrase, subjectOptions,
+  programmeShortName, programmeBodyName,
 } from '../../outreach.js';
 import { VARIANTS, LINKEDIN_NOTE_MAX } from '../../outreach-rules.js';
 
@@ -178,7 +179,7 @@ test('each variant has its own template and checks', () => {
 
   const programme = PROGRAMMES[0];
   const bigco = buildEmail({ variant: 'bigco', target: { name: programme.company, programme: programme.programmeName, field: 'other' }, recipient: { name: 'Priya Shah' }, sender: SENDER, inputs: { appliedOn: '2 Dec 2026', question: 'does the placement include time in the bioassay team' } });
-  assert.match(bigco.body, /^Hi Priya,\n\nI applied for the .+ on 2 Dec 2026 and have one quick question: Does the placement include time in the bioassay team\?/);
+  assert.match(bigco.body, /^Hi Priya,\n\nI applied for the .+ on 2 Dec 2026 and have one quick question: does the placement include time in the bioassay team\?/);
   assert.equal((bigco.body.match(/\?/g) || []).length, 1);
 
   const advice = buildEmail({ variant: 'advice', target, sender: SENDER, inputs: { noticed: 'a b c d e f g', area: 'gene therapy' } });
@@ -206,5 +207,21 @@ test('every subject option, for every company and variant, passes the subject ru
         assert.ok(result.pass, `${item.slug}: “${subject}” ${result.tip}`);
       }
     }
+  }
+});
+
+test('big company: every programme in our data gets three 2–6 word subjects and a readable name', () => {
+  assert.equal(programmeShortName('Year in industry placement | Infectious Diseases, Research', 'Immunocore'), 'Year in industry placement');
+  assert.equal(programmeShortName('Industrial Placement Programme 2027/28'), 'Industrial Placement Programme');
+  assert.equal(programmeShortName('Programming, Statistics & Data Science (Multiple Roles) Industrial Placement, 2027', 'GSK'), 'GSK placement');
+  assert.equal(programmeShortName('University Intern - Real World Evidence (RWE)', 'Boehringer Ingelheim'), 'Boehringer Ingelheim internship');
+  assert.equal(programmeBodyName('Year in industry placement | Infectious Diseases, Research'), 'Year in industry placement (Infectious Diseases, Research)');
+  for (const programme of PROGRAMMES) {
+    const email = buildEmail({ variant: 'bigco', target: { name: programme.company, programme: programme.programmeName, field: 'other' }, sender: SENDER, inputs: { appliedOn: '2 Dec 2026', question: 'is the placement paid' } });
+    for (const subject of email.subjects) {
+      const result = check('subject', { variant: 'bigco', subject, body: email.body, inputs: {} });
+      assert.ok(result.pass, `${programme.id}: “${subject}” ${result.tip || ''}`);
+    }
+    assert.doesNotMatch(email.body, / \| /, programme.id);
   }
 });

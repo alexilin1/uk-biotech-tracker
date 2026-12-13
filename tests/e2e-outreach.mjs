@@ -140,7 +140,7 @@ async function builder(browser, width, scheme) {
   await page.fill('#builder-applied', '2026-12-02');
   await page.fill('#builder-question', 'does the summer programme include any time with the clinical team');
   const bigco = await page.inputValue('#email-draft');
-  check(`${tag}: big company: applied first, one specific question`, /I applied for the Summer Research Programme on 2 Dec 2026 and have one quick question: Does the summer programme include any time with the clinical team\?/.test(bigco));
+  check(`${tag}: big company: applied first, one specific question`, /I applied for the Summer Research Programme on 2 Dec 2026 and have one quick question: does the summer programme include any time with the clinical team\?/.test(bigco));
   await page.click('label.choice-chip:has(input[name="builder-variant"][value="reply"])');
   check(`${tag}: reply-to-reply keeps the thread with “Re:”`, (await page.inputValue('#builder-subject')).startsWith('Re: '));
   check(`${tag}: the reply may mention the CV`, /I've attached my CV/.test(await page.inputValue('#email-draft')) && !(await failing(page)).join(' ').includes('attachment'));
