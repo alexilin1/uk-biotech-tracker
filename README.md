@@ -67,7 +67,7 @@ Company data comes from public funding announcements, university and incubator p
   - "Suggest a startup", which opens a pre-filled GitHub issue.
 - Light and dark mode, following the device until the switch in the header is used.
 
-Everything you add (shortlist, tracker, email details, theme, row density) stays in your browser's localStorage. Signing in is optional: it syncs your lists between devices. Visits are counted with Vercel Web Analytics, which uses no cookies. What the optional backend stores is on the Privacy page (`#/privacy`).
+Everything you add (shortlist, tracker, email details, theme, row density) stays in your browser's localStorage. Signing in is optional: it syncs your lists between devices. The site has no analytics and no tracking cookies. What the optional backend stores is on the Privacy page (`#/privacy`).
 
 ## Architecture
 
@@ -269,4 +269,4 @@ E2E_BASE=http://localhost:8000/ node tests/e2e.mjs
 
 ## Deploy
 
-Import the repo on Vercel with Framework Preset "Other" and no build command. To count visits, turn on Web Analytics in the Vercel project's Analytics tab; the script tag is already in `index.html`.
+Import the repo on Vercel with Framework Preset "Other" and no build command.

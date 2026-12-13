@@ -41,10 +41,6 @@ export function createServer({ apiDir = join(root, 'api') } = {}) {
   return http.createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     const path = decodeURIComponent(url.pathname);
-    if (path === '/_vercel/insights/script.js') {
-      response.writeHead(200, { 'content-type': 'text/javascript' }).end('');
-      return;
-    }
     const api = API_NAMES.exec(path);
     if (api) {
       const file = join(apiDir, `${api[1]}.js`);

@@ -69,8 +69,6 @@ const browser = await chromium.launch();
 async function run(width, scheme) {
   const tag = `${width} ${scheme}`;
   const context = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, colorScheme: scheme, acceptDownloads: true });
-  // Vercel serves the analytics script; other servers don't have it.
-  await context.route('**/_vercel/insights/script.js', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
   const page = await context.newPage();
   const errors = [];
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
@@ -258,7 +256,6 @@ async function programmeChecks(context, page, tag, width, scheme) {
   const shared = page.url();
   const ids = await page.$$eval('.programme-row', rows => rows.map(row => row.dataset.programmeRow));
   const freshContext = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme });
-  await freshContext.route('**/_vercel/insights/script.js', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
   const fresh = await freshContext.newPage();
   await fresh.clock.setFixedTime(FIXED_DAY);
   await fresh.goto(shared, { waitUntil: 'networkidle' });
