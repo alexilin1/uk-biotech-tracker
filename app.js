@@ -1200,7 +1200,9 @@ showDensity(loadDensity());
 byId('hero-count').textContent = companies.length;
 byId('hero-raised').textContent = `£${Math.round(raisedIn2026() / 1e6)}M`;
 byId('hero-cities').textContent = cityCount();
-setupArt();
+// The drawings wait until the page has painted: they're decoration, and their
+// SVG paths shouldn't hold up the text (Largest Contentful Paint).
+(window.requestIdleCallback || (fn => setTimeout(fn, 200)))(() => setupArt(), { timeout: 1500 });
 window.addEventListener('hashchange', route);
 route();
 setupNav();

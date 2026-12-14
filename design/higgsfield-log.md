@@ -40,3 +40,26 @@ model added text it was told not to). It is cut away when slicing.
 
 Generation stopped here. Total spent: 5 credits; 5 left. No logo was generated:
 FLUX makes raster images only, so the current SVG logo is kept.
+
+## Result
+
+| Credit | Sheet | Used for |
+|---|---|---|
+| 1 | section plates | Pl. 1 tube rack (home, All companies; share image), Pl. 2 notebook and calendar (Placements), Pl. 3 microscope (Events), Pl. 4 seedling (home, Just funded; For you) |
+| 1 | field specimens 4×2 | nothing: wrong subjects, only 4 drawings |
+| 1 | specimens A | Therapeutics, Industrial & agri bio, Diagnostics, AI & software |
+| 1 | specimens B | Gene & cell therapy, Research tools, Other, Microbiome |
+| 1 | states | empty dish (empty lists and searches), spilled flask (404s), covered microscope (backend unavailable), flask with burst (Offer in My list) |
+
+Spent 5 of 10 credits (balance 5). All 16 drawings from the four good sheets are
+used; nothing was left out for not matching. Traced SVGs: 299 KB on disk,
+85 KB gzipped.
+
+Skipped: the logo (FLUX can't make SVG, so the current mark and favicon stay);
+the envelope and calendar subjects from the brief (not needed for any page); a
+re-roll (no good sheet broke the style).
+
+Checks after placing them: Lighthouse mobile 90+ in all four categories on
+home, Placements, Events, For you, a company page, By field and a 404 (CLS 0
+everywhere); axe 0 violations on 22 pages × light/dark × 1440/390; no console
+errors; npm test, e2e-motion and e2e-outreach all pass.
