@@ -235,6 +235,10 @@ Options:
 
 To include the Companies House check, add your key as a repository secret named `COMPANIES_HOUSE_API_KEY` (Settings → Secrets and variables → Actions). The key is only read from that secret; it is never in the code.
 
+## The daily update
+
+A scheduled Claude session (a Claude Code scheduled task on the owner's account, not a GitHub Action) runs every day at 05:13 UK time. It re-checks the oldest events, placements and companies against their official pages, looks for new ones, runs the data check and the tests, and pushes the changes to `main` with a log entry in `research/daily-updates.md`. Its instructions are `agents/daily-update.md`: edit that file to change what it does. It never invents data: every change needs a public source, and anything uncertain goes under "Needs a human" in the log. If its checks fail, it pushes to a `daily-update/YYYY-MM-DD` branch instead of `main`.
+
 ## Tests
 
 ```bash
