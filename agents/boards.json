@@ -1,0 +1,4111 @@
+{
+ "generated": "2026-12-15T00:42:17.801Z",
+ "boards": [
+  {
+   "slug": "helical",
+   "name": "Helical",
+   "ats": "workable",
+   "token": "helical",
+   "foundOn": "https://apply.workable.com/helical/"
+  },
+  {
+   "slug": "ignota-labs",
+   "name": "Ignota Labs",
+   "ats": "workable",
+   "token": "ignota-labs",
+   "foundOn": "https://apply.workable.com/ignota-labs/"
+  },
+  {
+   "slug": "phase-biolabs",
+   "name": "Phase Biolabs",
+   "ats": "ashby",
+   "token": "phasebiolabs",
+   "foundOn": "https://phasebiolabs.com/career"
+  },
+  {
+   "slug": "relation-therapeutics",
+   "name": "Relation Therapeutics",
+   "ats": "ashby",
+   "token": "relationrx",
+   "foundOn": "https://www.relationrx.com/careers"
+  }
+ ],
+ "none": [
+  {
+   "slug": "17cicada",
+   "name": "17Cicada",
+   "kind": "startup",
+   "checked": [
+    "https://www.17cicada.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "4d-medicine",
+   "name": "4D Medicine",
+   "kind": "startup",
+   "checked": [
+    "https://4dmedicine.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "52north",
+   "name": "52North",
+   "kind": "startup",
+   "checked": [
+    "https://52north.health/careers",
+    "https://52north.health/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "accession-therapeutics",
+   "name": "Accession Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.accessiontherapeutics.com/careers",
+    "https://www.accessiontherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "acionna-therapeutics",
+   "name": "Acionna Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "adendra-therapeutics",
+   "name": "Adendra Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://adendratx.com/"
+   ],
+   "reason": "robots.txt disallows the careers page",
+   "careersHub": ""
+  },
+  {
+   "slug": "afbi",
+   "name": "Agri-Food and Biosciences Institute (AFBI)",
+   "kind": "programme",
+   "checked": [
+    "https://www.afbini.gov.uk/careers-afbi",
+    "https://www.afbini.gov.uk/page/work-experience-placements-afbi",
+    "https://www.afbini.gov.uk/page/careers-afbi"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.afbini.gov.uk/careers-afbi"
+  },
+  {
+   "slug": "agilent",
+   "name": "Agilent",
+   "kind": "programme",
+   "checked": [
+    "https://careers.agilent.com/graduates-students/",
+    "https://agilent.wd5.myworkdayjobs.com/Agilent_Student_Careers",
+    "https://careers.agilent.com/",
+    "https://careers.agilent.com/media/43147/degreematrix.pdf"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://careers.agilent.com/graduates-students/"
+  },
+  {
+   "slug": "alceus-biosciences",
+   "name": "Alceus Biosciences",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "alchemab-therapeutics",
+   "name": "Alchemab Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.alchemab.com/careers/",
+    "https://www.alchemab.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "alive-labs",
+   "name": "Alive Labs",
+   "kind": "startup",
+   "checked": [
+    "https://www.alivelabs.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "almac",
+   "name": "Almac Group",
+   "kind": "programme",
+   "checked": [
+    "https://www.almacgroup.com/careers/almac-pathways/industrial-placements-at-almac",
+    "https://www.almacgroup.com/careers/search",
+    "https://www.almacgroup.com/careers/talent-network"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.almacgroup.com/careers/almac-pathways/industrial-placements-at-almac"
+  },
+  {
+   "slug": "alphavectors-biotech",
+   "name": "AlphaVectors Biotech",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "altx-therapeutics",
+   "name": "ALTx Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "alveogene",
+   "name": "AlveoGene",
+   "kind": "startup",
+   "checked": [
+    "https://alveogene.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "ambitious-bio",
+   "name": "Ambitious Bio",
+   "kind": "startup",
+   "checked": [
+    "https://ambitious.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "aminoanalytica",
+   "name": "AminoAnalytica",
+   "kind": "startup",
+   "checked": [
+    "https://www.aminoanalytica.com/careers/",
+    "https://www.aminoanalytica.com/",
+    "https://www.aminoanalytica.com/careers",
+    "https://www.aminoanalytica.com/assets/careers.css"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "amply-discovery",
+   "name": "Amply Discovery",
+   "kind": "startup",
+   "checked": [
+    "https://amplydiscovery.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "anomer-bio",
+   "name": "Anomer Bio",
+   "kind": "startup",
+   "checked": [
+    "https://anomer.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "antibody-design",
+   "name": "Antibody Design",
+   "kind": "startup",
+   "checked": [
+    "https://www.antibodydesign.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "antigenesis-biologics",
+   "name": "Antigenesis Biologics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "apeikon-therapeutics",
+   "name": "Apeikon Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.apeikon.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "apis-assay-technologies",
+   "name": "APIS Assay Technologies",
+   "kind": "startup",
+   "checked": [
+    "https://www.apisassay.com/open-positions",
+    "https://www.apisassay.com/",
+    "https://www.apisassay.com/careers"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "apobec-discovery",
+   "name": "Apobec Discovery",
+   "kind": "startup",
+   "checked": [
+    "https://apobecdiscovery.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "arcitekbio",
+   "name": "ArcitekBio",
+   "kind": "startup",
+   "checked": [
+    "https://arcitekbio.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "arden-biotechnology",
+   "name": "Arden Biotechnology",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "ascent-rna",
+   "name": "Ascent RNA",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "assuredrop",
+   "name": "AssureDrop",
+   "kind": "startup",
+   "checked": [
+    "https://www.assuredrop.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "astrazeneca",
+   "name": "AstraZeneca",
+   "kind": "programme",
+   "checked": [
+    "https://careers.astrazeneca.com/early-talent",
+    "https://careers.astrazeneca.com/r-d-uips",
+    "https://careers.astrazeneca.com/pharmaceutical-development-12-month-industrial-placement",
+    "https://careers.astrazeneca.com/early-careers-internships"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://careers.astrazeneca.com/early-talent"
+  },
+  {
+   "slug": "astronautx",
+   "name": "AstronauTx",
+   "kind": "startup",
+   "checked": [
+    "https://astronautx.bio/careers/",
+    "https://astronautx.bio/"
+   ],
+   "reason": "robots.txt disallows the careers page",
+   "careersHub": ""
+  },
+  {
+   "slug": "atelerix",
+   "name": "Atelerix",
+   "kind": "startup",
+   "checked": [
+    "https://www.atelerix.co.uk/careers/",
+    "https://www.atelerix.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "aureum-diagnostics",
+   "name": "Aureum Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://aureumdx.co.uk/careers/",
+    "https://aureumdx.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "avigen",
+   "name": "Avigen",
+   "kind": "startup",
+   "checked": [
+    "https://avigen.bio/work-with-us/",
+    "https://avigen.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "awen-oncology",
+   "name": "Awen Oncology",
+   "kind": "startup",
+   "checked": [
+    "https://www.awenoncology.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "axiom-therapeutics",
+   "name": "Axiom Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://axiom-therapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "axovia-therapeutics",
+   "name": "Axovia Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://axoviatherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "babraham-institute",
+   "name": "Babraham Institute",
+   "kind": "programme",
+   "checked": [
+    "https://www.babraham.ac.uk/work-and-study/short-term-opportunities",
+    "https://www.babraham.ac.uk/research-access-programme",
+    "https://www.babraham.ac.uk/discover-and-learn/commercialisation/licencing"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.babraham.ac.uk/work-and-study/short-term-opportunities"
+  },
+  {
+   "slug": "bactery",
+   "name": "Bactery",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "bactobio",
+   "name": "Bactobio",
+   "kind": "startup",
+   "checked": [
+    "https://www.bacto.bio/careers",
+    "https://www.bacto.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "base-rx",
+   "name": "BASE Rx",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "bayer",
+   "name": "Bayer",
+   "kind": "programme",
+   "checked": [
+    "https://www.bayer.co.uk/en-gb/careers",
+    "https://www.bayer.co.uk/en-gb/careers/year-in-industry"
+   ],
+   "reason": "careers page answered 403",
+   "careersHub": "https://www.bayer.co.uk/en-gb/careers"
+  },
+  {
+   "slug": "better-dairy",
+   "name": "Better Dairy",
+   "kind": "startup",
+   "checked": [
+    "https://betterdairy.com/careers",
+    "https://betterdairy.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "beyond-blood-diagnostics",
+   "name": "Beyond Blood Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://www.beyondblood.co/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "big-picture-bio",
+   "name": "Big Picture Bio",
+   "kind": "startup",
+   "checked": [
+    "https://bigpicturebio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biocaptiva",
+   "name": "BIOCAPTIVA",
+   "kind": "startup",
+   "checked": [
+    "https://www.biocaptiva.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biocentis",
+   "name": "Biocentis",
+   "kind": "startup",
+   "checked": [
+    "https://www.biocentis.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biocera-medical",
+   "name": "BioCera Medical",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "biocortex",
+   "name": "BioCortex",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "biofidelity",
+   "name": "Biofidelity",
+   "kind": "startup",
+   "checked": [
+    "https://biofidelity.com/careers/",
+    "https://biofidelity.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biohabit",
+   "name": "Biohabit",
+   "kind": "startup",
+   "checked": [
+    "https://biohabit.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biomara",
+   "name": "BioMara",
+   "kind": "startup",
+   "checked": [
+    "https://www.biomara.tech/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biomavericks",
+   "name": "Biomavericks",
+   "kind": "startup",
+   "checked": [
+    "https://www.biomavericks.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biomex",
+   "name": "Biomex",
+   "kind": "startup",
+   "checked": [
+    "https://www.biomexlabs.co.uk/jobs.html",
+    "https://www.biomexlabs.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "bioorbit",
+   "name": "BioOrbit",
+   "kind": "startup",
+   "checked": [
+    "https://www.bioorbit.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biotalife-healthcare",
+   "name": "BiotaLife Healthcare",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "biotech-research-park",
+   "name": "Biotech Research Park",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "biotica-chemicals",
+   "name": "Biotica Chemicals",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "biotip",
+   "name": "Biotip",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "biotix",
+   "name": "Biotix",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "biotryp-therapeutics",
+   "name": "BioTryp Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://biotryp.com/careers-no-vacancy",
+    "https://biotryp.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "biozeroc",
+   "name": "Biozeroc",
+   "kind": "startup",
+   "checked": [
+    "https://www.steadystate.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "bitrobius-genetics",
+   "name": "Bitrobius Genetics",
+   "kind": "startup",
+   "checked": [
+    "https://bitrobius.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "bloomsbury-genetic-therapies",
+   "name": "Bloomsbury Genetic Therapies",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "blue-beagle-bio",
+   "name": "Blue Beagle Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "boehringer-ingelheim",
+   "name": "Boehringer Ingelheim",
+   "kind": "programme",
+   "checked": [
+    "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers",
+    "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Supply-Chain-Unit/1444603933/",
+    "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Regulatory-Affairs-UK,-Ireland-and-Malta-Unit/1444608133/",
+    "https://jobs.boehringer-ingelheim.com/job/Bracknell-Forest-University-Intern-Real-World-Evidence-%28RWE%29-Unit/1444599833/"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://www.boehringer-ingelheim.com/careers/discover-our-career-areas/early-careers"
+  },
+  {
+   "slug": "boobybiome",
+   "name": "Boobybiome",
+   "kind": "startup",
+   "checked": [
+    "https://boobybiome.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "bright-biotech",
+   "name": "Bright Biotech",
+   "kind": "startup",
+   "checked": [
+    "https://www.brightbiotech.co.uk/careers/",
+    "https://www.brightbiotech.co.uk/",
+    "https://www.brightbiotech.co.uk/wp-content/themes/theme/assets/css/career-top2.css?ver=2.0.66"
+   ],
+   "reason": "robots.txt disallows the careers page",
+   "careersHub": ""
+  },
+  {
+   "slug": "brigid-bio",
+   "name": "Brigid Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "broken-string-biosciences",
+   "name": "Broken String Biosciences",
+   "kind": "startup",
+   "checked": [
+    "https://www.brokenstringbio.com/careers",
+    "https://www.brokenstringbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "bugbiome",
+   "name": "BugBiome",
+   "kind": "startup",
+   "checked": [
+    "https://www.bugbiome.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cambiotics",
+   "name": "Cambiotics",
+   "kind": "startup",
+   "checked": [
+    "https://cambiotics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cambridge-rna-technologies",
+   "name": "Cambridge RNA Technologies",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "camgene-therapeutics",
+   "name": "CamGene Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://camgenetx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cammed-therapeutics",
+   "name": "CamMed Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.cammed.co.uk/jobs",
+    "https://www.cammed.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "carcinotech",
+   "name": "Carcinotech",
+   "kind": "startup",
+   "checked": [
+    "https://www.carcinotech.com/",
+    "https://www.carcinotech.com/careers/"
+   ],
+   "reason": "careers page answered 404",
+   "careersHub": ""
+  },
+  {
+   "slug": "cardiatec",
+   "name": "CardiaTec",
+   "kind": "startup",
+   "checked": [
+    "https://cardiatec.ai/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "carpmaels-ransford",
+   "name": "Carpmaels & Ransford",
+   "kind": "programme",
+   "checked": [
+    "https://recruitment.carpmaels.com/graduate-careers",
+    "https://recruitment.carpmaels.com/graduate-careers/open-days/",
+    "https://recruitment.carpmaels.com/graduate-careers/",
+    "https://recruitment.carpmaels.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Frecruitment.carpmaels.com%2Fgraduate-careers%2F"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://recruitment.carpmaels.com/graduate-careers"
+  },
+  {
+   "slug": "cc-biotech",
+   "name": "CC Biotech",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "cci-photonics",
+   "name": "CCI Photonics",
+   "kind": "startup",
+   "checked": [
+    "https://cciphotonics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cdotbio",
+   "name": "CDotBio",
+   "kind": "startup",
+   "checked": [
+    "https://www.cdotbio.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cellestial-health",
+   "name": "Cellestial Health",
+   "kind": "startup",
+   "checked": [
+    "https://cellestialhealth.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cellexcel",
+   "name": "Cellexcel",
+   "kind": "startup",
+   "checked": [
+    "https://cellexcel.co.uk/work-with-us/",
+    "https://cellexcel.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cellinta",
+   "name": "Cellinta",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "cellsway",
+   "name": "Cellsway",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "cellular-origins",
+   "name": "Cellular Origins",
+   "kind": "startup",
+   "checked": [
+    "https://cellularorigins.com/vacancies/",
+    "https://cellularorigins.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cellvoyant",
+   "name": "CellVoyant",
+   "kind": "startup",
+   "checked": [
+    "https://cellvoyant.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cfdx",
+   "name": "CFDX",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "change-bio",
+   "name": "Change Bio",
+   "kind": "startup",
+   "checked": [
+    "https://nfin.bio/careers",
+    "https://nfin.bio/",
+    "https://nfin.bio/careers/job-applicant-privacy-notice"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "chestnut-bio-polymers",
+   "name": "Chestnut Bio Polymers",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "church-dwight",
+   "name": "Church & Dwight UK",
+   "kind": "programme",
+   "checked": [
+    "https://www.churchdwight.co.uk/careers/internships.aspx",
+    "https://churchdwight.wd1.myworkdayjobs.com/chdukcareers/job/Folkestone-Kent-United-Kingdom/R-D-Intern_R2026-15689",
+    "https://www.churchdwight.co.uk/careers/",
+    "https://www.churchdwight.co.uk/careers/working-here.aspx"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://www.churchdwight.co.uk/careers/internships.aspx"
+  },
+  {
+   "slug": "cirrus-therapeutics",
+   "name": "Cirrus Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://cirrustx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "clean-food-group",
+   "name": "Clean Food Group",
+   "kind": "startup",
+   "checked": [
+    "https://www.cleangrowthfund.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "clearview-healthcare-partners",
+   "name": "ClearView Healthcare Partners",
+   "kind": "programme",
+   "checked": [
+    "https://clearviewhcp.com/careers/",
+    "https://clearviewhcp.com/careers/explore-opportunities/opportunities-for-undergraduate-students/",
+    "https://clearviewhcp.com/careers/why-clearview/",
+    "https://clearviewhcp.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fclearviewhcp.com%2Fcareers%2Fexplore-opportunities%2Fopportunities-for-undergraduate-students%2F"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://clearviewhcp.com/careers/"
+  },
+  {
+   "slug": "coding-bio",
+   "name": "Coding Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.coding.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "combinate-therapeutics",
+   "name": "Combinate Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "concept-life-sciences",
+   "name": "Concept Life Sciences",
+   "kind": "programme",
+   "checked": [
+    "https://www.conceptlifesciences.com/careers"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.conceptlifesciences.com/careers"
+  },
+  {
+   "slug": "concert-bio",
+   "name": "Concert Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.concert.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "concinnity-genetics",
+   "name": "Concinnity Genetics",
+   "kind": "startup",
+   "checked": [
+    "https://www.concinnitygenetics.com/careers",
+    "https://www.concinnitygenetics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "concr",
+   "name": "CONCR",
+   "kind": "startup",
+   "checked": [
+    "https://concr.co/career-opportunities",
+    "https://concr.co/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "constructive-biology",
+   "name": "Constructive Biology",
+   "kind": "startup",
+   "checked": [
+    "https://constructive.bio/careers/",
+    "https://constructive.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "copner-biotech",
+   "name": "Copner Biotech",
+   "kind": "startup",
+   "checked": [
+    "https://www.copnerbiotech.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "corryn-biotechnologies",
+   "name": "Corryn Biotechnologies",
+   "kind": "startup",
+   "checked": [
+    "https://www.dermaweave.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cosyne-therapeutics",
+   "name": "Cosyne Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "crane-biosciences",
+   "name": "Crane Biosciences",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "creasallis",
+   "name": "Creasallis",
+   "kind": "startup",
+   "checked": [
+    "https://creasallis.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cresco-biotech",
+   "name": "Cresco Biotech",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "crobio",
+   "name": "Crobio",
+   "kind": "startup",
+   "checked": [
+    "https://www.crobio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "croda",
+   "name": "Croda",
+   "kind": "programme",
+   "checked": [
+    "https://www.croda.com/en-gb/careers",
+    "https://www.croda.com/en-gb/media-hub/life-at-croda/industrial-placements-at-croda",
+    "https://www.croda.com/ja-jp/careers",
+    "https://www.croda.com/en-gb/careers/current-vacancies?currentPage=1&pageSize=20&sortBy=dateposted&lang=en-gb"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.croda.com/en-gb/careers"
+  },
+  {
+   "slug": "crucible-therapeutics",
+   "name": "Crucible Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://crucible-tx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "curve-therapeutics",
+   "name": "Curve Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.curvetx.com/careers/",
+    "https://www.curvetx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cyclana-bio",
+   "name": "Cyclana Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.cyclanabio.com/join-us",
+    "https://www.cyclanabio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cytecom",
+   "name": "Cytecom",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "cytospire-therapeutics",
+   "name": "Cytospire Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.cytospire.com/careers/",
+    "https://www.cytospire.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "cytotrait",
+   "name": "Cytotrait",
+   "kind": "startup",
+   "checked": [
+    "https://www.cytotrait.com/",
+    "https://www.cytotrait.com/contact"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "daltontx",
+   "name": "DaltonTx",
+   "kind": "startup",
+   "checked": [
+    "https://daltontx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "dart-biosciences",
+   "name": "Dart Biosciences",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "deep-blue-biotech",
+   "name": "Deep Blue Biotech",
+   "kind": "startup",
+   "checked": [
+    "https://deepbluebiotech.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "dehns",
+   "name": "Dehns",
+   "kind": "programme",
+   "checked": [
+    "https://www.dehns.com/graduates-and-students/",
+    "https://www.dehns.com/summer-placement-scheme/",
+    "https://www.dehns.com/careers/",
+    "https://www.dehns.com/vacancies/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.dehns.com/graduates-and-students/"
+  },
+  {
+   "slug": "deliver-biosciences",
+   "name": "Deliver Biosciences",
+   "kind": "startup",
+   "checked": [
+    "https://deliverbio.com/career/",
+    "https://deliverbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "demeter-bio",
+   "name": "Demeter Bio",
+   "kind": "startup",
+   "checked": [
+    "https://demeter-bio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "dia-beta-labs",
+   "name": "Dia Beta Labs",
+   "kind": "startup",
+   "checked": [
+    "https://diabetalabs.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "dimension-biotechnologies",
+   "name": "Dimension Biotechnologies",
+   "kind": "startup",
+   "checked": [
+    "https://www.dimensionbio.tech/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "disyn-biotec",
+   "name": "Disyn Biotec",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "draig-therapeutics",
+   "name": "Draig Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://draigtherapeutics.com/careers/",
+    "https://draigtherapeutics.com/",
+    "https://draigtherapeutics.com/careers"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "drishti-discoveries",
+   "name": "Drishti Discoveries",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "dstl",
+   "name": "Dstl",
+   "kind": "programme",
+   "checked": [
+    "https://www.gov.uk/guidance/become-a-dstl-graduate-or-student",
+    "https://www.civilservicejobs.service.gov.uk/",
+    "https://www.gov.uk/browse/working",
+    "https://www.gov.uk/government/collections/the-people-inside-dstl"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.gov.uk/guidance/become-a-dstl-graduate-or-student"
+  },
+  {
+   "slug": "e-v-a-biosystems",
+   "name": "E.V.A Biosystems",
+   "kind": "startup",
+   "checked": [
+    "https://evabiosystems.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "earlham-institute",
+   "name": "Earlham Institute",
+   "kind": "programme",
+   "checked": [
+    "https://www.earlham.ac.uk/internships",
+    "https://www.earlham.ac.uk/year-industry",
+    "https://www.earlham.ac.uk/careers"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.earlham.ac.uk/internships"
+  },
+  {
+   "slug": "econic-biosciences",
+   "name": "Econic Biosciences",
+   "kind": "startup",
+   "checked": [
+    "https://www.econicbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "elastin-biosciences",
+   "name": "Elastin Biosciences",
+   "kind": "startup",
+   "checked": [
+    "https://www.elastin.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "eli-lilly",
+   "name": "Eli Lilly",
+   "kind": "programme",
+   "checked": [
+    "https://www.lilly.com/uk/about/careers/mba-student-opportunities"
+   ],
+   "reason": "careers page answered 403",
+   "careersHub": "https://www.lilly.com/uk/about/careers/mba-student-opportunities"
+  },
+  {
+   "slug": "empyrean-therapeutics",
+   "name": "Empyrean Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "ena-biologics",
+   "name": "Ena Biologics",
+   "kind": "startup",
+   "checked": [
+    "https://www.enabiologics.com/careers",
+    "https://www.enabiologics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "ensilicated-technologies",
+   "name": "Ensilicated Technologies",
+   "kind": "startup",
+   "checked": [
+    "https://www.ensilitech.com/join-us",
+    "https://www.ensilitech.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "entelo-bio",
+   "name": "Entelo Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.entelo.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "entourage-ai",
+   "name": "Entourage AI",
+   "kind": "startup",
+   "checked": [
+    "https://entourageai.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "epilepsygtx",
+   "name": "EpilepsyGTx",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "epiome-ai",
+   "name": "Epiome AI",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "epitopea",
+   "name": "Epitopea",
+   "kind": "startup",
+   "checked": [
+    "https://www.epitopea.com/careers/",
+    "https://www.epitopea.com/",
+    "https://www.epitopea.com/fr/careers-fr/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "epoch-biodesign",
+   "name": "Epoch Biodesign",
+   "kind": "startup",
+   "checked": [
+    "https://www.epochbiodesign.com/careers",
+    "https://www.epochbiodesign.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "erebagen",
+   "name": "Erebagen",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "etcembly",
+   "name": "Etcembly",
+   "kind": "startup",
+   "checked": [
+    "https://www.etcembly.io/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "eterna-biologics",
+   "name": "Eterna Biologics",
+   "kind": "startup",
+   "checked": [
+    "https://www.eternabiologics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "evolution-therapeutics",
+   "name": "EVolution Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.evolutiontherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "evolutor",
+   "name": "Evolutor",
+   "kind": "startup",
+   "checked": [
+    "https://evolutor.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "evoralis",
+   "name": "Evoralis",
+   "kind": "startup",
+   "checked": [
+    "https://www.evoralis.com/careers",
+    "https://www.evoralis.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "excellio-labs",
+   "name": "Excellio Labs",
+   "kind": "startup",
+   "checked": [
+    "https://www.excelliolabs.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "exogene",
+   "name": "Exogene",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "expressionedits",
+   "name": "ExpressionEdits",
+   "kind": "startup",
+   "checked": [
+    "https://www.expressionedits.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "extracellular",
+   "name": "Extracellular",
+   "kind": "startup",
+   "checked": [
+    "https://extracellular.bamboohr.com/careers",
+    "https://extracellular.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "fabricnano",
+   "name": "FabricNano",
+   "kind": "startup",
+   "checked": [
+    "https://fabricnano.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "fermentation-technologies",
+   "name": "Fermentation Technologies",
+   "kind": "startup",
+   "checked": [
+    "https://fermtech.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "field-foundry",
+   "name": "Field Foundry",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "figura-analytics",
+   "name": "Figura Analytics",
+   "kind": "startup",
+   "checked": [
+    "https://figura-analytics.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "finaldose",
+   "name": "FinalDose",
+   "kind": "startup",
+   "checked": [
+    "https://www.finaldose.ai/careers/",
+    "https://www.finaldose.ai/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "flowbio",
+   "name": "Flowbio",
+   "kind": "startup",
+   "checked": [
+    "https://flowbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "forge-genetics",
+   "name": "Forge Genetics",
+   "kind": "startup",
+   "checked": [
+    "https://www.forgegenetics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "forth-therapeutics",
+   "name": "Forth Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://forthtx.bamboohr.com/careers/32",
+    "https://forthtx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "fortrea",
+   "name": "Fortrea",
+   "kind": "programme",
+   "checked": [
+    "https://fortrea.wd1.myworkdayjobs.com/Fortrea",
+    "https://fortrea.wd1.myworkdayjobs.com/Fortrea/job/Leeds/Intern---Business-Development_266045",
+    "https://fortrea.wd1.myworkdayjobs.com/Fortrea/job/Leeds/University-Student-Internship---Global-Proposals_266046",
+    "https://fortrea.wd1.myworkdayjobs.com/Fortrea/job/Leeds/Intern---Pricing-team_266035"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://fortrea.wd1.myworkdayjobs.com/Fortrea"
+  },
+  {
+   "slug": "francis-crick-institute",
+   "name": "Francis Crick Institute",
+   "kind": "programme",
+   "checked": [
+    "https://www.crick.ac.uk/careers-and-study/students",
+    "https://www.crick.ac.uk/careers-and-study/students/sandwich-students/for-applicants-sandwich-student-programme",
+    "https://www.crick.ac.uk/careers-and-study/students/summer-students"
+   ],
+   "reason": "careers page answered 403",
+   "careersHub": "https://www.crick.ac.uk/careers-and-study/students"
+  },
+  {
+   "slug": "fuse-diagnostics",
+   "name": "Fuse Diagnostics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "genenet-technology-uk",
+   "name": "Genenet Technology (UK)",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "genome-diagnostics",
+   "name": "GenoME Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://genomediagnostics.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "genomic-labs",
+   "name": "Genomic Labs",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "glen-clova-scientific",
+   "name": "Glen Clova Scientific",
+   "kind": "startup",
+   "checked": [
+    "https://www.glenclovascientific.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "glox-therapeutics",
+   "name": "Glox Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.gloxtherapeutics.com/"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": ""
+  },
+  {
+   "slug": "glycos-biomedical",
+   "name": "Glycos Biomedical",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "gran-lab",
+   "name": "Gran Lab",
+   "kind": "startup",
+   "checked": [
+    "https://www.granlab.co/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "gsk",
+   "name": "GSK",
+   "kind": "programme",
+   "checked": [
+    "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/",
+    "https://jobs.gsk.com/us/en/job/445782/Global-Health-Multiple-Roles-Industrial-Placement-2027",
+    "https://jobs.gsk.com/gb/en/job/446656/Programming-Statistics-Data-Science-Multiple-Roles-Industrial-Placement-2027",
+    "https://jobs.gsk.com/gb/en/job/446640/Analytical-and-Synthetic-Chemistry-Multiple-Roles-Industrial-Placement-2027"
+   ],
+   "reason": "careers page answered 410",
+   "careersHub": "https://www.gsk.com/en-gb/careers/early-careers/internships-and-placements/"
+  },
+  {
+   "slug": "gutsee-health",
+   "name": "Gutsee Health",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "haleon",
+   "name": "Haleon",
+   "kind": "programme",
+   "checked": [
+    "https://www.haleon.com/careers/build-your-future-at-haleon",
+    "https://careers.haleon.com/careers/job/563705892697099",
+    "https://careers.haleon.com/careers/job/563705892697084",
+    "https://careers.haleon.com/careers/job/563705892697075"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://www.haleon.com/careers/build-your-future-at-haleon"
+  },
+  {
+   "slug": "harness-therapeutics",
+   "name": "Harness Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.harnesstx.com/careers/",
+    "https://www.harnesstx.com/"
+   ],
+   "reason": "robots.txt disallows the careers page",
+   "careersHub": ""
+  },
+  {
+   "slug": "hawkhill-therapeutics",
+   "name": "Hawkhill Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "hck-bioscience",
+   "name": "HCK Bioscience",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "healome-therapeutics",
+   "name": "Healome Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.healometx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "herlab",
+   "name": "HERlab",
+   "kind": "startup",
+   "checked": [
+    "https://www.herlab.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "horizon-bioreactors",
+   "name": "Horizon Bioreactors",
+   "kind": "startup",
+   "checked": [
+    "https://horizonbioreactor.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "hothouse-therapeutics",
+   "name": "Hothouse Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://hothousetx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "houdini-bio",
+   "name": "Houdini Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.houdinibio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "ibiotech",
+   "name": "iBiotech",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "icosphere-biosciences",
+   "name": "Icosphere Biosciences",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "ifast-diagnostics",
+   "name": "Ifast Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://ifastdiagnostics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "ikarovec",
+   "name": "Ikarovec",
+   "kind": "startup",
+   "checked": [
+    "https://ikarovec.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "immunocore",
+   "name": "Immunocore",
+   "kind": "programme",
+   "checked": [
+    "https://www.immunocore.com/careers",
+    "https://peoplecore.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN961",
+    "https://peoplecore.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN952",
+    "https://peoplecore.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN964"
+   ],
+   "reason": "robots.txt disallows the careers page",
+   "careersHub": "https://www.immunocore.com/careers"
+  },
+  {
+   "slug": "immunokey",
+   "name": "Immunokey",
+   "kind": "startup",
+   "checked": [
+    "https://www.immunokey.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "immunoserv",
+   "name": "Immunoserv",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "immuone",
+   "name": "ImmuONE",
+   "kind": "startup",
+   "checked": [
+    "https://immuone.com/careers/",
+    "https://immuone.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "immutrin",
+   "name": "Immutrin",
+   "kind": "startup",
+   "checked": [
+    "https://www.immutrin.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "imperagen",
+   "name": "Imperagen",
+   "kind": "startup",
+   "checked": [
+    "https://imperagen.com/careers",
+    "https://imperagen.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "imphatec",
+   "name": "Imphatec",
+   "kind": "startup",
+   "checked": [
+    "https://imphatec.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "infinitopes",
+   "name": "Infinitopes",
+   "kind": "startup",
+   "checked": [
+    "https://www.infinitopes.com/",
+    "https://www.infinitopes.com/team"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "intelligent-bio",
+   "name": "Intelligent Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "iona-therapeutics",
+   "name": "Iona Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "isoform-oncology",
+   "name": "Isoform Oncology",
+   "kind": "startup",
+   "checked": [
+    "https://www.isoformoncology.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "isogenix",
+   "name": "ISOgenix",
+   "kind": "startup",
+   "checked": [
+    "https://isogenixtx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "jantomarna-therapeutics",
+   "name": "Jantomarna Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.jantomarna.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "janus-biosciences",
+   "name": "Janus Biosciences",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "john-innes-centre",
+   "name": "John Innes Centre",
+   "kind": "programme",
+   "checked": [
+    "https://jic.ac.uk/training-careers/",
+    "https://jic.ac.uk/training-careers/summer-schools/international-undergraduate/",
+    "https://www.jic.ac.uk/training-careers/year-in-industry/",
+    "https://www.jic.ac.uk/vacancies/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://jic.ac.uk/training-careers/"
+  },
+  {
+   "slug": "johnson-johnson",
+   "name": "Johnson & Johnson",
+   "kind": "programme",
+   "checked": [
+    "https://www.careers.jnj.com/en/locations/emea/uk/",
+    "https://www.careers.jnj.com/en/jobs/r-103793/clinical-trial-assistant-student-placement/",
+    "https://www.careers.jnj.com/nl-nl/locations/emea/uk/"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://www.careers.jnj.com/en/locations/emea/uk/"
+  },
+  {
+   "slug": "kahu-siliconbio",
+   "name": "Kāhu SiliconBio",
+   "kind": "startup",
+   "checked": [
+    "https://kahu.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "kairos-biotech",
+   "name": "Kairos Biotech",
+   "kind": "startup",
+   "checked": [
+    "https://kairosbiotech.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "kalium-health",
+   "name": "Kalium Health",
+   "kind": "startup",
+   "checked": [
+    "https://www.kaliumhealth.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "kargenera",
+   "name": "Kargenera",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "katana-bioworks",
+   "name": "Katana Bioworks",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "keltic-pharma",
+   "name": "Keltic Pharma",
+   "kind": "startup",
+   "checked": [
+    "https://keltic-pharma.com/careers-2/",
+    "https://keltic-pharma.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "khott-biotech",
+   "name": "Khott Biotech",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "kiin-bio",
+   "name": "Kiin Bio",
+   "kind": "startup",
+   "checked": [
+    "https://kiin.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "kindling-bio",
+   "name": "Kindling Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.kindlingbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "kinva-bio",
+   "name": "Kinva Bio",
+   "kind": "startup",
+   "checked": [
+    "https://kinva.bio/jobs",
+    "https://kinva.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "kleis-therapeutics",
+   "name": "Kleis Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "kodiform-therapeutics",
+   "name": "Kodiform Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "korecyte-bio",
+   "name": "Korecyte Bio",
+   "kind": "startup",
+   "checked": [
+    "https://korecyte.com/vacancies/",
+    "https://korecyte.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "laverock-therapeutics",
+   "name": "Laverock Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.laverocktx.com/careers",
+    "https://www.laverocktx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "lgc",
+   "name": "LGC",
+   "kind": "programme",
+   "checked": [
+    "https://www.lgcgroup.com/careers/careers-at-lgc/",
+    "https://www.lgcgroup.com/careers/our-people/"
+   ],
+   "reason": "board link found (smartrecruiters) but its public endpoint didn't answer",
+   "careersHub": "https://www.lgcgroup.com/careers/careers-at-lgc/"
+  },
+  {
+   "slug": "lifearc",
+   "name": "LifeArc",
+   "kind": "programme",
+   "checked": [
+    "https://www.lifearc.org/careers/early-careers/",
+    "https://www.lifearc.org/careers/early-careers/industrial-placements/",
+    "https://www.lifearc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.lifearc.org%2Fcareers%2Fearly-careers%2F",
+    "https://www.lifearc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.lifearc.org%2Fcareers%2Fearly-careers%2Findustrial-placements%2F"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.lifearc.org/careers/early-careers/"
+  },
+  {
+   "slug": "linkgevity",
+   "name": "LinkGevity",
+   "kind": "startup",
+   "checked": [
+    "https://www.linkgevity.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "lir-therapeutics",
+   "name": "Lir Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "lonza",
+   "name": "Lonza",
+   "kind": "programme",
+   "checked": [
+    "https://www.lonza.com/careers/job-search/students-graduates-apprentices",
+    "https://cogentskills.com/companies/lonza-undergraduates/",
+    "https://cogentskills.com/vacancies",
+    "https://cogentskills.com/vacancies/"
+   ],
+   "reason": "careers page answered 403",
+   "careersHub": "https://www.lonza.com/careers/job-search/students-graduates-apprentices"
+  },
+  {
+   "slug": "luna-therapeutics",
+   "name": "Luna Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "lypo",
+   "name": "Lypo",
+   "kind": "startup",
+   "checked": [
+    "https://lypo.info/careers",
+    "https://lypo.info/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "macomics",
+   "name": "Macomics",
+   "kind": "startup",
+   "checked": [
+    "https://www.macomics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "magnitude-biosciences",
+   "name": "Magnitude Biosciences",
+   "kind": "startup",
+   "checked": [
+    "https://magnitudebiosciences.com/jobs/",
+    "https://magnitudebiosciences.com/",
+    "http://magnitudebiosciences.com/jobs"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": ""
+  },
+  {
+   "slug": "mana-biosystems",
+   "name": "Mana Biosystems",
+   "kind": "startup",
+   "checked": [
+    "https://flybox.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "mariposa-therapeutics",
+   "name": "Mariposa Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "marrabio",
+   "name": "Marrabio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "matchbio",
+   "name": "MatchBio",
+   "kind": "startup",
+   "checked": [
+    "https://www.matchbiotx.com/careers",
+    "https://www.matchbiotx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "mechanome-bio",
+   "name": "Mechanome Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.mechanome.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "medinect-bioservices",
+   "name": "Medinect Bioservices",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "medusa-pharmaceuticals",
+   "name": "Medusa Pharmaceuticals",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "meomics-precision-medicine",
+   "name": "Meomics Precision Medicine",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "mesenbio",
+   "name": "Mesenbio",
+   "kind": "startup",
+   "checked": [
+    "https://www.mesenbio.net/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "mestag-therapeutics",
+   "name": "Mestag Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.mestagtherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "metaguidex",
+   "name": "MetaguideX",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "metallobio",
+   "name": "MetalloBio",
+   "kind": "startup",
+   "checked": [
+    "https://www.metallobio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "microfluidx",
+   "name": "MicrofluidX",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "migration-biotherapeutics",
+   "name": "Migration Biotherapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "mintech-bio",
+   "name": "Mintech-Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "mitorx-therapeutics",
+   "name": "MitoRx Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://mitorxtherapeutics.com/join-us/",
+    "https://mitorxtherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "mitotype-precision-labs",
+   "name": "Mitotype Precision Labs",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "mitra-bio",
+   "name": "Mitra Bio",
+   "kind": "startup",
+   "checked": [
+    "https://mitra.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "modern-synthesis",
+   "name": "Modern Synthesis",
+   "kind": "startup",
+   "checked": [
+    "https://www.modernsynthesis.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "momentous-therapeutics",
+   "name": "Momentous Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "monument-therapeutics",
+   "name": "Monument Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "morf-bio",
+   "name": "Morf-Bio",
+   "kind": "startup",
+   "checked": [
+    "https://morf-bio.com/",
+    "https://morf-bio.com/careers/"
+   ],
+   "reason": "careers page answered 404",
+   "careersHub": ""
+  },
+  {
+   "slug": "msd",
+   "name": "MSD",
+   "kind": "programme",
+   "checked": [
+    "https://jobs.msd.com/gb/en/student-opportunities-uk-english-",
+    "https://jobs.msd.com/gb/en/short-header-careers-link-2Companyoverview",
+    "https://jobs.msd.com/gb/en/short-header-careers-link-2Researchoverview"
+   ],
+   "reason": "careers page answered 404",
+   "careersHub": "https://jobs.msd.com/gb/en/student-opportunities-uk-english-"
+  },
+  {
+   "slug": "multus-biotechnology",
+   "name": "Multus Biotechnology",
+   "kind": "startup",
+   "checked": [
+    "https://multus.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "my-personal-therapeutics",
+   "name": "My Personal Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "nanoforge-biologics",
+   "name": "NanoForge Biologics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "nanosyrinx",
+   "name": "NanoSyrinx",
+   "kind": "startup",
+   "checked": [
+    "https://www.nanosyrinx.com/careers/",
+    "https://www.nanosyrinx.com/",
+    "https://nanosyrinx.com/careers/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "nascent-therapeutics",
+   "name": "Nascent Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "native-labs",
+   "name": "Native Labs",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "navigate-precision-biology",
+   "name": "Navigate Precision Biology",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "neela-biotech",
+   "name": "Neela Biotech",
+   "kind": "startup",
+   "checked": [
+    "https://neelabiotech.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "neo-fossil",
+   "name": "Neo-Fossil",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "neobe-therapeutics",
+   "name": "Neobe Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.neobetherapeutics.com/careers",
+    "https://www.neobetherapeutics.com/",
+    "https://www.neobetherapeutics.com/careers/senior-scientist-synthetic-biology"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "neurolane",
+   "name": "Neurolane",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "neurone",
+   "name": "Neurone",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "newrotex",
+   "name": "Newrotex",
+   "kind": "startup",
+   "checked": [
+    "https://newrotex.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "nexokine-therapeutics",
+   "name": "Nexokine Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "nhs-healthcare-science",
+   "name": "NHS (National School of Healthcare Science)",
+   "kind": "programme",
+   "checked": [
+    "https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities",
+    "https://nshcs.hee.nhs.uk/programmes/stp/applicants/",
+    "https://www.healthcareers.nhs.uk/working-health/your-nhs-career",
+    "https://www.healthcareers.nhs.uk/FindYourCareer"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.healthcareers.nhs.uk/career-planning/study-and-training/graduate-training-opportunities"
+  },
+  {
+   "slug": "nk-io",
+   "name": "NK:IO",
+   "kind": "startup",
+   "checked": [
+    "https://nk-io.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "nrg-therapeutics",
+   "name": "NRG Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.nrgtherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "nuclearmedix",
+   "name": "Nuclearmedix",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "nucleome-therapeutics",
+   "name": "Nucleome Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://nucleome.com/careers/",
+    "https://nucleome.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "nuclide-therapeutics",
+   "name": "Nuclide Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://nuclidetx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "nunabio",
+   "name": "NunaBio",
+   "kind": "startup",
+   "checked": [
+    "https://nunabio.com/",
+    "https://nunabio.com/careers/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "occam-biosciences",
+   "name": "Occam Biosciences",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "ochre-bio",
+   "name": "Ochre Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.ochre-bio.com/careers/",
+    "https://www.ochre-bio.com/",
+    "https://www.ochre-bio.com/careers"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "octopath-ai",
+   "name": "Octopath AI",
+   "kind": "startup",
+   "checked": [
+    "https://octopath.ai/career",
+    "https://octopath.ai/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "orfonyx-bio",
+   "name": "Orfonyx Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "origin-peptides",
+   "name": "Origin Peptides",
+   "kind": "startup",
+   "checked": [
+    "https://originpeptides.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "orthogonal-peptides",
+   "name": "Orthogonal Peptides",
+   "kind": "startup",
+   "checked": [
+    "https://www.orthogonalpeptides.com/careers",
+    "https://www.orthogonalpeptides.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "outfox-bio",
+   "name": "Outfox Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "outpost-bio",
+   "name": "Outpost Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.outpost.bio/career",
+    "https://www.outpost.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "outsee",
+   "name": "OutSee",
+   "kind": "startup",
+   "checked": [
+    "https://www.outsee.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "ovo-biomanufacturing",
+   "name": "Ovo Biomanufacturing",
+   "kind": "startup",
+   "checked": [
+    "https://www.ovobiomanufacturing.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "oxford-nanopore",
+   "name": "Oxford Nanopore Technologies",
+   "kind": "programme",
+   "checked": [
+    "https://nanoporetech.com/about/careers/early-careers",
+    "https://nanoporetech.com/es/about/careers/early-careers"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://nanoporetech.com/about/careers/early-careers"
+  },
+  {
+   "slug": "oxford-stemtech",
+   "name": "Oxford StemTech",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "oxford-target-therapeutics",
+   "name": "Oxford Target Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "oyster-therapeutics",
+   "name": "Oyster Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://oyster-tx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "pathfinder-bio",
+   "name": "Pathfinder Bio",
+   "kind": "startup",
+   "checked": [
+    "https://pathfinderbio.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "pencil-biosciences",
+   "name": "Pencil Biosciences",
+   "kind": "startup",
+   "checked": [
+    "https://www.pencilbiosciences.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "pfbio",
+   "name": "PfBio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "pfizer",
+   "name": "Pfizer",
+   "kind": "programme",
+   "checked": [
+    "https://www.pfizer.co.uk/careers",
+    "https://www.pfizer.co.uk/careers/undergraduate-placements/undergraduate-vacancies",
+    "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/job/United-Kingdom---Walton-Oaks/Oncology-Undergraduate-Regulatory-Strategist_4968138",
+    "https://www.pfizer.com/about/careers/job/4965618"
+   ],
+   "reason": "careers page answered 403",
+   "careersHub": "https://www.pfizer.co.uk/careers"
+  },
+  {
+   "slug": "pharmaron",
+   "name": "Pharmaron",
+   "kind": "programme",
+   "checked": [
+    "https://careerssearch.pharmaron.com/jobs/",
+    "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Analytical-Chemistry/738",
+    "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Synthetic-Chemistry/739",
+    "https://careerssearch.pharmaron.com/jobs/job/Undergraduate-Industrial-Placement-Student-Automation-in-Chemistry/740"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://careerssearch.pharmaron.com/jobs/"
+  },
+  {
+   "slug": "pharmenable",
+   "name": "PharmEnable",
+   "kind": "startup",
+   "checked": [
+    "https://pharmenabletx.com/careers/",
+    "https://pharmenabletx.com/",
+    "https://pharmenabletx.com/careers/speculative-application/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "phast",
+   "name": "PHAsT",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "pheno-therapeutics",
+   "name": "Pheno Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://phenotherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "phytovenomics",
+   "name": "Phytovenomics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "pirbright-institute",
+   "name": "The Pirbright Institute",
+   "kind": "programme",
+   "checked": [
+    "https://www.pirbright.ac.uk/careers-and-learning/education-programme",
+    "https://www.pirbright.ac.uk/careers-and-learning/education-programme/internships",
+    "https://www.pirbright.ac.uk/careers-and-learning"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.pirbright.ac.uk/careers-and-learning/education-programme"
+  },
+  {
+   "slug": "plantsea",
+   "name": "PlantSea",
+   "kind": "startup",
+   "checked": [
+    "https://plantsea.co.uk/careers/",
+    "https://plantsea.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "polymer-bionics",
+   "name": "Polymer Bionics",
+   "kind": "startup",
+   "checked": [
+    "https://polymerbionics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "post-carbon-lab",
+   "name": "Post Carbon Lab",
+   "kind": "startup",
+   "checked": [
+    "https://www.postcarbonlab.com/wearehiring",
+    "https://www.postcarbonlab.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "procter-gamble",
+   "name": "Procter & Gamble",
+   "kind": "programme",
+   "checked": [
+    "https://www.pgcareers.com/global/en/locations/united-kingdom",
+    "https://www.pgcareers.com/global/en/job/R000160058/Research-Development-Industrial-Placement-Associate-Researcher-BSc-2027"
+   ],
+   "reason": "careers page answered 410",
+   "careersHub": "https://www.pgcareers.com/global/en/locations/united-kingdom"
+  },
+  {
+   "slug": "profionics",
+   "name": "Profionics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "prometheus-regeneration-r-and-d",
+   "name": "Prometheus Regeneration R&D",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "prosemble",
+   "name": "Prosemble",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "protalea-bio",
+   "name": "Protalea Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "proteotype-diagnostics",
+   "name": "Proteotype Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://proteotype.com/careers",
+    "https://proteotype.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "prothea-technologies",
+   "name": "Prothea Technologies",
+   "kind": "startup",
+   "checked": [
+    "https://prothea.tech/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "prozymi-biolabs",
+   "name": "Prozymi Biolabs",
+   "kind": "startup",
+   "checked": [
+    "https://www.prozymibiolabs.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "qmatter",
+   "name": "QMatter",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "qv-bioelectronics",
+   "name": "QV Bioelectronics",
+   "kind": "startup",
+   "checked": [
+    "https://www.qvbio.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "rapidx-bio",
+   "name": "Rapidx Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "re-aim-therapeutics",
+   "name": "Re-Aim Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://re-aimtx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "reckitt",
+   "name": "Reckitt",
+   "kind": "programme",
+   "checked": [
+    "https://careers.reckitt.com/go/Graduates-&-Interns_gb/3895301/",
+    "https://careers.reckitt.com/job/Kingston-upon-Hull-Year-in-Industry-Placement-Lab-&-Non-Lab-Based-East-HU1-1AA/1237816801/",
+    "https://careers.reckitt.com/platform/bootstrap/3.4.8_NES/css/bootstrap.min.css"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://careers.reckitt.com/go/Graduates-&-Interns_gb/3895301/"
+  },
+  {
+   "slug": "recondria-therapeutics",
+   "name": "Recondria Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "replica-biomaterials",
+   "name": "Replica Biomaterials",
+   "kind": "startup",
+   "checked": [
+    "https://www.replicabiomaterials.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "respire-diagnostics",
+   "name": "Respire Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://www.redi.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "respiro-diagnostics",
+   "name": "Respiro Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://respirodiagnostics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "resurrect-bio",
+   "name": "Resurrect Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.resurrect.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "revolver-therapeutics",
+   "name": "Revolver Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.revolvertherapeutics.com/careers",
+    "https://www.revolvertherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "revvity",
+   "name": "Revvity (Euroimmun)",
+   "kind": "programme",
+   "checked": [
+    "https://jobs.revvity.com/",
+    "https://jobs.revvity.com/job/east-boldon/asd-technician-industrial-placement/20539/103739526896",
+    "https://jobs.revvity.com/search-jobs"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://jobs.revvity.com/"
+  },
+  {
+   "slug": "rhino-therapeutics",
+   "name": "Rhino Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "rhizocore-technologies",
+   "name": "Rhizocore Technologies",
+   "kind": "startup",
+   "checked": [
+    "https://www.rhizocore.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "ribogenyx",
+   "name": "Ribogenyx",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "ringlet-therapeutics",
+   "name": "Ringlet Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "rinri-therapeutics",
+   "name": "RinRi Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.rinri-therapeutics.com/careers/",
+    "https://www.rinri-therapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "rna-agribio",
+   "name": "RNA Agribio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "roche",
+   "name": "Roche",
+   "kind": "programme",
+   "checked": [
+    "https://careers.roche.com/global/en/early-careers-uk-generationext",
+    "https://careers.roche.com/global/en/job/202609-123916/Regulated-Bioanalysis-Biosample-Operations-Placement-Student",
+    "https://careers.roche.com/global/en/job/202609-122536/Data-Science-Industrial-Placement-Multiple-roles-within-Biostats-Data-Management-Real-World-Data-and-more",
+    "https://careers.roche.com/global/en/Early%20Careers%20UK%20GeneratioNext-sPhxBp-Dd7zdE-ph-media-cc-view1-option17-savedView-1677545339604-savedView-1677544412612-savedView-1624970377703-primary-link-href"
+   ],
+   "reason": "careers page answered 404",
+   "careersHub": "https://careers.roche.com/global/en/early-careers-uk-generationext"
+  },
+  {
+   "slug": "rosettapath",
+   "name": "RosettaPath",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "sable-bio",
+   "name": "Sable Bio",
+   "kind": "startup",
+   "checked": [
+    "https://sablebio.com/careers",
+    "https://sablebio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "salient-labs",
+   "name": "Salient Labs",
+   "kind": "startup",
+   "checked": [
+    "https://salient.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "samsara-therapeutics",
+   "name": "Samsara Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://samsaratherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sandbox-bioscience",
+   "name": "Sandbox Bioscience",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "sanofi",
+   "name": "Sanofi",
+   "kind": "programme",
+   "checked": [
+    "https://jobs.sanofi.com/en/early-careers-uk",
+    "https://jobs.sanofi.com/en/early-careers-Uk",
+    "https://jobs.sanofi.com/career-development"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://jobs.sanofi.com/en/early-careers-uk"
+  },
+  {
+   "slug": "sansanima",
+   "name": "Sansanima",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "santo-therapeutics",
+   "name": "Santo Therapeutics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "scarlet-therapeutics",
+   "name": "Scarlet Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://scarlet-tx.com/",
+    "https://scarlet-tx.com/contact/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "scindo",
+   "name": "Scindo",
+   "kind": "startup",
+   "checked": [
+    "https://scindo.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "screenin3d",
+   "name": "ScreenIn3D",
+   "kind": "startup",
+   "checked": [
+    "https://screenin3d.com/careers/",
+    "https://screenin3d.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "scripta-therapeutics",
+   "name": "Scripta Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.scriptatherapeutics.com/join-us",
+    "https://www.scriptatherapeutics.com/"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": ""
+  },
+  {
+   "slug": "scubatx",
+   "name": "ScubaTx",
+   "kind": "startup",
+   "checked": [
+    "https://www.scubatx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "semarion",
+   "name": "Semarion",
+   "kind": "startup",
+   "checked": [
+    "https://www.semarion.com/careers/",
+    "https://www.semarion.com/",
+    "https://www.semarion.com/careers"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "senisca",
+   "name": "Senisca",
+   "kind": "startup",
+   "checked": [
+    "https://senisca.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sensible-biotechnologies",
+   "name": "Sensible Biotechnologies",
+   "kind": "startup",
+   "checked": [
+    "https://jobs.sloneek.com/ats-v2/sensible",
+    "https://www.sensible.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sentinal4d",
+   "name": "Sentinal4D",
+   "kind": "startup",
+   "checked": [
+    "https://www.sentinal4d.com/"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": ""
+  },
+  {
+   "slug": "sequential-skin",
+   "name": "Sequential Skin",
+   "kind": "startup",
+   "checked": [
+    "https://www.sequential.bio/jobs",
+    "https://www.sequential.bio/",
+    "https://www.sequential.bio/jobs/laboratory-technician"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "siemens-healthineers",
+   "name": "Siemens Healthineers",
+   "kind": "programme",
+   "checked": [
+    "https://www.siemens-healthineers.com/en-uk/careers",
+    "https://www.siemens-healthineers.com/en-uk/careers/industrial-placements",
+    "https://www.siemens-healthineers.com/en-uk/careers/faq"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.siemens-healthineers.com/en-uk/careers"
+  },
+  {
+   "slug": "siftr-bio",
+   "name": "Siftr Bio",
+   "kind": "startup",
+   "checked": [
+    "https://siftr.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "signacor-therapeutics",
+   "name": "Signacor Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://signacor.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "silvia-bio",
+   "name": "Silvia Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.silviabio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "silvibio",
+   "name": "Silvibio",
+   "kind": "startup",
+   "checked": [
+    "https://www.silvibio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "simplex-molecular",
+   "name": "Simplex Molecular",
+   "kind": "startup",
+   "checked": [
+    "https://simplexmolecular.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "singula-bio",
+   "name": "Singula Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "smi-drug-discovery",
+   "name": "Smi Drug Discovery",
+   "kind": "startup",
+   "checked": [
+    "https://smisystems.co.uk/careers",
+    "https://smisystems.co.uk/",
+    "https://smisystems.co.uk/careers?format=rss"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "smith-nephew",
+   "name": "Smith+Nephew",
+   "kind": "programme",
+   "checked": [
+    "https://www.smith-nephew.com/en-gb/careers",
+    "https://www.smith-nephew.com/en-gb/careers/graduates-students-and-interns",
+    "https://www.smith-nephew.com/en/careers",
+    "https://www.smith-nephew.com/de-de/careers"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://www.smith-nephew.com/en-gb/careers"
+  },
+  {
+   "slug": "solasta-bio",
+   "name": "Solasta Bio",
+   "kind": "startup",
+   "checked": [
+    "https://solastabio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "solena-materials",
+   "name": "Solena Materials",
+   "kind": "startup",
+   "checked": [
+    "https://www.solena-materials.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sortera-bio",
+   "name": "Sortera Bio",
+   "kind": "startup",
+   "checked": [
+    "https://sortera.bio/careers/",
+    "https://sortera.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "spectre-bio",
+   "name": "Spectre Bio",
+   "kind": "startup",
+   "checked": [
+    "https://spectrebio.co/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "spliceor",
+   "name": "Spliceor",
+   "kind": "startup",
+   "checked": [
+    "https://spliceor.com/"
+   ],
+   "reason": "robots.txt disallows the careers page",
+   "careersHub": ""
+  },
+  {
+   "slug": "stembond-technologies",
+   "name": "StemBond Technologies",
+   "kind": "startup",
+   "checked": [
+    "https://stembond.tech/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sterling-bio-machines",
+   "name": "Sterling Bio Machines",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "stfc",
+   "name": "STFC (ISIS Neutron and Muon Source)",
+   "kind": "programme",
+   "checked": [
+    "https://www.isis.stfc.ac.uk/careers/early-careers/",
+    "https://www.isis.stfc.ac.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.isis.stfc.ac.uk%2Fcareers%2Fearly-careers%2F"
+   ],
+   "reason": "careers page answered 403",
+   "careersHub": "https://www.isis.stfc.ac.uk/careers/early-careers/"
+  },
+  {
+   "slug": "stingray-bio",
+   "name": "Stingray Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "sulantrix",
+   "name": "Sulantrix",
+   "kind": "startup",
+   "checked": [
+    "https://sulantrix.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sun-bear-biofuture",
+   "name": "Sun Bear Biofuture",
+   "kind": "startup",
+   "checked": [
+    "https://www.sunbearbiofuture.com/careers",
+    "https://www.sunbearbiofuture.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sundara-pharmaceuticals",
+   "name": "Sundara Pharmaceuticals",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "swarm-oncology",
+   "name": "Swarm Oncology",
+   "kind": "startup",
+   "checked": [
+    "https://swarmoncology.bio/careers",
+    "https://swarmoncology.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "switch-biologics",
+   "name": "Switch Biologics",
+   "kind": "startup",
+   "checked": [
+    "https://switch-biologics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "symbiotic-blue",
+   "name": "Symbiotic.blue",
+   "kind": "startup",
+   "checked": [
+    "https://symbiotic.blue/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "symphorna",
+   "name": "SymphoRNA",
+   "kind": "startup",
+   "checked": [
+    "https://www.symphorna.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "synaptixbio",
+   "name": "SynaptixBio",
+   "kind": "startup",
+   "checked": [
+    "https://www.synaptixbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "syngensys",
+   "name": "SynGenSys",
+   "kind": "startup",
+   "checked": [
+    "https://www.syngensys.com/careers",
+    "https://www.syngensys.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "syngenta",
+   "name": "Syngenta",
+   "kind": "programme",
+   "checked": [
+    "https://www.syngenta.co.uk/careers"
+   ],
+   "reason": "careers page answered 403",
+   "careersHub": "https://www.syngenta.co.uk/careers"
+  },
+  {
+   "slug": "syntato",
+   "name": "Syntato",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "synthistat",
+   "name": "Synthistat",
+   "kind": "startup",
+   "checked": [
+    "https://synthistat.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "sysora-health",
+   "name": "Sysora Health",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "t-therapeutics",
+   "name": "T-Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://t-therapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "tagomics",
+   "name": "Tagomics",
+   "kind": "startup",
+   "checked": [
+    "https://tagomics.bamboohr.com/careers/",
+    "https://tagomics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "tailor-bio",
+   "name": "Tailor Bio",
+   "kind": "startup",
+   "checked": [
+    "https://www.tailor.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "takeda",
+   "name": "Takeda",
+   "kind": "programme",
+   "checked": [
+    "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/",
+    "https://www.takeda.com/en-gb/careers",
+    "https://www.takeda.com/en-gb/careers/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.takeda.com/en-gb/careers/graduate-internship-programmes/"
+  },
+  {
+   "slug": "tay-therapeutics",
+   "name": "Tay Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://taytherapeutics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "ternary-therapeutics",
+   "name": "Ternary Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.ternarytx.co.uk/careers/",
+    "https://www.ternarytx.co.uk/",
+    "https://ternarytx.co.uk/careers/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "tesla-diagnostix",
+   "name": "Tesla Diagnostix",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "tessellatebio",
+   "name": "TessellateBio",
+   "kind": "startup",
+   "checked": [
+    "https://tessellatebio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "thelior-bio",
+   "name": "Thelior Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "theraport",
+   "name": "Theraport",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "thirtyfivebio",
+   "name": "Thirtyfivebio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "tilebio",
+   "name": "TileBio",
+   "kind": "startup",
+   "checked": [
+    "https://tilebio.com/careers/",
+    "https://tilebio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "tolemy-bio",
+   "name": "Tolemy Bio",
+   "kind": "startup",
+   "checked": [
+    "https://tolemy.bio/careers",
+    "https://tolemy.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "transdermal-diagnostics",
+   "name": "Transdermal Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://transdermal-diagnostics.com/careers/",
+    "https://transdermal-diagnostics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "transition-bio",
+   "name": "Transition Bio",
+   "kind": "startup",
+   "checked": [
+    "https://transitionbio.com/careers/",
+    "https://transitionbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "trimtech-therapeutics",
+   "name": "Trimtech Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://trimtechtherapeutics.com/careers/",
+    "https://trimtechtherapeutics.com/"
+   ],
+   "reason": "robots.txt disallows the careers page",
+   "careersHub": ""
+  },
+  {
+   "slug": "trogenix",
+   "name": "Trogenix",
+   "kind": "startup",
+   "checked": [
+    "https://trogenix.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "tweidpharma",
+   "name": "Tweidpharma",
+   "kind": "startup",
+   "checked": [
+    "https://tweidpharma.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "twig-bio",
+   "name": "Twig Bio",
+   "kind": "startup",
+   "checked": [
+    "https://twig.bio/join-us/",
+    "https://twig.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "uncommon-bio",
+   "name": "Uncommon Bio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "unicorn-biotechnologies",
+   "name": "Unicorn Biotechnologies",
+   "kind": "startup",
+   "checked": [
+    "https://www.unicornb.io/careers",
+    "https://www.unicornb.io/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "unilever",
+   "name": "Unilever",
+   "kind": "programme",
+   "checked": [
+    "https://careers.unilever.com/en/early-careers",
+    "https://careers.unilever.com/en/uk-and-ireland-early-careers-industrial-placement-Research-and-Development",
+    "https://careers.unilever.com/fr/programmes-etudiants",
+    "https://careers.unilever.com/early-careers"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://careers.unilever.com/en/early-careers"
+  },
+  {
+   "slug": "univ8-genomics",
+   "name": "Univ8 Genomics",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "unravel-health",
+   "name": "Unravel Health",
+   "kind": "startup",
+   "checked": [
+    "https://unravel.health/careers",
+    "https://unravel.health/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "vactimmune",
+   "name": "VacTimmune",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "vacv-biotherapeutics-uk",
+   "name": "Vacv Biotherapeutics (UK)",
+   "kind": "startup",
+   "checked": [
+    "https://vacvbtx.com/our-careers/",
+    "https://vacvbtx.com/",
+    "https://vacvbtx.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fvacvbtx.com%2Four-careers%2F"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "valink-therapeutics",
+   "name": "Valink Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://valinktx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "vascversa",
+   "name": "VascVersa",
+   "kind": "startup",
+   "checked": [
+    "https://www.vascversa.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "vasodynamics",
+   "name": "VasoDynamics",
+   "kind": "startup",
+   "checked": [
+    "https://www.vasodynamics.co.uk/careers-page/",
+    "https://www.vasodynamics.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "vector-bioscience-cambridge",
+   "name": "Vector Bioscience Cambridge",
+   "kind": "startup",
+   "checked": [
+    "https://vectorbiocam.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "vectorisbio",
+   "name": "VectorisBio",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "vertex",
+   "name": "Vertex Pharmaceuticals",
+   "kind": "programme",
+   "checked": [
+    "https://www.vrtx.com/en-global/careers/career-growth-and-opportunities/industrial-placements/",
+    "https://vrtx.wd501.myworkdayjobs.com/vertex_careers"
+   ],
+   "reason": "uses an ATS without a public feed (Workday, SuccessFactors, Eightfold, iCIMS, Taleo …)",
+   "careersHub": "https://www.vrtx.com/en-global/careers/career-growth-and-opportunities/industrial-placements/"
+  },
+  {
+   "slug": "viridian-seeds",
+   "name": "Viridian Seeds",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "virology-research-services",
+   "name": "Virology Research Services",
+   "kind": "startup",
+   "checked": [
+    "https://virologyresearchservices.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "vitarka-therapeutics",
+   "name": "Vitarka Therapeutics",
+   "kind": "startup",
+   "checked": [
+    "https://www.vitarka.co.uk/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "vivid-dx",
+   "name": "Vivid Dx",
+   "kind": "startup",
+   "checked": [
+    "https://www.vivid-dx.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "william-oak-diagnostics",
+   "name": "William Oak Diagnostics",
+   "kind": "startup",
+   "checked": [
+    "https://www.williamoakdiagnostics.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "woven-bio",
+   "name": "Woven Bio",
+   "kind": "startup",
+   "checked": [
+    "https://wovenbio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "xterna",
+   "name": "Xterna",
+   "kind": "startup",
+   "checked": [
+    "https://www.xterna.bio/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "yellowstone-biosciences",
+   "name": "Yellowstone Biosciences",
+   "kind": "startup",
+   "checked": [
+    "https://yellowstonebio.com/"
+   ],
+   "reason": "no job board linked",
+   "careersHub": ""
+  },
+  {
+   "slug": "z7-biotech",
+   "name": "Z7 Biotech",
+   "kind": "startup",
+   "checked": [],
+   "reason": "no careers page or website on file",
+   "careersHub": ""
+  },
+  {
+   "slug": "zs",
+   "name": "ZS",
+   "kind": "programme",
+   "checked": [
+    "https://www.zs.com/careers/find-your-path/internships",
+    "https://www.zs.com/careers",
+    "https://www.zs.com/careers/where-we-work"
+   ],
+   "reason": "no job board linked",
+   "careersHub": "https://www.zs.com/careers/find-your-path/internships"
+  }
+ ]
+}
