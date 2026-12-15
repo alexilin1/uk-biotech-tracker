@@ -1,0 +1,97 @@
+# The placement agents (agents/run.mjs): find new internship, placement, year
+# in industry and spring week adverts at UK biotech and life-science
+# employers, check them, publish the sure ones and queue the rest for review.
+# README.md, "The placement agents", explains each agent; settings are in
+# agents/config.json (sources, keywords, thresholds, caps, the kill switch).
+#
+# Runs daily early in the UK morning (04:40 UTC: 04:40 GMT, 05:40 BST) and
+# from "Run workflow" (tick "dry run" to only print what it would do).
+#
+# Repository secrets (Settings > Secrets and variables > Actions), SETUP.md
+# step 11:
+#   SUPABASE_URL, SUPABASE_SECRET_KEY  where postings and run logs are kept
+#   AGENTS_CONTACT_EMAIL               put in the User-Agent so sites can reach us
+#   REED_API_KEY                       optional (Reed is off in config.json)
+#   ADZUNA_APP_ID, ADZUNA_APP_KEY      optional (Adzuna is off in config.json)
+#   ANTHROPIC_API_KEY                  optional: the capped model check
+# Without SUPABASE_* the run is a dry run and changes nothing.
+
+name: Placement agents
+
+on:
+  schedule:
+    - cron: '40 4 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (print adds, updates and expiries; write nothing)
+        type: boolean
+        default: false
+      detect:
+        description: Re-detect every employer's job board now
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: placement-agents
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build-changes.mjs reads the history of the data files
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # ETags, page hashes and the robots.txt answers kept between runs.
+      - uses: actions/cache@v4
+        with:
+          path: agents/.cache
+          key: agents-cache-${{ github.run_id }}
+          restore-keys: agents-cache-
+
+      - name: Install the model SDK (only when a key is set)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then npm install --no-save --no-audit --no-fund @anthropic-ai/sdk; fi
+
+      - name: Run the agents
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          AGENTS_CONTACT_EMAIL: ${{ secrets.AGENTS_CONTACT_EMAIL }}
+          REED_API_KEY: ${{ secrets.REED_API_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          args=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
+          if [ "${{ inputs.detect }}" = "true" ]; then args="$args --detect"; fi
+          node agents/run.mjs $args
+
+      - name: Rebuild What's new and commit the found postings
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          node scripts/build-changes.mjs
+          if git diff --quiet -- data/found-postings.json agents/boards.json data/changes.json feed.xml; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/found-postings.json agents/boards.json data/changes.json feed.xml
+          git commit -m "Placement agents: found postings for $(date -u '+%d %b %Y')"
+          git pull --rebase --autostash origin main
+          git push

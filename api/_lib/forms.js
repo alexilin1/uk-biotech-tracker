@@ -4,7 +4,9 @@
 import { randomBytes } from 'node:crypto';
 import { HttpError } from './http.js';
 import { insert } from './db.js';
-import { COMPANY_SLUGS } from './site-data.js';
+import { COMPANY_SLUGS, PROGRAMMES } from './site-data.js';
+
+const EMPLOYER_SLUGS = new Set([...COMPANY_SLUGS, ...PROGRAMMES.map(programme => programme.companySlug)]);
 
 export const EVENT_TYPES = ['Networking', 'Careers fair', 'Talk', 'Hackathon', 'Demo day', 'Open day', 'Conference'];
 
@@ -63,6 +65,32 @@ export const FORMS = {
         end_date: values.endDate || null, city: values.city || null, online: Boolean(values.online),
         source_url: values.sourceUrl, notes: values.notes || null, source: 'submitted', status: 'pending',
         submitted_by: user?.id || null,
+      });
+      return { id: row.id };
+    },
+  },
+  // "Seen it on LinkedIn?" (Placements and the tracker): a link, the employer,
+  // the role and the closing date if known. Saved as a 'submission' posting
+  // for agent 5, which never opens the link: it looks for the same role on the
+  // employer's own board or careers page. Nothing about the sender is kept.
+  posting: {
+    signIn: false,
+    schema: {
+      url: { type: 'url', required: true },
+      employer: { type: 'text', max: 120, required: true, min: 2 },
+      title: { type: 'text', max: 160, required: true, min: 3 },
+      closesDate: { type: 'date' },
+      companySlug: { type: 'slug' },
+    },
+    async save(values) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (values.closesDate && values.closesDate < today) throw new HttpError(422, 'Please check the form.', { fields: { closesDate: 'That date has passed.' } });
+      const slug = values.companySlug && EMPLOYER_SLUGS.has(values.companySlug) ? values.companySlug : null;
+      const [row] = await insert('discovered_postings', {
+        source: 'submission', source_job_id: randomBytes(8).toString('hex'),
+        employer: values.employer, company_slug: slug, title: values.title,
+        closes_date: values.closesDate || null, submitted_url: values.url, status: 'new',
+        confidence: 0, confidence_reasons: [],
       });
       return { id: row.id };
     },

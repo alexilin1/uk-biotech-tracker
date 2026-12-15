@@ -12,10 +12,13 @@ export const CHANGE_KINDS = {
   'applications-open': { label: 'Applications opened', one: 'Applications opened', type: 'programme' },
   'dates-confirmed': { label: 'Dates confirmed', one: 'Dates confirmed', type: 'programme' },
   'advert-removed': { label: 'Adverts taken down', one: 'Advert taken down', type: 'programme' },
+  // From the placement agents (data/found-postings.json).
+  'posting-found': { label: 'New adverts found', one: 'New advert found', type: 'programme' },
+  'closing-soon': { label: 'Closing in the next two weeks', one: 'Closing soon', type: 'programme' },
 };
 
 // The order kinds are shown in, most useful first.
-export const KIND_ORDER = ['applications-open', 'programme-added', 'round', 'company-added', 'hiring', 'dates-confirmed', 'careers', 'website', 'advert-removed'];
+export const KIND_ORDER = ['closing-soon', 'applications-open', 'posting-found', 'programme-added', 'round', 'company-added', 'hiring', 'dates-confirmed', 'careers', 'website', 'advert-removed'];
 
 const DAY = 86400000;
 const parseDay = iso => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));

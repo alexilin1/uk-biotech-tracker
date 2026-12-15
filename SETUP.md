@@ -130,12 +130,28 @@ The daily cron copies `data/events.json` into the database. To do it at once, op
 - To change or remove a researched event (for example, it was cancelled), edit `data/events.json` and run `node scripts/check-data.mjs --no-links`. The site shows the change as soon as Vercel deploys it; the database copy is unpublished at the next cron run. Rejecting a researched event in **Admin** changes only the database copy, not the page.
 - Suggested events wait in **Admin → Events** until you check the organiser's page and approve them.
 
-## 10. Check it all
+## 10. Set up the placement agents
+
+The agents (README → "The placement agents") run as a GitHub Action and write to Supabase with the secret key.
+
+1. Run the newest migration, `supabase/migrations/20261215000000_agents.sql`, the same way as in step 2. It adds `discovered_postings`, `agent_runs`, `agent_flags` and the public view `public_live_postings`.
+2. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**:
+   - `SUPABASE_URL`: the same as in Vercel.
+   - `SUPABASE_SECRET_KEY`: the same as in Vercel. This key bypasses row level security, so it now lives in two places (Vercel and GitHub); rotate it in both if it leaks.
+   - `AGENTS_CONTACT_EMAIL`: an address site owners can write to about the bot. It goes in the User-Agent of every request, so use one you're happy to be public.
+   - Optional: `ANTHROPIC_API_KEY` for the Haiku check of unclear postings (capped; see README → Cost). Without it the rules decide alone.
+   - Optional, and only with the provider's written permission (their robots.txt disallows bots today): `REED_API_KEY`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`.
+3. **Actions → Placement agents → Run workflow** with **dry run** ticked. Read the job summary: what it found, what it would publish, what it would queue.
+4. Run it again without dry run. After that it runs daily at 04:40 UTC.
+5. To stop automatic publishing at any time: `#/admin` → Agents → **Turn automatic publishing off**.
+
+## 11. Check it all
 
 - `/api/config` says `"configured": true`.
 - Signing in emails you a code, and the account menu shows your email.
 - **Download my data** gives a JSON file; **Delete my account and data** removes it (try with a second address).
 - **Method → Suggest a startup → Send to us** arrives in `#/admin`.
+- **Placements → Seen a placement on LinkedIn? → Send** arrives in `#/admin` → Discovered after the next agents run.
 
 ## Keeping it free
 

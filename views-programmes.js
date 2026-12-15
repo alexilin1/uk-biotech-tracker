@@ -31,7 +31,18 @@ export function renderProgrammeMonogram(name, sector, size = '') {
 
 export const renderTypeChip = type => `<span class="field-chip type-chip ${TYPE_CLASSES[type]}"><span class="dot" aria-hidden="true"></span>${escapeHtml(type)}</span>`;
 
-export const renderSectorChip = sector => `<span class="sector-chip ${SECTOR_CLASSES[sector]}">${escapeHtml(sector)}</span>`;
+export const renderSectorChip = sector => (sector ? `<span class="sector-chip ${SECTOR_CLASSES[sector]}">${escapeHtml(sector)}</span>` : '');
+
+// Postings the placement agents found: "Found automatically · checked <date>",
+// the "New" badge for two weeks, and the attribution a job board's terms ask for.
+export function renderFoundNote(programme, { long = false } = {}) {
+  const found = programme.found;
+  if (!found) return '';
+  const fresh = found.isNew ? '<span class="new-badge">New</span>' : '';
+  const credit = found.attribution ? ` · <a href="${escapeHtml(found.attribution.url)}" target="_blank" rel="noopener">${escapeHtml(found.attribution.text)}</a>` : '';
+  if (!long) return `<span class="found-note">${fresh}Found automatically${found.checked ? ` · checked ${escapeHtml(formatDay(found.checked))}` : ''}</span>`;
+  return `<p class="found-callout">${icon('search')}${fresh}<span>Found automatically on the employer's own site${found.checked ? ` · checked ${escapeHtml(formatDay(found.checked))}` : ''}${credit}. Confirm the details on the advert before you apply.</span></p>`;
+}
 
 export function renderDeadlineBadge(status, size = '') {
   return `<span class="deadline ${size} deadline-${status.tone}" data-deadline="${status.key}">${escapeHtml(status.label)}</span>`;
@@ -73,7 +84,7 @@ export function renderProgrammeRow(programme, { saved = false, now = new Date(),
       ${renderProgrammeMonogram(programme.company, programme.companySector)}
       <div class="programme-text">
         <h${headingLevel} class="programme-name"><a class="programme-open" href="${programmeHref(programme)}">${escapeHtml(programme.programmeName)}</a></h${headingLevel}>
-        <p class="programme-meta"><span class="programme-company">${escapeHtml(programme.company)}</span>${renderTypeChip(programme.type)}<span>${escapeHtml(programme.function)}</span><span>${escapeHtml(placeText(programme))}</span><span>${escapeHtml(programme.cycle)}</span></p>
+        <p class="programme-meta"><span class="programme-company">${escapeHtml(programme.company)}</span>${renderTypeChip(programme.type)}<span>${escapeHtml(programme.function)}</span><span>${escapeHtml(placeText(programme))}</span>${programme.cycle ? `<span>${escapeHtml(programme.cycle)}</span>` : ''}${renderFoundNote(programme)}</p>
       </div>
     </div>
     <div class="programme-save">${renderSaveButton(programme, saved)}</div>
@@ -299,9 +310,10 @@ export function renderProgrammePage(programme, { entry, now = new Date(), siblin
         <div class="company-title">
           <p class="programme-kicker"><a href="${programmeCompanyHref(programme.companySlug)}">${escapeHtml(programme.company)}</a></p>
           <h1 class="display" id="programme-title" tabindex="-1">${escapeHtml(programme.programmeName)}</h1>
-          <p class="company-tags">${renderTypeChip(programme.type)}${renderSectorChip(programme.companySector)}<span>${escapeHtml(programme.function)}</span><span>${escapeHtml(programme.cycle)}</span></p>
+          <p class="company-tags">${renderTypeChip(programme.type)}${renderSectorChip(programme.companySector)}<span>${escapeHtml(programme.function)}</span>${programme.cycle ? `<span>${escapeHtml(programme.cycle)}</span>` : ''}</p>
         </div>
       </div>
+      ${renderFoundNote(programme, { long: true })}
       <div class="deadline-panel tone-${status.tone}">
         ${renderDeadlineBadge(status, 'large')}
         <p class="deadline-panel-date">${escapeHtml(keyDateText(programme, status))}</p>

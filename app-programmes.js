@@ -21,6 +21,7 @@ import { loadApplications, saveApplications } from './storage.js';
 import { downloadCsv } from './csv.js';
 import { escapeHtml, plural } from './format.js';
 import { todayIso } from './tracker.js';
+import { fromApi, layerFoundPostings } from './found-postings.js';
 
 const byId = id => document.getElementById(id);
 const option = (value, label) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
@@ -342,6 +343,32 @@ function wireEvents() {
     finished(byId('export-applications'), 'Exported');
     byId('tracker-message').textContent = `Exported ${plural(saved.length, 'programme')}.`;
   });
+}
+
+/* ---------- Found placements (agents/) ---------- */
+
+// The committed snapshot works without the backend; /api/live's postings,
+// when it answers, are fresher and decide on their own (a posting missing
+// there has been withdrawn or has expired since the snapshot).
+let snapshotPostings = null;
+let livePostings = null;
+const loadSnapshot = () => {
+  snapshotPostings ||= fetch('data/found-postings.json', { cache: 'no-cache' })
+    .then(response => (response.ok ? response.json() : { postings: [] }))
+    .then(data => (Array.isArray(data?.postings) ? data.postings : []))
+    .catch(() => []);
+  return snapshotPostings;
+};
+
+// Layers found postings into PROGRAMMES. Resolves to true when anything on
+// the Placements pages may have changed.
+export async function applyFoundPostings(live) {
+  if (Array.isArray(live?.postings)) livePostings = live.postings.map(fromApi);
+  const postings = livePostings || await loadSnapshot();
+  const before = PROGRAMMES.filter(programme => programme.found).map(programme => programme.id).join();
+  const { added, updated } = layerFoundPostings(PROGRAMMES, postings, todayIso());
+  showApplicationsCount();
+  return Boolean(added.length || updated.length || before);
 }
 
 /* ---------- Start ---------- */

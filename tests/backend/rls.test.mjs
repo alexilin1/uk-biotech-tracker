@@ -224,3 +224,30 @@ test('openings show publicly only while live, verified and in date', async () =>
   const result = await rest('service', 'intern_openings', { method: 'POST', body: { company_slug: 'octopath-ai', claim_id: founderClaim.id, open: true, valid_until: far } });
   assert.ok(refused(result));
 });
+
+test('found postings show publicly only once published and in date, without review fields', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const past = new Date(Date.now() - 5 * 86400000).toISOString().slice(0, 10);
+  const id = uid();
+  const rows = [
+    { source: 'greenhouse', source_job_id: `live-${id}`, employer: 'Example Bio', title: 'Summer Intern', status: 'auto_published', employer_confirmed: true, confidence: 90, closes_date: today, apply_url: 'https://example.org/1', published_at: new Date().toISOString() },
+    { source: 'greenhouse', source_job_id: `queued-${id}`, employer: 'Example Bio', title: 'Summer Intern 2', status: 'queued', confidence: 60 },
+    { source: 'greenhouse', source_job_id: `past-${id}`, employer: 'Example Bio', title: 'Summer Intern 3', status: 'approved', closes_date: past, published_at: new Date().toISOString() },
+    { source: 'submission', source_job_id: `sub-${id}`, employer: 'Example Bio', title: 'Summer Intern 4', status: 'approved', submitted_url: 'https://www.linkedin.com/jobs/view/1', apply_url: 'https://example.org/4', published_at: new Date().toISOString() },
+  ];
+  const created = await rest('service', 'discovered_postings', { method: 'POST', prefer: 'return=representation', body: rows });
+  assert.equal(created.status, 201, JSON.stringify(created.data).slice(0, 200));
+  const shown = await rest('anon', 'public_live_postings?select=title');
+  const titles = shown.data.map(row => row.title);
+  assert.ok(titles.includes('Summer Intern'));
+  assert.ok(!titles.includes('Summer Intern 2'), 'queued stays hidden');
+  assert.ok(!titles.includes('Summer Intern 3'), 'closing date passed');
+  for (const column of ['source_job_id', 'submitted_url', 'review_note', 'confidence_reasons', 'content_hash']) {
+    assert.ok(refused(await rest('anon', `public_live_postings?select=${column}`)), `${column} must not be public`);
+  }
+  // Nobody signed in can change them from the browser either.
+  for (const who of [alice, admin]) {
+    assert.ok(denied(await rest(who, 'discovered_postings?select=*')));
+    assert.ok(refused(await rest(who, 'agent_flags', { method: 'POST', body: { key: 'publishing_enabled', value: false } })));
+  }
+});

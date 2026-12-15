@@ -5516,6 +5516,27 @@ a.gel-lane {
   flex: 1 1 220px;
 }
 
+.admin-reasons {
+  margin: var(--space-1) 0 0;
+  padding-left: 1.2em;
+  color: var(--colour-ink-3);
+}
+
+.admin-agents h2 {
+  margin-top: var(--space-6);
+  font-size: var(--text-l);
+}
+
+.admin-note {
+  font-size: var(--text-s);
+  color: var(--colour-ink-3);
+}
+
+.admin-byhand {
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+
 .diff-table del {
   color: var(--colour-urgent);
 }
@@ -8193,4 +8214,80 @@ summary {
   .empty-state.not-found .state-art {
     height: 88px;
   }
+}
+
+/* ---------- Found by the placement agents ---------- */
+
+.found-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--colour-ink-2);
+  font-size: var(--text-s);
+}
+
+.found-note .new-badge,
+.found-callout .new-badge {
+  margin-left: 0;
+}
+
+.found-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 62ch;
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-s);
+  color: var(--colour-ink-2);
+}
+
+.found-callout .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.found-callout a {
+  color: inherit;
+}
+
+/* "Seen it on LinkedIn?" */
+.seen-it {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--colour-rule);
+  border-radius: var(--radius-m, 10px);
+  background: var(--colour-surface);
+}
+
+.seen-it h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-m, 1.05rem);
+}
+
+.seen-it p {
+  margin: 0 0 var(--space-3);
+  color: var(--colour-ink-2);
+  font-size: var(--text-s);
+}
+
+.seen-it-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.seen-it-fields label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-s);
+  font-weight: var(--weight-semibold);
+}
+
+.seen-it .form-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
 }

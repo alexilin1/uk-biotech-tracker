@@ -57,11 +57,17 @@ function mockApi(env, state) {
         const queue = url.searchParams.get('queue');
         if (queue === 'counts') return json(200, { counts: { suggestions: state.suggestions.filter(row => row.status === 'pending').length } });
         if (queue === 'audit') return json(200, { rows: state.audit });
+        if (queue === 'agents') return json(200, state.agents || { publishingEnabled: true, runs: [], sources: {}, checkByHand: [] });
         const rows = queue === 'suggestions' ? state.suggestions.filter(row => url.searchParams.get('show') === 'all' || row.status === 'pending') : (state.queues?.[queue] || []);
         return json(200, { rows });
       }
+      if (body.queue === 'agents') {
+        state.agents.publishingEnabled = body.value;
+        return json(200, { ok: true, publishingEnabled: body.value });
+      }
       const row = [...state.suggestions, ...Object.values(state.queues || {}).flat()].find(item => item.id === body.id);
-      row.status = body.decision === 'approve' ? 'approved' : 'rejected';
+      row.status = { approve: 'approved', merge: 'approved', expire: 'expired' }[body.decision] || 'rejected';
+      if (body.programmeId) row.programme_id = body.programmeId;
       state.audit.unshift({ id: state.audit.length + 1, at: new Date().toISOString(), action: `${body.queue}.${body.decision}`, target_table: body.queue, target_id: body.id, details: { note: body.note } });
       return json(200, { ok: true, row });
     }
@@ -1166,6 +1172,114 @@ async function outcomesLocal(browser, env, check) {
   await context.close();
 }
 
+/* ---------- Placement agents ---------- */
+
+// Made-up postings in the shape agents/run.mjs writes to data/found-postings.json.
+const FOUND = {
+  live: { id: 'e2e-live', source: 'greenhouse', employer: 'Example Bio Ltd', companySlug: 'example-bio-e2e', title: 'Summer Intern - Assay Development', type: 'Summer internship', function: 'R&D lab', locations: ['Cambridge'], startDate: '', duration: '10 weeks', opensDate: '', closesDate: inDays(30), pay: '', eligibilitySummary: 'For undergraduates.', applyUrl: 'https://example.org/jobs/1', sourceUrl: 'https://example.org/jobs/1', programmeId: '', employerConfirmed: true, publishedAt: inDays(-2), lastChecked: inDays(0), status: 'live' },
+  expired: { id: 'e2e-expired', source: 'lever', employer: 'Example Bio Ltd', companySlug: 'example-bio-e2e', title: 'Spring Week - Old', type: 'Spring week', function: 'Other', locations: ['London'], closesDate: inDays(-3), applyUrl: 'https://example.org/jobs/2', sourceUrl: 'https://example.org/jobs/2', publishedAt: inDays(-40), lastChecked: inDays(-3), status: 'expired' },
+};
+
+async function withFoundSnapshot(context, postings) {
+  await context.route(/\/data\/found-postings\.json/, route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ generated: new Date().toISOString(), postings }) }));
+}
+
+const foundLink = id => `#programme-results a[href="#/programmes/found-${id}"]`;
+
+async function placementsOff(browser, env, check) {
+  const { page, errors, context } = await newPage(browser, env, { state: freshState() });
+  await withFoundSnapshot(context, [FOUND.live, FOUND.expired]);
+  await page.goto(`${env.base}#/programmes`);
+  await page.waitForSelector(foundLink('e2e-live'));
+  check('off: agents: found postings show from the snapshot without a backend', true);
+  check('off: agents: expired postings drop out', await page.locator(foundLink('e2e-expired')).count() === 0);
+  const row = await page.$eval(foundLink('e2e-live'), link => link.closest('li').textContent);
+  check('off: agents: the row says it was found automatically and is new', /Found automatically · checked/.test(row) && /New/.test(row), row.replace(/\s+/g, ' ').slice(0, 160));
+  await page.click(foundLink('e2e-live'));
+  await page.waitForSelector('#programme-content .found-callout');
+  check('off: agents: the page has the "found automatically" callout', /employer's own site/.test(await page.textContent('#programme-content .found-callout')));
+  check('off: agents: Apply goes to the employer', await page.locator('#programme-content a[href="https://example.org/jobs/1"]').count() > 0);
+  await page.goto(`${env.base}#/programmes`);
+  await page.waitForSelector('#programme-results');
+  check('off: agents: no "Seen it on LinkedIn?" form without a backend', await page.locator('.seen-it').count() === 0);
+  check('off: agents: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function placementsMock(browser, env, check) {
+  const state = freshState();
+  // The backend says the snapshot's posting has since expired, and has a newer one.
+  const newer = { id: 'e2e-api', source: 'reed', employer: 'Example Bio Ltd', company_slug: 'example-bio-e2e', title: 'Industrial Placement - Bioprocess', type: 'Year in industry', function: 'R&D lab', locations: ['Oxford'], closes_date: inDays(60), apply_url: 'https://example.org/jobs/3', source_url: 'https://example.org/jobs/3', employer_confirmed: true, published_at: new Date().toISOString(), last_checked: new Date().toISOString() };
+  state.live.postings = [newer];
+  const posted = [];
+  state.forms = {
+    posting: (body, user, json) => {
+      posted.push(body);
+      return json(201, { ok: true, id: 'p1' });
+    },
+  };
+  const { page, errors, context } = await newPage(browser, env, { state });
+  await withFoundSnapshot(context, [FOUND.live]);
+  await page.goto(`${env.base}#/programmes`);
+  await page.waitForSelector(foundLink('e2e-api'));
+  check('mock: agents: live postings from the backend appear', true);
+  await page.waitForFunction(sel => !document.querySelector(sel), foundLink('e2e-live'));
+  check('mock: agents: a posting the backend no longer lists drops out', true);
+  await page.click(foundLink('e2e-api'));
+  await page.waitForSelector('#programme-content .found-callout');
+  check('mock: agents: Reed postings carry Reed’s attribution link', await page.locator('#programme-content .found-callout a[href="https://www.reed.co.uk/"]').count() === 1);
+
+  // "Seen it on LinkedIn?"
+  await page.goto(`${env.base}#/programmes`);
+  await page.waitForSelector('#seen-programmes-form');
+  check('mock: agents: the form says the link is never opened automatically', /never copy the post/.test(await page.textContent('#seen-programmes-form')));
+  await page.click('#seen-programmes-send');
+  check('mock: agents: an empty form is caught before sending', /Add the link/.test(await page.textContent('#seen-programmes-status')) && !posted.length);
+  await page.fill('#seen-programmes-url', 'https://www.linkedin.com/jobs/view/123');
+  await page.fill('#seen-programmes-employer', 'Example Bio Ltd');
+  await page.fill('#seen-programmes-title', 'Summer Intern');
+  await page.click('#seen-programmes-send');
+  await page.waitForFunction(() => /Thanks/.test(document.getElementById('seen-programmes-status').textContent));
+  check('mock: agents: the submission is sent as a posting with a captcha', posted[0]?.form === 'posting' && posted[0].url === 'https://www.linkedin.com/jobs/view/123' && posted[0].captchaToken?.startsWith('pass-') && !('closesDate' in posted[0]));
+  await page.goto(`${env.base}#/tracker/programmes`);
+  await page.waitForSelector('#seen-tracker-form');
+  check('mock: agents: the form is in the tracker too', true);
+
+  // Admin: the Discovered queue and the Agents panel.
+  state.queues = {
+    discovered: [{ id: 'd1', source: 'submission', employer: 'Example Bio Ltd', company_slug: 'astrazeneca', title: 'Summer Intern', type: 'Summer internship', function: 'Other', locations: [], submitted_url: 'https://www.linkedin.com/jobs/view/123', employer_confirmed: false, confidence: 40, confidence_reasons: ['only seen on LinkedIn', 'not found on the employer’s site'], status: 'queued', first_seen: new Date().toISOString(), programmes: [{ id: 'astrazeneca-summer', name: 'Summer internship', cycle: '2027' }] }],
+  };
+  state.agents = { publishingEnabled: true, runs: [{ id: 1, run_id: 'r1', agent: 'ats', started_at: new Date().toISOString(), items_seen: 26, items_new: 2, items_updated: 0, items_expired: 0, errors: 0, requests: 8, notes: '' }], sources: { greenhouse: { requests: 8, errors: 0, days: { [inDays(0)]: { requests: 8, errors: 0 } } } }, checkByHand: [{ slug: 'bayer', name: 'Bayer', url: 'https://example.org/careers', reason: 'page answered 403' }], checkByHandAt: new Date().toISOString() };
+  const email = testEmail('agents-admin');
+  await signIn(page, env, email);
+  await makeAdmin(env, email);
+  await page.goto(`${env.base}#/admin`);
+  await page.waitForSelector('[data-queue="discovered"]');
+  await page.click('[data-queue="discovered"]');
+  const item = page.locator('.admin-item', { hasText: 'Summer Intern' });
+  await item.waitFor();
+  const text = await item.textContent();
+  check('mock: agents: the queue shows source, confidence and reasons', /submission/.test(text) && /40/.test(text) && /only seen on LinkedIn/.test(text));
+  check('mock: agents: the original post is a link for the admin, not fetched', await item.locator('a[href="https://www.linkedin.com/jobs/view/123"]').count() === 1);
+  await item.locator('[data-decide="merge"]').click();
+  check('mock: agents: merge asks for a programme first', /Pick a programme/.test(await page.textContent('#admin-message')));
+  await item.locator('[data-merge]').selectOption('astrazeneca-summer');
+  await item.locator('[data-decide="merge"]').click();
+  await page.waitForFunction(() => /Saved/.test(document.getElementById('admin-message')?.textContent || ''));
+  const merged = state.calls.filter(call => call.name === 'admin' && call.method === 'POST').at(-1)?.body;
+  check('mock: agents: merge sends the programme', merged?.decision === 'merge' && merged.programmeId === 'astrazeneca-summer');
+  await page.click('[data-queue="agents"]');
+  await page.waitForSelector('.admin-agents');
+  const panel = await page.textContent('.admin-agents');
+  check('mock: agents: the panel shows sources, runs and the check-by-hand list', /greenhouse/.test(panel) && /ats/.test(panel) && /Bayer/.test(panel));
+  await page.click('[data-publishing="off"]');
+  await page.waitForSelector('[data-publishing="on"]');
+  check('mock: agents: the kill switch turns automatic publishing off', state.agents.publishingEnabled === false);
+  check('mock: agents: fits the screen', await fitsScreen(page));
+  check('mock: agents: no console errors', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
 export const FLOWS = [
   ['foundation', { off: foundationOff, mock: foundationOn, local: foundationOn }],
   ['for you', { off: forYouOff, mock: forYouOn, local: forYouOn }],
@@ -1174,6 +1288,7 @@ export const FLOWS = [
   ['events', { off: eventsOff, mock: eventsMock, local: eventsLocal }],
   ['founders', { off: founderOff, mock: founderMock, local: founderLocal }],
   ['reports', { off: outcomesOff, mock: outcomesMock, local: outcomesLocal }],
+  ['placement agents', { off: placementsOff, mock: placementsMock }],
 ];
 
 export async function checks(browser, env, check) {

@@ -14,7 +14,7 @@ on:
     - cron: '47 4 * * 1'   # Mondays, 04:47 UTC
   push:
     branches: [main]
-    paths: [data.js, programmes.js]
+    paths: [data.js, programmes.js, data/found-postings.json]
   workflow_dispatch:
 
 permissions:
