@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T12:30:00Z",
+  "title": "Design System: UK Biotech Tracker",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "light-dark(#f4f1ea, #1b1b19)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "light-dark(#17150f, #eeebe4)" },
+      "signal": { "role": "primary", "displayName": "Signal Orange", "canonical": "light-dark(#ff4f00, #ff6a26)", "tonalRamp": ["#3d1300", "#6b2200", "#b33800", "#e04600", "#ff4f00", "#ff8a55", "#ffbfa0", "#ffe9df"] },
+      "signal-ink": { "role": "primary", "displayName": "Signal Ink", "canonical": "light-dark(#b33800, #ff8a55)" }
+    },
+    "typographyMeta": {
+      "hero": { "displayName": "Hero", "purpose": "Home headline only." },
+      "label-mono": { "displayName": "Specimen label", "purpose": "IDs, kickers and labels." }
+    },
+    "shadows": [{ "name": "sheet", "value": "0 12px 32px -12px light-dark(#17150f40, #000a)", "purpose": "Dialogs, menus, palette, toasts." }],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entering." },
+      { "name": "ease-in", "value": "cubic-bezier(0.7, 0, 0.84, 0)", "purpose": "Leaving." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Moving." },
+      { "name": "ease-settle", "value": "cubic-bezier(0.34, 1.4, 0.64, 1)", "purpose": "Small overshoot for menus and ticks." },
+      { "name": "dur-1..4", "value": "100ms / 150ms / 200ms / 250ms", "purpose": "Durations." }
+    ],
+    "breakpoints": [{ "name": "phone", "value": "559px" }, { "name": "small", "value": "640px" }, { "name": "tablet", "value": "899px" }, { "name": "hero", "value": "959px" }]
+  },
+  "components": [
+    { "name": "Button", "kind": "button", "refersTo": "button", "description": "Ink-outlined secondary action.",
+      "html": "<button class=\"ds-btn\">Export view</button>",
+      "css": ".ds-btn{height:44px;padding:0 16px;border:1px solid #17150f;border-radius:2px;background:transparent;color:#17150f;font:600 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;transition:background-color 100ms cubic-bezier(.16,1,.3,1),transform 100ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#eae5d9}.ds-btn:focus-visible{outline:2px solid #17150f;outline-offset:2px}.ds-btn:active{transform:scale(.96)}" },
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "The one signal action per view.",
+      "html": "<button class=\"ds-btn-primary\">Write my email</button>",
+      "css": ".ds-btn-primary{height:44px;padding:0 16px;border:1px solid #ff4f00;border-radius:2px;background:#ff4f00;color:#17150f;font:600 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;transition:transform 100ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:#e04600}.ds-btn-primary:focus-visible{outline:2px solid #17150f;outline-offset:2px}.ds-btn-primary:active{transform:scale(.96)}" },
+    { "name": "Input", "kind": "input", "refersTo": "input", "description": "Text and select fields.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search companies\">",
+      "css": ".ds-input{height:44px;padding:0 12px;border:1px solid #8f8778;border-radius:2px;background:#fbf9f4;color:#17150f;font:13px 'IBM Plex Sans',system-ui,sans-serif}.ds-input:hover{border-color:#666054}.ds-input:focus-visible{outline:2px solid #17150f;outline-offset:1px}" },
+    { "name": "Filter Chip", "kind": "chip", "refersTo": "chip-filter", "description": "Quick filters; pressed is an ink fill.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">University spinout</button> <button class=\"ds-chip\">Hiring signal</button>",
+      "css": ".ds-chip{min-height:32px;padding:0 12px;border:1px solid #8f8778;border-radius:2px;background:transparent;color:#17150f;font:13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}.ds-chip:hover{border-color:#17150f}.ds-chip:focus-visible{outline:2px solid #17150f;outline-offset:2px}.ds-chip:active{transform:scale(.96)}.ds-chip[aria-pressed=true]{background:#17150f;border-color:#17150f;color:#f4f1ea}" },
+    { "name": "Monogram and specimen label", "kind": "custom", "refersTo": "monogram", "description": "Company identity in lists.",
+      "html": "<div class=\"ds-co\"><span class=\"ds-mono\">BX</span><span><b>Bexorgen</b><br><span class=\"ds-spec\">CAM-0142 · THER · SEED</span></span></div>",
+      "css": ".ds-co{display:flex;gap:12px;align-items:center;font:15px 'IBM Plex Sans',system-ui,sans-serif;color:#17150f}.ds-mono{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:2px;background:#5e4b91;color:#fff;font:500 13px 'IBM Plex Mono',monospace}.ds-spec{color:#666054;font:11px 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase}" },
+    { "name": "Toast", "kind": "custom", "refersTo": "toast", "description": "Confirmation at the bottom centre.",
+      "html": "<div class=\"ds-toast\">Added to My list</div>",
+      "css": ".ds-toast{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:2px;background:#17150f;color:#f4f1ea;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;box-shadow:0 12px 32px -12px #17150f40}" }
+  ],
+  "narrative": {
+    "northStar": "The Lab Notebook",
+    "overview": "The tracker is kept the way a careful researcher keeps a notebook: warm paper, near-black ink, ruled lines, numbered sections, figures with captions, and mono labels that read like the tape on a sample tube. Data is the content, so the page stays quiet around it. One colour, a lab-safety orange, marks the thing to act on (the primary action and the internship %). Everything else is ink at three strengths, plus a small stain colour per field.",
+    "keyCharacteristics": ["Warm paper and graphite, ink in three strengths, one signal orange.", "Hairline rules instead of cards; 2px corners on everything but floating sheets.", "IBM Plex Sans for reading, IBM Plex Mono for numbers, IDs and labels.", "Numbered sections, captioned figures, specimen labels.", "The gel figure, drawn from the data, as the signature image.", "Ink illustrations (`assets/illustrations/`, currentColor SVGs) for empty and guide states."],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Orange means \"act here\" or \"the internship %\". Never use it for decoration, headings or field data.", "section": "colors" },
+      { "name": "The Small Stain Rule", "body": "Field stains appear as swatches, monograms, gel bands and small text, never as large fills or backgrounds.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "Separate with a 1px rule before reaching for a fill; reach for a fill before a shadow.", "section": "elevation" }
+    ],
+    "dos": ["Do keep one Signal Orange element per view as the main action or the internship %.", "Do set every number in IBM Plex Mono with tabular figures.", "Do separate content with 1px rules (#d8d1c2) rather than cards or shadows.", "Do keep every text pair at WCAG AA in both light and dark.", "Do caption figures and number sections."],
+    "donts": ["Don't use gradients, glows, glassmorphism or gradient text.", "Don't use corners above 2px on in-page controls.", "Don't fill large areas with field stains or with signal orange.", "Don't add a second accent colour.", "Don't use stock photography; images are drawn from data or are ink illustrations."]
+  }
+}
