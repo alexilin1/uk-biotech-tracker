@@ -39,10 +39,14 @@ export function mapType(posting, config) {
   const title = lower(posting.title);
   const body = lower(posting.text);
   for (const [type, words] of Object.entries(config.keywords.types)) if (words.some(word => has(title, word))) return type;
-  // From the body only when the title is a student role and the body is clear.
-  for (const [type, words] of Object.entries(config.keywords.types)) {
-    if (type === 'Summer internship' || type === 'Graduate scheme') continue;
-    if (words.some(word => has(body, word))) return type;
+  // From the body only when the title names a placement, internship or
+  // student role and the body points to exactly one type. "Work experience"
+  // and anything ambiguous stay untyped rather than guessed.
+  if (/\b(placements?|intern(ship)?s?|students?|studentships?|trainees?)\b/.test(title)) {
+    const fromBody = Object.entries(config.keywords.types)
+      .filter(([type, words]) => type !== 'Summer internship' && type !== 'Graduate scheme' && words.some(word => has(body, word)))
+      .map(([type]) => type);
+    if (fromBody.length === 1) return fromBody[0];
   }
   if (/\bintern(ship)?s?\b/.test(title)) return /\bsummer\b/.test(body) ? 'Summer internship' : 'Other';
   if (/\bplacement\b/.test(title)) return 'Other';

@@ -29,7 +29,7 @@ import { suggestionIssueUrl } from './suggest.js';
 import { investorIndex } from './investors.js';
 import { renderInvestorsView } from './views-investors.js';
 import { companyCsvRows } from './export.js';
-import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications, applicationFollowUpItems, updateApplicationOutreach, applicationPlanItems } from './app-programmes.js';
+import { PROGRAMME_NAV, PROGRAMME_VIEWS, parseProgrammesHash, applyFoundPostings, renderApplications, setupProgrammes, isApplicationSaved, reloadApplications, applicationFollowUpItems, updateApplicationOutreach, applicationPlanItems } from './app-programmes.js';
 import { setupForYou, showForYou } from './app-for-you.js';
 import { setupTrackerSync } from './sync.js';
 import { showNew } from './app-new.js';
@@ -40,6 +40,7 @@ import { showCompanyOutcomes, showCalibration } from './app-outcomes.js';
 import { setupAccount } from './account.js';
 import { showAdmin } from './app-admin.js';
 import { setupSuggestionSend } from './forms.js';
+import { setupSeenIt } from './app-seen-it.js';
 import { setupNav } from './nav.js';
 import { setupArt } from './illustrations.js';
 import { foldText, matchesQuery, setupForgivingInputs } from './forgiving.js';
@@ -1149,6 +1150,13 @@ function applyOpenings(live) {
   if (currentPage.view === 'company' && changed.has(currentPage.slug)) renderCompanyView(currentPage.slug);
 }
 
+// Found placements arrived: redraw the Placements page on screen, if any.
+function showFoundPostings(changed) {
+  if (!changed) return;
+  if (['programmes', 'programme', 'programme-company'].includes(currentPage.view)) VIEWS[currentPage.view](currentPage);
+  if (currentPage.view === 'tracker' && currentPage.tab === 'programmes') renderApplications();
+}
+
 function fillFilterOptions() {
   byId('filter-field').insertAdjacentHTML('beforeend', Object.entries(FIELDS).map(([key, { label }]) => option(key, label)).join(''));
   byId('filter-location').insertAdjacentHTML('beforeend', locationOptions());
@@ -1213,7 +1221,12 @@ setTimeout(() => {
   setupPrefetch();
   setupAccount();
   setupSuggestionSend();
+  setupSeenIt();
   setupTrackerSync({ onChange: reloadLists });
   startBackend();
-  loadLive().then(applyOpenings);
+  applyFoundPostings().then(showFoundPostings);
+  loadLive().then(live => {
+    applyOpenings(live);
+    if (live) applyFoundPostings(live).then(showFoundPostings);
+  });
 }, 0);

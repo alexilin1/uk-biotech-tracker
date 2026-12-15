@@ -13,7 +13,7 @@
 // Usage: node scripts/build-changes.mjs [--today YYYY-MM-DD]
 
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -105,6 +105,31 @@ export function openedItems(programmes, from, today) {
     }));
 }
 
+// The placement agents' finds (data/found-postings.json): each posting when
+// it was published, and live ones closing in the next 14 days (dated today).
+// A posting attached to a programme we list links to that programme.
+export function foundItems(found, today) {
+  const items = [];
+  const soon = new Date(Date.parse(today) + 14 * 86400000).toISOString().slice(0, 10);
+  for (const posting of found?.postings || []) {
+    const itemId = posting.programmeId || `found-${posting.id}`;
+    const base = { itemType: 'programme', itemId, title: `${posting.employer}: ${posting.title}`, sourceUrl: posting.sourceUrl || posting.applyUrl || '' };
+    if (posting.publishedAt && posting.publishedAt <= today) {
+      items.push({ ...base, date: posting.publishedAt, kind: 'posting-found', detail: [posting.type, posting.closesDate ? `closes ${posting.closesDate}` : ''].filter(Boolean).join(' · ') });
+    }
+    if (posting.status === 'live' && posting.closesDate && posting.closesDate >= today && posting.closesDate <= soon) {
+      items.push({ ...base, date: today, kind: 'closing-soon', detail: `Closes ${posting.closesDate}` });
+    }
+  }
+  return items;
+}
+
+export function readFound(root = ROOT) {
+  const path = join(root, 'data/found-postings.json');
+  if (!existsSync(path)) return null;
+  try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; }
+}
+
 /* ---------- Building ---------- */
 
 export async function buildChanges({ today = londonToday() } = {}) {
@@ -129,6 +154,7 @@ export async function buildChanges({ today = londonToday() } = {}) {
     programmes = nextProgrammes;
   }
   items.push(...openedItems(programmes, LAUNCH_DATE, today));
+  items.push(...foundItems(readFound(), today));
 
   const from = new Date(Date.parse(today) - KEEP_DAYS * 86400000).toISOString().slice(0, 10);
   const seen = new Set();

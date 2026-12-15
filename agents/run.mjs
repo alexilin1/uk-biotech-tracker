@@ -162,7 +162,8 @@ export async function run({ dryRun = flag('--dry-run'), detect = flag('--detect'
     if (!dryRun) await store.logRun({ ...agentRun, notes: agentRun.notes || null, details: agentRun.details || {} }).catch(error => log(`  could not log run: ${error.message}`));
   }
   http.saveCache();
-  writeFileSync(join(cacheDir, 'state.json'), JSON.stringify(state));
+  // A dry run leaves no trace: the next real run sees the same pages as new.
+  if (!dryRun) writeFileSync(join(cacheDir, 'state.json'), JSON.stringify(state));
 
   say('\n## Results');
   say(`New: ${summary.inserted.length} (auto-published ${summary.published.length}, queued ${summary.queued.length}, duplicates ${summary.duplicates.length}) · Updated: ${summary.updated.length} · Expired: ${summary.expired.length}`);

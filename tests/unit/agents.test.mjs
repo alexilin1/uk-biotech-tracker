@@ -529,3 +529,20 @@ test('careers pages: section links are not roles, and a programme\'s own page is
   assert.equal(result.action, 'skip');
   assert.match(result.note, /already listed as programme/);
 });
+
+test('Workable: a job listed once per location is one job with every location', () => {
+  const data = { jobs: [
+    { shortcode: 'AB12', title: 'Machine Learning Intern', city: 'London', country: 'United Kingdom', url: 'https://apply.workable.com/example/j/AB12/' },
+    { shortcode: 'AB12', title: 'Machine Learning Intern', city: 'Luxembourg', country: 'Luxembourg', url: 'https://apply.workable.com/example/j/AB12/' },
+  ] };
+  const jobs = parseBoard({ ats: 'workable', token: 'example' }, data);
+  assert.equal(jobs.length, 1);
+  assert.deepEqual(jobs[0].locations, ['London, United Kingdom', 'Luxembourg, Luxembourg']);
+});
+
+test('type from the advert body only when the title names a student role and the body is clear', () => {
+  const type = (title, text) => mapType({ title, text }, config);
+  assert.equal(type('Student Placement - Clinical Programming', 'A 12 month placement starting in September.'), 'Year in industry');
+  assert.equal(type('Work Experience Programme', 'Our 12-month placement students host this week.'), '', 'work experience is not a year in industry');
+  assert.equal(type('Student Placement', 'Spring week and 12 month placements both run.'), 'Other', 'two types in the body: not guessed');
+});

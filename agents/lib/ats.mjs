@@ -63,6 +63,17 @@ const list = value => (Array.isArray(value) ? value : []);
 const clean = value => decodeEntities(String(value || '')).replace(/\s+/g, ' ').trim();
 const uniq = values => [...new Set(values.map(clean).filter(Boolean))];
 
+// One job per id, with every location it was listed under.
+function mergeByJobId(jobs) {
+  const byId = new Map();
+  for (const job of jobs) {
+    const seen = byId.get(job.sourceJobId);
+    if (seen) seen.locations = uniq([...seen.locations, ...job.locations]);
+    else byId.set(job.sourceJobId, job);
+  }
+  return [...byId.values()];
+}
+
 export function parseBoard({ ats, token }, data) {
   switch (ats) {
     case 'greenhouse':
@@ -106,14 +117,15 @@ export function parseBoard({ ats, token }, data) {
         sourceUrl: `https://jobs.smartrecruiters.com/${token}/${job.id}`,
       }));
     case 'workable':
-      return list(data?.jobs).map(job => ({
+      // The widget lists a job once per location, under the same shortcode.
+      return mergeByJobId(list(data?.jobs).map(job => ({
         sourceJobId: `${token}:${job.shortcode || job.code || job.id}`,
         title: clean(job.title),
         locations: uniq([...list(job.locations).map(item => [item.city, item.region, item.country].filter(Boolean).join(', ')), [job.city, job.state, job.country].filter(Boolean).join(', '), job.telecommuting ? 'Remote' : '']),
         text: [htmlToText(job.description), job.employment_type].filter(Boolean).join('\n'),
         applyUrl: job.application_url || job.url || job.shortlink || '',
         sourceUrl: job.url || job.shortlink || '',
-      }));
+      })));
     case 'recruitee':
       return list(data?.offers).map(job => ({
         sourceJobId: `${token}:${job.id}`,

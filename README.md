@@ -235,6 +235,64 @@ Options:
 
 To include the Companies House check, add your key as a repository secret named `COMPANIES_HOUSE_API_KEY` (Settings → Secrets and variables → Actions). The key is only read from that secret; it is never in the code.
 
+## The placement agents
+
+Small scripts in `agents/` that run every day (`.github/workflows/agents.yml`, 04:40 UTC, about 3 to 10 minutes) and find internships, summer placements, years in industry and spring weeks at UK biotech and life-science employers. They check each one on the employer's own site, then either publish it (high confidence) or put it in the admin queue (`#/admin` → Discovered). Everything they publish appears in Placements with "Found automatically · checked <date>", in What's new, the RSS feed and the digest, and in For you. Expired postings drop out on their own.
+
+They run in this order, each writing a row to the `agent_runs` table and a section of the workflow's job summary:
+
+1. **ATS collector** (`collect-ats.mjs`). Reads the public job-board JSON that Greenhouse, Lever, Ashby, Workable, Recruitee and Teamtailor publish for each employer. Which employer uses which board is in `agents/boards.json`, worked out weekly by `detect-boards.mjs` from each employer's careers page (or homepage) in `data.js` and `programmes.js`.
+2. **Careers-page collector** (`collect-careers.mjs`). For employers without a public board, fetches the careers page, hashes it, and when it changes follows only links whose text names a student role. Pages that robots.txt blocks, that need JavaScript or that refuse the request go on a "check by hand" list (`#/admin` → Agents).
+3. **Job boards** (`collect-jobboards.mjs`). Reed and Adzuna searches, for discovery only: a hit is published only once the same role is found on the employer's own site. **Both are off**: their robots.txt disallows automated access to their APIs (see below).
+4. **Check, dedupe and score** (`verify.mjs`, `lib/rules.mjs`). Re-reads the employer's advert, takes only what it states (title, dates, location, pay, a one-line eligibility summary in our own words), classifies it with keyword rules, and scores it. An optional Claude Haiku call is used only for the ones the rules can't decide. It publishes automatically only when the advert is on the employer's own site, the score is at least `scoring.autoPublishAt` (85), and the employer is already on the site. Everything else is queued with its reasons.
+5. **"Seen it on LinkedIn?"** (`submissions.mjs`). People can send a link from a form on Placements and in My applications. **The agents never open that link** and never touch LinkedIn in any way: they search the employer's own board and careers page for the same role. If found, that copy is used; if not, the submission waits in the admin queue with "only seen on LinkedIn".
+6. **Expiry** (`expire.mjs`). Runs last. A posting expires when its closing date passes, it vanishes from a board that answered, its page returns 404/410, or the page says applications have closed.
+
+### Running them
+
+```bash
+node agents/run.mjs --dry-run            # fetch and check everything, write nothing
+node agents/run.mjs --dry-run --only 1,4  # just the ATS collector and the checks
+node agents/run.mjs --detect --save-boards  # re-detect job boards and save boards.json
+```
+
+Without `SUPABASE_URL` and `SUPABASE_SECRET_KEY` a run is always a dry run. Each run commits `data/found-postings.json` (what's published, so the site works with the backend down) and `agents/boards.json`.
+
+### Being a good citizen
+
+- Only official APIs, public job-board endpoints and public careers pages. **No LinkedIn**: `linkedin.com`, `lnkd.in` and `licdn.com` are blocked inside the HTTP client before any request, and a unit test fails if any code would request them.
+- robots.txt is read and obeyed for every host. The User-Agent names the site and, from the `AGENTS_CONTACT_EMAIL` secret, a contact address.
+- At most one request a second per host, with ETag/Last-Modified caching and backoff on 429 and 5xx.
+- Stored per posting: title, employer, location, dates, pay if published, the apply link, the source link and a one-line summary in our own words. Never full descriptions, never recruiters' names or emails.
+- Never invents a field: if the advert doesn't say it, it stays empty.
+
+### Tuning and the kill switch
+
+Everything is in `agents/config.json`: sources (each with `enabled`), keywords, the UK places list, scoring points and the auto-publish threshold, the Haiku daily cap (50) and monthly spend cap ($3), daily caps on new and auto-published postings, and the HTTP limits.
+
+To stop publishing: in `#/admin` → Agents, **Turn automatic publishing off** (everything then waits in the queue), or set `"enabled": false` in `config.json` to stop the agents entirely. Disabling the workflow in GitHub's Actions tab also works.
+
+If a source fails three days running, or more than 20% of a day's requests fail, the run opens (or comments on) an issue titled "Agents need attention".
+
+### Sources and what's switched off
+
+| Source | State | Why |
+|---|---|---|
+| Greenhouse, Lever, Ashby, Workable, Recruitee, Teamtailor | On | Public job-board endpoints meant for embedding; robots.txt allows them |
+| Employer careers pages | On | Public pages, robots.txt obeyed per site |
+| Reed API | **Off** | `www.reed.co.uk/robots.txt` disallows `/api/`. Turn on only with Reed's written OK (`sources.reed.enabled` and `ignoreRobots`) |
+| Adzuna API | **Off** | `api.adzuna.com/robots.txt` disallows everything. Same as Reed |
+| SmartRecruiters | **Off** | `api.smartrecruiters.com/robots.txt` disallows everyone but LinkedIn's bot |
+| Workday, Oracle, SuccessFactors, iCIMS, Taleo | Not used | No public feed; these employers are covered by their careers page or listed to check by hand |
+
+### Cost
+
+£0 without the model: GitHub Actions minutes on a public repository are free, and the agents use the existing Supabase project. With `ANTHROPIC_API_KEY` set, Claude Haiku checks at most 50 unclear postings a day, roughly $0.0002 each, so at most about 30p a month; the hard cap is `llm.monthlySpendCapUsd` ($3).
+
+### Overlap with the daily update
+
+The daily Claude session below also re-checks placements by hand-style research. The agents add *new* adverts; the daily update keeps `programmes.js` (the curated list) right. When an agent finds a new round of a listed programme it attaches to that programme (`programmeId`) rather than adding a duplicate.
+
 ## The daily update
 
 A scheduled Claude session (a Claude Code scheduled task on the owner's account, not a GitHub Action) runs every day at 05:13 UK time. It re-checks the oldest events, placements and companies against their official pages, looks for new ones, runs the data check and the tests, and pushes the changes to `main` with a log entry in `research/daily-updates.md`. Its instructions are `agents/daily-update.md`: edit that file to change what it does. It never invents data: every change needs a public source, and anything uncertain goes under "Needs a human" in the log. If its checks fail, it pushes to a `daily-update/YYYY-MM-DD` branch instead of `main`.

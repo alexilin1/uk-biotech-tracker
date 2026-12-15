@@ -56,8 +56,10 @@ export async function collectCareers({ http, config, none, state, log = () => {}
     const hash = sha(text);
     const before = state.pageHashes?.[url];
     state.pageHashes = { ...(state.pageHashes || {}), [url]: hash };
-    if (response.notModified || before === hash) continue; // unchanged since the last run
-    changed += 1;
+    // Links are read every day, changed or not: verify.mjs skips postings
+    // whose content hasn't changed, and the page itself comes from the cache.
+    const isChanged = !response.notModified && before !== hash;
+    if (isChanged) changed += 1;
     const links = studentLinks(response.body, response.url || url, config);
     for (const link of links) {
       candidates.push({
@@ -66,7 +68,7 @@ export async function collectCareers({ http, config, none, state, log = () => {}
         applyUrl: link.url, sourceUrl: link.url, employerConfirmed: true, needsPage: true,
       });
     }
-    if (before && !links.length) checkByHand.push({ slug: employer.slug, name: employer.name, url, reason: 'page changed, but no student role link found on it' });
+    if (isChanged && before && !links.length) checkByHand.push({ slug: employer.slug, name: employer.name, url, reason: 'page changed, but no student role link found on it' });
   }
   // Employers with no board and no careers hub: on the list too, so a person can look.
   for (const employer of none.filter(e => !e.careersHub && e.kind === 'programme')) checkByHand.push({ slug: employer.slug, name: employer.name, url: employer.checked[0] || '', reason: employer.reason });
