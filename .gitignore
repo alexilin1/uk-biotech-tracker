@@ -6,3 +6,5 @@ __pycache__/
 .env
 node_modules
 agents/.cache/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
